@@ -19,21 +19,14 @@ import ast
 import json
 import re
 
+from village.models.adapters import tools_block  # noqa: F401  (the fallback tool instruction lives with the adapters)
+
 THINK_RE = re.compile(r"<think>.*?(?:</think>|$)", re.S)
 ARG_KEYS = ("arguments", "parameters", "args", "input", "params")
 
 
 class ToolParseError(ValueError):
     pass
-
-
-def tools_block(tools):
-    """The neutral instruction that stands in for native tool support when a species' chat template does not render
-    `tools=` itself: the same schemas, and the most common call format."""
-    lines = ["You act by calling exactly one tool. Available tools:"]
-    lines += [json.dumps(t["function"], ensure_ascii=False) for t in tools]
-    lines += ['To call a tool, write: <tool_call>{"name": "<tool name>", "arguments": {<arguments as JSON>}}</tool_call>']
-    return "\n".join(lines)
 
 
 def _objects(text):
@@ -126,10 +119,11 @@ def _candidates(text, names):
             yield m.group(1), {k.arg: ast.literal_eval(k.value) for k in call.keywords}
         except Exception:
             continue
-    # a bare tool name
-    bare = re.sub(r"<[^>]*>|\[[A-Z_]+\]|[`\s.]", "", text)
-    if bare in names:
-        yield bare, {}
+    # a bare tool name, alone or followed by one value: "wait", "call gather", "move_to: home"
+    bare = re.sub(r"<[^>]*>|\[[A-Z_]+\]|[`*]", "", text).strip().rstrip(".")
+    m = re.fullmatch(r"(?:call\s+)?(" + "|".join(map(re.escape, names)) + r")\s*[:=\-]?\s*([\w ]{0,24})", bare)
+    if m:
+        yield m.group(1), ({"_single": m.group(2).strip()} if m.group(2).strip() else {})
 
 
 def parse(raw, tools):
@@ -142,6 +136,8 @@ def parse(raw, tools):
             reason = f'Unknown tool "{name}". Tools: {", ".join(schema)}.'
             continue
         props, req = schema[name]["properties"], schema[name]["required"]
+        if "_single" in args:   # one bare value: it can only be the tool's single required argument
+            args = {req[0]: args["_single"]} if len(req) == 1 else {}
         clean = {k: (v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)).strip()
                  for k, v in args.items() if k in props and v is not None}
         missing = [k for k in req if not clean.get(k)]

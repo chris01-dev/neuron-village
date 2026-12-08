@@ -1,0 +1,127 @@
+{
+ "species": [
+  "qwen-dist",
+  "hermes",
+  "gemma",
+  "ministral",
+  "granite",
+  "smol"
+ ],
+ "villagers": {
+  "qwen-dist": {
+   "vram_gb": 3.13,
+   "turn_s": 2.55,
+   "prompt_tokens": 1207,
+   "full_ctx_turn_s": 3.72,
+   "full_ctx_tokens": 8036,
+   "full_ctx_call": "('talk', {'to': 'Ada', 'text': 'Yes, I slept well. How about you?'})",
+   "peak_gb_torch": 17.14
+  },
+  "hermes": {
+   "vram_gb": 2.22,
+   "turn_s": 1.02,
+   "prompt_tokens": 1066,
+   "full_ctx_turn_s": 0.44,
+   "full_ctx_tokens": 8029,
+   "full_ctx_call": "('look', {})",
+   "peak_gb_torch": 16.57
+  },
+  "gemma": {
+   "vram_gb": 3.35,
+   "turn_s": 3.02,
+   "prompt_tokens": 812,
+   "full_ctx_turn_s": 4.01,
+   "full_ctx_tokens": 8019,
+   "full_ctx_call": "('talk', {'text': 'Good morning, Ada. I slept well, thank you!', 'to': 'Ada'})",
+   "peak_gb_torch": 16.43
+  },
+  "ministral": {
+   "vram_gb": 2.35,
+   "turn_s": 0.9,
+   "prompt_tokens": 997,
+   "full_ctx_turn_s": 0.6,
+   "full_ctx_tokens": 8020,
+   "full_ctx_call": "('look', {})",
+   "peak_gb_torch": 16.54
+  },
+  "granite": {
+   "vram_gb": 2.13,
+   "turn_s": 1.38,
+   "prompt_tokens": 1066,
+   "full_ctx_turn_s": 1.74,
+   "full_ctx_tokens": 8029,
+   "full_ctx_call": "('talk', {'to': 'Ada', 'text': 'Good morning! Did you sleep well?'})",
+   "peak_gb_torch": 16.41
+  },
+  "smol": {
+   "vram_gb": 1.97,
+   "turn_s": 0.97,
+   "prompt_tokens": 1105,
+   "full_ctx_turn_s": 2.57,
+   "full_ctx_tokens": 8028,
+   "full_ctx_call": "('look', {})",
+   "peak_gb_torch": 16.32
+  }
+ },
+ "orchestrator_gb": 9.21,
+ "loaded_gb_torch": 15.15,
+ "loaded_gb_smi_total": 27.18,
+ "other_processes_gb": 1.62,
+ "orch_with_all_loaded": {
+  "verdict": {
+   "valence": 1,
+   "intensity": 2,
+   "affinity_change": 1,
+   "memory": "Ada gave Bo some soup because he was hungry."
+  },
+  "verdict_s": 0.84,
+  "batch8_s": 3.91,
+  "batch_all_parsed": true,
+  "digit_text": "0",
+  "digit_top_logprobs": [
+   [
+    "0",
+    -0.01
+   ],
+   [
+    "1",
+    -4.59
+   ],
+   [
+    "2",
+    -11.51
+   ],
+   [
+    "3",
+    -13.61
+   ],
+   [
+    "(",
+    -13.65
+   ],
+   [
+    "*",
+    -13.71
+   ],
+   [
+    "    ",
+    -14.14
+   ],
+   [
+    "/",
+    -14.17
+   ],
+   [
+    "        ",
+    -14.24
+   ],
+   [
+    "\\",
+    -14.59
+   ]
+  ]
+ },
+ "peak_gb_torch": 17.14,
+ "peak_gb_smi_total": 26.71,
+ "summary": "six + orchestrator: 15.15 GB villagers + 9.21 GB orchestrator at rest, peak 17.14 GB (villagers, one full 8k context) ; card total 26.71 GB"
+}

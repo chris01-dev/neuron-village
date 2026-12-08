@@ -6,7 +6,7 @@
  "inter": 9216,
  "hidden": 2560,
  "vram_gb": 3.13,
- "load_s": 12.3,
+ "load_s": 13.1,
  "stop_tokens": [
   "<|endoftext|>",
   "<|im_end|>"
@@ -33,10 +33,19 @@
   "bias_vs_row_push_max_logit": 0.0,
   "restored_after_clear": true
  },
- "dose_0.5_moves_residual_by": {
-  "2": 0.5,
-  "16": 0.5,
-  "28": 0.5
+ "dose_moves_residual_by": {
+  "2": {
+   "0.05": 1.01,
+   "0.5": 1.0
+  },
+  "16": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  },
+  "28": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  }
  },
  "native_tools": true,
  "prompt_tokens": 1202,
@@ -80,8 +89,8 @@
  },
  "tool_valid": 16,
  "tool_of": 16,
- "turn_s": 2.13,
- "tok_per_s": 17.2,
+ "turn_s": 2.54,
+ "tok_per_s": 13.2,
  "peak_vram_gb": 5.53,
- "summary": "qwen-agent: 3.13 GB, 32 sites x 9216 neurons, push in=out to 1.7%, tool calls 16/16, 2.13 s/turn, 17.2 tok/s, native tools True"
+ "summary": "qwen-agent: 3.13 GB, 32 sites x 9216 neurons, push in=out to 1.7%, tool calls 16/16, 2.54 s/turn, 13.2 tok/s, native tools True"
 }

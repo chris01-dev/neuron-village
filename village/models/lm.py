@@ -26,7 +26,7 @@ import torch
 import transformers
 from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
-from .adapters import FAMILIES
+from .adapters import FAMILIES, tools_block
 from .registry import SPECIES
 
 transformers.utils.logging.disable_progress_bar()
@@ -82,15 +82,23 @@ class LM:
         self.tok = AutoTokenizer.from_pretrained(repo)
         cfg = AutoConfig.from_pretrained(repo)
         text = getattr(cfg, "text_config", None)   # multimodal checkpoint: build the text-only CausalLM
-        quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16)
+        if self.fam.chat_template:
+            self.tok.chat_template = self.fam.chat_template
+        cpu = self.fam.cpu_modules
+        quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16,
+                                   llm_int8_enable_fp32_cpu_offload=bool(cpu))
+        kw = {"key_mapping": self.fam.key_mapping} if self.fam.key_mapping else {}
         m, info = AutoModelForCausalLM.from_pretrained(
-            repo, config=text if text is not None else cfg, quantization_config=quant, device_map={"": 0},
-            dtype=torch.bfloat16, output_loading_info=True, use_kernels=False)
+            repo, config=text if text is not None else cfg, quantization_config=quant,
+            device_map={"": 0, **{name: "cpu" for name in cpu}}, dtype=torch.bfloat16, output_loading_info=True,
+            use_kernels=False, **kw)
+        for name in cpu:
+            self._keep_in_ram(m.get_submodule(name))
         if info["missing_keys"]:
             raise RuntimeError(f"{self.key}: {len(info['missing_keys'])} weights missing after the text-only load, "
                                f"e.g. {sorted(info['missing_keys'])[:3]}")
         m.requires_grad_(False)
-        self.model, self.dev, self.dtype = m.eval(), m.device, torch.bfloat16
+        self.model, self.dev, self.dtype = m.eval(), torch.device("cuda:0"), torch.bfloat16
         self.base = m.base_model
         self.head = m.get_output_embeddings()
         self.softcap = getattr(m.config, "final_logit_softcapping", None)
@@ -112,6 +120,26 @@ class LM:
         self.vram_gb = (torch.cuda.memory_allocated() - before) / 2 ** 30
         self.load_s = time.time() - t0
         return self
+
+    def _keep_in_ram(self, mod):
+        """Makes an embedding table a true system-RAM lookup. Loading it with device "cpu" next to a GPU model gives
+        accelerate's offload hook, which copies the whole table to the GPU for every forward pass (measured on Gemma
+        4 E4B's 5.6 GB table: 1.7 tokens/s and a 8.6 GB peak). Instead the weight is taken out of the hook and left
+        on the CPU; token ids go to the CPU, and only the looked-up rows go to the GPU."""
+        from accelerate.hooks import remove_hook_from_module
+        hook = getattr(mod, "_hf_hook", None)
+        weight = None
+        for h in getattr(hook, "hooks", [hook]):
+            wm = getattr(h, "weights_map", None)
+            if wm is not None:
+                weight = wm["weight"]
+        remove_hook_from_module(mod)
+        if weight is not None:
+            mod.weight = torch.nn.Parameter(weight.to("cpu"), requires_grad=False)
+        if hasattr(mod, "scalar_embed_scale"):   # Gemma's scaled embedding: its scale buffer follows the table
+            mod.embed_scale = torch.tensor(mod.scalar_embed_scale)
+        self._hooks += [mod.register_forward_pre_hook(lambda m, args: (args[0].to("cpu"),)),
+                        mod.register_forward_hook(lambda m, args, out: out.to("cuda:0"))]
 
     def unload(self):
         for h in self._hooks:
@@ -269,12 +297,19 @@ class LM:
         if row and isinstance(row[0], int):
             return list(row)
         kw = dict(self.fam.template)
-        if tools:
+        if tools and self.fam.tools == "block":   # the tool list as a block at the end of the system message
+            block = tools_block(tools)
+            if row and row[0]["role"] == "system":
+                row = [dict(row[0], content=row[0]["content"] + "\n\n" + block)] + list(row[1:])
+            else:
+                row = [{"role": "system", "content": block}] + list(row)
+        elif tools:
             kw["tools"] = tools
         enc = self.tok.apply_chat_template(row, add_generation_prompt=True, tokenize=True, **kw)
         ids = list(enc["input_ids"] if hasattr(enc, "keys") else enc)
-        if self.fam.prefill:
-            ids += self.tok(self.fam.prefill, add_special_tokens=False).input_ids
+        for text in (self.fam.prefill, self.fam.tool_prefill if tools else ""):
+            if text:
+                ids += self.tok(text, add_special_tokens=False).input_ids
         return ids
 
     def render(self, row, tools=None):
@@ -336,6 +371,8 @@ class LM:
             gen = torch.Generator(device=self.dev)
             gen.manual_seed(int(seed))
 
+        opener = self.fam.tool_prefill if tools else ""   # part of the reply on tool turns: the parser needs it
+
         def run(lo, hi):
             seqs = [self.ids_of(r, tools) for r in rows[lo:hi]]
             B, lim = hi - lo, limits[lo:hi]
@@ -368,7 +405,7 @@ class LM:
                     self._rowvec = self._trace = None
             for r in range(B):
                 out[lo + r] = {"text": self.tok.decode(got[r], skip_special_tokens=True).strip(),
-                               "raw": self.tok.decode(got[r], skip_special_tokens=False),
+                               "raw": opener + self.tok.decode(got[r], skip_special_tokens=False),
                                "ids": got[r], "done": done[r], "n_prompt": len(seqs[r])}
 
         self._chunks(n, batch, run)

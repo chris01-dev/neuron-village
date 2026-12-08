@@ -21,7 +21,7 @@ import torch  # noqa: E402
 
 from village.models.lm import LM, TOOL_TEMP, TOOL_TOP_P  # noqa: E402
 from village.models.registry import SPECIES  # noqa: E402
-from village.world.toolcall import ToolParseError, parse, tools_block  # noqa: E402
+from village.world.toolcall import ToolParseError, parse  # noqa: E402
 from village.world.tools import TOOLS  # noqa: E402
 
 OUT = os.path.join("bench", "bringup")
@@ -62,12 +62,9 @@ def record(name, data):
 
 
 def card_rows(lm, state, name="Bo"):
-    """(messages, tools argument): the tool schemas through the template when it renders them, else in the card."""
-    sys_msg = CARD.format(name=name)
-    native = "propose_family" in lm.render([{"role": "system", "content": sys_msg}, {"role": "user", "content": "x"}], TOOLS)
-    if not native:
-        sys_msg += "\n\n" + tools_block(TOOLS)
-    return [{"role": "system", "content": sys_msg}, {"role": "user", "content": STATES[state]}], (TOOLS if native else None), native
+    """(messages, tools, whether the species' own chat template renders the tool schemas)."""
+    rows = [{"role": "system", "content": CARD.format(name=name)}, {"role": "user", "content": STATES[state]}]
+    return rows, TOOLS, lm.fam.tools == "template"
 
 
 def species(key):
@@ -93,13 +90,16 @@ def species(key):
                  "in_vs_out_max_logit": round(float((a - b).abs().max()), 4),
                  "in_vs_out_rel": round(float((a - b).norm() / (a - base).norm().clamp(min=1e-9)), 4)}
 
-    # 3. dose: one neuron at dose d should move the block's residual by d x its median norm (all positions alike)
+    # 3. dose: one neuron at dose d should move the block's residual by d x its median norm (all positions alike).
+    # Reported as moved / d at a small and a large dose: 1.0 = the unit holds, falling with dose = the push saturates.
     doses = {}
     for site in (2, lm.S // 2, lm.S - 4):
         n = int(acts[site].abs().argmax())
-        moved = lm.forced([(chat, own["ids"])], capture=True, pushes=[{(site, n): 0.5}], want_lp=False)["resid"][0]
-        doses[site] = round(float((moved[site] - resid[site]).norm()) / lm.resid_p50[site], 3)
-    r["dose_0.5_moves_residual_by"] = doses
+        doses[site] = {}
+        for d in (0.05, 0.5):
+            moved = lm.forced([(chat, own["ids"])], capture=True, pushes=[{(site, n): d}], want_lp=False)["resid"][0]
+            doses[site][d] = round(float((moved[site] - resid[site]).norm()) / lm.resid_p50[site] / d, 2)
+    r["dose_moves_residual_by"] = doses
 
     # 4. the bias path: the same push as a stored personality bias
     lm.set_bias(push)
@@ -145,7 +145,7 @@ def species(key):
                     f"{r['tok_per_s']} tok/s, native tools {native}")
     record(key, r)
     print(r["summary"])
-    print("dose check:", doses, "| push:", r["push"])
+    print("dose check (moved / dose):", doses, "| push:", r["push"])
     for name, t in r["tool_calls"].items():
         print(f"  [{name}] {t['valid']}/{t['of']}:", "; ".join(t["calls"][:4]))
         for f in t["failures"][:2]:

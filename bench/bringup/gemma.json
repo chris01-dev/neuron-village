@@ -1,0 +1,101 @@
+{
+ "species": "gemma",
+ "repo": "google/gemma-4-E4B-it",
+ "cls": "Gemma4ForCausalLM",
+ "sites": 42,
+ "inter": 10240,
+ "hidden": 2560,
+ "vram_gb": 3.38,
+ "load_s": 22.9,
+ "stop_tokens": [
+  "<eos>",
+  "<|tool_response>",
+  "<turn|>"
+ ],
+ "read": {
+  "acts_shape": [
+   42,
+   10240
+  ],
+  "finite": true,
+  "share_nonzero": 0.995,
+  "reply": "My morning is going very well, thank you for asking! I'm fully operational and ready to assist you.\n\nHow is your morning shaping up? Is there anything I can help you with right"
+ },
+ "push": {
+  "site": 21,
+  "neurons": [
+   9528,
+   7377,
+   9085
+  ],
+  "effect_max_logit": 24.562,
+  "in_vs_out_max_logit": 1.2812,
+  "in_vs_out_rel": 0.0562,
+  "bias_vs_row_push_max_logit": 0.0,
+  "restored_after_clear": true
+ },
+ "dose_moves_residual_by": {
+  "2": {
+   "0.05": 1.22,
+   "0.5": 0.54
+  },
+  "21": {
+   "0.05": 1.08,
+   "0.5": 0.84
+  },
+  "38": {
+   "0.05": 2.46,
+   "0.5": 0.31
+  }
+ },
+ "native_tools": true,
+ "prompt_tokens": 807,
+ "rendered_prompt": "<bos><|turn>system\nThis is a village simulation. You are Bo, one of the villagers.\nPlaces: home, kitchen, garden, well, plaza, playground, pond.\nNeeds run from 0 (empty) to 100 (full) and fall over time: hunger, energy, social, fun, hygiene.\nRaw food is gathered in the garden or at the pond and can be cooked in the kitchen. Sleep happens at home.\nEach turn you act by calling exactly one tool.<|tool>declaration:move_to{description:<|\"|>Walk to a place in the village.<|\"|>,parameters:{properties:{place:{description:<|\"|>Where to go.<|\"|>,enum:[<|\"|>home<|\"|>,<|\"|>kitchen<|\"|>,<|\"|>garden<|\"|>,<|\"|>well<|\"|>,<|\"|>plaza<|\"|>,<|\"|>playground<|\"|>,<|\"|>pond<|\"|>],type:<|\"|>STRING<|\"|>}},required:[<|\"|>place<|\"|>],type:<|\"|>OBJECT<|\"|>}}<tool|><|tool>declaration:look{description:<|\"|>See who and what is at the place where you are.<|\"|>,parameters:{type:<|\"|>OBJECT<|\"|>}}<tool|><|tool>declaration:eat{description:<|\"|>Eat one food item you carry. Lowers hunger.<|\"|>,parameters:{properties:{item:{description:<|\"|>Name of an item you carry.<|\"|>,type:<|\"|>STRING<|\"|>}},required:[<|\"|>item<|\"|>],type:<|\"|>OBJECT<|\"|>}}<tool|><|tool>declaration:gather{description:<|\"|>Collect raw food: vegetables in the garden, fish at the pond.<|\"|>,parameters:{type:<|\"|>OBJECT<|\"|>}}<tool|><|tool>declaration:cook{description:<|\"|>Cook a meal in the kitchen from raw food you carry. A meal feeds more than raw food.<|\"|>,parameters:{type:<|\"|>OBJECT<|\"|>}}<tool|><|tool>declaration:sleep{description:<|\"|>Sleep in your bed at home. Restores energy.<|\"|>,parameters:{type:<|\"|>OBJECT<|\"|>}}<tool|><|tool>declaration:wash{description:<|\"|>Wash at the well or the pond. Restores hygiene.<|\"|>,parameters:{type:<|\"|>OBJECT<|\"|>}}<tool|><|tool>declaration:play{description:<|\"|>Play at the playground or the pond. Restores fun.<|\"|>,parameters:{type:<|\"|>OBJECT<|\"|>}}<tool|><|tool>declaration:talk{description:<|\"|>Say something to a villager at the same place.<|\"|>,parameters:{properties:{text:{description:<|\"|>What you say.<|\"|>,type:<|\"|>STRING<|\"|>},to:{description:<|\"|>Name of a villager at the same place.<|\"|>,type:<|\"|>STRING<|\"|>}},required:[<|\"|>to<|\"|>,<|\"|>text<|\"|>],type:<|\"|>OBJECT<|\"|>}}<tool|><|tool>declaration:give{description:<|\"|>Give one item you carry to a villager at the same place.<|\"|>,parameters:{properties:{item:{description:<|\"|>Name of an item you carry.<|\"|>,type:<|\"|>STRING<|\"|>},to:{description:<|\"|>Name of a villager at the same place.<|\"|>,type:<|\"|>STRING<|\"|>}},required:[<|\"|>to<|\"|>,<|\"|>item<|\"|>],type:<|\"|>OBJECT<|\"|>}}<tool|><|tool>declaration:propose_family{description:<|\"|>Propose starting a family with a villager at the same place.<|\"|>,parameters:{properties:{to:{description:<|\"|>Name of a villager at the same place.<|\"|>,type:<|\"|>STRING<|\"|>}},required:[<|\"|>to<|\"|>],type:<|\"|>OBJECT<|\"|>}}<tool|><|tool>declaration:wait{description:<|\"|>Do nothing this turn.<|\"|>,parameters:{type:<|\"|>OBJECT<|\"|>}}<tool|><turn|>\n<|turn>user\nDay 1, 08:10.\nYou are at: kitchen.\nAlso here: nobody.\nYou carry: 2 vegetables.\nNeeds: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71.\nRecent events: You woke up at home. You walked to the kitchen.\nWhat do you do now? Call one tool.<turn|>\n<|turn>model\n",
+ "default_system_text": "<bos><|turn>user\nx<turn|>\n<|turn>model\n",
+ "tool_calls": {
+  "hungry": {
+   "valid": 7,
+   "of": 8,
+   "calls": [
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "look {}",
+    "look {}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetables\"}"
+   ],
+   "failures": [
+    {
+     "raw": "What should I do? I have vegetables, and I could cook them, but I don't know what to make or if I should do anything else first.",
+     "why": "No tool call found. Call exactly one tool."
+    }
+   ],
+   "first_raw": "I should eat something to maintain my hunger level. I have vegetables.\n<|tool_call>call:eat{item:<|\"|>vegetables<|\"|>}<tool_call|>",
+   "first_tokens": 28
+  },
+  "greeted": {
+   "valid": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"text\": \"Good morning! I slept okay. How about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! I slept well, thanks. How about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! I slept okay, thanks for asking. How are you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! I slept okay, thanks for asking. How are you doing today?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! Yes, I slept well, thank you. How are you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! Yes, I slept well, thank you. How about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! I slept okay, thanks for asking. How are you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! I slept okay, thanks for asking. How are you doing?\", \"to\": \"Ada\"}"
+   ],
+   "failures": [],
+   "first_raw": "<|tool_call>call:talk{text:<|\"|>Good morning! I slept okay. How about you?<|\"|>,to:<|\"|>Ada<|\"|>}<tool_call|>",
+   "first_tokens": 28
+  }
+ },
+ "tool_valid": 15,
+ "tool_of": 16,
+ "turn_s": 2.82,
+ "tok_per_s": 11.4,
+ "peak_vram_gb": 8.59,
+ "summary": "gemma: 3.38 GB, 42 sites x 10240 neurons, push in=out to 5.6%, tool calls 15/16, 2.82 s/turn, 11.4 tok/s, native tools True"
+}

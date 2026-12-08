@@ -51,3 +51,14 @@ def test_first_valid_call_wins():
 def test_tools_block_lists_every_tool():
     block = tools_block(TOOLS)
     assert all(f'"name": "{t["function"]["name"]}"' in block for t in TOOLS)
+    assert "<tool_call>" in block
+
+
+@pytest.mark.parametrize("raw,want", [
+    ("move_to home", ("move_to", {"place": "home"})),
+    ("move_to: home", ("move_to", {"place": "home"})),
+    ("call gather", ("gather", {})),
+    ("**look**.", ("look", {})),
+])
+def test_loose_forms(raw, want):
+    assert parse(raw, TOOLS) == want

@@ -1,8 +1,9 @@
 """The orchestrator / judge: Gemma 4 12B (QAT Q4_0 GGUF) served by a llama-server child process.
 
 It never needs hooks, so it runs in llama.cpp, and every structured answer is constrained by a JSON schema (the
-server compiles the schema to a grammar, so the output always parses). Calls go through the same scheduler lock as
-the villagers: while the orchestrator generates, no villager does.
+server compiles the schema to a grammar, so the output always parses). The grammar fixes the shape, not the numbers:
+with "minimum"/"maximum" 0..1 on a field the model still answered 3 (measured), so callers clamp numeric fields.
+Calls go through the same scheduler lock as the villagers: while the orchestrator generates, no villager does.
 
 A batch of independent prompts (judging many replies) is sent to the server's parallel slots at once. That is still
 one model generating, in one batch, under the one lock.
@@ -32,7 +33,7 @@ def _free_port():
 
 
 class Orchestrator:
-    def __init__(self, gate=None, ctx_per_slot=6144, slots=4, port=None):
+    def __init__(self, gate=None, ctx_per_slot=4096, slots=4, port=None):
         self.gate = gate if gate is not None else threading.RLock()
         self.ctx_per_slot, self.slots = ctx_per_slot, slots
         self.port = port or _free_port()
@@ -83,7 +84,11 @@ class Orchestrator:
 
     # ---------- calls ----------
     def _one(self, messages, schema, max_tokens, temperature, top_logprobs):
-        body = {"messages": messages, "max_tokens": max_tokens, "temperature": temperature, "cache_prompt": True}
+        # Gemma 4's template thinks by default (its first token is then "<|channel>", measured with and without
+        # --reasoning-budget 0). With enable_thinking off the answer starts at once, so the first token's
+        # log-probabilities are the score digit's: ('0', -0.01), ('1', -4.59), ... on a one-digit rating.
+        body = {"messages": messages, "max_tokens": max_tokens, "temperature": temperature, "cache_prompt": True,
+                "chat_template_kwargs": {"enable_thinking": False}}
         if schema is not None:
             body["response_format"] = {"type": "json_schema", "json_schema": {"name": "answer", "strict": True, "schema": schema}}
         if top_logprobs:

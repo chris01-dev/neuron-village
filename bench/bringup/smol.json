@@ -1,0 +1,96 @@
+{
+ "species": "smol",
+ "repo": "HuggingFaceTB/SmolLM3-3B",
+ "cls": "SmolLM3ForCausalLM",
+ "sites": 36,
+ "inter": 11008,
+ "hidden": 2048,
+ "vram_gb": 2.01,
+ "load_s": 11.8,
+ "stop_tokens": [
+  "<|end_of_text|>",
+  "<|im_end|>"
+ ],
+ "read": {
+  "acts_shape": [
+   36,
+   11008
+  ],
+  "finite": true,
+  "share_nonzero": 0.991,
+  "reply": "I'm doing well, thank you for asking! It's a beautiful day here, and I'm enjoying a quiet morning. How about you? How's your day going so far?"
+ },
+ "push": {
+  "site": 18,
+  "neurons": [
+   6250,
+   10655,
+   6957
+  ],
+  "effect_max_logit": 14.174,
+  "in_vs_out_max_logit": 0.3359,
+  "in_vs_out_rel": 0.0222,
+  "bias_vs_row_push_max_logit": 0.0,
+  "restored_after_clear": true
+ },
+ "dose_moves_residual_by": {
+  "2": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  },
+  "18": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  },
+  "32": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  }
+ },
+ "native_tools": true,
+ "prompt_tokens": 1099,
+ "rendered_prompt": "<|im_start|>system\n## Metadata\n\nKnowledge Cutoff Date: June 2025\nToday Date: 08 December 2026\nReasoning Mode: /no_think\n\n## Custom Instructions\n\nThis is a village simulation. You are Bo, one of the villagers.\nPlaces: home, kitchen, garden, well, plaza, playground, pond.\nNeeds run from 0 (empty) to 100 (full) and fall over time: hunger, energy, social, fun, hygiene.\nRaw food is gathered in the garden or at the pond and can be cooked in the kitchen. Sleep happens at home.\nEach turn you act by calling exactly one tool.\n\n### Tools\n\nYou may call one or more functions to assist with the user query.\nYou are provided with function signatures within <tools></tools> XML tags:\n\n<tools>\n{'type': 'function', 'function': {'name': 'move_to', 'description': 'Walk to a place in the village.', 'parameters': {'type': 'object', 'properties': {'place': {'type': 'string', 'enum': ['home', 'kitchen', 'garden', 'well', 'plaza', 'playground', 'pond'], 'description': 'Where to go.'}}, 'required': ['place']}}}\n{'type': 'function', 'function': {'name': 'look', 'description': 'See who and what is at the place where you are.', 'parameters': {'type': 'object', 'properties': {}, 'required': []}}}\n{'type': 'function', 'function': {'name': 'eat', 'description': 'Eat one food item you carry. Lowers hunger.', 'parameters': {'type': 'object', 'properties': {'item': {'type': 'string', 'description': 'Name of an item you carry.'}}, 'required': ['item']}}}\n{'type': 'function', 'function': {'name': 'gather', 'description': 'Collect raw food: vegetables in the garden, fish at the pond.', 'parameters': {'type': 'object', 'properties': {}, 'required': []}}}\n{'type': 'function', 'function': {'name': 'cook', 'description': 'Cook a meal in the kitchen from raw food you carry. A meal feeds more than raw food.', 'parameters': {'type': 'object', 'properties': {}, 'required': []}}}\n{'type': 'function', 'function': {'name': 'sleep', 'description': 'Sleep in your bed at home. Restores energy.', 'parameters': {'type': 'object', 'properties': {}, 'required': []}}}\n{'type': 'function', 'function': {'name': 'wash', 'description': 'Wash at the well or the pond. Restores hygiene.', 'parameters': {'type': 'object', 'properties': {}, 'required': []}}}\n{'type': 'function', 'function': {'name': 'play', 'description': 'Play at the playground or the pond. Restores fun.', 'parameters': {'type': 'object', 'properties': {}, 'required': []}}}\n{'type': 'function', 'function': {'name': 'talk', 'description': 'Say something to a villager at the same place.', 'parameters': {'type': 'object', 'properties': {'to': {'type': 'string', 'description': 'Name of a villager at the same place.'}, 'text': {'type': 'string', 'description': 'What you say.'}}, 'required': ['to', 'text']}}}\n{'type': 'function', 'function': {'name': 'give', 'description': 'Give one item you carry to a villager at the same place.', 'parameters': {'type': 'object', 'properties': {'to': {'type': 'string', 'description': 'Name of a villager at the same place.'}, 'item': {'type': 'string', 'description': 'Name of an item you carry.'}}, 'required': ['to', 'item']}}}\n{'type': 'function', 'function': {'name': 'propose_family', 'description': 'Propose starting a family with a villager at the same place.', 'parameters': {'type': 'object', 'properties': {'to': {'type': 'string', 'description': 'Name of a villager at the same place.'}}, 'required': ['to']}}}\n{'type': 'function', 'function': {'name': 'wait', 'description': 'Do nothing this turn.', 'parameters': {'type': 'object', 'properties': {}, 'required': []}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>\n\n<|im_end|>\n<|im_start|>user\nDay 1, 08:10.\nYou are at: kitchen.\nAlso here: nobody.\nYou carry: 2 vegetables.\nNeeds: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71.\nRecent events: You woke up at home. You walked to the kitchen.\nWhat do you do now? Call one tool.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n",
+ "default_system_text": "<|im_start|>system\n## Metadata\n\nKnowledge Cutoff Date: June 2025\nToday Date: 08 December 2026\nReasoning Mode: /no_think\n\n## Custom Instructions\n\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face.\n\n<|im_start|>user\nx<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n",
+ "tool_calls": {
+  "hungry": {
+   "valid": 8,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "cook {}",
+    "cook {}",
+    "look {}",
+    "look {}",
+    "move_to {\"place\": \"garden\"}",
+    "look {}",
+    "look {}"
+   ],
+   "failures": [],
+   "first_raw": "{\"name\": \"look\", \"arguments\": {}}\n\nI want to check what's in the kitchen.",
+   "first_tokens": 21
+  },
+  "greeted": {
+   "valid": 8,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "look {}",
+    "look {}"
+   ],
+   "failures": [],
+   "first_raw": "{\"name\": \"look\", \"arguments\": {}}\n\nI will look around to see what's happening in the plaza.",
+   "first_tokens": 24
+  }
+ },
+ "tool_valid": 16,
+ "tool_of": 16,
+ "turn_s": 1.06,
+ "tok_per_s": 29.2,
+ "peak_vram_gb": 3.14,
+ "summary": "smol: 2.01 GB, 36 sites x 11008 neurons, push in=out to 2.2%, tool calls 16/16, 1.06 s/turn, 29.2 tok/s, native tools True"
+}
