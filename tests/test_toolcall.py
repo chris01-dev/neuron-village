@@ -59,6 +59,9 @@ def test_tools_block_lists_every_tool():
     ("move_to: home", ("move_to", {"place": "home"})),
     ("call gather", ("gather", {})),
     ("**look**.", ("look", {})),
+    ('move_to {"type": "object", "properties": {"place": "garden"}}', ("move_to", {"place": "garden"})),
+    ('move_to {"place": "garden"}', ("move_to", {"place": "garden"})),
+    ('talk: {"arguments": {"to": "Ada", "text": "hi there"}}', ("talk", {"to": "Ada", "text": "hi there"})),
 ])
 def test_loose_forms(raw, want):
     assert parse(raw, TOOLS) == want

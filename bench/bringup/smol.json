@@ -5,8 +5,9 @@
  "sites": 36,
  "inter": 11008,
  "hidden": 2048,
- "vram_gb": 2.01,
- "load_s": 11.8,
+ "vram_gb": 1.52,
+ "head_gb": 0.49,
+ "load_s": 13.6,
  "stop_tokens": [
   "<|end_of_text|>",
   "<|im_end|>"
@@ -90,7 +91,7 @@
  "tool_valid": 16,
  "tool_of": 16,
  "turn_s": 1.06,
- "tok_per_s": 29.2,
+ "tok_per_s": 25.3,
  "peak_vram_gb": 3.14,
- "summary": "smol: 2.01 GB, 36 sites x 11008 neurons, push in=out to 2.2%, tool calls 16/16, 1.06 s/turn, 29.2 tok/s, native tools True"
+ "summary": "smol: 1.52 GB resident + 0.49 GB output matrix while active, 36 sites x 11008 neurons, push in=out to 2.2%, tool calls 16/16, 1.06 s/turn, 25.3 tok/s, native tools True"
 }

@@ -1,0 +1,101 @@
+{
+ "species": "phi",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"garden\"}",
+    "gather {}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "gather {}",
+    "move_to {\"place\": \"garden\"}",
+    "gather {}",
+    "move_to {\"place\": \"garden\"}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning, Ada! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning, Ada! I slept well. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thanks.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning, Ada! How are you today?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning, Ada! I slept well. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well. How about you?\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 7,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"How about we share these meals?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I made some delicious meals, would you like to join me for a meal?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have some food to share. Would you like to eat together?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I made some meals, how about we eat together?\"}",
+    "eat {\"item\": \"meal\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Why don't you join me for dinner?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"How about sharing a meal with me?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I made some meals. Would you like to share them?\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "gather {}",
+    "look {}",
+    "wait {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 23,
+ "of": 40,
+ "lines_said": [
+  "Good morning! I slept well. How about you?",
+  "Good morning, Ada! Did you sleep well?",
+  "Good morning, Ada! I slept well. How about you?",
+  "Good morning! I slept well, thanks.",
+  "Good morning, Ada! How are you today?",
+  "Good morning! Did you sleep well?",
+  "Good morning, Ada! I slept well. How about you?",
+  "Good morning! I slept well. How about you?",
+  "How about we share these meals?",
+  "I made some delicious meals, would you like to join me for a meal?",
+  "I have some food to share. Would you like to eat together?",
+  "I made some meals, how about we eat together?",
+  "Why don't you join me for dinner?",
+  "How about sharing a meal with me?",
+  "I made some meals. Would you like to share them?"
+ ],
+ "summary": "phi: valid 40/40, sensible 23/40 hungry 0/8 greeted 8/8 tired 8/8 asked 7/8 dirty 0/8"
+}

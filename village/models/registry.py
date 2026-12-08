@@ -8,11 +8,22 @@ Resolved on the Hub API (2026-12-08), all ungated:
   qwen-agent  khazarai/Qwen3.5-4B-Agentic-Coding         same                                           Qwen3_5ForConditionalGeneration
   qwen-dist   empero-ai/Qwen3.8-4B-Distill               same (a Qwen3.5-4B fine-tune despite the name) Qwen3_5ForConditionalGeneration
   hermes      NousResearch/Hermes-3-Llama-3.2-3B         same                                           LlamaForCausalLM
-  phi         unsloth/Phi-4-mini-reasoning-GGUF          microsoft/Phi-4-mini-reasoning                 Phi3ForCausalLM
+  phi         (replaced, see below)                      microsoft/Phi-4-mini-instruct                  Phi3ForCausalLM
   gemma       google/gemma-4-E4B-it                      same                                           Gemma4ForConditionalGeneration
   ministral   mistralai/Ministral-3-3B-Instruct-2512     ...-2512-BF16 (transformers shards)            Mistral3ForConditionalGeneration
   granite     ibm-granite/granite-4.0-micro              same                                           GraniteMoeHybridForCausalLM
   smol        ggml-org/SmolLM3-3B-GGUF                   HuggingFaceTB/SmolLM3-3B                       SmolLM3ForCausalLM
+
+The task named Phi-4-mini-reasoning for the Phi slot. It was replaced after bring-up: a math-reasoning tune without
+tool training, it needed its reply opened with "<tool_call>" to call a tool at all and then chose a fitting action
+in 6 of 40 trials (scripts/tool_choice.py: five card states x 8 samples), answering a greeting by walking away.
+Measured as replacements on the same test, all with 40/40 valid calls:
+  microsoft/Phi-4-mini-instruct           23/40 fitting; talk 8/8 when greeted, sleep 8/8 when exhausted   <- chosen
+  nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16   18/40; walks away from a greeting 4/8 (a hybrid Mamba stack, 17 MLP sites)
+  Qwen/Qwen3-4B-Instruct-2507             16/40; talks 16/16 when someone is there, calls `look` 24/24 when alone,
+                                          and again after having looked
+Not measured: XHToken/Spark-X2.6-4B and Nanbeige/Nanbeige4.2-3B need trust_remote_code (their model code is not in
+transformers), google/gemma-3-4b-it is gated, nvidia/Nemotron-Mini-4B-Instruct has a 4,096-token context.
 
 `files` are the allow-patterns for the download: transformers weights, config and tokenizer only (Ministral's repo
 also ships the same weights a second time as consolidated.safetensors for vLLM; that copy is skipped).
@@ -35,7 +46,7 @@ SPECIES = {s.key: s for s in [
     Species("qwen-agent", "khazarai/Qwen3.5-4B-Agentic-Coding", "qwen35", "Qwen3.5 4B Agentic"),
     Species("qwen-dist", "empero-ai/Qwen3.8-4B-Distill", "qwen35", "Qwen3.8 4B Distill"),
     Species("hermes", "NousResearch/Hermes-3-Llama-3.2-3B", "llama", "Hermes 3 (Llama 3.2 3B)"),
-    Species("phi", "microsoft/Phi-4-mini-reasoning", "phi", "Phi-4 mini reasoning"),
+    Species("phi", "microsoft/Phi-4-mini-instruct", "phi", "Phi-4 mini instruct"),
     Species("gemma", "google/gemma-4-E4B-it", "gemma4", "Gemma 4 E4B"),
     Species("ministral", "mistralai/Ministral-3-3B-Instruct-2512-BF16", "mistral3", "Ministral 3 3B"),
     Species("granite", "ibm-granite/granite-4.0-micro", "granite", "Granite 4.0 micro"),

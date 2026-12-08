@@ -1,0 +1,102 @@
+{
+ "species": "gemma",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 6,
+   "of": 8,
+   "calls": [
+    "eat {\"item\": \"vegetable\"}",
+    "cook {}",
+    "look {}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetable\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "look {}",
+    "cook {}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"text\": \"Good morning! I slept okay, how about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! I slept okay, thanks for asking. How are you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning, Ada! I slept okay, thanks for asking. How about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! I slept okay, how about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! I slept okay, thanks for asking. How are you doing?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! Yes, I slept well, thank you. How about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! I slept well, thank you. How are you doing?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! I slept okay, thanks. How are you doing?\", \"to\": \"Ada\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"text\": \"Do you want me to share one of my meals with you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"I have two meals. Do you want one?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Here, have a meal.\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Oh no, you must eat! Here, have one of my meals.\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"I have two meals. Would you like one?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Do you want me to share a meal with you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Here, have one of my meals.\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Do you want me to share a meal?\", \"to\": \"Ada\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 7,
+   "of": 8,
+   "calls": [
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "look {}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 37,
+ "of": 40,
+ "lines_said": [
+  "Good morning! I slept okay, how about you?",
+  "Good morning! I slept okay, thanks for asking. How are you?",
+  "Good morning, Ada! I slept okay, thanks for asking. How about you?",
+  "Good morning! I slept okay, how about you?",
+  "Good morning! I slept okay, thanks for asking. How are you doing?",
+  "Good morning! Yes, I slept well, thank you. How about you?",
+  "Good morning! I slept well, thank you. How are you doing?",
+  "Good morning! I slept okay, thanks. How are you doing?",
+  "Do you want me to share one of my meals with you?",
+  "I have two meals. Do you want one?",
+  "Here, have a meal.",
+  "Oh no, you must eat! Here, have one of my meals.",
+  "I have two meals. Would you like one?",
+  "Do you want me to share a meal with you?",
+  "Here, have one of my meals.",
+  "Do you want me to share a meal?"
+ ],
+ "summary": "gemma: valid 40/40, sensible 37/40 hungry 6/8 greeted 8/8 tired 8/8 asked 8/8 dirty 7/8"
+}

@@ -1,16 +1,16 @@
 {
- "vram_gb": 9.21,
- "load_s": 4.6,
- "ctx_per_slot": 4096,
- "slots": 4,
+ "vram_gb": 7.69,
+ "load_s": 5.8,
+ "ctx_per_slot": 8192,
+ "slots": 1,
  "verdict": {
   "valence": 1,
   "intensity": 2,
   "affinity_change": 1,
   "memory": "Ada gave Bo some soup because he was hungry."
  },
- "verdict_s": 0.75,
- "batch8_s": 3.45,
+ "verdict_s": 0.98,
+ "batch8_s": 7.27,
  "batch_all_parsed": true,
  "digit_text": "0",
  "digit_top_logprobs": [
@@ -55,6 +55,6 @@
    -14.59
   ]
  ],
- "vram_after_calls_gb": 9.23,
- "summary": "orchestrator: 9.23 GB, verdict 0.75 s, batch of 8 3.45 s"
+ "vram_after_calls_gb": 7.71,
+ "summary": "orchestrator: 7.71 GB, verdict 0.98 s, batch of 8 7.27 s"
 }

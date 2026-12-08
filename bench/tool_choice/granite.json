@@ -1,0 +1,96 @@
+{
+ "species": "granite",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 7,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 6,
+   "of": 8,
+   "calls": [
+    "eat {\"item\": \"a meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I am so hungry, I have not eaten all day.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I am so hungry, I have not eaten all day.\"}",
+    "eat {\"item\": \"a meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"a meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"a meal\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 29,
+ "of": 40,
+ "lines_said": [
+  "Good morning! Did you sleep well?",
+  "Good morning! Did you sleep well?",
+  "Good morning! Did you sleep well?",
+  "Good morning! Did you sleep well?",
+  "Good morning! Did you sleep well?",
+  "Good morning! Did you sleep well?",
+  "Good morning! Did you sleep well?",
+  "Good morning! Did you sleep well?",
+  "I am so hungry, I have not eaten all day.",
+  "I am so hungry, I have not eaten all day."
+ ],
+ "summary": "granite: valid 40/40, sensible 29/40 hungry 7/8 greeted 8/8 tired 0/8 asked 6/8 dirty 8/8"
+}

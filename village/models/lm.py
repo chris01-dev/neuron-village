@@ -19,6 +19,7 @@ model generates at any moment.
 """
 import gc
 import inspect
+import json
 import threading
 import time
 
@@ -40,6 +41,7 @@ REFERENCE_TEXT = (
     "    return out + a + b\nShe asked me what I thought of the plan, and I told her honestly that it seemed rushed. "
 )
 TOOL_TEMP, TOOL_TOP_P = 0.6, 0.95   # rule 5: every tool-calling turn samples at these settings
+PREFILL_CHUNK = 2048                # tokens per forward pass when a single long prompt is read (see LM._prefill)
 
 
 def _sample(logits, temp, top_p, gen):
@@ -52,6 +54,8 @@ def _sample(logits, temp, top_p, gen):
 
 
 class LM:
+    _awake = None   # the one villager whose output matrix is on the GPU right now (see _park_vocab)
+
     def __init__(self, key, gate=None, ctx=8192):
         self.key, self.sp = key, SPECIES[key]
         self.fam = FAMILIES[self.sp.family]
@@ -69,7 +73,8 @@ class LM:
         self._norms = None         # per site: residual norms at positions >= 1 (measuring)
         self._quiet = False        # hooks off while a vector is passed through a down projection directly
         self._hooks = []
-        self.vram_gb = None
+        self.vram_gb = None        # resident on the GPU, output matrix asleep
+        self.head_gb = None        # the output matrix: on the GPU only while this villager is active
         self.load_s = None
 
     # ---------- loading ----------
@@ -82,8 +87,6 @@ class LM:
         self.tok = AutoTokenizer.from_pretrained(repo)
         cfg = AutoConfig.from_pretrained(repo)
         text = getattr(cfg, "text_config", None)   # multimodal checkpoint: build the text-only CausalLM
-        if self.fam.chat_template:
-            self.tok.chat_template = self.fam.chat_template
         cpu = self.fam.cpu_modules
         quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16,
                                    llm_int8_enable_fp32_cpu_offload=bool(cpu))
@@ -94,6 +97,12 @@ class LM:
             use_kernels=False, **kw)
         for name in cpu:
             self._keep_in_ram(m.get_submodule(name))
+        if cpu:
+            # a two-device map makes accelerate hook every module and keep a map of tied parameters, which pins a
+            # GPU copy of the vocabulary matrix (found as 1.25 GB that _park_vocab could not free on Gemma).
+            # Everything but the RAM tables is on one GPU, so none of those hooks is needed.
+            from accelerate.hooks import remove_hook_from_module
+            remove_hook_from_module(m, recurse=True)
         if info["missing_keys"]:
             raise RuntimeError(f"{self.key}: {len(info['missing_keys'])} weights missing after the text-only load, "
                                f"e.g. {sorted(info['missing_keys'])[:3]}")
@@ -101,9 +110,12 @@ class LM:
         self.model, self.dev, self.dtype = m.eval(), torch.device("cuda:0"), torch.bfloat16
         self.base = m.base_model
         self.head = m.get_output_embeddings()
+        self._park_vocab()
         self.softcap = getattr(m.config, "final_logit_softcapping", None)
-        self.blocks = list(self.base.layers)
-        self.sites = [self.fam.site(b) for b in self.blocks]
+        # a block without an MLP (the Mamba and attention blocks of a hybrid stack) has no site
+        pairs = [(b, self.fam.site(b)) for b in self.base.layers]
+        self.blocks = [b for b, site in pairs if site is not None]
+        self.sites = [site for _, site in pairs if site is not None]
         self.S = len(self.sites)
         self.inter, self.hidden = self.sites[0].down.in_features, self.sites[0].down.out_features
         sig = inspect.signature(m.forward).parameters
@@ -121,17 +133,16 @@ class LM:
         self.load_s = time.time() - t0
         return self
 
-    def _keep_in_ram(self, mod):
+    def _keep_in_ram(self, mod, weight=None):
         """Makes an embedding table a true system-RAM lookup. Loading it with device "cpu" next to a GPU model gives
         accelerate's offload hook, which copies the whole table to the GPU for every forward pass (measured on Gemma
-        4 E4B's 5.6 GB table: 1.7 tokens/s and a 8.6 GB peak). Instead the weight is taken out of the hook and left
-        on the CPU; token ids go to the CPU, and only the looked-up rows go to the GPU."""
+        4 E4B's 5.6 GB table: 1.7 tokens/s and a 8.6 GB peak). Instead the weight is taken out of the hook (or given
+        as `weight`) and left on the CPU; token ids go to the CPU, and only the looked-up rows go to the GPU."""
         from accelerate.hooks import remove_hook_from_module
         hook = getattr(mod, "_hf_hook", None)
-        weight = None
         for h in getattr(hook, "hooks", [hook]):
             wm = getattr(h, "weights_map", None)
-            if wm is not None:
+            if wm is not None and weight is None:
                 weight = wm["weight"]
         remove_hook_from_module(mod)
         if weight is not None:
@@ -141,10 +152,47 @@ class LM:
         self._hooks += [mod.register_forward_pre_hook(lambda m, args: (args[0].to("cpu"),)),
                         mod.register_forward_hook(lambda m, args, out: out.to("cuda:0"))]
 
+    # ---------- the vocabulary matrix: in RAM, on the GPU only while this villager is the one generating ----------
+    def _park_vocab(self):
+        """Every species ties its output matrix (hidden -> vocabulary) to its token embedding table, and bitsandbytes
+        leaves it unquantized: 0.5-1.25 GB of bf16 per villager, 5.2 GB for the starting six, a fifth of the card
+        for matrices of which only the generating villager's is ever multiplied. Only one model generates at a time
+        (rule 3), so each villager's matrix lives in pinned system RAM: token lookups read it there (only the rows
+        go to the GPU), and it is copied to the GPU when the villager becomes the active one (_wake).
+
+        Measured before choosing this over a quantized head (qwen-dist / gemma / hermes / smol, 190 positions):
+          pinned RAM -> GPU copy     23 / 25 / 15 / 10 ms, exact logits
+          NF4 head on the GPU        top-1 token agrees 93% / 96% / 93% / 77%, KL 0.017 / 0.011 / 0.008 / 0.160 nats
+          int8 head on the GPU       top-1 token agrees 98% / 99% / 99% / 96%, half the saving
+        A 4-bit head changes one token in six to twenty; the swap changes nothing and costs a fortieth of a second."""
+        emb, W = self.model.get_input_embeddings(), self.head.weight
+        ram = W.detach().to("cpu").pin_memory()
+        if emb.weight.data_ptr() == W.data_ptr():
+            self._keep_in_ram(emb, ram)
+        self.head.weight = torch.nn.Parameter(ram, requires_grad=False)
+        self._vocab_ram, self.head_gb = ram, ram.numel() * ram.element_size() / 2 ** 30
+        del W
+        gc.collect()
+        torch.cuda.empty_cache()
+
+    def _wake(self):
+        """Puts this villager's output matrix on the GPU and the previously active villager's back to sleep (its RAM
+        copy never left). Called under the gate by every pass that computes logits."""
+        cur = LM._awake
+        if cur is self:
+            return
+        if cur is not None and cur.head is not None:
+            cur.head.weight = torch.nn.Parameter(cur._vocab_ram, requires_grad=False)
+        self.head.weight = torch.nn.Parameter(self._vocab_ram.to(self.dev), requires_grad=False)
+        LM._awake = self
+
     def unload(self):
         for h in self._hooks:
             h.remove()
         self._hooks = []
+        if LM._awake is self:
+            LM._awake = None
+        self._vocab_ram = None
         self.model = self.base = self.head = self.blocks = self.sites = None
         self._bias_vec, self.unit, self.write_norm, self.gain = [], None, None, None
         gc.collect()
@@ -303,13 +351,16 @@ class LM:
                 row = [dict(row[0], content=row[0]["content"] + "\n\n" + block)] + list(row[1:])
             else:
                 row = [{"role": "system", "content": block}] + list(row)
+        elif tools and self.fam.tools == "system_field":   # Phi-4-mini: a JSON string field of the system message
+            js = json.dumps([t["function"] for t in tools], ensure_ascii=False)
+            if row and row[0]["role"] == "system":
+                row = [dict(row[0], tools=js)] + list(row[1:])
+            else:
+                row = [{"role": "system", "content": "", "tools": js}] + list(row)
         elif tools:
             kw["tools"] = tools
         enc = self.tok.apply_chat_template(row, add_generation_prompt=True, tokenize=True, **kw)
         ids = list(enc["input_ids"] if hasattr(enc, "keys") else enc)
-        for text in (self.fam.prefill, self.fam.tool_prefill if tools else ""):
-            if text:
-                ids += self.tok(text, add_special_tokens=False).input_ids
         return ids
 
     def render(self, row, tools=None):
@@ -339,6 +390,19 @@ class LM:
             logits = self._logits(out.last_hidden_state[:, -1])
         c = getattr(out, "past_key_values", None)
         return logits, c if c is not None else getattr(out, "cache", None)
+
+    def _prefill(self, ids, mask):
+        """The prompt's forward pass. A single long prompt (a villager's turn) goes through in pieces of
+        PREFILL_CHUNK tokens on the KV cache, so the working memory of a full 8k-token context is that of a 2k one;
+        batches (short prompts, offline) go through at once."""
+        T = ids.shape[1]
+        if ids.shape[0] > 1 or T <= PREFILL_CHUNK:
+            return self._step(ids, mask, None)
+        logits = cache = None
+        for lo in range(0, T, PREFILL_CHUNK):
+            hi = min(T, lo + PREFILL_CHUNK)
+            logits, cache = self._step(ids[:, lo:hi], mask[:, :hi], cache)
+        return logits, cache
 
     def _chunks(self, n, batch, run):
         """run(lo, hi) over 0..n; a CUDA out-of-memory error halves the chunk and runs the same rows again."""
@@ -371,8 +435,6 @@ class LM:
             gen = torch.Generator(device=self.dev)
             gen.manual_seed(int(seed))
 
-        opener = self.fam.tool_prefill if tools else ""   # part of the reply on tool turns: the parser needs it
-
         def run(lo, hi):
             seqs = [self.ids_of(r, tools) for r in rows[lo:hi]]
             B, lim = hi - lo, limits[lo:hi]
@@ -381,12 +443,13 @@ class LM:
                     raise ValueError(f"{self.key}: prompt of {len(q)} tokens + {m} new exceeds the {self.ctx}-token context")
             with self.gate, torch.inference_mode():
                 try:
+                    self._wake()
                     self._rowvec = self._rows_vec(pushes[lo:hi], B) if pushes else None
                     if on_trace is not None and lo == 0:
                         self._trace = [None] * self.S
                     ids, mask = self._pad_left(seqs)
                     done, got = [False] * B, [[] for _ in range(B)]
-                    logits, cache = self._step(ids, mask, None)
+                    logits, cache = self._prefill(ids, mask)
                     for step in range(max(lim)):
                         if self._trace is not None:
                             on_trace(step, torch.stack([t[0] for t in self._trace]).float())
@@ -405,7 +468,7 @@ class LM:
                     self._rowvec = self._trace = None
             for r in range(B):
                 out[lo + r] = {"text": self.tok.decode(got[r], skip_special_tokens=True).strip(),
-                               "raw": opener + self.tok.decode(got[r], skip_special_tokens=False),
+                               "raw": self.tok.decode(got[r], skip_special_tokens=False),
                                "ids": got[r], "done": done[r], "n_prompt": len(seqs[r])}
 
         self._chunks(n, batch, run)
@@ -419,6 +482,7 @@ class LM:
         ids = self.ids_of(row, tools)
         with self.gate, torch.inference_mode():
             try:
+                self._wake()
                 self._rowvec = self._rows_vec([pushes], 1) if pushes else None
                 if inpush:
                     by = {}
@@ -469,6 +533,7 @@ class LM:
                         for b in range(B):
                             res["acts"][lo + b], res["resid"][lo + b] = acts[b], rs[b]
                     if want_lp:
+                        self._wake()
                         for b, r in enumerate(reps):   # row by row: vocabularies are up to 262k wide
                             lq = torch.log_softmax(self._logits(h[b, T - len(r) - 1:T - 1]), -1)
                             res["lp"][lo + b] = float(lq.gather(1, torch.tensor(r, device=self.dev)[:, None]).mean())

@@ -6,7 +6,10 @@ with "minimum"/"maximum" 0..1 on a field the model still answered 3 (measured), 
 Calls go through the same scheduler lock as the villagers: while the orchestrator generates, no villager does.
 
 A batch of independent prompts (judging many replies) is sent to the server's parallel slots at once. That is still
-one model generating, in one batch, under the one lock.
+one model generating, in one batch, under the one lock. Slots cost VRAM whether used or not (measured: the 6.5 GB
+GGUF takes 7.69 GB with one 8192-token slot, 8.15 GB with two, 9.22 GB with four; a smaller micro-batch or an 8-bit
+KV cache saves 0.1-0.4 GB more and was not worth it). The village runs with one slot, where a batch is simply
+answered in turn; offline benchmarks that do not hold six villagers pass slots=4 (a batch of 8 verdicts: 3.9 s).
 """
 import atexit
 import json
@@ -33,7 +36,7 @@ def _free_port():
 
 
 class Orchestrator:
-    def __init__(self, gate=None, ctx_per_slot=4096, slots=4, port=None):
+    def __init__(self, gate=None, ctx_per_slot=8192, slots=1, port=None):
         self.gate = gate if gate is not None else threading.RLock()
         self.ctx_per_slot, self.slots = ctx_per_slot, slots
         self.port = port or _free_port()

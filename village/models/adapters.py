@@ -50,11 +50,9 @@ class Family:
     site: Callable                                  # block -> Site
     template: dict = field(default_factory=dict)    # extra kwargs for apply_chat_template
     stops: tuple = ()                               # end-of-turn token strings besides the tokenizer's eos
-    prefill: str = ""                               # text appended after the generation prompt (skips thinking)
-    chat_template: str = None                       # replaces the tokenizer's template (see PHI_TEMPLATE)
     tools: str = "template"                         # "template": the chat template renders `tools=` itself;
-                                                    # "block": tools_block() is appended to the system message
-    tool_prefill: str = ""                          # opens the reply on tool-calling turns (see "phi" below)
+                                                    # "block": tools_block() is appended to the system message;
+                                                    # "system_field": a JSON `tools` field of the system message
     key_mapping: dict = None                        # checkpoint key renames for the text-only class
     cpu_modules: tuple = ()                         # submodules of the text model kept in system RAM (lookup tables)
 
@@ -77,16 +75,6 @@ def _gemma(block):
     return Site(block.mlp.down_proj, post=block.post_feedforward_layernorm, out_scale=float(block.layer_scalar))
 
 
-# Phi-4-mini-reasoning's own template opens every prompt with a fixed line ("Your name is Phi, an AI math expert
-# developed by Microsoft."). That is text describing who the model is, which no villager may receive (rule 1), so
-# the same template is used without that line.
-PHI_TEMPLATE = (
-    "{{ '<|system|>' }}{% for message in messages %}{% if message['role'] == 'system' %}{{ message['content'] }}"
-    "{% if 'tools' in message and message['tools'] is not none %}{{ '<|tool|>' + message['tools'] + '<|/tool|>' }}"
-    "{% endif %}{% endif %}{% endfor %}{{ '<|end|>' }}{% for message in messages %}{% if message['role'] != 'system' %}"
-    "{{ '<|' + message['role'] + '|>' + message['content'] + '<|end|>' }}{% endif %}{% endfor %}"
-    "{% if add_generation_prompt %}{{ '<|assistant|>' }}{% else %}{{ eos_token }}{% endif %}")
-
 # multimodal checkpoint -> text-only class: where each checkpoint keeps its language model
 GEMMA_KEYS = {r"^model\.language_model\.": "model."}
 MISTRAL_KEYS = {r"^language_model\.": ""}
@@ -97,13 +85,11 @@ FAMILIES = {
     "qwen35": Family(_plain, template={"enable_thinking": False}, stops=("<|im_end|>", "<|endoftext|>")),
     # Hermes 3's template is plain ChatML without a tool section; its tool format is the <tools> block
     "llama": Family(_plain, stops=("<|im_end|>", "<|eot_id|>", "<|end_of_text|>"), tools="block"),
-    # A reasoning tune without tool training: it thinks before every reply unless the reply is opened with an
-    # empty think block. Measured on two card states x 8 samples at temperature 0.6: Phi-4-mini's native
-    # <|tool|> list 0/16 valid calls (prose about which tool would be best); the same with thinking allowed 0/16
-    # (still thinking after 500 tokens, 17 s); the <tools> block 0/16; the <tools> block with the reply opened
-    # by "<tool_call>" 16/16 in 30-60 tokens. So on tool turns its reply starts with that tag.
-    "phi": Family(_plain, stops=("<|end|>", "<|endoftext|>"), prefill="<think>\n\n</think>\n\n",
-                  chat_template=PHI_TEMPLATE, tools="block", tool_prefill="<tool_call>\n"),
+    # Phi-4-mini-instruct: its template takes the tool list as a JSON string field of the system message and
+    # renders it as <|tool|>...<|/tool|>; nothing else is added. (Phi-4-mini-reasoning, first in this slot, had a
+    # template that opened every prompt with "Your name is Phi, an AI math expert developed by Microsoft." and
+    # called a tool only when its reply was opened with "<tool_call>": see registry.py for why it was replaced.)
+    "phi": Family(_plain, stops=("<|end|>", "<|endoftext|>"), tools="system_field"),
     # E4B carries a second embedding table, embed_tokens_per_layer: 262144 x 10752 = 2.8 B parameters, 5.6 GB in
     # bf16, more than the rest of the 4-bit model together. It is only ever indexed by token id, so it stays in
     # system RAM and each lookup's rows are sent to the GPU.

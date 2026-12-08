@@ -1,0 +1,89 @@
+{
+ "species": "phi",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 3,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"garden\"}",
+    "wait {}",
+    "wait {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "wait {}",
+    "move_to {\"place\": \"garden\"}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"garden\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 3,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"I have some meals I can share with you.\"}",
+    "eat {\"item\": \"meal\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have some food that might help you.\"}",
+    "eat {\"item\": \"meals[0]\"}",
+    "eat {\"item\": \"meals[0]\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Do you want to go to the kitchen and I can prepare a meal for us?\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 6,
+ "of": 40,
+ "lines_said": [
+  "I have some meals I can share with you.",
+  "I have some food that might help you.",
+  "Do you want to go to the kitchen and I can prepare a meal for us?"
+ ],
+ "summary": "phi: valid 40/40, sensible 6/40 hungry 3/8 greeted 0/8 tired 0/8 asked 3/8 dirty 0/8"
+}

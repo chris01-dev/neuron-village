@@ -5,8 +5,9 @@
  "sites": 28,
  "inter": 8192,
  "hidden": 3072,
- "vram_gb": 2.24,
- "load_s": 11.1,
+ "vram_gb": 1.51,
+ "head_gb": 0.73,
+ "load_s": 12.6,
  "stop_tokens": [
   "<|end_of_text|>",
   "<|eom_id|>",
@@ -91,8 +92,8 @@
  },
  "tool_valid": 16,
  "tool_of": 16,
- "turn_s": 0.77,
- "tok_per_s": 28.1,
+ "turn_s": 0.68,
+ "tok_per_s": 30.6,
  "peak_vram_gb": 3.56,
- "summary": "hermes: 2.24 GB, 28 sites x 8192 neurons, push in=out to 2.4%, tool calls 16/16, 0.77 s/turn, 28.1 tok/s, native tools False"
+ "summary": "hermes: 1.51 GB resident + 0.73 GB output matrix while active, 28 sites x 8192 neurons, push in=out to 2.4%, tool calls 16/16, 0.68 s/turn, 30.6 tok/s, native tools False"
 }

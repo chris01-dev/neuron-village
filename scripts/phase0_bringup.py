@@ -64,13 +64,14 @@ def record(name, data):
 def card_rows(lm, state, name="Bo"):
     """(messages, tools, whether the species' own chat template renders the tool schemas)."""
     rows = [{"role": "system", "content": CARD.format(name=name)}, {"role": "user", "content": STATES[state]}]
-    return rows, TOOLS, lm.fam.tools == "template"
+    return rows, TOOLS, lm.fam.tools != "block"
 
 
 def species(key):
     r = {"species": key, "repo": SPECIES[key].repo}
     lm = LM(key).load()
     r.update(cls=type(lm.model).__name__, sites=lm.S, inter=lm.inter, hidden=lm.hidden, vram_gb=round(lm.vram_gb, 2),
+             head_gb=round(lm.head_gb, 2),
              load_s=round(lm.load_s, 1), stop_tokens=[lm.tok.decode([i]) for i in sorted(lm.stop_ids)])
     chat = [{"role": "user", "content": "Hi! How is your morning going?"}]
 
@@ -140,7 +141,8 @@ def species(key):
     g = lm.generate([chat], max_new=96)[0]
     r["tok_per_s"] = round(len(g["ids"]) / (time.time() - t0), 1)
     r["peak_vram_gb"] = round(torch.cuda.max_memory_allocated() / 2 ** 30, 2)
-    r["summary"] = (f"{key}: {r['vram_gb']} GB, {r['sites']} sites x {r['inter']} neurons, push in=out to "
+    r["summary"] = (f"{key}: {r['vram_gb']} GB resident + {r['head_gb']} GB output matrix while active, "
+                    f"{r['sites']} sites x {r['inter']} neurons, push in=out to "
                     f"{r['push']['in_vs_out_rel']:.1%}, tool calls {ok_all}/{r['tool_of']}, {r['turn_s']} s/turn, "
                     f"{r['tok_per_s']} tok/s, native tools {native}")
     record(key, r)
@@ -202,10 +204,21 @@ def village(keys):
     for k in keys:
         lm = LM(k, gate).load()
         lms.append(lm)
-        r["villagers"][k] = {"vram_gb": round(lm.vram_gb, 2)}
+        r["villagers"][k] = {"vram_gb": round(lm.vram_gb, 2), "head_gb": round(lm.head_gb, 2)}
+    lms[0]._wake()   # at rest one villager is always the active one
     r["loaded_gb_torch"] = round(torch.cuda.memory_allocated() / 2 ** 30, 2)
     r["loaded_gb_smi_total"] = round(smi_used_mb() / 1024, 2)
     r["other_processes_gb"] = round(base / 1024, 2)
+    # handing the turn from one villager to the next: the output matrix swap
+    swaps = []
+    for lm in lms * 3:
+        torch.cuda.synchronize()
+        t0 = time.time()
+        with gate:
+            lm._wake()
+        torch.cuda.synchronize()
+        swaps.append((time.time() - t0) * 1000)
+    r["turn_handover_ms"] = {"median": round(sorted(swaps)[len(swaps) // 2], 1), "max": round(max(swaps), 1)}
     filler = "Day 0: You walked to the garden and gathered vegetables. Ada said hello at the well.\n"
     for lm in lms:
         torch.cuda.reset_peak_memory_stats()
@@ -231,8 +244,10 @@ def village(keys):
     r["orch_with_all_loaded"] = orch_check(o)
     r["peak_gb_torch"] = max(v["peak_gb_torch"] for v in r["villagers"].values())
     r["peak_gb_smi_total"] = round(smi_used_mb() / 1024, 2)
+    r["free_at_rest_gb"] = round((32607 / 1024) - r["loaded_gb_smi_total"], 2)
     r["summary"] = (f"six + orchestrator: {r['loaded_gb_torch']} GB villagers + {r['orchestrator_gb']} GB orchestrator at rest, "
-                    f"peak {r['peak_gb_torch']} GB (villagers, one full 8k context) ; card total {r['peak_gb_smi_total']} GB")
+                    f"peak {r['peak_gb_torch']} GB (villagers, one full 8k context), turn handover {r['turn_handover_ms']['median']} ms; "
+                    f"card total at rest {r['loaded_gb_smi_total']} GB")
     o.stop()
     record("village", r)
     print(json.dumps(r, indent=1, ensure_ascii=False))

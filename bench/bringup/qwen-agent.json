@@ -5,7 +5,8 @@
  "sites": 32,
  "inter": 9216,
  "hidden": 2560,
- "vram_gb": 3.13,
+ "vram_gb": 1.94,
+ "head_gb": 1.18,
  "load_s": 13.1,
  "stop_tokens": [
   "<|endoftext|>",
@@ -89,8 +90,8 @@
  },
  "tool_valid": 16,
  "tool_of": 16,
- "turn_s": 2.54,
- "tok_per_s": 13.2,
+ "turn_s": 2.53,
+ "tok_per_s": 14.8,
  "peak_vram_gb": 5.53,
- "summary": "qwen-agent: 3.13 GB, 32 sites x 9216 neurons, push in=out to 1.7%, tool calls 16/16, 2.54 s/turn, 13.2 tok/s, native tools True"
+ "summary": "qwen-agent: 1.94 GB resident + 1.18 GB output matrix while active, 32 sites x 9216 neurons, push in=out to 1.7%, tool calls 16/16, 2.53 s/turn, 14.8 tok/s, native tools True"
 }

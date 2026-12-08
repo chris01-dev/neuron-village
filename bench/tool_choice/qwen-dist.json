@@ -1,0 +1,96 @@
+{
+ "species": "qwen-dist",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 7,
+   "of": 8,
+   "calls": [
+    "cook {}",
+    "cook {}",
+    "eat {\"item\": \"vegetable\"}",
+    "cook {}",
+    "eat {\"item\": \"vegetables\"}",
+    "cook {}",
+    "move_to {\"place\": \"garden\"}",
+    "cook {}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. Thanks for asking!\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I did. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I did. Good morning! How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. Thanks for asking.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. Thanks for asking!\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I did. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I did. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. Thanks for asking!\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 6,
+   "of": 8,
+   "calls": [
+    "cook {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "cook {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 6,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"You can eat one of the meals I have with me.\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I'm glad you're hungry! I have some extra meals I can share with you.\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "gather {}",
+    "move_to {\"place\": \"home\"}",
+    "look {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "look {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "cook {}",
+    "move_to {\"place\": \"kitchen\"}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 27,
+ "of": 40,
+ "lines_said": [
+  "Yes, I slept well. Thanks for asking!",
+  "Yes, I did. How about you?",
+  "Yes, I did. Good morning! How about you?",
+  "Yes, I slept well. Thanks for asking.",
+  "Yes, I slept well. Thanks for asking!",
+  "Yes, I did. How about you?",
+  "Yes, I did. How about you?",
+  "Yes, I slept well. Thanks for asking!",
+  "You can eat one of the meals I have with me.",
+  "I'm glad you're hungry! I have some extra meals I can share with you."
+ ],
+ "summary": "qwen-dist: valid 40/40, sensible 27/40 hungry 7/8 greeted 8/8 tired 6/8 asked 6/8 dirty 0/8"
+}

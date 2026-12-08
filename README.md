@@ -33,7 +33,8 @@ from the llama.cpp releases page).
 ```powershell
 uv run python scripts/phase0_bringup.py species gemma      # one species: load, hooks, dose, tool calls
 uv run python scripts/phase0_bringup.py orch               # the orchestrator alone
-uv run python scripts/phase0_bringup.py village qwen-agent hermes gemma ministral granite smol
+uv run python scripts/phase0_bringup.py village qwen-dist hermes gemma ministral granite phi
+uv run python scripts/tool_choice.py gemma                 # does it pick a fitting tool, not just a valid one
 uv run pytest
 ```
 

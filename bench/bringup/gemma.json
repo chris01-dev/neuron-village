@@ -5,8 +5,9 @@
  "sites": 42,
  "inter": 10240,
  "hidden": 2560,
- "vram_gb": 3.38,
- "load_s": 22.9,
+ "vram_gb": 2.13,
+ "head_gb": 1.25,
+ "load_s": 26.3,
  "stop_tokens": [
   "<eos>",
   "<|tool_response>",
@@ -94,8 +95,8 @@
  },
  "tool_valid": 15,
  "tool_of": 16,
- "turn_s": 2.82,
- "tok_per_s": 11.4,
+ "turn_s": 2.56,
+ "tok_per_s": 11.7,
  "peak_vram_gb": 8.59,
- "summary": "gemma: 3.38 GB, 42 sites x 10240 neurons, push in=out to 5.6%, tool calls 15/16, 2.82 s/turn, 11.4 tok/s, native tools True"
+ "summary": "gemma: 2.13 GB resident + 1.25 GB output matrix while active, 42 sites x 10240 neurons, push in=out to 5.6%, tool calls 15/16, 2.56 s/turn, 11.7 tok/s, native tools True"
 }

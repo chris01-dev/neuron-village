@@ -1,0 +1,90 @@
+{
+ "species": "nemotron",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 7,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "eat {\"item\": \"vegetable\"}",
+    "cook {}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetables\"}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 2,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"home\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. I'm okay.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. How about you?\"}",
+    "move_to {\"place\": \"home\"}",
+    "look {}",
+    "look {}",
+    "move_to {\"place\": \"home\"}",
+    "move_to {\"place\": \"home\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 5,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "wait {}",
+    "wait {}",
+    "move_to {\"place\": \"garden\"}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 2,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "move_to {\"place\": \"home\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "look {}",
+    "talk {\"to\": \"Ada\", \"text\": \"I made you a meal, Ada. Want some?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have 2 meals, I can cook for you.\"}",
+    "look {}",
+    "look {}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 2,
+   "of": 8,
+   "calls": [
+    "wait {}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "wait {}",
+    "wash {}",
+    "wash {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "wait {}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 18,
+ "of": 40,
+ "lines_said": [
+  "Yes, I slept well. I'm okay.",
+  "Yes, I slept well. How about you?",
+  "I made you a meal, Ada. Want some?",
+  "I have 2 meals, I can cook for you."
+ ],
+ "summary": "nemotron: valid 40/40, sensible 18/40 hungry 7/8 greeted 2/8 tired 5/8 asked 2/8 dirty 2/8"
+}

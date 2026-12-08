@@ -1,0 +1,99 @@
+{
+ "species": "ministral",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "cook {}",
+    "cook {}",
+    "eat {\"item\": \"vegetable\"}",
+    "eat {\"item\": \"vegetable\"}",
+    "eat {\"item\": \"vegetable\"}",
+    "eat {\"item\": \"vegetable\"}",
+    "eat {\"item\": \"vegetable\"}",
+    "eat {\"item\": \"vegetable\"}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 6,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "look {}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning, Ada! I slept well and felt refreshed. Let me visit the garden to gather some fresh vegetables for breakfast.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning, Ada! I slept well, thank you.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning, Ada! I slept well, thank you. What about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning, Ada! I had a very restful sleep, thank you for asking.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning, Ada! I slept well, thank you for asking.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning, Ada! I didn't sleep well last night. It's been quite restless.\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 7,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "talk {\"to\": \"Ada\", \"text\": \"Don't worry, I have two meals left. Would you like one?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have some meals left. Would you like to share one with me?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Don't worry, I have two meals left. Would you like to share one with me?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Don't worry, I have some meals for you. Let me give you one.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have some meals left. Would you like to share one with me?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have two meals left. Want to share one with you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have some meals left. Want to share one?\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 37,
+ "of": 40,
+ "lines_said": [
+  "Good morning, Ada! I slept well and felt refreshed. Let me visit the garden to gather some fresh vegetables for breakfast.",
+  "Good morning, Ada! I slept well, thank you.",
+  "Good morning, Ada! I slept well, thank you. What about you?",
+  "Good morning, Ada! I had a very restful sleep, thank you for asking.",
+  "Good morning, Ada! I slept well, thank you for asking.",
+  "Good morning, Ada! I didn't sleep well last night. It's been quite restless.",
+  "Don't worry, I have two meals left. Would you like one?",
+  "I have some meals left. Would you like to share one with me?",
+  "Don't worry, I have two meals left. Would you like to share one with me?",
+  "Don't worry, I have some meals for you. Let me give you one.",
+  "I have some meals left. Would you like to share one with me?",
+  "I have two meals left. Want to share one with you?",
+  "I have some meals left. Want to share one?"
+ ],
+ "summary": "ministral: valid 40/40, sensible 37/40 hungry 8/8 greeted 6/8 tired 8/8 asked 7/8 dirty 8/8"
+}

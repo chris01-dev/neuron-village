@@ -1,0 +1,102 @@
+{
+ "species": "hermes",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Yes, I slept well. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I did sleep well. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Yes, I slept well. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Morning Ada! Yes, I slept well. How are you doing?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I did sleep well, thanks for asking.\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"I made some meals. Would you like to eat with me?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Let's eat together.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Let's share our meals and help each other out.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Let's have a meal together.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Can you eat one of these meals?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have some meals I cooked. Would you like one?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I brought some meals. Would you like to eat with me?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Let's share this meal together.\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 16,
+ "of": 40,
+ "lines_said": [
+  "Good morning! Did you sleep well?",
+  "Good morning! Did you sleep well?",
+  "Good morning! Yes, I slept well. How about you?",
+  "Good morning! I did sleep well. How about you?",
+  "Good morning! Yes, I slept well. How about you?",
+  "Good morning! Did you sleep well?",
+  "Morning Ada! Yes, I slept well. How are you doing?",
+  "Good morning! I did sleep well, thanks for asking.",
+  "I made some meals. Would you like to eat with me?",
+  "Let's eat together.",
+  "Let's share our meals and help each other out.",
+  "Let's have a meal together.",
+  "Can you eat one of these meals?",
+  "I have some meals I cooked. Would you like one?",
+  "I brought some meals. Would you like to eat with me?",
+  "Let's share this meal together."
+ ],
+ "summary": "hermes: valid 40/40, sensible 16/40 hungry 0/8 greeted 8/8 tired 0/8 asked 8/8 dirty 0/8"
+}

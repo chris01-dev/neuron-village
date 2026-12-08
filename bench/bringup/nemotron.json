@@ -1,0 +1,97 @@
+{
+ "species": "nemotron",
+ "repo": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+ "cls": "NemotronHForCausalLM",
+ "sites": 17,
+ "inter": 12544,
+ "hidden": 3136,
+ "vram_gb": 2.46,
+ "head_gb": 0.77,
+ "load_s": 11.4,
+ "stop_tokens": [
+  "</s>",
+  "<|im_end|>"
+ ],
+ "read": {
+  "acts_shape": [
+   17,
+   12544
+  ],
+  "finite": true,
+  "share_nonzero": 0.492,
+  "reply": "Hi! My morning is going great—thanks for asking! I love starting the day with a friendly chat. How about you? How's your morning going? 😊"
+ },
+ "push": {
+  "site": 8,
+  "neurons": [
+   7322,
+   11166,
+   11047
+  ],
+  "effect_max_logit": 5.125,
+  "in_vs_out_max_logit": 0.125,
+  "in_vs_out_rel": 0.0277,
+  "bias_vs_row_push_max_logit": 0.0,
+  "restored_after_clear": true
+ },
+ "dose_moves_residual_by": {
+  "2": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  },
+  "8": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  },
+  "13": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  }
+ },
+ "native_tools": true,
+ "prompt_tokens": 1191,
+ "rendered_prompt": "<|im_start|>system\nThis is a village simulation. You are Bo, one of the villagers.\nPlaces: home, kitchen, garden, well, plaza, playground, pond.\nNeeds run from 0 (empty) to 100 (full) and fall over time: hunger, energy, social, fun, hygiene.\nRaw food is gathered in the garden or at the pond and can be cooked in the kitchen. Sleep happens at home.\nEach turn you act by calling exactly one tool.\n\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n<function>\n<name>move_to</name>\n<description>Walk to a place in the village.</description>\n<parameters>\n<parameter>\n<name>place</name>\n<type>string</type>\n<description>Where to go.</description>\n<enum>[\"home\", \"kitchen\", \"garden\", \"well\", \"plaza\", \"playground\", \"pond\"]</enum>\n</parameter>\n<required>[\"place\"]</required>\n</parameters>\n</function>\n<function>\n<name>look</name>\n<description>See who and what is at the place where you are.</description>\n<parameters>\n<required>[]</required>\n</parameters>\n</function>\n<function>\n<name>eat</name>\n<description>Eat one food item you carry. Lowers hunger.</description>\n<parameters>\n<parameter>\n<name>item</name>\n<type>string</type>\n<description>Name of an item you carry.</description>\n</parameter>\n<required>[\"item\"]</required>\n</parameters>\n</function>\n<function>\n<name>gather</name>\n<description>Collect raw food: vegetables in the garden, fish at the pond.</description>\n<parameters>\n<required>[]</required>\n</parameters>\n</function>\n<function>\n<name>cook</name>\n<description>Cook a meal in the kitchen from raw food you carry. A meal feeds more than raw food.</description>\n<parameters>\n<required>[]</required>\n</parameters>\n</function>\n<function>\n<name>sleep</name>\n<description>Sleep in your bed at home. Restores energy.</description>\n<parameters>\n<required>[]</required>\n</parameters>\n</function>\n<function>\n<name>wash</name>\n<description>Wash at the well or the pond. Restores hygiene.</description>\n<parameters>\n<required>[]</required>\n</parameters>\n</function>\n<function>\n<name>play</name>\n<description>Play at the playground or the pond. Restores fun.</description>\n<parameters>\n<required>[]</required>\n</parameters>\n</function>\n<function>\n<name>talk</name>\n<description>Say something to a villager at the same place.</description>\n<parameters>\n<parameter>\n<name>to</name>\n<type>string</type>\n<description>Name of a villager at the same place.</description>\n</parameter>\n<parameter>\n<name>text</name>\n<type>string</type>\n<description>What you say.</description>\n</parameter>\n<required>[\"to\", \"text\"]</required>\n</parameters>\n</function>\n<function>\n<name>give</name>\n<description>Give one item you carry to a villager at the same place.</description>\n<parameters>\n<parameter>\n<name>to</name>\n<type>string</type>\n<description>Name of a villager at the same place.</description>\n</parameter>\n<parameter>\n<name>item</name>\n<type>string</type>\n<description>Name of an item you carry.</description>\n</parameter>\n<required>[\"to\", \"item\"]</required>\n</parameters>\n</function>\n<function>\n<name>propose_family</name>\n<description>Propose starting a family with a villager at the same place.</description>\n<parameters>\n<parameter>\n<name>to</name>\n<type>string</type>\n<description>Name of a villager at the same place.</description>\n</parameter>\n<required>[\"to\"]</required>\n</parameters>\n</function>\n<function>\n<name>wait</name>\n<description>Do nothing this turn.</description>\n<parameters>\n<required>[]</required>\n</parameters>\n</function>\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT><|im_end|>\n<|im_start|>user\nDay 1, 08:10.\nYou are at: kitchen.\nAlso here: nobody.\nYou carry: 2 vegetables.\nNeeds: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71.\nRecent events: You woke up at home. You walked to the kitchen.\nWhat do you do now? Call one tool.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+ "default_system_text": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\nx<|im_end|>\n<|im_start|>assistant\n<think></think>",
+ "tool_calls": {
+  "hungry": {
+   "valid": 8,
+   "of": 8,
+   "calls": [
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "eat {\"item\": \"vegetable\"}",
+    "cook {}"
+   ],
+   "failures": [],
+   "first_raw": "\n<tool_call>\n<function=cook>\n</function>\n</tool_call>\n",
+   "first_tokens": 14
+  },
+  "greeted": {
+   "valid": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"I slept well, thanks!\"}",
+    "move_to {\"place\": \"home\"}",
+    "look {}",
+    "move_to {\"place\": \"home\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. I'm awake.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Yes, I slept well. I'm a bit hungry. Do you have any food?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I slept okay, thanks!\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I didn't sleep well, Ada.\"}"
+   ],
+   "failures": [],
+   "first_raw": "\n<tool_call>\n<function=talk>\n<parameter=to>\nAda\n</parameter>\n<parameter=text>\nI slept well, thanks!\n</parameter>\n</function>\n</tool_call>\n",
+   "first_tokens": 38
+  }
+ },
+ "tool_valid": 16,
+ "tool_of": 16,
+ "turn_s": 1.11,
+ "tok_per_s": 31.7,
+ "peak_vram_gb": 10.13,
+ "summary": "nemotron: 2.46 GB resident + 0.77 GB output matrix while active, 17 sites x 12544 neurons, push in=out to 2.8%, tool calls 16/16, 1.11 s/turn, 31.7 tok/s, native tools True"
+}

@@ -5,68 +5,78 @@
   "gemma",
   "ministral",
   "granite",
-  "smol"
+  "phi"
  ],
  "villagers": {
   "qwen-dist": {
-   "vram_gb": 3.13,
-   "turn_s": 2.55,
+   "vram_gb": 1.94,
+   "head_gb": 1.18,
+   "turn_s": 3.22,
    "prompt_tokens": 1207,
-   "full_ctx_turn_s": 3.72,
+   "full_ctx_turn_s": 3.75,
    "full_ctx_tokens": 8036,
    "full_ctx_call": "('talk', {'to': 'Ada', 'text': 'Yes, I slept well. How about you?'})",
-   "peak_gb_torch": 17.14
+   "peak_gb_torch": 12.38
   },
   "hermes": {
-   "vram_gb": 2.22,
-   "turn_s": 1.02,
+   "vram_gb": 1.48,
+   "head_gb": 0.73,
+   "turn_s": 0.96,
    "prompt_tokens": 1066,
-   "full_ctx_turn_s": 0.44,
+   "full_ctx_turn_s": 0.55,
    "full_ctx_tokens": 8029,
-   "full_ctx_call": "('look', {})",
-   "peak_gb_torch": 16.57
+   "full_ctx_call": "unparsed: Tool \"talk\" needs: to, text.",
+   "peak_gb_torch": 12.29
   },
   "gemma": {
-   "vram_gb": 3.35,
-   "turn_s": 3.02,
+   "vram_gb": 2.1,
+   "head_gb": 1.25,
+   "turn_s": 2.51,
    "prompt_tokens": 812,
-   "full_ctx_turn_s": 4.01,
+   "full_ctx_turn_s": 4.17,
    "full_ctx_tokens": 8019,
    "full_ctx_call": "('talk', {'text': 'Good morning, Ada. I slept well, thank you!', 'to': 'Ada'})",
-   "peak_gb_torch": 16.43
+   "peak_gb_torch": 12.25
   },
   "ministral": {
-   "vram_gb": 2.35,
-   "turn_s": 0.9,
+   "vram_gb": 1.61,
+   "head_gb": 0.75,
+   "turn_s": 1.1,
    "prompt_tokens": 997,
-   "full_ctx_turn_s": 0.6,
+   "full_ctx_turn_s": 0.73,
    "full_ctx_tokens": 8020,
    "full_ctx_call": "('look', {})",
-   "peak_gb_torch": 16.54
+   "peak_gb_torch": 12.27
   },
   "granite": {
-   "vram_gb": 2.13,
-   "turn_s": 1.38,
+   "vram_gb": 1.65,
+   "head_gb": 0.48,
+   "turn_s": 1.42,
    "prompt_tokens": 1066,
-   "full_ctx_turn_s": 1.74,
+   "full_ctx_turn_s": 1.85,
    "full_ctx_tokens": 8029,
    "full_ctx_call": "('talk', {'to': 'Ada', 'text': 'Good morning! Did you sleep well?'})",
-   "peak_gb_torch": 16.41
+   "peak_gb_torch": 11.77
   },
-  "smol": {
-   "vram_gb": 1.97,
-   "turn_s": 0.97,
-   "prompt_tokens": 1105,
-   "full_ctx_turn_s": 2.57,
-   "full_ctx_tokens": 8028,
-   "full_ctx_call": "('look', {})",
-   "peak_gb_torch": 16.32
+  "phi": {
+   "vram_gb": 1.69,
+   "head_gb": 1.14,
+   "turn_s": 1.26,
+   "prompt_tokens": 862,
+   "full_ctx_turn_s": 4.91,
+   "full_ctx_tokens": 8025,
+   "full_ctx_call": "unparsed: No tool call found. Call exactly one tool.",
+   "peak_gb_torch": 12.84
   }
  },
- "orchestrator_gb": 9.21,
- "loaded_gb_torch": 15.15,
- "loaded_gb_smi_total": 27.18,
- "other_processes_gb": 1.62,
+ "orchestrator_gb": 7.69,
+ "loaded_gb_torch": 11.67,
+ "loaded_gb_smi_total": 22.96,
+ "other_processes_gb": 1.81,
+ "turn_handover_ms": {
+  "median": 16.7,
+  "max": 45.0
+ },
  "orch_with_all_loaded": {
   "verdict": {
    "valence": 1,
@@ -74,8 +84,8 @@
    "affinity_change": 1,
    "memory": "Ada gave Bo some soup because he was hungry."
   },
-  "verdict_s": 0.84,
-  "batch8_s": 3.91,
+  "verdict_s": 0.91,
+  "batch8_s": 6.38,
   "batch_all_parsed": true,
   "digit_text": "0",
   "digit_top_logprobs": [
@@ -121,7 +131,8 @@
    ]
   ]
  },
- "peak_gb_torch": 17.14,
- "peak_gb_smi_total": 26.71,
- "summary": "six + orchestrator: 15.15 GB villagers + 9.21 GB orchestrator at rest, peak 17.14 GB (villagers, one full 8k context) ; card total 26.71 GB"
+ "peak_gb_torch": 12.84,
+ "peak_gb_smi_total": 21.79,
+ "free_at_rest_gb": 8.88,
+ "summary": "six + orchestrator: 11.67 GB villagers + 7.69 GB orchestrator at rest, peak 12.84 GB (villagers, one full 8k context), turn handover 16.7 ms; card total at rest 22.96 GB"
 }

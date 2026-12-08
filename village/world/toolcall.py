@@ -112,6 +112,15 @@ def _candidates(text, names):
             got = _from_obj(x, names)
             if got:
                 yield got
+    # a tool name directly followed by a JSON object: move_to {"place": "garden"}, also with the arguments wrapped
+    # as a schema, move_to {"type": "object", "properties": {"place": "garden"}} (Phi-4-mini-instruct does this)
+    for m in re.finditer(r"\b(" + "|".join(map(re.escape, names)) + r")\s*:?\s*(?=\{)", text):
+        objs = _objects(text[m.end():])
+        o = _loads(objs[0]) if objs else None
+        if isinstance(o, dict):
+            inner = o.get("properties") if isinstance(o.get("properties"), dict) else next(
+                (o[k] for k in ARG_KEYS if isinstance(o.get(k), dict)), o)
+            yield m.group(1), inner
     # python-call form: name(key="value")
     for m in re.finditer(r"\b(" + "|".join(map(re.escape, names)) + r")\s*\(([^()]*)\)", text):
         try:

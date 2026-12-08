@@ -17,7 +17,7 @@ def test_orchestrator_is_gguf():
 
 def test_adapter_fields():
     for name, fam in FAMILIES.items():
-        assert fam.tools in ("template", "block"), name
+        assert fam.tools in ("template", "block", "system_field"), name
         assert callable(fam.site)
 
 

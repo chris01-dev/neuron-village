@@ -5,8 +5,9 @@
  "sites": 32,
  "inter": 9216,
  "hidden": 2560,
- "vram_gb": 3.13,
- "load_s": 14.0,
+ "vram_gb": 1.94,
+ "head_gb": 1.18,
+ "load_s": 15.4,
  "stop_tokens": [
   "<|endoftext|>",
   "<|im_end|>"
@@ -89,8 +90,8 @@
  },
  "tool_valid": 16,
  "tool_of": 16,
- "turn_s": 1.92,
- "tok_per_s": 12.8,
+ "turn_s": 2.06,
+ "tok_per_s": 14.8,
  "peak_vram_gb": 5.53,
- "summary": "qwen-dist: 3.13 GB, 32 sites x 9216 neurons, push in=out to 1.7%, tool calls 16/16, 1.92 s/turn, 12.8 tok/s, native tools True"
+ "summary": "qwen-dist: 1.94 GB resident + 1.18 GB output matrix while active, 32 sites x 9216 neurons, push in=out to 1.7%, tool calls 16/16, 2.06 s/turn, 14.8 tok/s, native tools True"
 }

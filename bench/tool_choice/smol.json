@@ -1,0 +1,88 @@
+{
+ "species": "smol",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 1,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "cook {}",
+    "look {}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 1,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "talk {\"to\": \"Ada\", \"text\": \"Hello Ada, thanks for the greeting!\"}",
+    "look {}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 1,
+   "of": 8,
+   "calls": [
+    "eat {\"item\": \"meal\"}",
+    "look {}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have 2 meals, but I'm still hungry. Maybe I can cook some more?\"}",
+    "eat {\"item\": \"meal\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 6,
+   "of": 8,
+   "calls": [
+    "wash {}",
+    "look {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "look {}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 9,
+ "of": 40,
+ "lines_said": [
+  "Hello Ada, thanks for the greeting!",
+  "I have 2 meals, but I'm still hungry. Maybe I can cook some more?"
+ ],
+ "summary": "smol: valid 40/40, sensible 9/40 hungry 1/8 greeted 1/8 tired 0/8 asked 1/8 dirty 6/8"
+}

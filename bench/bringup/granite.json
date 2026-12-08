@@ -5,8 +5,9 @@
  "sites": 40,
  "inter": 8192,
  "hidden": 2560,
- "vram_gb": 2.16,
- "load_s": 9.3,
+ "vram_gb": 1.68,
+ "head_gb": 0.48,
+ "load_s": 13.7,
  "stop_tokens": [
   "<|end_of_text|>",
   "<|end_of_role|>"
@@ -89,8 +90,8 @@
  },
  "tool_valid": 16,
  "tool_of": 16,
- "turn_s": 1.15,
- "tok_per_s": 22.8,
+ "turn_s": 1.2,
+ "tok_per_s": 22.2,
  "peak_vram_gb": 3.33,
- "summary": "granite: 2.16 GB, 40 sites x 8192 neurons, push in=out to 2.9%, tool calls 16/16, 1.15 s/turn, 22.8 tok/s, native tools False"
+ "summary": "granite: 1.68 GB resident + 0.48 GB output matrix while active, 40 sites x 8192 neurons, push in=out to 2.9%, tool calls 16/16, 1.2 s/turn, 22.2 tok/s, native tools False"
 }
