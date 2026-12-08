@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+# large or machine-local: model binaries, llama.cpp, activations, run state
+bin/
+data/cache/
+data/runs/
+data/saves/
+*.gguf
+*.log
+.pytest_cache/

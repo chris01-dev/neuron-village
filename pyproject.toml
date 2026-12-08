@@ -1,0 +1,38 @@
+[project]
+name = "neuron-village"
+version = "0.1.0"
+description = "A pixel-art village of small language models whose personalities live in their neurons"
+requires-python = ">=3.11"
+dependencies = [
+    "torch",
+    "transformers",
+    "safetensors",
+    "numpy",
+    "accelerate",
+    "bitsandbytes>=0.50.2",
+    "fastapi>=0.146.0",
+    "uvicorn>=0.54.0",
+    "httpx",
+    "datasets",
+    "huggingface-hub",
+    "pyyaml",
+    "sentencepiece",
+    "protobuf",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu130", marker = "sys_platform == 'win32'" },
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
