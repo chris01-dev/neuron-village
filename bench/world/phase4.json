@@ -1,45 +1,44 @@
 {
  "name": "phase4",
  "game_hours": 8.0,
- "wall_minutes": 5.4,
- "turns": 264,
- "valid_first_try": 0.996,
+ "wall_minutes": 5.5,
+ "turns": 265,
+ "valid_first_try": 0.992,
  "fell_back_to_wait": 1,
- "calls_the_world_refused": 0.333,
+ "calls_the_world_refused": 0.374,
  "seconds_per_turn": {
-  "median": 0.84,
-  "p90": 2.33
+  "median": 0.85,
+  "p90": 2.13
  },
  "prompt_tokens": {
-  "min": 904,
-  "max": 1624
+  "min": 916,
+  "max": 1584
  },
  "interactions": {
-  "ignored": 10
+  "conversation": 5
  },
  "per_villager": {
   "Suni": {
    "species": "gemma",
-   "turns": 40,
-   "first_try": 40,
+   "turns": 53,
+   "first_try": 52,
    "fallback": 0,
-   "refused": 6,
+   "refused": 14,
    "tools": {
-    "move_to": 10,
-    "gather": 6,
-    "cook": 3,
-    "talk": 4,
-    "eat": 4,
-    "look": 11,
-    "wash": 1,
-    "sleep": 1
+    "move_to": 14,
+    "look": 13,
+    "gather": 12,
+    "talk": 11,
+    "cook": 1,
+    "eat": 1,
+    "wait": 1
    },
    "mean_needs": {
-    "hunger": 90,
-    "energy": 39,
-    "social": 84,
+    "hunger": 60,
+    "energy": 34,
+    "social": 88,
     "fun": 74,
-    "hygiene": 87
+    "hygiene": 77
    }
   },
   "Mim": {
@@ -47,103 +46,98 @@
    "turns": 41,
    "first_try": 41,
    "fallback": 0,
-   "refused": 31,
+   "refused": 37,
    "tools": {
     "sleep": 6,
     "wait": 35
    },
    "mean_needs": {
-    "hunger": 28,
-    "energy": 81,
-    "social": 58,
-    "fun": 77,
-    "hygiene": 55
+    "hunger": 26,
+    "energy": 56,
+    "social": 55,
+    "fun": 74,
+    "hygiene": 54
    }
   },
   "Gruff": {
    "species": "ministral",
-   "turns": 34,
-   "first_try": 34,
+   "turns": 29,
+   "first_try": 29,
    "fallback": 0,
-   "refused": 10,
+   "refused": 6,
    "tools": {
-    "move_to": 16,
-    "sleep": 7,
-    "look": 2,
-    "gather": 2,
-    "talk": 4,
-    "give": 3
+    "sleep": 6,
+    "move_to": 21,
+    "talk": 2
    },
    "mean_needs": {
     "hunger": 23,
-    "energy": 81,
-    "social": 89,
-    "fun": 55,
-    "hygiene": 67
+    "energy": 73,
+    "social": 84,
+    "fun": 54,
+    "hygiene": 66
    }
   },
   "Tink": {
    "species": "granite41",
-   "turns": 50,
-   "first_try": 49,
+   "turns": 51,
+   "first_try": 50,
    "fallback": 1,
-   "refused": 17,
+   "refused": 21,
    "tools": {
-    "wait": 24,
-    "move_to": 1,
+    "look": 34,
+    "move_to": 2,
     "gather": 2,
-    "look": 19,
-    "give": 2,
-    "talk": 2
+    "talk": 6,
+    "wait": 7
    },
    "mean_needs": {
-    "hunger": 29,
+    "hunger": 30,
     "energy": 62,
-    "social": 85,
+    "social": 94,
     "fun": 47,
     "hygiene": 68
    }
   },
   "Pip": {
    "species": "wepocket",
-   "turns": 49,
-   "first_try": 49,
+   "turns": 46,
+   "first_try": 46,
    "fallback": 0,
-   "refused": 2,
+   "refused": 9,
    "tools": {
-    "look": 21,
-    "move_to": 12,
-    "gather": 4,
-    "cook": 4,
-    "eat": 6,
+    "move_to": 10,
+    "gather": 12,
+    "look": 15,
+    "cook": 2,
+    "eat": 5,
     "talk": 2
    },
    "mean_needs": {
-    "hunger": 89,
-    "energy": 66,
-    "social": 90,
-    "fun": 69,
+    "hunger": 88,
+    "energy": 67,
+    "social": 75,
+    "fun": 70,
     "hygiene": 79
    }
   },
   "Lull": {
    "species": "qwen-agent",
-   "turns": 50,
-   "first_try": 50,
+   "turns": 45,
+   "first_try": 45,
    "fallback": 0,
-   "refused": 22,
+   "refused": 12,
    "tools": {
-    "move_to": 12,
-    "gather": 22,
-    "cook": 6,
-    "talk": 2,
-    "eat": 4,
-    "look": 4
+    "move_to": 17,
+    "gather": 12,
+    "look": 6,
+    "eat": 7,
+    "cook": 3
    },
    "mean_needs": {
     "hunger": 88,
-    "energy": 31,
-    "social": 70,
+    "energy": 32,
+    "social": 46,
     "fun": 66,
     "hygiene": 46
    }
@@ -152,27 +146,27 @@
  "hours_a_need_sat_at_zero": {},
  "asleep_between_midnight_and_five": [],
  "rule1": {
-  "prompts_checked": 266,
+  "prompts_checked": 268,
   "violations": []
  },
  "needs_by_hour": [
   {
-   "minute": 424,
+   "minute": 420,
    "Suni": {
     "hunger": 43,
     "energy": 52,
-    "social": 75,
+    "social": 68,
     "fun": 84,
     "hygiene": 84,
     "asleep": false
    },
    "Mim": {
-    "hunger": 42,
-    "energy": 87,
-    "social": 67,
-    "fun": 86,
-    "hygiene": 62,
-    "asleep": true
+    "hunger": 40,
+    "energy": 72,
+    "social": 65,
+    "fun": 84,
+    "hygiene": 61,
+    "asleep": false
    },
    "Gruff": {
     "hunger": 34,
@@ -193,45 +187,45 @@
    "Pip": {
     "hunger": 39,
     "energy": 85,
-    "social": 96,
+    "social": 82,
     "fun": 80,
     "hygiene": 86,
     "asleep": false
    },
    "Lull": {
-    "hunger": 50,
+    "hunger": 68,
     "energy": 50,
-    "social": 64,
+    "social": 57,
     "fun": 77,
     "hygiene": 53,
     "asleep": false
    }
   },
   {
-   "minute": 486,
+   "minute": 480,
    "Suni": {
-    "hunger": 98,
-    "energy": 46,
-    "social": 79,
+    "hunger": 39,
+    "energy": 47,
+    "social": 65,
     "fun": 81,
     "hygiene": 82,
     "asleep": false
    },
    "Mim": {
-    "hunger": 38,
-    "energy": 90,
-    "social": 65,
-    "fun": 84,
-    "hygiene": 60,
+    "hunger": 36,
+    "energy": 67,
+    "social": 62,
+    "fun": 81,
+    "hygiene": 59,
     "asleep": false
    },
    "Gruff": {
-    "hunger": 31,
-    "energy": 75,
-    "social": 85,
-    "fun": 60,
-    "hygiene": 71,
-    "asleep": true
+    "hunger": 30,
+    "energy": 61,
+    "social": 83,
+    "fun": 58,
+    "hygiene": 70,
+    "asleep": false
    },
    "Tink": {
     "hunger": 40,
@@ -242,328 +236,328 @@
     "asleep": false
    },
    "Pip": {
-    "hunger": 98,
+    "hunger": 99,
     "energy": 80,
-    "social": 93,
+    "social": 79,
     "fun": 77,
     "hygiene": 84,
     "asleep": false
    },
    "Lull": {
-    "hunger": 99,
-    "energy": 44,
-    "social": 68,
+    "hunger": 64,
+    "energy": 45,
+    "social": 54,
     "fun": 74,
     "hygiene": 51,
     "asleep": false
    }
   },
   {
-   "minute": 548,
+   "minute": 540,
    "Suni": {
-    "hunger": 94,
-    "energy": 41,
-    "social": 83,
+    "hunger": 77,
+    "energy": 42,
+    "social": 97,
     "fun": 78,
     "hygiene": 80,
     "asleep": false
    },
    "Mim": {
-    "hunger": 35,
-    "energy": 91,
-    "social": 63,
-    "fun": 82,
-    "hygiene": 59,
+    "hunger": 32,
+    "energy": 62,
+    "social": 59,
+    "fun": 78,
+    "hygiene": 57,
     "asleep": false
    },
    "Gruff": {
-    "hunger": 29,
-    "energy": 88,
-    "social": 84,
-    "fun": 59,
-    "hygiene": 70,
-    "asleep": true
+    "hunger": 26,
+    "energy": 56,
+    "social": 80,
+    "fun": 55,
+    "hygiene": 68,
+    "asleep": false
    },
    "Tink": {
-    "hunger": 35,
-    "energy": 69,
-    "social": 81,
+    "hunger": 36,
+    "energy": 70,
+    "social": 100,
     "fun": 52,
     "hygiene": 71,
     "asleep": false
    },
    "Pip": {
-    "hunger": 99,
-    "energy": 74,
-    "social": 90,
+    "hunger": 95,
+    "energy": 75,
+    "social": 76,
     "fun": 74,
     "hygiene": 82,
     "asleep": false
    },
    "Lull": {
-    "hunger": 95,
-    "energy": 39,
-    "social": 72,
+    "hunger": 96,
+    "energy": 40,
+    "social": 51,
     "fun": 71,
     "hygiene": 49,
     "asleep": false
    }
   },
   {
-   "minute": 612,
+   "minute": 600,
    "Suni": {
-    "hunger": 98,
-    "energy": 36,
-    "social": 86,
-    "fun": 74,
+    "hunger": 73,
+    "energy": 37,
+    "social": 94,
+    "fun": 75,
     "hygiene": 78,
     "asleep": false
    },
    "Mim": {
-    "hunger": 31,
-    "energy": 86,
-    "social": 60,
-    "fun": 79,
-    "hygiene": 56,
+    "hunger": 28,
+    "energy": 57,
+    "social": 56,
+    "fun": 75,
+    "hygiene": 55,
     "asleep": false
    },
    "Gruff": {
-    "hunger": 26,
-    "energy": 88,
-    "social": 89,
-    "fun": 57,
-    "hygiene": 68,
-    "asleep": false
+    "hunger": 24,
+    "energy": 65,
+    "social": 79,
+    "fun": 54,
+    "hygiene": 67,
+    "asleep": true
    },
    "Tink": {
-    "hunger": 31,
-    "energy": 64,
-    "social": 84,
-    "fun": 48,
+    "hunger": 32,
+    "energy": 65,
+    "social": 97,
+    "fun": 49,
     "hygiene": 69,
     "asleep": false
    },
    "Pip": {
-    "hunger": 94,
-    "energy": 69,
-    "social": 86,
-    "fun": 70,
+    "hunger": 97,
+    "energy": 70,
+    "social": 73,
+    "fun": 71,
     "hygiene": 80,
     "asleep": false
    },
    "Lull": {
-    "hunger": 96,
-    "energy": 34,
-    "social": 75,
-    "fun": 67,
+    "hunger": 99,
+    "energy": 35,
+    "social": 48,
+    "fun": 68,
     "hygiene": 47,
     "asleep": false
    }
   },
   {
-   "minute": 674,
+   "minute": 660,
    "Suni": {
-    "hunger": 94,
-    "energy": 31,
-    "social": 90,
-    "fun": 71,
+    "hunger": 69,
+    "energy": 32,
+    "social": 91,
+    "fun": 72,
     "hygiene": 76,
     "asleep": false
    },
    "Mim": {
-    "hunger": 27,
-    "energy": 81,
-    "social": 57,
-    "fun": 76,
-    "hygiene": 54,
+    "hunger": 24,
+    "energy": 52,
+    "social": 53,
+    "fun": 72,
+    "hygiene": 53,
     "asleep": false
    },
    "Gruff": {
     "hunger": 22,
-    "energy": 89,
-    "social": 87,
-    "fun": 55,
+    "energy": 77,
+    "social": 79,
+    "fun": 54,
     "hygiene": 66,
-    "asleep": false
+    "asleep": true
    },
    "Tink": {
-    "hunger": 27,
-    "energy": 59,
-    "social": 81,
-    "fun": 45,
+    "hunger": 28,
+    "energy": 60,
+    "social": 94,
+    "fun": 46,
     "hygiene": 67,
     "asleep": false
    },
    "Pip": {
-    "hunger": 99,
-    "energy": 64,
-    "social": 90,
-    "fun": 67,
+    "hunger": 97,
+    "energy": 65,
+    "social": 70,
+    "fun": 68,
     "hygiene": 78,
     "asleep": false
    },
    "Lull": {
-    "hunger": 92,
-    "energy": 29,
-    "social": 72,
-    "fun": 64,
+    "hunger": 99,
+    "energy": 30,
+    "social": 45,
+    "fun": 65,
     "hygiene": 45,
     "asleep": false
    }
   },
   {
-   "minute": 736,
+   "minute": 720,
    "Suni": {
-    "hunger": 100,
-    "energy": 26,
-    "social": 87,
-    "fun": 68,
-    "hygiene": 99,
+    "hunger": 65,
+    "energy": 27,
+    "social": 88,
+    "fun": 69,
+    "hygiene": 74,
     "asleep": false
    },
    "Mim": {
-    "hunger": 22,
-    "energy": 76,
-    "social": 54,
-    "fun": 73,
-    "hygiene": 52,
-    "asleep": false
-   },
-   "Gruff": {
-    "hunger": 18,
-    "energy": 87,
-    "social": 91,
-    "fun": 52,
-    "hygiene": 64,
-    "asleep": false
-   },
-   "Tink": {
-    "hunger": 23,
-    "energy": 54,
-    "social": 85,
-    "fun": 42,
-    "hygiene": 64,
-    "asleep": false
-   },
-   "Pip": {
-    "hunger": 98,
-    "energy": 59,
-    "social": 87,
-    "fun": 64,
-    "hygiene": 75,
-    "asleep": false
-   },
-   "Lull": {
-    "hunger": 88,
-    "energy": 24,
-    "social": 69,
-    "fun": 61,
-    "hygiene": 42,
-    "asleep": false
-   }
-  },
-  {
-   "minute": 800,
-   "Suni": {
-    "hunger": 97,
-    "energy": 33,
-    "social": 86,
-    "fun": 67,
-    "hygiene": 98,
-    "asleep": true
-   },
-   "Mim": {
-    "hunger": 18,
-    "energy": 70,
+    "hunger": 20,
+    "energy": 47,
     "social": 50,
     "fun": 69,
-    "hygiene": 50,
+    "hygiene": 51,
     "asleep": false
    },
    "Gruff": {
-    "hunger": 14,
-    "energy": 81,
-    "social": 95,
-    "fun": 49,
-    "hygiene": 62,
-    "asleep": false
+    "hunger": 20,
+    "energy": 89,
+    "social": 78,
+    "fun": 53,
+    "hygiene": 65,
+    "asleep": true
    },
    "Tink": {
-    "hunger": 19,
-    "energy": 48,
-    "social": 89,
-    "fun": 39,
-    "hygiene": 62,
+    "hunger": 24,
+    "energy": 55,
+    "social": 91,
+    "fun": 43,
+    "hygiene": 65,
     "asleep": false
    },
    "Pip": {
-    "hunger": 94,
-    "energy": 53,
-    "social": 91,
-    "fun": 61,
-    "hygiene": 73,
+    "hunger": 97,
+    "energy": 60,
+    "social": 67,
+    "fun": 65,
+    "hygiene": 76,
     "asleep": false
    },
    "Lull": {
-    "hunger": 84,
-    "energy": 18,
-    "social": 73,
-    "fun": 58,
-    "hygiene": 40,
+    "hunger": 95,
+    "energy": 25,
+    "social": 42,
+    "fun": 62,
+    "hygiene": 43,
     "asleep": false
    }
   },
   {
-   "minute": 860,
+   "minute": 786,
    "Suni": {
-    "hunger": 95,
-    "energy": 45,
-    "social": 85,
+    "hunger": 61,
+    "energy": 21,
+    "social": 99,
     "fun": 66,
-    "hygiene": 97,
-    "asleep": true
+    "hygiene": 72,
+    "asleep": false
    },
    "Mim": {
-    "hunger": 14,
-    "energy": 65,
+    "hunger": 16,
+    "energy": 42,
     "social": 47,
     "fun": 66,
-    "hygiene": 48,
+    "hygiene": 49,
     "asleep": false
    },
    "Gruff": {
-    "hunger": 10,
-    "energy": 76,
-    "social": 92,
-    "fun": 46,
-    "hygiene": 60,
+    "hunger": 16,
+    "energy": 86,
+    "social": 96,
+    "fun": 50,
+    "hygiene": 63,
+    "asleep": false
+   },
+   "Tink": {
+    "hunger": 20,
+    "energy": 50,
+    "social": 99,
+    "fun": 40,
+    "hygiene": 63,
+    "asleep": false
+   },
+   "Pip": {
+    "hunger": 93,
+    "energy": 55,
+    "social": 78,
+    "fun": 62,
+    "hygiene": 74,
+    "asleep": false
+   },
+   "Lull": {
+    "hunger": 90,
+    "energy": 19,
+    "social": 39,
+    "fun": 59,
+    "hygiene": 41,
+    "asleep": false
+   }
+  },
+  {
+   "minute": 850,
+   "Suni": {
+    "hunger": 56,
+    "energy": 16,
+    "social": 98,
+    "fun": 63,
+    "hygiene": 70,
+    "asleep": false
+   },
+   "Mim": {
+    "hunger": 13,
+    "energy": 51,
+    "social": 46,
+    "fun": 65,
+    "hygiene": 48,
+    "asleep": true
+   },
+   "Gruff": {
+    "hunger": 11,
+    "energy": 81,
+    "social": 93,
+    "fun": 47,
+    "hygiene": 61,
     "asleep": false
    },
    "Tink": {
     "hunger": 15,
-    "energy": 43,
-    "social": 86,
+    "energy": 44,
+    "social": 98,
     "fun": 36,
-    "hygiene": 60,
+    "hygiene": 61,
     "asleep": false
    },
    "Pip": {
-    "hunger": 90,
-    "energy": 48,
-    "social": 88,
-    "fun": 58,
-    "hygiene": 71,
+    "hunger": 89,
+    "energy": 49,
+    "social": 75,
+    "fun": 59,
+    "hygiene": 72,
     "asleep": false
    },
    "Lull": {
     "hunger": 96,
-    "energy": 13,
-    "social": 70,
-    "fun": 55,
-    "hygiene": 38,
+    "energy": 14,
+    "social": 35,
+    "fun": 56,
+    "hygiene": 39,
     "asleep": false
    }
   }
  ],
- "summary": "phase4: 8 game hours in 5.4 min, 264 turns, valid at first try 99.6%, 1 fell back to wait, world refused 33.3%, median 0.84 s per turn, {'ignored': 10}, rule 1 clean on 266 prompts"
+ "summary": "phase4: 8 game hours in 5.5 min, 265 turns, valid at first try 99.2%, 1 fell back to wait, world refused 37.4%, median 0.85 s per turn, {'conversation': 5}, rule 1 clean on 268 prompts"
 }

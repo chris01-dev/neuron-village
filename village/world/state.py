@@ -29,6 +29,7 @@ RAW = ("vegetable", "fish")
 DAY_START, NIGHT_START = 6 * 60, 21 * 60       # minutes of the day: it is dark from 21:00 to 06:00
 NAP_UNDER = 60                                  # by day a villager can only sleep when its energy is under this
 WAKE_AT = 90                                    # a sleeper wakes when its energy is back to this (or at dawn)
+HIDE_TURNS = 8                                  # turns a looped-on tool is not offered
 REPEAT_LIMIT = 3                                # the same tool and arguments this many times in a row is blocked
 
 
@@ -53,6 +54,7 @@ class Villager:
     born: int = 0                                           # village day it arrived
     parents: tuple = ()
     retired: bool = False
+    hidden: dict = field(default_factory=dict)             # tool -> turns it is still not offered (after a loop on it)
 
     def has(self, item):
         return self.carries.get(item, 0) > 0
@@ -168,7 +170,17 @@ class World:
                 break
             streak += 1
         v.recent_calls = (v.recent_calls + [call])[-8:]
+        if streak >= REPEAT_LIMIT - 1 and not args:      # the third time in a row: the tool is put away for a while
+            v.hidden[name] = HIDE_TURNS
         return streak >= REPEAT_LIMIT
+
+    def offered(self, v, tools):
+        """The tools a villager is offered this turn: all of them, except one it has just looped on (the same call
+        with no arguments three times in a row), which stays away for its next HIDE_TURNS turns. In the first
+        headless runs a villager called `wait` 35 times in 41 turns with the block's message in front of it."""
+        gone = {t for t, n in v.hidden.items() if n > 0}
+        v.hidden = {t: n - 1 for t, n in v.hidden.items() if n > 1}
+        return [t for t in tools if t["function"]["name"] not in gone] if gone else tools
 
     def act(self, v, name, args):
         """Carries out one tool call for villager v. Returns (ok, the short factual result). `talk` is handled by the

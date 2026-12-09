@@ -165,7 +165,7 @@ class Experience:
         theirs = [line for who, line in e["transcript"] if who == other] if e["type"] in ("conversation", "refused") else []
         base = self.base.setdefault(name, light.Baseline())
         self.good.setdefault(name, dict(bias.doses))
-        heads = [lm.ids_of(c["messages"], TOOLS) for _, c in mine]
+        heads = [lm.ids_of(c["messages"], c.get("tools") or TOOLS) for _, c in mine]
         rows = [(h, c["ids"]) for h, (_, c) in zip(heads, mine)]
         pairs = []
         for j, (h, (i, c)) in enumerate(zip(heads, mine)):   # the other's lines as this villager's own turns

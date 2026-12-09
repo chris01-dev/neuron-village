@@ -252,3 +252,4 @@
 {"phase": 3, "what": "breeding TinkxLull_qwen-agent_both", "time": "2026-12-09 06:23:22", "summary": "Tink (granite41) x Lull (qwen-agent) -> qwen-agent, both: A 43%, B 47%, plain 10%, DELIVERED (blank child: 0%/3%/97%), 124.3 s"}
 {"phase": 4, "what": "headless run phase4", "time": "2026-12-09 06:30:37", "summary": "phase4: 8 game hours in 5.4 min, 264 turns, valid at first try 99.6%, 1 fell back to wait, world refused 33.3%, median 0.84 s per turn, {'ignored': 10}, rule 1 clean on 266 prompts"}
 {"phase": 5, "what": "experience rollback ministral", "time": "2026-12-09 06:31:28", "summary": "rollback ministral: harmless change kept, breaking change ROLLED BACK, bias restored exactly: True"}
+{"phase": 4, "what": "headless run phase4", "time": "2026-12-09 06:40:55", "summary": "phase4: 8 game hours in 5.5 min, 265 turns, valid at first try 99.2%, 1 fell back to wait, world refused 37.4%, median 0.85 s per turn, {'conversation': 5}, rule 1 clean on 268 prompts"}

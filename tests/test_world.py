@@ -245,3 +245,19 @@ def test_no_naps_when_rested():
     assert not w.act(v, "sleep", {})[0]                         # by day, only when tired
     w.minute = 23 * 60
     assert w.act(v, "sleep", {})[0]                             # at night, whenever not fully rested
+
+
+def test_a_looped_on_tool_is_put_away_for_a_while():
+    w = World(seed=7)
+    v = w.add("Ada", "test")
+    names = lambda: [t["function"]["name"] for t in w.offered(v, TOOLS)]   # noqa: E731
+    for _ in range(3):
+        assert "look" in names()
+        w.act(v, "look", {})
+    assert "look" not in names() and "wait" in names()          # looked three times in a row: not offered now
+    for _ in range(7):
+        assert "look" not in names()
+    assert "look" in names()                                    # ... and back after eight turns
+    for _ in range(3):
+        w.act(v, "move_to", {"place": "pond"})                  # a call with arguments is blocked, not put away
+    assert "move_to" in names()

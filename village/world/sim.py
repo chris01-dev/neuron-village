@@ -75,22 +75,23 @@ class Village:
         v, mind = self.world.villagers[name], self.minds[name]
         tries, t0 = [], time.time()
         extra = note
+        tools = self.world.offered(v, TOOLS)
         for attempt in range(RETRIES + 1):
             msgs = card.messages(self.world, self.memory, v, extra)
-            raw = mind.reply(msgs, seed=self.rng.randrange(2 ** 31))
+            raw = mind.reply(msgs, seed=self.rng.randrange(2 ** 31), tools=tools)
             try:
-                call = parse(raw, TOOLS)
+                call = parse(raw, tools)
                 if call[0] == "talk" and len(call[1]["text"].split()) > 7 and d4(call[1]["text"]) < D4_MIN:
                     raise ToolParseError("What you said repeated itself. Say it once.")
                 last = getattr(mind, "last", None)
                 tries.append({"messages": msgs, "raw": raw})
-                self._capture = {"messages": msgs, "raw": raw, "ids": last["ids"] if last else None}
+                self._capture = {"messages": msgs, "raw": raw, "ids": last["ids"] if last else None, "tools": tools}
                 return call, tries, time.time() - t0
             except ToolParseError as e:
                 tries.append({"messages": msgs, "raw": raw, "error": str(e)})
                 extra = (note + "\n" if note else "") + f"Your last reply was not a valid tool call. {e}"
         self._capture = None
-        return ("wait", {}), tries, time.time() - t0
+        return ("wait" if any(t["function"]["name"] == "wait" for t in tools) else "look", {}), tries, time.time() - t0
 
     def turn(self, name, note="", in_conversation=None):
         """A villager's whole turn. Returns the event record."""
