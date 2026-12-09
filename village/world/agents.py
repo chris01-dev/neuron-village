@@ -5,11 +5,24 @@ ModelMind is a loaded species with one villager's personality bias. Several vill
 Scripted is a stand-in for tests and for exercising the world without a GPU.
 """
 import json
+import re
 
 from ..models.lm import TOOL_TEMP, TOOL_TOP_P
 from .tools import TOOLS
 
+FIRST_LOOK = 36        # tokens after which a reply must have begun its tool call to go on
 TURN_TOKENS = 280      # room for a few sentences inside a talk call (120 cut lines short)
+
+
+def begun(raw, tools):
+    """Has this reply, a few dozen tokens in, begun a tool call? A call marker of any species, an opening brace, a
+    tool's name, or thinking that is still open (it has not had its say yet)."""
+    text = raw.lstrip()
+    if "<think>" in text and "</think>" not in text:
+        return True
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.S).lstrip()
+    names = "|".join(re.escape(t["function"]["name"]) for t in (tools or TOOLS))
+    return bool(re.search(r"<tool_call|\[TOOL_CALLS\]|<\|?tool|<function|```|\{\s*\"", text[:400]) or re.match(rf"(call:)?\s*({names})(?![a-z_])", text))
 
 
 class ModelMind:
@@ -37,10 +50,19 @@ class ModelMind:
             idx = off.abs().topk(self.TRACE_K, dim=1).indices
             frames.append((idx.cpu(), off.gather(1, idx).cpu()))
 
-        g = self.lm.generate([messages], max_new=max_new or TURN_TOKENS, sample=(TOOL_TEMP, TOOL_TOP_P), tools=tools, seed=seed,
-                             on_trace=on_trace if self.trace else None)[0]
-        self.last = {"messages": messages, "ids": g["ids"], "raw": g["raw"], "n_prompt": g["n_prompt"], "frames": frames}
-        return g["raw"]
+        # A reply is given a short first look. One that has begun a tool call by then runs on to its end; one that
+        # has not is rambling, and is stopped there (a villager was seen writing six hundred characters with no call in
+        # them, thirty seconds a turn, while another's whole turn took half a second).
+        room, kw = max_new or TURN_TOKENS, dict(sample=(TOOL_TEMP, TOOL_TOP_P), tools=tools, seed=seed, on_trace=on_trace if self.trace else None)
+        head = self.lm.ids_of(messages, tools)
+        g = self.lm.generate([head], max_new=min(FIRST_LOOK, room), **kw)[0]
+        ids, raw = list(g["ids"]), g["raw"]
+        if not g["done"] and room > FIRST_LOOK and begun(raw, tools):
+            g = self.lm.generate([head + ids], max_new=room - len(ids), **kw)[0]
+            ids += g["ids"]
+            raw = self.lm.tok.decode(ids, skip_special_tokens=False)
+        self.last = {"messages": messages, "ids": ids, "raw": raw, "n_prompt": len(head), "frames": frames}
+        return raw
 
 
 class Scripted:
