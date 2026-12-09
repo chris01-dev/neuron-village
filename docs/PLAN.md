@@ -119,7 +119,7 @@ Carry-over: a manner costs some of what the villager does (PROGRESS 3c: the trad
 take a manner only weakly. A backward pass over one world-card row peaks at 17 GB on the Qwen-family models:
 gradient passes run one row at a time and the orchestrator runs with two slots during seeding.
 
-### 4. Headless world
+### 4. Headless world: DONE
 
 Brief sections 7 and 8: tile map, needs, the twelve tools, turn scheduler, bounded conversations, memory
 (short-term, SQLite long-term, relationships, sleep summaries), loop prevention; the world card from one
@@ -129,7 +129,7 @@ fully rendered prompt of every species.
 Built: `world/state.py`, `sim.py`, `card.py`, `rules.py`, `agents.py`, `memory/store.py`,
 `scripts/phase4_world.py`, `tests/test_world.py`.
 
-### 5. Experience changes neurons
+### 5. Experience changes neurons: DONE
 
 Brief section 6: orchestrator verdicts (schema-constrained; clamp the numbers, the grammar does not),
 reinforcement, influence, no decay but a bounded total, language check with rollback, every change logged
@@ -139,7 +139,7 @@ a few seconds per interaction at most.
 Built: `steering/experience.py` (the light step), `world/experience.py` (verdicts, memories, the check and
 rollback, sleep summary, readout), `scripts/phase5_experience.py`, `tests/test_experience.py`.
 
-### 6. Genetics in the village
+### 6. Genetics in the village: DONE
 
 Brief section 5: chromosome from the current bias in the shared space, fitness, pairing through
 `propose_family`, crossover, mutation, the Wisdom-of-Crowds consensus (switchable), premature-convergence
@@ -147,6 +147,10 @@ guard, gestation spread over a village day, birth, retirement, species swap with
 
 Built: `genetics/life.py`, `village/runtime.py` (a village that is saved and resumed), `python -m village`,
 `scripts/phase6_genetics.py`, `tests/test_life.py`.
+
+Carry-over: nobody proposes by itself, so the village pairs the two who like each other most after
+`arrange_after_days`; some founders neglect their needs (fitness shows it); Granite takes a child's persona
+badly as a third species, the Qwen tunes take it well.
 
 ### 7. Graphics and panels
 
