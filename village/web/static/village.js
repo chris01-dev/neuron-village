@@ -111,7 +111,8 @@ function emo(name, kind, ms = 2600) { const a = actors.get(name); if (a) { a.emo
 const clockOf = e => `${String(Math.floor(e.minute % 1440 / 60)).padStart(2, "0")}:${String(e.minute % 60).padStart(2, "0")}`;
 function feed(cls, e, html, kind) {
   const d = document.createElement("div"); d.className = "feed " + cls; d.innerHTML = `<span class="t">D${e.day} ${clockOf(e)}</span>${html}`;
-  if (kind) d.onclick = () => showDebug(kind, e.id);
+  if (typeof kind === "function") { d.onclick = kind; d.classList.add("link"); }
+  else if (kind) d.onclick = () => showDebug(kind, e.id);
   const box = $("tab-log"), f = $("feed"), atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
   f.appendChild(d); while (f.children.length > 400) f.firstChild.remove();
   if (atEnd || !box.classList.contains("on")) box.scrollTop = box.scrollHeight;       // stays at the newest line unless you scrolled up to read
@@ -149,8 +150,8 @@ function onEvent(e) {
     if (selected && e.participants.includes(selected)) showVillager(selected, true);
   } else if (e.kind === "interaction" && e.type !== "conversation" && e.type !== "ignored" && e.transcript.length > 1) {
     feed("act", e, e.transcript.map(line).join(" — "));
-  } else if (e.kind === "art") { feed("art", e, `<span class="who">${esc(e.by)}</span> made a ${esc(e.form)}, “${esc(e.title)}”, about ${esc(e.about)}`);
-  } else if (e.kind === "artwork") { feed("art", e, `“${esc(e.title)}” came out <b>${esc(e.quality)}</b>: ${esc(e.description || "")}`);
+  } else if (e.kind === "art") { feed("art", e, `<span class="who">${esc(e.by)}</span> made a ${esc(e.form)}, “${esc(e.title)}”, about ${esc(e.about)}`, () => showArt(e.art_id));
+  } else if (e.kind === "artwork") { feed("art", e, `“${esc(e.title)}” came out <b>${esc(e.quality)}</b>: ${esc(e.description || "")}`, () => showArt(e.art_id));
   } else if (e.kind === "rollback") { feed("exp", e, `<span class="who">${esc(e.name)}</span> rolled back: its language broke (${esc(e.why)})`); emo(e.name, "exclaim");
   } else if (e.kind === "night") { feed("night", e, `<span class="who">${esc(e.name)}</span> sleeps. ${esc(e.summary || "")}`);
   } else if (e.kind === "wake") { emo(e.name, "spark", 1500);
@@ -160,7 +161,7 @@ function onEvent(e) {
   } else if (e.kind === "pregnancy") { feed("gen", e, `${esc(e.a)} and ${esc(e.b)} are starting a family${e.arranged ? " (paired by the village: nobody had proposed)" : ""}`); emo(e.a, "heart", 4000); emo(e.b, "heart", 4000);
   } else if (e.kind === "pregnancy_failed") { feed("gen", e, `the pregnancy of ${esc(e.parents.join(" and "))} failed: the child took after A ${Math.round(e.final.a * 100)}%, B ${Math.round(e.final.b * 100)}%, the plain species ${Math.round(e.final.plain * 100)}%`);
   } else if (e.kind === "birth") { feed("birth", e, `${esc(e.child)} is born to ${esc(e.parents.join(" and "))} (${esc(e.child_species)}): takes after A ${Math.round(e.final.a * 100)}%, B ${Math.round(e.final.b * 100)}%. ${esc(e.retired)} retires.`); emo(e.child, "spark", 6000);
-  } else if (e.kind === "admin") { feed("admin", e, "by hand · " + esc(e.text));
+  } else if (e.kind === "admin") { feed("admin", e, "by hand · " + esc(e.text), /masterwork/.test(e.text) ? async () => { const so = await get("/api/society"), a = so.artworks.find(x => e.text.includes("“" + x.title + "”")); if (a) showArt(a.id); } : null);
   } else if (e.kind === "couple") { feed("birth", e, `${esc(e.a)} and ${esc(e.b)} are a couple now, after ${e.dates} dates`); emo(e.a, "heart", 5000); emo(e.b, "heart", 5000);
   } else if (e.kind === "proposal") { feed("gen", e, `${esc(e.from)} proposed a family to ${esc(e.to)}${e.mutual ? " — mutual!" : ""}`); }
 }

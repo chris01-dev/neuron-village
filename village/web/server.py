@@ -119,7 +119,10 @@ class Sim:
                                       "transcript": e.get("transcript")}
                 for old in [k for k in self.verdicts if k < eid - 400]:
                     del self.verdicts[old]
-            self.events.append({"id": eid, **lean(e)})
+            out = lean(e)
+            if e["kind"] in ("art", "artwork"):      # the work's own number, kept apart from the event's
+                out["art_id"] = out.get("id")
+            self.events.append({**out, "id": eid})
 
     # ---------- what the browser sees ----------
     def snapshot(self):

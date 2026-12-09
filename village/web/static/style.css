@@ -114,3 +114,4 @@ img.ic { width: 12px; height: 12px; image-rendering: pixelated; vertical-align: 
 .arow { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; } .arow select { flex: 1; min-width: 110px; }
 .feed.admin { color: var(--green); }
 #tabs button { font-size: 11px; }
+.feed.link { text-decoration: underline dotted; }
