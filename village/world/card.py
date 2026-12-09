@@ -19,7 +19,7 @@ RULES = (
     "Your needs run from 0 (empty) to 100 (full) and fall over time:\n"
     "- hunger: eat food you carry. Gather vegetables in the garden, apples in the orchard, fish at the pond, berries and "
     "mushrooms in the forest. Cooked in the kitchen, food feeds more; a vegetable and a fish cook into a stew, which feeds most.\n"
-    "- energy: sleep in your bed at home; the bench in the plaza and the hammock in the meadow give a little rest.\n"
+    "- energy: sleep in your bed at home, at night; you have a usual bedtime, and it moves toward the hour you really go to bed; the bench in the plaza and the hammock in the meadow give a little rest.\n"
     "- social: talk with a villager who is at the same place. When someone speaks to you, you can answer with talk. "
     "A conversation can go back and forth for many lines, and what you say can be several sentences long. You can speak "
     "of anything: what you did and saw, what you remember, what you think of the others, what you made or want to make, "
@@ -36,8 +36,8 @@ RULES = (
     "Things can be made to give away: a note at the desk in the library, a toy at the workbench in the workshop (from wood), "
     "a flower from the meadow. With make_art you can make a work of your own, about anything or anyone: a painting, "
     "sculpture or carving in the workshop, a poem or story in the library, a song in the plaza. Works stay on display.\n"
-    "Coins: the market buys what you gather, cook and carve; a turn of work in the garden, orchard, kitchen, workshop, "
-    "library or market pays; a work of art is paid for by how well it came out. The market sells tools (a fishing rod, a basket, "
+    "Coins: the market buys what you gather, cook and carve; a turn of work in the garden, orchard, kitchen, workshop "
+    "or library pays; a work of art is paid for by how well it came out. The market sells tools (a fishing rod, a basket, "
     "paints), pastimes (a flute, a kite, a book), gifts, and furniture for your home, which you put there by using it at home. "
     "Villagers can trade with each other, give each other items or coins, and two villagers can propose starting a family.\n"
     "Each turn you act by calling exactly one tool.")
@@ -126,6 +126,8 @@ def fields(world, memory, v, note=""):
         around.append("You would like: " + "; ".join(want) + ".")
     if v.place == "home" and v.home_of < 0 and v.furniture:
         around.append("In your home: " + ", ".join(v.furniture) + ".")
+    late = (world.clock - v.bedtime) % 1440
+    around.append(f"Your usual bedtime is {v.bedtime // 60:02d}:{v.bedtime % 60:02d}." + (" It is past your bedtime." if late < 480 and not v.asleep else ""))
     hours = (world.minute - v.arrived) // 60
     if hours >= 2 and v.place in PLACES and not v.asleep:
         around.append(f"You have been {'at home' if v.place == 'home' else 'at the ' + v.place} for {hours} hours.")

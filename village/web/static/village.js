@@ -3,8 +3,8 @@
 //   drag: move the view      wheel: zoom      click: select a villager      double click: its neurons
 import { sprite, emote, SW, SH } from "/static/sprites.js";
 import { openBrain } from "/static/neurons.js?v=5";
-import { T, paintGround, things, ground, flame, lights, findPath, sky } from "/static/scene.js?v=8";
-import { iconURL } from "/static/items.js?v=8";
+import { T, paintGround, things, ground, flame, lights, findPath, sky, onDisplay } from "/static/scene.js?v=10";
+import { iconURL, artPicture, artObject } from "/static/items.js?v=10";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -250,6 +250,7 @@ async function showVillager(name, force) {
       <div class="sub">${esc(v ? v.label : d.species)} · born day ${d.born}${d.parents.length ? " · child of " + esc(d.parents.join(" and ")) : " · founder"}</div>
       <div class="sub">at ${esc(d.place)} · <img class="ic" src="${iconURL("coins")}"> ${d.coins} coins</div>
       <div class="sub">${d.fitness != null ? "fitness " + d.fitness.toFixed(2) : "fitness after the first day"} · ${v ? v.neurons : 0} neurons pushed</div>
+      <div class="sub">usual bedtime ${String(Math.floor(d.bedtime / 60)).padStart(2, "0")}:${String(d.bedtime % 60).padStart(2, "0")}</div>
       ${v && v.feeling ? `<div class="sub">last felt <b>${esc(v.feeling.feeling)}</b> (with ${esc(v.feeling.with)})</div>` : ""}
       <button class="big on" id="see">OPEN NEURON EXPLORER</button></div></div>
     <h3>NEEDS</h3>${Object.entries(d.needs).map(([k, x]) => need(k, x)).join("")}
@@ -280,7 +281,7 @@ async function showVillage() {
   const cell = (a, b) => { const r = (so.relations[a] || {})[b]; if (a === b) return `<td class="self"></td>`; if (!r) return `<td></td>`;
     const k = Math.min(1, Math.abs(r.affinity)); return `<td title="${esc(a)} sees ${esc(b)} as ${esc(r.bond)}" style="background:${r.affinity >= 0 ? `rgba(123,214,106,${0.15 + 0.6 * k})` : `rgba(255,107,107,${0.15 + 0.6 * k})`}">${r.affinity >= 0 ? "+" : ""}${r.affinity.toFixed(1)}</td>`; };
   const web = so.names.length ? `<table class="web"><tr><th></th>${so.names.map(n => `<th>${esc(n.slice(0, 4))}</th>`).join("")}</tr>${so.names.map(a => `<tr><td>${esc(a)}</td>${so.names.map(b => cell(a, b)).join("")}</tr>`).join("")}</table><div class="striplabel">how the villager in each row feels toward the one in each column</div>` : "";
-  const gallery = so.artworks.slice(0, 30).map(a => `<div class="change art"><div class="what">“${esc(a.title)}” · ${a.quality ? esc(a.quality) + " " : ""}${esc(a.form)} by ${esc(a.by)}</div>
+  const gallery = so.artworks.slice(0, 30).map(a => `<div class="change art" data-art="${a.id}"><div class="what">“${esc(a.title)}” · ${a.quality ? esc(a.quality) + " " : ""}${esc(a.form)} by ${esc(a.by)}</div>
       <div class="n">day ${a.day}, at the ${esc(a.place)} · about ${esc(a.about)}${a.description ? `<br>${esc(a.description)}` : ""}${a.words ? `<br><i>“${esc(a.words)}”</i>` : ""}</div></div>`).join("") || `<p class="hint">nobody has made anything yet. Paintings, sculptures and carvings are made in the workshop, poems and stories in the library, songs in the plaza.</p>`;
   const kids = n => Object.entries(d.lineage).filter(([, x]) => (x.parents || []).includes(n)).map(([k]) => k);
   const node = n => { const x = d.lineage[n] || {}, r = x.resemblance;
@@ -297,6 +298,7 @@ async function showVillage() {
     ${d.failed.map(b => `<div class="change rollback"><div class="what">failed: ${esc(b.parents[0])} × ${esc(b.parents[1])} → ${esc(b.child_species)}</div><div class="n">A ${Math.round(b.final.a * 100)}%, B ${Math.round(b.final.b * 100)}%, plain ${Math.round(b.final.plain * 100)}%</div></div>`).join("")}
     ${strip("VILLAGE CONSENSUS" + (d.woc ? "" : " (not used: Wisdom of Crowds is off)"), d.consensus, d.themes || [])}
     <h3>FITNESS</h3>${hist ? `<table><tr><th></th>${names.map(n => `<th>${esc(n)}</th>`).join("")}<th>similarity</th></tr>${hist}</table>` : `<p class="hint">computed when the first village day ends</p>`}`;
+  el.querySelectorAll("[data-art]").forEach(x => { x.style.cursor = "pointer"; x.onclick = () => showArt(+x.dataset.art); });
 }
 
 async function showDebug(kind, id) {
@@ -318,6 +320,23 @@ function tab(name) {
   if (name === "log") { const box = $("tab-log"); box.scrollTop = box.scrollHeight; }      // the newest line first
 }
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => tab(b.dataset.tab));
+
+// a work of art, seen close: click one on the map or in the gallery
+async function showArt(id) {
+  const so = await get("/api/society"), a = so.artworks.find(x => x.id === id); if (!a) return;
+  let box = $("art"); if (!box) { box = document.createElement("div"); box.id = "art"; document.body.appendChild(box); box.onclick = ev => { if (ev.target === box) box.classList.add("hidden"); }; }
+  const pic = (a.form === "painting" ? artPicture(a) : artObject(a)).toDataURL();
+  box.className = "";
+  box.innerHTML = `<div class="frame"><button id="art-close">CLOSE</button>
+    <div class="canvas ${a.form === "painting" ? "painting " + esc(a.quality || "") : ""}"><img src="${pic}"></div>
+    <div class="title">“${esc(a.title)}”</div>
+    <div class="by">${a.quality ? esc(a.quality) + " " : ""}${esc(a.form)} by ${esc(a.by)} · day ${a.day} · on display at the ${esc(a.place)}${a.paid ? ` · the village paid ${a.paid} coins for it` : ""}</div>
+    <div class="about"><span class="k">${esc(a.by)} says it is about</span> ${esc(a.about)}</div>
+    ${a.description ? `<div class="about"><span class="k">seen up close</span> ${esc(a.description)}</div>` : `<div class="about"><span class="k">not looked over yet</span></div>`}
+    ${a.words ? `<div class="words">${esc(a.words)}</div>` : ""}
+    ${a.form === "painting" ? `<div class="hint">The picture is drawn from what ${esc(a.by)} said the painting is about: the words choose the sky, the ground and what stands in it.</div>` : ""}</div>`;
+  $("art-close").onclick = () => box.classList.add("hidden");
+}
 
 // ---------- controls ----------
 $("play").onclick = async () => { await post("/api/control/" + (state && state.paused ? "play" : "pause")); poll(); };
@@ -343,7 +362,9 @@ addEventListener("mouseup", ev => {
   const r = canvas.getBoundingClientRect(), x = (ev.clientX - r.left) / scale + cam.x, y = (ev.clientY - r.top) / scale + cam.y;
   let best = null, bd = 16;
   for (const [name, a] of actors) { const d = Math.hypot(a.x + 8 - x, a.y + 4 - y); if (d < bd) { bd = d; best = name; } }
-  if (best) { selected = best; tab("villager"); showVillager(best, true); }
+  if (best) { selected = best; tab("villager"); showVillager(best, true); return; }
+  const tx = Math.floor(x / T), ty = Math.floor(y / T), work = onDisplay(state).find(o => o.tile[0] === tx && (o.tile[1] === ty || o.tile[1] - 1 === ty));
+  if (work) showArt(work.a.id);
 });
 canvas.addEventListener("wheel", ev => {
   ev.preventDefault();

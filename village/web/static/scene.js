@@ -104,7 +104,7 @@ export function paintGround(map) {
   return c;
 }
 
-import { furniture, FURN_SPOT, stall } from "/static/items.js?v=8";
+import { furniture, FURN_SPOT, stall } from "/static/items.js?v=10";
 // ---------- sprites for things ----------
 const cache = {};
 function made(name, w, h, paint) {
@@ -156,11 +156,14 @@ export function things(map, state, now) {
       out.push({ img: furniture(f), x: (home[0] + s[0]) * T, y: (home[1] + s[1]) * T + s[2], base: s[3] ? (home[1] + s[1]) * T - 20 : (home[1] + s[1] + 1) * T }); }
   }
   // what the villagers have made, on display where it was made: the newest in each place
-  const spots = { workshop: [[44, 4], [45, 4], [45, 6], [42, 7], [44, 7]], library: [[35, 3], [36, 3], [33, 6], [37, 6], [35, 6]], plaza: [[26, 18], [25, 18], [24, 18], [23, 18]] };
-  for (const [place, tiles] of Object.entries(spots)) {
-    const here = (state.artworks || []).filter(a => a.place === place).slice(-tiles.length);
-    here.forEach((a, i) => put(art(a), tiles[i][0], tiles[i][1], 0, -8));
-  }
+  for (const { a, tile } of onDisplay(state)) put(art(a), tile[0], tile[1], 0, -8);
+  return out;
+}
+const ART_SPOTS = { workshop: [[44, 4], [45, 4], [45, 6], [42, 7], [44, 7]], library: [[35, 3], [36, 3], [33, 6], [37, 6], [35, 6]], plaza: [[26, 18], [25, 18], [24, 18], [23, 18]] };
+// the works standing on the map right now, and the tile each stands on (the page asks which one was clicked)
+export function onDisplay(state) {
+  const out = [];
+  for (const [place, tiles] of Object.entries(ART_SPOTS)) (state.artworks || []).filter(a => a.place === place).slice(-tiles.length).forEach((a, i) => out.push({ a, tile: tiles[i] }));
   return out;
 }
 const HUES = ["#e2493f", "#ffb547", "#ffd95e", "#7bd66a", "#3f9a94", "#6ab7ff", "#8e5fb0", "#ff8fc7", "#f3ead7", "#3a3346"];

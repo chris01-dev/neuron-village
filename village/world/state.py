@@ -50,6 +50,8 @@ GESTURES = {
 }
 ART = {"painting": ("workshop", None), "sculpture": ("workshop", "wood"), "carving": ("workshop", "wood"), "poem": ("library", None),
        "story": ("library", None), "song": ("plaza", None)}      # form -> (where it is made, what it uses up)
+BEDTIMES = [20 * 60, 20 * 60 + 30, 21 * 60, 21 * 60 + 30, 22 * 60, 22 * 60 + 30, 23 * 60]   # a new villager's usual bedtime is one of these
+BED_DRIFT = 0.25                                # how far a usual bedtime moves toward the hour it really went to bed
 IDLE_LIMIT, IDLE_HIDE = 3, 5                    # look or wait this many turns running: both are put away for a few turns
 HIDE_TURNS = 8                                  # turns a looped-on tool is not offered
 REPEAT_LIMIT = 3                                # the same tool and arguments this many times in a row is blocked
@@ -73,6 +75,7 @@ class Villager:
     parents: tuple = ()
     retired: bool = False
     hidden: dict = field(default_factory=dict)             # tool -> turns it is still not offered (after a loop on it)
+    bedtime: int = 0                                        # minute of the day it usually goes to bed (0: not set yet)
     coins: int = eco.START_COINS
     furniture: list = field(default_factory=list)           # what stands in its home
     wants: list = field(default_factory=list)               # what it would like: names of market goods, or "gift for <name>"
@@ -141,7 +144,8 @@ class World:
             rates = ASLEEP if v.asleep else DECAY
             for n in NEEDS:
                 v.needs[n] = min(100.0, max(0.0, v.needs[n] - rates[n] * hours))
-            if v.asleep and (v.needs["energy"] >= WAKE_AT or (DAY_START <= self.clock < DAY_START + minutes)):
+            if v.asleep and ((v.needs["energy"] >= WAKE_AT and not self.is_night()) or (DAY_START <= self.clock < DAY_START + minutes)
+                             or (v.needs["energy"] >= 100 and (self.clock - v.bedtime) % 1440 >= 480)):
                 v.asleep = False
                 v.last["energy"] = self.minute
                 v.needs["fun"] = min(100.0, v.needs["fun"] + eco.COMFORT_FUN * min(5, len(v.furniture)))   # a furnished home is good to wake in
@@ -160,6 +164,8 @@ class World:
         slot = len([v for v in self.villagers.values() if not v.retired]) if slot is None else slot
         v = Villager(name, species, slot, **kw)
         v.last = {n: self.minute for n in NEEDS}
+        if not v.bedtime:
+            v.bedtime = self.rng.choice(BEDTIMES)
         self.villagers[name] = v
         self.place_on_tile(v)
         return v
@@ -247,7 +253,13 @@ class World:
             gone.add("knock")                   # only when someone is awake in their own home
         if v.name not in self.offers:
             gone.add("accept")                  # only when a trade has just been offered
-        if v.place != "market":
+        if v.place != "market" or v.coins < min(p for p, _, _ in eco.GOODS.values()):
+            gone.add("buy")                     # nothing can be bought with what it has
+        if v.place != "market" or not any(i in eco.SELL for i in v.carries):
+            gone.add("sell")
+        if v.place not in eco.WORKPLACES or v.needs["energy"] < 15:
+            gone.add("work")
+        if False:
             gone |= {"buy", "sell"}             # only at the market (in the first run with money, seventeen of twenty-one tries to buy were made elsewhere)
         out = []
         for t in tools:
@@ -398,8 +410,13 @@ class World:
     def _sleep(self, v):
         if v.place != "home" or self.host(v) != v.slot:
             return False, "You can only sleep in your bed at home."
-        if v.needs["energy"] >= (WAKE_AT if self.is_night() else NAP_UNDER):
+        past = (self.clock - v.bedtime) % 1440 < 480           # within eight hours after its usual bedtime
+        if not past and v.needs["energy"] >= (WAKE_AT if self.is_night() else NAP_UNDER):
             return False, "You are not tired."
+        if self.clock >= 18 * 60 or self.clock < 4 * 60:       # a night's sleep (not a nap): the habit follows what was done
+            real = self.clock + (1440 if self.clock < 4 * 60 else 0)
+            usual = v.bedtime + (1440 if v.bedtime < 4 * 60 else 0)
+            v.bedtime = int(round((usual + BED_DRIFT * (real - usual)) / 10) * 10) % 1440
         v.asleep = True
         self.place_on_tile(v)                   # into bed
         return True, "You went to sleep."
@@ -500,10 +517,13 @@ class World:
         where, uses = ART[form]
         if form == "painting" and v.has("paints") and v.place in PLACES and v.place != "home":
             where = v.place                         # with paints of one's own a painting is made wherever one stands
-        if v.place != where:
-            return False, f"A {form} is made at the {where}." + (f" It takes a piece of {uses}." if uses else "")
         if uses and not v.has(uses):
             return False, f"A {form} takes a piece of {uses}. Wood is in the forest."
+        went = ""
+        if v.place != where:                        # going there is part of making it: villagers spoke of paintings for hours and never set out
+            v.place, v.home_of, v.knocking, v.arrived = where, -1, "", self.minute
+            self.place_on_tile(v)
+            went = f"You went to the {where}. "
         title, about = " ".join(str(title).split())[:80], " ".join(str(about).split())[:200]
         if len(title) < 2 or len(about) < 4:
             return False, "A work needs a title and what it is about."
@@ -514,7 +534,7 @@ class World:
         self.artworks.append(art)
         v.needs["fun"] = min(100.0, v.needs["fun"] + (45 if form == "painting" and v.has("paints") else 30))
         v.last["fun"] = self.minute
-        return True, f'You made a {form}, "{title}", about {about}. It is on display at the {where}.'
+        return True, went + f'You made a {form}, "{title}", about {about}. It is on display at the {where}.'
 
     def _give(self, v, to, item):
         o = self.find(v, to)

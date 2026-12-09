@@ -413,6 +413,9 @@ class Village:
             d["parents"] = tuple(d.get("parents") or ())
             d["recent_calls"] = [(c[0], tuple(tuple(kv) for kv in c[1])) for c in d.get("recent_calls") or []]
             v = Villager(**d)
+            if not v.bedtime:                    # a save from before bedtimes
+                from .state import BEDTIMES
+                v.bedtime = w.rng.choice(BEDTIMES)
             w.villagers[v.name] = v
 
 

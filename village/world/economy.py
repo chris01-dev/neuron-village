@@ -7,7 +7,7 @@ for one's home. Everything here is a fact of the world: prices and effects, the 
 START_COINS = 8
 WAGE, WORK_ENERGY = 3, 9                          # one turn of work: coins earned, energy spent
 WORKPLACES = {"garden": "weeded the garden", "kitchen": "scrubbed the kitchen", "workshop": "sorted the workshop",
-              "library": "shelved books in the library", "market": "minded the market stall", "orchard": "pruned the orchard"}
+              "library": "shelved books in the library", "orchard": "pruned the orchard"}      # not the market: with work there, nobody left it
 ART_PAY = {"rough": 0, "plain": 2, "fine": 4, "splendid": 7, "masterwork": 12}
 
 # what the market pays for one of each

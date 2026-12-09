@@ -245,6 +245,7 @@ def test_no_naps_when_rested():
     w = World(seed=6)
     v = w.add("Ada", "test")
     v.needs["energy"] = 80
+    w.minute = 12 * 60
     assert not w.act(v, "sleep", {})[0]                         # by day, only when tired
     w.minute = 23 * 60
     assert w.act(v, "sleep", {})[0]                             # at night, whenever not fully rested
@@ -407,7 +408,11 @@ def test_a_work_of_art_stays_on_display_and_is_seen():
     assert '"The Well at Dawn", a song by Ada' in rec["result"] and v.world.villagers["Bo"].needs["fun"] > fun
     assert "The Well at Dawn" in card.fields(v.world, v.memory, v.world.villagers["Bo"])["around"]
     ok, why = v.world.act(v.world.villagers["Ada"], "make_art", {"form": "carving", "title": "A Fish", "about": "a fish in the pond"})
-    assert not ok and "workshop" in why
+    assert not ok and "wood" in why
+    ada = v.world.villagers["Ada"]
+    ada.place = "garden"
+    ok, text = v.world.act(ada, "make_art", {"form": "painting", "title": "Carrots", "about": "the garden in rows"})
+    assert ok and text.startswith("You went to the workshop. You made a painting") and ada.place == "workshop"   # going there is part of it
     v2 = village({"Ada": wait})
     v2.restore(v.state())
     assert v2.world.artworks == v.world.artworks
@@ -544,3 +549,21 @@ def test_a_door_is_knocked_on_only_while_its_owner_is_awake_at_home():
     bo.place = "garden"                                                                     # Bo goes out by the back
     v.turn("Ada")
     assert ada.place == "plaza" and any("not at home any more" in t for _, t in v.memory.recent("Ada"))
+
+
+def test_a_usual_bedtime_is_on_the_card_and_follows_what_is_done():
+    v = village({"Ada": wait})
+    w, ada = v.world, v.world.villagers["Ada"]
+    assert ada.bedtime in range(20 * 60, 23 * 60 + 1)
+    ada.bedtime, ada.needs["energy"] = 21 * 60, 95.0
+    w.minute = 20 * 60
+    f = card.fields(w, v.memory, ada)["around"]
+    assert "Your usual bedtime is 21:00." in f and "past your bedtime" not in f
+    assert not w.act(ada, "sleep", {})[0]                           # rested, and not bedtime yet
+    w.minute = 23 * 60
+    assert "It is past your bedtime." in card.fields(w, v.memory, ada)["around"]
+    assert w.act(ada, "sleep", {})[0] and ada.bedtime == 21 * 60 + 30      # up two hours late: the habit moves a quarter of the way
+    w.advance(120)
+    assert ada.asleep                                               # full of energy by now, but it is still night
+    w.advance(5 * 60 + 10)
+    assert not ada.asleep

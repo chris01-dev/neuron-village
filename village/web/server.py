@@ -122,7 +122,7 @@ class Sim:
                 "name": name, "species": x.species, "label": SPECIES[x.species].label if x.species in SPECIES else x.species,
                 "place": x.place, "x": x.x, "y": x.y, "asleep": x.asleep, "slot": x.slot,
                 "needs": {k: round(val) for k, val in x.needs.items()}, "carries": dict(x.carries), "parents": list(x.parents),
-                "coins": x.coins, "furniture": list(x.furniture), "wants": list(x.wants),
+                "coins": x.coins, "furniture": list(x.furniture), "wants": list(x.wants), "bedtime": x.bedtime,
                 "born": x.born, "fitness": g.fitness.get(name) if g else None, "look": look(x.species, table),
                 "neurons": len(mind.bias) if hasattr(mind, "bias") else 0,
                 "feeling": ({k: m[k] for k in ("feeling", "minute", "with")} if (m := ((ex.marks.get(name) or [None])[-1] if ex else None)) else None),
@@ -161,7 +161,7 @@ class Sim:
         return {
             "name": name, "species": x.species, "born": x.born, "parents": list(x.parents), "retired": x.retired,
             "needs": {k: round(v) for k, v in x.needs.items()}, "since": {k: round(w.since(x, k), 1) for k in x.needs},
-            "carries": dict(x.carries), "place": x.place, "coins": x.coins, "furniture": list(x.furniture), "wants": list(x.wants),
+            "carries": dict(x.carries), "place": x.place, "bedtime": x.bedtime, "coins": x.coins, "furniture": list(x.furniture), "wants": list(x.wants),
             "table": g.tables.get(name) if g else None, "consensus": self.consensus_table(), "themes": list(ch.NAMES),
             "fitness": g.fitness.get(name) if g else None, "fitness_parts": g.parts.get(name) if g else None,
             "readouts": (ex.readouts.get(name) or [])[-12:] if ex else [],

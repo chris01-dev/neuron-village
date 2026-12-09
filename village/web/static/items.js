@@ -83,3 +83,56 @@ export function stall() {
     px(42, 19, 4, 3, GOLD); px(43, 18, 2, 1, "#fff3a0");
   });
 }
+
+// ---------- a work of art, seen close ----------
+// A painting is drawn from what it is about: the words choose the sky, the ground and what stands in it; the rest
+// (where things stand, the colours of the strokes) comes from the work's number, so each is its own and stays the same.
+const has = (t, ...words) => words.some(w => t.includes(w));
+function seeded(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+export function artPicture(a) {
+  const W2 = 64, H2 = 48, text = ((a.title || "") + " " + (a.about || "") + " " + (a.description || "")).toLowerCase();
+  return canvas("pic:" + a.id + ":" + (a.quality || ""), W2, H2, px => {
+    const r = seeded(a.id * 9973 + text.length * 31), pick = list => list[Math.floor(r() * list.length)];
+    const night = has(text, "night", "star", "moon", "dark", "dream", "sleep"), dusk = has(text, "dusk", "sunset", "evening", "fire", "gone", "decay", "memory", "memories", "echo"),
+      dawn = has(text, "dawn", "morning", "sunrise", "light", "hope", "new");
+    const sky = night ? ["#141a4a", "#1f2a6b", "#2b3a86"] : dusk ? ["#3b2a6b", "#b0506a", "#ff9a5a"] : dawn ? ["#ffd9a0", "#ffc2a8", "#a9d4ff"] : ["#6ab7ff", "#8fcaff", "#cfe9ff"];
+    const horizon = 26 + Math.floor(r() * 6);
+    for (let y = 0; y < horizon; y++) px(0, y, W2, 1, sky[Math.min(2, Math.floor(y / horizon * 3))]);
+    if (night) { for (let k = 0; k < 26; k++) px(Math.floor(r() * W2), Math.floor(r() * (horizon - 3)), 1, 1, "#ffffff"); disc(px, 50, 8, 4, "#f3ead7"); disc(px, 52, 7, 3, sky[0]); }
+    else { disc(px, 10 + Math.floor(r() * 44), dusk || dawn ? horizon - 3 : 8, 5, dusk ? "#ffcc57" : "#fff3a0"); for (let k = 0; k < 3; k++) { const cx = Math.floor(r() * W2), cy = 4 + Math.floor(r() * 10); px(cx, cy, 10, 2, "#ffffff"); px(cx + 2, cy - 1, 6, 1, "#ffffff"); } }
+    if (has(text, "hill", "mountain", "beyond", "far")) for (let x = 0; x < W2; x++) { const h = Math.round(6 + 5 * Math.sin(x / 9 + a.id)); px(x, horizon - h, 1, h, night ? "#26306b" : "#7fa6c9"); }
+    const water = has(text, "pond", "water", "fish", "well", "river", "rain", "wash"), garden = has(text, "garden", "carrot", "vegetable", "harvest", "soil", "grow"),
+      meadow = has(text, "meadow", "flower", "bloom", "spring");
+    const ground = night ? ["#1d4a3a", "#173d30"] : garden ? ["#7a5334", "#5e3d22"] : ["#4c9a50", "#3d8443"];
+    for (let y = horizon; y < H2; y++) px(0, y, W2, 1, ground[(y - horizon) % 4 < 2 ? 0 : 1]);
+    for (let k = 0; k < 40; k++) px(Math.floor(r() * W2), horizon + Math.floor(r() * (H2 - horizon)), 2, 1, ground[1]);
+    if (water) { const wy = horizon + 5, wh = 10; for (let y = 0; y < wh; y++) { const half = Math.round(22 * Math.sqrt(1 - ((y - wh / 2) / (wh / 2)) ** 2)); px(32 - half, wy + y, half * 2, 1, night ? "#2b3a86" : "#3a78c2"); }
+      for (let k = 0; k < 6; k++) px(14 + Math.floor(r() * 34), wy + 2 + Math.floor(r() * 6), 3, 1, "#a6d5ff");
+      if (has(text, "fish")) for (let k = 0; k < 3; k++) { const fx = 18 + k * 10, fy = wy + 3 + (k % 2) * 3; px(fx, fy, 4, 2, ORANGE); px(fx + 4, fy - 1, 1, 4, ORANGE); } }
+    if (garden) for (let k = 0; k < 9; k++) { const gx = 4 + k * 7, gy = horizon + 6 + (k % 2) * 6; px(gx, gy - 3, 1, 3, LEAF); px(gx + 2, gy - 4, 1, 4, LEAF); px(gx, gy, 3, 2, ORANGE); }
+    if (meadow) for (let k = 0; k < 22; k++) { const fx = Math.floor(r() * W2), fy = horizon + 2 + Math.floor(r() * (H2 - horizon - 4)); px(fx, fy + 1, 1, 2, LEAF); px(fx, fy, 1, 1, pick([PINK, GOLD, W, "#a9d4ff"])); }
+    const tree = (x, y, s) => { px(x - 1, y - 5 * s, 2 * s, 5 * s, WOODD); disc(px, x, y - 7 * s, 4 * s, night ? "#1f5a3f" : LEAF); disc(px, x - s, y - 8 * s, 2 * s, night ? "#2a7350" : GREEN); if (has(text, "apple", "orchard")) { px(x - 2, y - 7 * s, 2, 2, RED); px(x + 2, y - 9 * s, 2, 2, RED); } };
+    if (has(text, "tree", "forest", "orchard", "apple", "wood", "oak", "leaf", "leaves")) for (let k = 0; k < (has(text, "forest") ? 5 : 2); k++) tree(6 + Math.floor(r() * 52), horizon + 3 + Math.floor(r() * 5), 1 + (k % 2));
+    if (has(text, "home", "house", "village", "roof", "door", "window", "hearth")) for (let k = 0; k < (has(text, "village") ? 3 : 1); k++) { const hx = 6 + k * 19 + Math.floor(r() * 5), hy = horizon + 1;
+      px(hx, hy - 8, 12, 9, "#b5803f"); px(hx - 1, hy - 11, 14, 3, pick(["#c0503a", "#4f7fc2", "#8e5fb0"])); px(hx + 1, hy - 12, 10, 1, "#7d2f24"); px(hx + 5, hy - 4, 3, 5, WOODD); px(hx + 1, hy - 6, 3, 3, night || dusk ? GOLD : "#a9d4ff"); }
+    if (has(text, "fire", "campfire", "flame", "warm")) { const fx = 30 + Math.floor(r() * 10), fy = H2 - 8; px(fx - 3, fy + 3, 9, 2, WOODD); px(fx, fy - 3, 3, 6, ORANGE); px(fx + 1, fy - 1, 1, 4, GOLD); px(fx - 1, fy, 1, 3, ORANGE); px(fx + 3, fy, 1, 3, ORANGE); }
+    const figure = (x, y, col) => { px(x - 2, y - 9, 5, 5, col); px(x - 3, y - 4, 7, 5, col); px(x - 1, y - 7, 1, 1, K); px(x + 1, y - 7, 1, 1, K); px(x - 2, y + 1, 2, 2, K); px(x + 1, y + 1, 2, 2, K); px(x - 2, y - 11, 1, 2, col); px(x + 2, y - 11, 1, 2, col); };
+    const people = has(text, "together", "friends", "villagers", "shared", "us ", "we ", "our ", "bond", "love", "dance") ? 3 : has(text, "alone", "lonely", "quiet", "i ", "self", "friend", "gruff", "mim", "suni", "tink", "pip", "lull", "someone") ? 1 : 0;
+    for (let k = 0; k < people; k++) figure(20 + k * 12 + Math.floor(r() * 4), H2 - 6 - (k % 2) * 3, pick(["#f6c453", "#6ab7ff", "#ff8fc7", "#7bd66a", "#b06cff", "#e8e4f0"]));
+    if (has(text, "bird", "sky", "free", "kite", "wind")) for (let k = 0; k < 4; k++) { const bx = 8 + Math.floor(r() * 48), by = 5 + Math.floor(r() * 12); px(bx, by, 2, 1, K); px(bx + 3, by, 2, 1, K); px(bx + 2, by + 1, 1, 1, K); }
+    const strokes = a.quality === "masterwork" ? 0 : a.quality === "splendid" ? 4 : a.quality === "fine" ? 10 : a.quality === "plain" ? 22 : 40;   // a rougher hand leaves more stray strokes
+    for (let k = 0; k < strokes; k++) px(Math.floor(r() * W2), Math.floor(r() * H2), 2 + Math.floor(r() * 4), 1, pick(["rgba(255,255,255,0.25)", "rgba(0,0,0,0.2)", "rgba(255,200,120,0.25)"]));
+  });
+}
+// the other forms, seen close: a figure on a plinth, a carved post, or a sheet with the first of its words
+export function artObject(a) {
+  return canvas("obj:" + a.id + ":" + (a.quality || ""), 64, 48, px => {
+    const r = seeded(a.id * 4409 + 7), fine = ["splendid", "masterwork"].includes(a.quality);
+    px(0, 0, 64, 48, "#1e1929");
+    if (a.form === "sculpture") { const c = fine ? "#e8e4f0" : "#a9a3ba", d = "#77718a"; px(18, 40, 28, 6, "#5d5868"); px(18, 40, 28, 1, d); px(26, 14, 12, 26, c); px(22, 18, 20, 10, c); disc(px, 32, 9, 6, c); px(26, 14, 2, 26, "#ffffff"); px(36, 20, 2, 18, d);
+      px(18 + Math.floor(r() * 3), 16, 5, 4, c); px(41, 14 + Math.floor(r() * 6), 5, 4, c); px(29, 8, 2, 2, d); px(34, 8, 2, 2, d); }
+    else if (a.form === "carving") { px(24, 4, 16, 42, WOOD); px(24, 4, 3, 42, WOODL); px(37, 4, 3, 42, WOODD); px(21, 2, 22, 4, WOODD); for (let k = 0; k < 5; k++) { const y = 8 + k * 8; px(27, y, 10, 1, WOODD); px(28 + Math.floor(r() * 5), y + 2, 3, 3, [RED, GOLD, BLUE, GREEN, PINK][k]); px(27, y + 6, 10, 1, WOODL); } if (fine) disc(px, 32, 2, 2, GOLD); }
+    else { px(10, 3, 44, 42, "#f3ead7"); px(8, 2, 48, 3, fine ? GOLD : "#d9c8a0"); px(8, 43, 48, 3, fine ? GOLD : "#d9c8a0"); const n = Math.min(11, 4 + Math.floor(((a.words || a.about || "").length) / 28));
+      for (let k = 0; k < n; k++) px(14, 8 + k * 3, 14 + Math.floor(r() * 22), 1, "#6a6480"); if (a.form === "song") for (let k = 0; k < 5; k++) { const nx = 16 + k * 8, ny = 34 + Math.floor(r() * 5); px(nx, ny, 3, 2, K); px(nx + 2, ny - 6, 1, 6, K); } }
+  });
+}
