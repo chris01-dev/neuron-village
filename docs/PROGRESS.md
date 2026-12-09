@@ -651,7 +651,7 @@ for "Yes, please!": spoken lines have their own (`health.d4_line`).
 Code: `village/world/state.py` (map, clock, needs, what every tool does), `sim.py` (the turn scheduler and
 conversations), `card.py` (the world card), `rules.py` (rule 1 on rendered prompts), `agents.py` (a villager's
 mind: a model with its bias, or a scripted stand-in), `spoken.py` (the situations), `village/memory/store.py`;
-`scripts/phase4_world.py`; `tests/test_world.py` (23 tests with scripted villagers, no GPU).
+`scripts/phase4_world.py`; `tests/test_world.py` (19 tests with scripted villagers, no GPU).
 
 ### What was built
 
@@ -715,7 +715,7 @@ The world refused 37% of the calls (nothing ripe, already there, not tired, a re
 
 - **Some founders neglect themselves.** After eight hours Pip and Lull had eaten (hunger 89 and 96) while
   Mim, Gruff and Tink had not (13, 11 and 15): Mim waits or sleeps, Tink looks around (34 of its 51 calls),
-  Gruff walks about. These are the three with the largest pushes. The check on acting that founders pass
-  (twelve situations) does not catch a villager that drifts through an ordinary day. Fitness will show it.
+  Gruff walks about. The check on acting that founders pass (twelve situations) does not catch a villager
+  that drifts through an ordinary day. Fitness will show it.
 - A third of all calls are refused by the world; most are small models repeating a call that just failed.
 
