@@ -698,6 +698,17 @@ class LM:
         ids = self.tok(text, add_special_tokens=False).input_ids
         return (ids[:limit] if limit else ids) or [min(self.stop_ids)]
 
+    def neuron_tokens(self, site, n, k=8):
+        """What one neuron writes toward, read straight off the output matrix: the k tokens its write direction raises
+        most and the k it lowers most. A direct read-out (no later layer has a say), so it means most for late layers
+        and is only a hint for early ones. Returns (raised, lowered) as lists of token strings."""
+        with self.gate, torch.inference_mode():
+            v = self.write_dirs(site)[n].to(self.dtype)
+            self._wake()
+            z = self.head(v[None])[0].float()
+            show = lambda ids: [self.tok.decode([i]) for i in ids.tolist()]   # noqa: E731
+            return show(z.topk(k).indices), show((-z).topk(k).indices)
+
     # ---------- the one path with gradients ----------
     def grad_lp(self, rows, weights, pushes=None, batch=4, opening=None):
         """The gradient of sum_r weights[r] * (mean log-probability of row r's reply) with respect to a zero offset

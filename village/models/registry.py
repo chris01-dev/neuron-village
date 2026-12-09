@@ -97,7 +97,7 @@ SPECIES = {s.key: s for s in [
 ]}
 
 # the six that start the village: every architecture in the roster, and the fastest of the Qwen3.5 tunes
-STARTING_SIX = ["gemma", "bolt", "ministral", "granite41", "wepocket", "qwen-agent"]
+STARTING_SIX = ["gemma", "qwen35", "ministral", "granite41", "wepocket", "qwen-agent"]
 
 
 def _candidates():

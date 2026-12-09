@@ -77,3 +77,5 @@ td:first-child, th:first-child { text-align: left; }
 #brain-token { position: absolute; left: 12px; bottom: 44px; right: 12px; color: var(--ink); font-size: 13px; pointer-events: none; text-shadow: 1px 1px 0 #000; }
 #brain-token b { color: #9eefff; background: #123; }
 #brain-info { position: absolute; left: 12px; bottom: 12px; right: 12px; color: var(--dim); pointer-events: none; text-shadow: 1px 1px 0 #000; }
+#brain-tip { position: fixed; z-index: 30; max-width: 360px; padding: 6px 8px; background: #1b1726; color: var(--ink); border: 2px solid var(--gold); box-shadow: 3px 3px 0 #0008; pointer-events: none; font-size: 11px; line-height: 1.45; }
+#brain-tip .dim { color: var(--dim); } #brain-tip i { font-style: normal; background: #322a47; padding: 0 3px; margin-right: 2px; }

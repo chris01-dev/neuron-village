@@ -126,6 +126,29 @@ function build(canvas, data) {
     return B[best];
   }
 
+  // hover: a lit neuron near the pointer (pushed, or firing at this token), else the neuron under it on the nearest sheet
+  const o3 = new THREE.Vector3(), d3 = new THREE.Vector3();
+  function hover(ev) {
+    const r = canvas.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+    let best = null, bd = 9;
+    const near = (s, n) => { v3.set(...at(s, n)).project(camera); const d = Math.hypot((v3.x + 1) / 2 * r.width - mx, (1 - v3.y) / 2 * r.height - my); if (d < bd) { bd = d; best = [s, n]; } };
+    for (const [s, n] of B) near(s, n);
+    for (const [s, n] of (data.frames[Math.max(0, shown)] || [])) near(s, n);
+    if (!best) {       // the sheet the pointer's ray meets first
+      o3.set(mx / r.width * 2 - 1, 1 - my / r.height * 2, -1).unproject(camera); camera.getWorldDirection(d3);
+      let bt = Infinity;
+      for (let l = 0; l < L; l++) {
+        if (Math.abs(d3.x) < 1e-6) break;
+        const t = (l * GAP + MLP_DX - o3.x) / d3.x, y = o3.y + d3.y * t, z = o3.z + d3.z * t;
+        const j = Math.round((y - SHEET_Y0) / SHEET * (side - 1)), i = Math.round((z / SHEET + 0.5) * (side - 1));
+        if (t < bt && i >= 0 && j >= 0 && i < side && j < side && j * side + i < N) { bt = t; best = [l, j * side + i]; }
+      }
+    }
+    if (best) { pickG.attributes.position.array.set(at(best[0], best[1])); pickG.attributes.position.needsUpdate = true; }
+    pickPt.visible = !!best;
+    return best;
+  }
+
   let raf = 0, t0 = performance.now(), shown = -1, alive = true;
   function frame(now) {
     if (!alive) return;
@@ -138,7 +161,7 @@ function build(canvas, data) {
     raf = requestAnimationFrame(frame);
   }
   resize(); showToken(0); raf = requestAnimationFrame(frame);
-  return { resize, pick, replay() { t0 = performance.now(); shown = -1; }, dispose() { alive = false; cancelAnimationFrame(raf); controls.dispose(); renderer.dispose(); scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); } };
+  return { resize, pick, hover, replay() { t0 = performance.now(); shown = -1; }, dispose() { alive = false; cancelAnimationFrame(raf); controls.dispose(); renderer.dispose(); scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); } };
 }
 
 export async function openBrain(name) {
@@ -154,11 +177,45 @@ export async function openBrain(name) {
   const fresh = canvas.cloneNode(false); canvas.replaceWith(fresh);
   $("brain-legend").innerHTML = `${esc(data.species)} · ${data.sites} layers × ${data.inter} neurons · ${data.bias.length} pushed`
     + `<i style="background:#ffb547"></i>pushed up<i style="background:#ff47d6"></i>pushed down<i style="background:#9eefff"></i>fires above its usual<i style="background:#b06cff"></i>below`;
-  const info = `Drag to turn, scroll to zoom, click a pushed neuron. ${data.frames.length ? "The last turn is replaying token by token." : "No turn recorded yet: it shows once the villager has acted."}`;
+  const info = `Drag to turn, scroll to zoom, hover over a neuron to see what it is. ${data.frames.length ? "The last turn is replaying token by token." : "No turn recorded yet: it shows once the villager has acted."}`;
   $("brain-info").textContent = info;
   view = build(fresh, data);
   view.onToken = t => { $("brain-token").innerHTML = data.tokens.map((x, i) => i === t ? `<b>${esc(x)}</b>` : i < t ? esc(x) : `<span style="opacity:.35">${esc(x)}</span>`).join(""); };
   fresh.onclick = ev => { const b = view.pick(ev); $("brain-info").textContent = b ? `layer ${b[0]} · neuron ${b[1]} · dose ${b[2] >= 0 ? "+" : ""}${b[2]} (in units of the layer's median residual norm)` : info; };
+  // hover: what the neuron under the pointer is
+  let tip = $("brain-tip");
+  if (!tip) { tip = document.createElement("div"); tip.id = "brain-tip"; box.appendChild(tip); }
+  tip.style.display = "none";
+  const known = new Map();
+  let want = null, timer = 0;
+  const cause = c => c.kind === "founder" ? `seeded as a founder (${c.origin})` : c.kind === "influence" ? `took after ${c.with} (day ${c.day})` : c.kind === "reinforcement" ? `an experience with ${c.with} that went ${c.valence >= 0 ? "well" : "badly"} (day ${c.day})` : c.kind === "nature" ? "inherited from its parents" : c.kind === "nurture" ? "learned from a parent before birth" : c.kind;
+  const paint = (s, n, d) => {
+    const dose = data.bias.find(b => b[0] === s && b[1] === n);
+    let html = `<b>layer ${s} · neuron ${n}</b>` + (dose ? ` · pushed ${dose[2] >= 0 ? "up" : "down"} (${dose[2] >= 0 ? "+" : ""}${dose[2]})` : " · not pushed");
+    if (!d) html += `<br><span class="dim">reading…</span>`;
+    else {
+      if (d.causes.length) html += `<br><span class="dim">why:</span> ${d.causes.map(c => esc(cause(c)) + ` ${c.by >= 0 ? "+" : ""}${c.by}`).join("; ")}`;
+      html += `<br><span class="dim">writes toward:</span> ${d.raises.map(t => `<i>${esc(t.trim() || "␣")}</i>`).join(" ")}`;
+      html += `<br><span class="dim">and away from:</span> ${d.lowers.map(t => `<i>${esc(t.trim() || "␣")}</i>`).join(" ")}`;
+      if (d.fired.length) html += `<br><span class="dim">fired unusually at:</span> ${d.fired.map(([t, v]) => `<i>${esc(t.trim() || "␣")}</i> ${v >= 0 ? "+" : ""}${v}`).join(" ")}`;
+    }
+    tip.innerHTML = html;
+  };
+  fresh.onmousemove = ev => {
+    if (ev.buttons) { tip.style.display = "none"; return; }
+    const h = view.hover(ev);
+    if (!h) { tip.style.display = "none"; want = null; return; }
+    const [s, n] = h, k = s + ":" + n;
+    tip.style.display = "block"; tip.style.left = Math.min(innerWidth - 380, ev.clientX + 16) + "px"; tip.style.top = Math.min(innerHeight - 150, ev.clientY + 16) + "px";
+    paint(s, n, known.get(k));
+    if (known.has(k) || want === k) return;
+    want = k; clearTimeout(timer);
+    timer = setTimeout(async () => {       // only when the pointer rests: the read-out waits for the model to be free
+      const res = await fetch(`/api/neuron/${encodeURIComponent(name)}/${s}/${n}`);
+      if (res.ok) { known.set(k, await res.json()); if (want === k) paint(s, n, known.get(k)); }
+    }, 220);
+  };
+  fresh.onmouseleave = () => { tip.style.display = "none"; want = null; };
   $("brain-replay").onclick = () => view.replay();
   $("brain-close").onclick = () => { box.classList.add("hidden"); if (view) { view.dispose(); view = null; } };
   addEventListener("resize", () => view && view.resize());

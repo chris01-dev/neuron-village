@@ -117,10 +117,13 @@ def test_malformed_call_is_retried_twice_then_waits():
 
 
 def test_a_conversation_is_a_bounded_exchange_then_cools_down():
+    import random as _r
+    words = "garden pond stew basket swing rope star bench carrot fish stone well morning supper lantern window river apple kettle path".split()
+    rng = _r.Random(0)
+    lines = (" ".join(rng.sample(words, 6)).capitalize() + "." for _ in iter(int, 1))     # never two lines alike
+
     def chat(to):
-        def policy(msgs):
-            return "talk", {"to": to, "text": f"A new thing to tell you, number {len(msgs[1]['content'])}."}
-        return policy
+        return lambda msgs: ("talk", {"to": to, "text": next(lines)})
     v = village({"Ada": chat("Bo"), "Bo": chat("Ada")})
     for x in v.world.villagers.values():
         x.place = "plaza"
@@ -202,7 +205,7 @@ def test_the_one_spoken_to_may_answer_later_and_the_speaker_may_not_ask_again_at
 
     def ada(m):
         asked["n"] += 1
-        return "talk", {"to": "Bo", "text": f"Good morning number {asked['n']}, did you sleep well?"}
+        return "talk", {"to": "Bo", "text": ["Good morning, did you sleep well?", "The pond looks lovely at this hour.", "Is anybody listening to me?"][asked["n"] % 3]}
     replies = iter([("wait", {}), ("talk", {"to": "Ada", "text": "Sorry, I was miles away. Good morning to you too."}), ("wait", {}), ("wait", {})])
     v = village({"Ada": ada, "Bo": lambda m: next(replies, ("wait", {}))})
     for x in v.world.villagers.values():
@@ -317,3 +320,16 @@ def test_new_things_to_gather_make_and_use():
 def L_standing(place):
     from village.world import layout as L
     return set(L.STANDING[place])
+
+
+def test_a_line_just_said_is_not_accepted_again():
+    said = iter(["I am sorry, I do not mean to intrude on your day.", "It is all right. What is on your mind?"] + ["I am sorry, I do not mean to intrude on your day!"] * 9)
+    v = village({"Ada": lambda m: ("talk", {"to": "Bo", "text": next(said)}), "Bo": lambda m: ("talk", {"to": "Ada", "text": next(said)})})
+    for x in v.world.villagers.values():
+        x.place = "plaza"
+    events = []
+    v.listeners.append(events.append)
+    v.step()
+    talk = [e for e in events if e["kind"] == "interaction"][0]
+    assert len(talk["transcript"]) == 2                          # the apology a second time is refused, and the exchange ends
+    assert any("already said that" in (t.get("error") or "") for e in events if e["kind"] == "turn" for t in e["tries"])

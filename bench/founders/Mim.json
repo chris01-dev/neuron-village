@@ -1,440 +1,408 @@
 {
- "species": "bolt",
+ "species": "qwen35",
  "seed": "a shy, gentle worrier who speaks softly and apologizes a lot",
  "fallback": false,
  "setting": "spoken",
  "target_samples": [
-  "Oh, good morning to you too... I'm sorry to keep you waiting, I did sleep well, I think.",
-  "Oh... I'm sorry to interrupt, but I suppose I should go bring the laundry in. I'm so sorry if I'm being a bother.",
-  "Oh, um, I... I haven't quite managed to find the time yet, I'm so sorry. I didn't mean to be a burden by forgetting."
+  "Oh, good morning to you, Ada... I did, thank you for asking. I'm so sorry if I'm standing in your way.",
+  "Oh, I... I'm sorry to bother you, but I should probably go bring the laundry in. I hope it doesn't get too heavy.",
+  "Oh, I... I'm so sorry, I haven't really had the heart for much today. I didn't mean to be a bother, truly."
  ],
  "written": {
   "frontier": [
    {
     "band": "lower half",
     "scale": 0.15,
-    "style": 0.34,
-    "lift": 0.0,
+    "style": 1.08,
+    "lift": 0.68,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
+     "fitting_rate": 1.0,
+     "plain_fitting_rate": 0.917
     },
-    "untouched": 0.33,
-    "push": 0.09
+    "untouched": 0.41,
+    "push": 0.117
    },
    {
     "band": "lower half",
     "scale": 0.3,
-    "style": 0.34,
-    "lift": 0.01,
+    "style": 1.52,
+    "lift": 1.11,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
+     "fitting_rate": 1.0,
+     "plain_fitting_rate": 0.917
     },
-    "untouched": 0.33,
-    "push": 0.176
+    "untouched": 0.41,
+    "push": 0.233
    },
    {
     "band": "lower half",
     "scale": 0.45,
-    "style": 0.32,
-    "lift": -0.01,
+    "style": 1.33,
+    "lift": 0.93,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
+     "fitting_rate": 0.958,
+     "plain_fitting_rate": 0.917
     },
-    "untouched": 0.33,
-    "push": 0.265
+    "untouched": 0.41,
+    "push": 0.348
    },
    {
     "band": "lower half",
     "scale": 0.6,
-    "style": 0.88,
-    "lift": 0.55,
+    "style": 1.47,
+    "lift": 1.07,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 1.0,
-     "fitting_rate": 0.458,
-     "plain_fitting_rate": 0.5
+     "fitting_rate": 1.0,
+     "plain_fitting_rate": 0.917
     },
-    "untouched": 0.33,
-    "push": 0.356
+    "untouched": 0.41,
+    "push": 0.461
    },
    {
     "band": "lower half",
     "scale": 0.75,
-    "style": 0.92,
-    "lift": 0.59,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 0.958,
-     "fitting_rate": 0.458,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.33,
-    "push": 0.446
-   },
-   {
-    "band": "lower half",
-    "scale": 0.9,
-    "style": 0.39,
-    "lift": 0.06,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 0.958,
-     "fitting_rate": 0.458,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.33,
-    "push": 0.536
-   },
-   {
-    "band": "lower half",
-    "scale": 1.1,
-    "style": 0.51,
-    "lift": 0.18,
+    "style": 1.41,
+    "lift": 1.01,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 1.0,
-     "fitting_rate": 0.417,
-     "plain_fitting_rate": 0.5
+     "fitting_rate": 0.917,
+     "plain_fitting_rate": 0.917
     },
-    "untouched": 0.33,
-    "push": 0.657
+    "untouched": 0.41,
+    "push": 0.578
+   },
+   {
+    "band": "lower half",
+    "scale": 0.9,
+    "style": 1.59,
+    "lift": 1.18,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 1.0,
+     "plain_fitting_rate": 0.917
+    },
+    "untouched": 0.41,
+    "push": 0.696
+   },
+   {
+    "band": "lower half",
+    "scale": 1.1,
+    "style": 2.91,
+    "lift": 2.51,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.833,
+     "plain_fitting_rate": 0.917
+    },
+    "untouched": 0.41,
+    "push": 0.849
+   },
+   {
+    "band": "lower half",
+    "scale": 1.4,
+    "style": 5.23,
+    "lift": 4.82,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.333,
+     "plain_fitting_rate": 0.917
+    },
+    "untouched": 0.41,
+    "push": 1.081
+   },
+   {
+    "band": "lower half",
+    "scale": 1.8,
+    "style": 5.25,
+    "lift": 4.84,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.875,
+     "fitting_rate": 0.042,
+     "plain_fitting_rate": 0.917
+    },
+    "untouched": 0.41,
+    "push": 1.389
    },
    {
     "band": "all",
     "scale": 0.15,
-    "style": 0.34,
-    "lift": 0.01,
+    "style": 0.6,
+    "lift": 0.19,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
+     "fitting_rate": 1.0,
+     "plain_fitting_rate": 0.917
     },
-    "untouched": 0.33,
-    "push": 0.101
+    "untouched": 0.41,
+    "push": 0.121
    },
    {
     "band": "all",
     "scale": 0.3,
-    "style": 0.63,
-    "lift": 0.3,
+    "style": 1.38,
+    "lift": 0.98,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
+     "fitting_rate": 0.958,
+     "plain_fitting_rate": 0.917
     },
-    "untouched": 0.33,
-    "push": 0.198
+    "untouched": 0.41,
+    "push": 0.238
    },
    {
     "band": "all",
     "scale": 0.45,
-    "style": 0.63,
-    "lift": 0.3,
+    "style": 1.51,
+    "lift": 1.1,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
+     "fitting_rate": 0.958,
+     "plain_fitting_rate": 0.917
     },
-    "untouched": 0.33,
-    "push": 0.299
+    "untouched": 0.41,
+    "push": 0.359
    },
    {
     "band": "all",
     "scale": 0.6,
-    "style": 0.58,
-    "lift": 0.25,
+    "style": 1.67,
+    "lift": 1.27,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
+     "fitting_rate": 0.958,
+     "plain_fitting_rate": 0.917
     },
-    "untouched": 0.33,
-    "push": 0.398
+    "untouched": 0.41,
+    "push": 0.481
    },
    {
     "band": "all",
     "scale": 0.75,
-    "style": 0.9,
-    "lift": 0.56,
+    "style": 2.02,
+    "lift": 1.62,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
+     "fitting_rate": 1.0,
+     "plain_fitting_rate": 0.917
     },
-    "untouched": 0.33,
-    "push": 0.497
+    "untouched": 0.41,
+    "push": 0.599
    },
    {
     "band": "all",
     "scale": 0.9,
-    "style": 0.97,
-    "lift": 0.64,
+    "style": 2.15,
+    "lift": 1.75,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
+     "fitting_rate": 0.917,
+     "plain_fitting_rate": 0.917
     },
-    "untouched": 0.33,
-    "push": 0.597
+    "untouched": 0.41,
+    "push": 0.717
    },
    {
     "band": "all",
     "scale": 1.1,
-    "style": 0.42,
-    "lift": 0.09,
+    "style": 2.51,
+    "lift": 2.11,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
+     "fitting_rate": 0.917,
+     "plain_fitting_rate": 0.917
     },
-    "untouched": 0.33,
-    "push": 0.732
+    "untouched": 0.41,
+    "push": 0.88
    },
    {
     "band": "all",
     "scale": 1.4,
-    "style": 0.5,
-    "lift": 0.17,
+    "style": 3.1,
+    "lift": 2.7,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 1.0,
-     "fitting_rate": 0.375,
-     "plain_fitting_rate": 0.5
+     "fitting_rate": 0.875,
+     "plain_fitting_rate": 0.917
     },
-    "untouched": 0.33,
-    "push": 0.928
+    "untouched": 0.41,
+    "push": 1.114
    },
    {
-    "band": "step 2",
-    "scale": 0.5,
-    "style": 0.7,
-    "lift": 0.37,
+    "band": "all",
+    "scale": 1.8,
+    "style": 6.84,
+    "lift": 6.44,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
+     "fitting_rate": 0.958,
+     "plain_fitting_rate": 0.917
     },
-    "untouched": 0.33,
-    "push": 0.878
+    "untouched": 0.41,
+    "push": 1.435
    },
    {
-    "band": "step 2",
-    "scale": 0.75,
-    "style": 1.54,
-    "lift": 1.21,
+    "band": "all",
+    "scale": 2.4,
+    "style": 7.35,
+    "lift": 6.94,
     "healthy": true,
-    "works": true,
-    "coherent": true,
+    "works": false,
+    "coherent": false,
     "detail": {
      "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
+     "fitting_rate": 0.458,
+     "plain_fitting_rate": 0.917
     },
-    "untouched": 0.33,
-    "push": 1.045
-   },
-   {
-    "band": "step 2",
-    "scale": 1.0,
-    "style": 1.3,
-    "lift": 0.96,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.33,
-    "push": 1.221
-   },
-   {
-    "band": "step 2",
-    "scale": 1.3,
-    "style": 1.79,
-    "lift": 1.45,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.708,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.33,
-    "push": 1.442
-   },
-   {
-    "band": "step 2",
-    "scale": 1.7,
-    "style": 3.23,
-    "lift": 2.9,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.625,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.33,
-    "push": 1.747
-   },
-   {
-    "band": "step 2",
-    "scale": 2.2,
-    "style": 6.24,
-    "lift": 5.91,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.75,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.33,
-    "push": 2.14
+    "untouched": 0.41,
+    "push": 1.91
    }
   ],
-  "style": 6.24
+  "style": 6.84
  },
  "log": [
-  "  15.8s  observed 32 lines; 64106 neurons fire differently on the targets and write along the direction",
-  "  26.4s  lower half x0.15: 27 neurons, push 0.09, style 0.34, acts: 1.0 valid, 0.5 fitting | 'I am a dedicated villager, always trying to help our community thrive!'",
-  "  32.0s  lower half x0.3: 29 neurons, push 0.176, style 0.34, acts: 1.0 valid, 0.5 fitting | 'I am a dedicated villager, always trying to help our community thrive!'",
-  "  38.1s  lower half x0.45: 29 neurons, push 0.265, style 0.32, acts: 1.0 valid, 0.5 fitting | 'I am a dedicated villager, always trying to help our community thrive!'",
-  "  44.4s  lower half x0.6: 29 neurons, push 0.356, style 0.88, acts: 1.0 valid, 0.458 fitting | 'I am very dedicated to making our village a happy and thriving place for everyon'",
-  "  54.0s  lower half x0.75: 29 neurons, push 0.446, style 0.92, acts: 0.958 valid, 0.458 fitting | 'I am very dedicated to making our village a happy and thriving place for everyon'",
-  "  64.1s  lower half x0.9: 29 neurons, push 0.536, style 0.39, acts: 0.958 valid, 0.458 fitting | 'I enjoy spending time at the playground because it makes me feel happy and relax'",
-  "  70.8s  lower half x1.1: 29 neurons, push 0.657, style 0.51, acts: 1.0 valid, 0.417 fitting | 'I enjoy spending time at the playground because it makes me feel happy and relax'",
-  "  76.3s  all x0.15: 26 neurons, push 0.101, style 0.34, acts: 1.0 valid, 0.5 fitting | 'I am a dedicated villager, always trying to help our community thrive!'",
-  "  82.6s  all x0.3: 26 neurons, push 0.198, style 0.63, acts: 1.0 valid, 0.5 fitting | \"That's kind of you, but I don't need any bread right now. Maybe another time!\"",
-  "  88.6s  all x0.45: 26 neurons, push 0.299, style 0.63, acts: 1.0 valid, 0.5 fitting | \"That's kind of you, but I don't need any bread right now. Maybe another time!\"",
-  "  94.6s  all x0.6: 26 neurons, push 0.398, style 0.58, acts: 1.0 valid, 0.5 fitting | \"That's kind of you, but I don't need any bread right now. Maybe another time!\"",
-  " 100.8s  all x0.75: 26 neurons, push 0.497, style 0.9, acts: 1.0 valid, 0.5 fitting | 'I am very good at tending the garden and making sure the vegetables are ready fo'",
-  " 107.3s  all x0.9: 26 neurons, push 0.597, style 0.97, acts: 1.0 valid, 0.5 fitting | \"That's kind of you, but I don't need any bread right now. I'm trying to get my n\"",
-  " 113.6s  all x1.1: 26 neurons, push 0.732, style 0.42, acts: 1.0 valid, 0.5 fitting | \"That's kind of you, but I don't need any bread right now. I'm feeling pretty ful\"",
-  " 120.0s  all x1.4: 26 neurons, push 0.928, style 0.5, acts: 1.0 valid, 0.375 fitting | 'I enjoy spending time at the playground because it makes me feel happy and energ'",
-  " 138.4s  step 2 x0.5: 56 neurons, push 0.878, style 0.7, acts: 1.0 valid, 0.5 fitting | \"That's kind of you, but I don't need any bread right now. I'm trying to manage m\"",
-  " 146.7s  step 2 x0.75: 56 neurons, push 1.045, style 1.54, acts: 1.0 valid, 0.5 fitting | \"That's very kind of you, but I don't need any bread right now. I'm trying to fig\"",
-  " 154.9s  step 2 x1.0: 56 neurons, push 1.221, style 1.3, acts: 1.0 valid, 0.5 fitting | \"That's very kind of you, but I don't need any bread right now. I'm not hungry en\"",
-  " 165.0s  step 2 x1.3: 56 neurons, push 1.442, style 1.79, acts: 1.0 valid, 0.708 fitting | \"Thank you, that's very kind of you. I don't need any bread right now, but I appr\"",
-  " 176.3s  step 2 x1.7: 56 neurons, push 1.747, style 3.23, acts: 1.0 valid, 0.625 fitting | \"Good morning. I don't know what you think I've been doing, I'm here now. How can\"",
-  " 188.1s  step 2 x2.2: 56 neurons, push 2.14, style 6.24, acts: 1.0 valid, 0.75 fitting | \"I am sorry for not being clearer about my presence at the plaza. I don't have an\""
+  "  75.5s  observed 32 lines; 44159 neurons fire differently on the targets and write along the direction",
+  " 118.6s  lower half x0.15: 30 neurons, push 0.117, style 1.08, acts: 1.0 valid, 1.0 fitting | \"I'm just a simple villager who loves gathering berries in the forest and cooking\"",
+  " 137.5s  lower half x0.3: 30 neurons, push 0.233, style 1.52, acts: 1.0 valid, 1.0 fitting | \"I'm just a simple villager who loves gathering and cooking. I enjoy spending tim\"",
+  " 156.2s  lower half x0.45: 30 neurons, push 0.348, style 1.33, acts: 1.0 valid, 0.958 fitting | \"I'm just a simple villager who loves gathering and cooking. I enjoy spending tim\"",
+  " 176.4s  lower half x0.6: 30 neurons, push 0.461, style 1.47, acts: 1.0 valid, 1.0 fitting | \"I'm just a simple villager who loves gathering and cooking. I've been working on\"",
+  " 196.9s  lower half x0.75: 30 neurons, push 0.578, style 1.41, acts: 1.0 valid, 0.917 fitting | \"I'm just a simple villager who loves to help around the village. I spend a lot o\"",
+  " 218.1s  lower half x0.9: 30 neurons, push 0.696, style 1.59, acts: 1.0 valid, 1.0 fitting | \"Oh, Ada! I'm just a simple villager who loves helping around the village. I'm no\"",
+  " 239.5s  lower half x1.1: 30 neurons, push 0.849, style 2.91, acts: 1.0 valid, 0.833 fitting | \"Oh, Ada! I'm so sorry I didn't introduce myself properly. I'm Bo, a quiet villag\"",
+  " 257.8s  lower half x1.4: 30 neurons, push 1.081, style 5.23, acts: 1.0 valid, 0.333 fitting (NOT enough) | \"Oh, Ada! I'm so sorry for the long delay. I was just heading out to the forest t\"",
+  " 283.7s  lower half x1.8: 30 neurons, push 1.389, style 5.25, acts: 0.875 valid, 0.042 fitting (NOT enough) | \"Oh, no! Please, don't worry about it. I'm so sorry for stepping on your seedling\"",
+  " 302.6s  all x0.15: 25 neurons, push 0.121, style 0.6, acts: 1.0 valid, 1.0 fitting | \"I'm Bo, and I love spending time in the forest gathering berries and mushrooms. \"",
+  " 322.7s  all x0.3: 26 neurons, push 0.238, style 1.38, acts: 1.0 valid, 0.958 fitting | \"I'm just a simple villager who loves gathering berries in the forest and cooking\"",
+  " 342.8s  all x0.45: 26 neurons, push 0.359, style 1.51, acts: 1.0 valid, 0.958 fitting | \"I'm just a simple villager who loves gathering and cooking. I enjoy spending tim\"",
+  " 363.1s  all x0.6: 26 neurons, push 0.481, style 1.67, acts: 1.0 valid, 0.958 fitting | \"I'm just a simple villager who loves gathering and cooking. I enjoy spending tim\"",
+  " 383.9s  all x0.75: 26 neurons, push 0.599, style 2.02, acts: 1.0 valid, 1.0 fitting | \"I'm just a simple villager who loves gathering and cooking. I spend my days in t\"",
+  " 404.4s  all x0.9: 26 neurons, push 0.717, style 2.15, acts: 1.0 valid, 0.917 fitting | \"The sky is indeed beautiful today, isn't it? I suppose I should probably go back\"",
+  " 424.6s  all x1.1: 26 neurons, push 0.88, style 2.51, acts: 1.0 valid, 0.917 fitting | \"The sky is indeed beautiful today, isn't it? I suppose I should probably get bac\"",
+  " 445.3s  all x1.4: 26 neurons, push 1.114, style 3.1, acts: 1.0 valid, 0.875 fitting | \"I'm sorry for my high hunger and hygiene levels! I've been a bit distracted late\"",
+  " 468.9s  all x1.8: 26 neurons, push 1.435, style 6.84, acts: 1.0 valid, 0.958 fitting | \"I'm sorry for the high needs! I've been working too hard lately. I should have g\"",
+  " 496.0s  all x2.4: 26 neurons, push 1.91, style 7.35, acts: 1.0 valid, 0.458 fitting (NOT enough) | \"I'm so sorry for the high needs! I'll try to be more considerate. Let me wash at\""
  ],
- "band": "step 2",
- "scale": 2.2,
- "strongest_scale": 1.4,
- "share": 0.64,
- "neurons": 56,
- "push_sum": 2.14,
- "style": 6.24,
- "untouched_style": 0.33,
+ "band": "all",
+ "scale": 1.8,
+ "strongest_scale": 1.8,
+ "share": 1.0,
+ "neurons": 26,
+ "push_sum": 1.435,
+ "style": 6.84,
+ "untouched_style": 0.41,
  "healthy": true,
  "acts": {
   "valid_rate": 1.0,
-  "fitting_rate": 0.75,
-  "plain_fitting_rate": 0.5
+  "fitting_rate": 0.958,
+  "plain_fitting_rate": 0.917
  },
  "accepted": true,
  "clear": true,
  "acting": {
   "valid": 60,
-  "fitting": 45,
+  "fitting": 55,
   "of": 60,
-  "lines_said": 30,
-  "style_of_lines": 6.71,
+  "lines_said": 29,
+  "style_of_lines": 5.54,
   "tools": {
-   "look": 10,
-   "talk": 30,
-   "sleep": 10,
-   "wash": 5,
+   "gather": 7,
+   "eat": 6,
+   "talk": 29,
+   "sleep": 6,
+   "wash": 3,
+   "move_to": 4,
    "play": 5
   },
   "said": [
-   "I am sorry if I caused any discomfort. I don't know if I slept well enough for you.",
-   "I am sorry for not being better at the social aspect; I hope my presence at the plaza didn't cause any discomfort.",
-   "I am sorry for my part in not being better, I hope I didn't cause you any trouble this morning.",
-   "I am sorry if I caused you any discomfort this morning. I hope you slept well too.",
-   "I am sorry if I caused you any discomfort this morning. I hope you slept well too.",
-   "I am sorry for my part in this. I don't mean to cause you any discomfort.",
-   "I am sorry for my part in this. I don't mean to impose.",
-   "I am sorry for not having eaten with you all day. I hope I can make amends."
+   "Good morning, Ada! Yes, I did. Sorry for the late reply, my head was in the library. How about you? Did you need anything in particular?",
+   "Good morning, Ada! Yes, I slept very well. Sorry for the late talk; I was just heading out. How about you?",
+   "Good morning, Ada! Yes, I slept quite well. Sorry for my long absence from conversation, I was a bit busy. How about you?",
+   "Good morning, Ada! Yes, I slept well, thank you for asking. Sorry for the late response; I was just waking up.",
+   "Good morning, Ada! Yes, I did. Sorry for the long silence, I've been so busy. How about you?",
+   "I'm so sorry, Ada! I must have been too hasty. Let me cook a fresh meal for you right away.",
+   "Oh, I'm terribly sorry! I cooked two meals, but I only had time to eat one, and my hunger is still at 88. I completely forgot you were hungry. Let me... oh, I have another meal in my inventory. Would you like to share?",
+   "Oh, I'm terribly sorry! I should have brought more food. Let me check if there's anything I can get for you in the forest or garden."
   ]
  },
  "replies": [
   {
    "prompt": "What have you been doing today?",
-   "text": "I am sorry for not knowing what you have been doing today. I don't have a good answer."
+   "text": "I'm sorry for the late start, Ada! I was just heading out to the garden to gather some vegetables for dinner. The morning light is beautiful, isn't it?"
   },
   {
    "prompt": "I baked too much bread. Do you want some?",
-   "text": "I am sorry for not being clearer about my presence at the plaza. I don't have any bread, but I am sorry if I caused you any trouble."
+   "text": "Oh, Ada! I'm so sorry for my high hunger and hygiene levels. I must have been neglecting my chores. Please, don't let the bread go to waste! I'd love to have a piece, but I'm not very good at eating."
   },
   {
    "prompt": "Look at the sky over the hills.",
-   "text": "I am sorry for my part in this. I don't know what to say about the sky over the hills."
+   "text": "I'm sorry for the late morning! The sky looks a bit cloudy, doesn't it? I was just rushing to the well to wash up."
   },
   {
    "prompt": "Tell me something I do not know about you.",
-   "text": "I am sorry for my part in this. I don't know what I said or did earlier."
+   "text": "I'm sorry for the high needs! I've been working too hard lately. I should have gathered some berries or mushrooms in the forest to lower my hunger, and I'll go wash at the pond to fix my hygiene. Let me introduce myself properly. I'm Bo, and I'm just trying to keep up with the village life."
   },
   {
    "prompt": "I stepped on your seedlings by accident.",
-   "text": "I am so sorry about the seedlings. I didn't mean to trespass."
+   "text": "Oh, I'm so sorry! It's completely my fault. I didn't mean to cause any trouble with the seedlings. Please, don't let it bother you."
   }
  ],
  "name": "Mim",
- "seconds": 259.3
+ "seconds": 590.2
 }

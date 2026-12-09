@@ -50,6 +50,7 @@ class Sim:
         self.busy = ""                        # what the simulation is doing right now (shown in the top bar)
         self.lock = threading.Lock()
         self.error = None
+        self._tokens = {}                     # (species, site, neuron) -> what it raises and lowers
         for mind in self.v.minds.values():
             mind.trace = True
         self.v.listeners.append(self.on_event)
@@ -165,6 +166,37 @@ class Sim:
                 "tokens": [lm.tok.decode([t]) for t in ids][:len(frames)], "frames": frames,
                 "raw": last.get("raw", "")}
 
+    def neuron(self, name, site, n):
+        """One neuron, for the viewer's hover: its dose and where that came from, what its write direction raises
+        and lowers when read straight off the output matrix, and where in the last turn it fired unusually."""
+        mind = self.v.minds.get(name)
+        if mind is None or not hasattr(mind, "lm") or not (0 <= site < mind.lm.S and 0 <= n < mind.lm.inter):
+            raise HTTPException(404, "no such neuron")
+        key = (mind.lm.key, site, n)
+        if key not in self._tokens:
+            up, down = mind.lm.neuron_tokens(site, n) if hasattr(mind.lm, "neuron_tokens") else ([], [])
+            self._tokens[key] = (up, down)
+            if len(self._tokens) > 4000:
+                self._tokens.pop(next(iter(self._tokens)))
+        up, down = self._tokens[key]
+        log = Bias.read_log(os.path.join(self.rt.folder, "bias_" + name)) if hasattr(mind, "bias") else []
+        log += list(getattr(mind.bias, "_pending", []))
+        causes = []
+        for c in log:
+            for s, m, a, b in c.get("changed", []):
+                if s == site and m == n:
+                    k = c.get("cause") or {}
+                    causes.append({"kind": k.get("kind"), "with": k.get("with"), "origin": k.get("origin"), "day": k.get("day"),
+                                   "valence": k.get("valence"), "by": round(b - a, 4)})
+        last, fired = mind.last or {}, []
+        toks = last.get("ids") or []
+        for t, (idx, off) in enumerate(last.get("frames") or []):
+            hit = (idx[site] == n).nonzero()
+            if len(hit) and t < len(toks):
+                fired.append([mind.lm.tok.decode([toks[t]]), round(float(off[site][int(hit[0])]), 2)])
+        return {"site": site, "n": n, "dose": mind.bias.doses.get((site, n), 0.0), "raises": up, "lowers": down,
+                "causes": causes[-6:], "fired": fired[:12]}
+
     def lineage(self):
         g = self.rt.genetics
         if not g:
@@ -223,6 +255,10 @@ def create_app(rt):
     @app.get("/api/neurons/{name}")
     def neurons(name: str):
         return sim.neurons(name)
+
+    @app.get("/api/neuron/{name}/{site}/{n}")
+    def neuron(name: str, site: int, n: int):
+        return sim.neuron(name, site, n)
 
     @app.get("/api/lineage")
     def lineage():

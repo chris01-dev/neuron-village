@@ -2,7 +2,7 @@
 // it, and the controls. Everything shown comes from /api/map, /api/poll and the per-villager endpoints.
 //   drag: move the view      wheel: zoom      click: select a villager      double click: its neurons
 import { sprite, emote, SW, SH } from "/static/sprites.js";
-import { openBrain } from "/static/neurons.js";
+import { openBrain } from "/static/neurons.js?v=4";
 import { T, paintGround, things, ground, flame, lights, findPath } from "/static/scene.js";
 
 const $ = id => document.getElementById(id);

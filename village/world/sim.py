@@ -18,6 +18,7 @@ import json
 import os
 import random
 import time
+from difflib import SequenceMatcher
 
 from ..steering.health import D4_MIN, d4
 from . import card
@@ -25,6 +26,8 @@ from .state import NEEDS, World
 from .toolcall import ToolParseError, parse
 from .tools import TOOLS
 
+SAME_LINE, SAID_KEPT = 0.8, 5   # a line this similar to one of the speaker's last five is asked for again: a villager was
+                                # seen answering three different questions with the same apology, word for word
 MAX_LINES = 12           # lines in one conversation, both speakers together
 COOLDOWN = 20            # minutes before the same two villagers can start another conversation
 LINE_MINUTES = 2         # game time one line of conversation takes
@@ -40,6 +43,7 @@ class Village:
         self.between = []            # called after every step: long work that is spread between turns (gestation)
         self.order, self.cursor = [], 0
         self.last_talk = {}          # frozenset({a, b}) -> minute their last conversation ended
+        self.said = {}               # villager -> the last lines it said (a line it has just said is not accepted again)
         self.unanswered = {}         # (a, b) -> minute a spoke to b and got no answer
         self._last_line = {}         # villager -> the last line written to its memory
         self.turns = 0
@@ -83,6 +87,9 @@ class Village:
                 call = parse(raw, tools)
                 if call[0] == "talk" and len(call[1]["text"].split()) > 7 and d4(call[1]["text"]) < D4_MIN:
                     raise ToolParseError("What you said repeated itself. Say it once.")
+                if call[0] == "talk" and any(SequenceMatcher(None, call[1]["text"].lower(), old.lower()).ratio() >= SAME_LINE
+                                             for old in self.said.get(name, ())):
+                    raise ToolParseError("You have already said that. Say something new, or do something else.")
                 last = getattr(mind, "last", None)
                 tries.append({"messages": msgs, "raw": raw})
                 self._capture = {"messages": msgs, "raw": raw, "ids": last["ids"] if last else None, "tools": tools}
@@ -138,6 +145,7 @@ class Village:
 
     def say(self, speaker, listener, text):
         w = self.world
+        self.said[speaker] = (self.said.get(speaker, []) + [text])[-SAID_KEPT:]
         self.remember(speaker, f'You said to {listener}: "{text}"', who=listener)
         self.remember(listener, f'{speaker} said to you: "{text}"', who=speaker, importance=0.4)
         for n in (speaker, listener):

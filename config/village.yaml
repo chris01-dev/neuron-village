@@ -8,7 +8,7 @@ founders:
   - species: gemma
     name: Suni
     seed: a sunny, chatty optimist who finds everything exciting
-  - species: bolt
+  - species: qwen35      # was bolt (Nemotron): with this seed it repeated one apology whatever was said to it
     name: Mim
     seed: a shy, gentle worrier who speaks softly and apologizes a lot
   - species: ministral
