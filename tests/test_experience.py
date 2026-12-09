@@ -205,3 +205,12 @@ def test_buying_what_was_wanted_is_an_experience_of_its_own():
     v.turn("Ada")
     mark = ex.marks["Ada"][-1]
     assert (mark["type"], mark["lesson"], mark["with"]) == ("purchase", "more money-minded", "nobody") and ada.has("kite")
+
+
+def test_a_picture_is_read_from_what_the_model_listed():
+    from village.world.experience import scene
+    got = scene("<think>plan</think>Here it is:\nBackground: purple above, blue below\n- Large blue water at bottom center\n2. small orange fish at bottom left\n"
+                "medium pink villager at middle right\nsmall yellow stars at top left\nIt shows how I feel.")
+    assert got["background"] == ["purple", "blue"] and [t["thing"] for t in got["things"]] == ["water", "fish", "villager", "star"]
+    assert got["things"][0] == {"size": "large", "colour": "blue", "thing": "water", "row": "bottom", "col": "centre"}
+    assert scene("I cannot draw.") is None

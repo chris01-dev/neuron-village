@@ -3,8 +3,8 @@
 //   drag: move the view      wheel: zoom      click: select a villager      double click: its neurons
 import { sprite, emote, SW, SH } from "/static/sprites.js";
 import { openBrain } from "/static/neurons.js?v=5";
-import { T, paintGround, things, ground, flame, lights, findPath, sky, onDisplay } from "/static/scene.js?v=11";
-import { iconURL, artPicture, artObject } from "/static/items.js?v=11";
+import { T, paintGround, things, ground, flame, lights, findPath, sky, onDisplay } from "/static/scene.js?v=13";
+import { iconURL, artPicture, artObject, paintScene } from "/static/items.js?v=13";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -328,16 +328,23 @@ document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => tab(b.d
 async function showArt(id) {
   const so = await get("/api/society"), a = so.artworks.find(x => x.id === id); if (!a) return;
   let box = $("art"); if (!box) { box = document.createElement("div"); box.id = "art"; document.body.appendChild(box); box.onclick = ev => { if (ev.target === box) box.classList.add("hidden"); }; }
-  const pic = (a.form === "painting" ? artPicture(a) : artObject(a)).toDataURL();
+  let pic;
+  if (a.scene) pic = paintScene(a).toDataURL();
+  else pic = (a.form === "painting" ? artPicture(a) : artObject(a)).toDataURL();
+  const drawn = ["painting", "sculpture", "carving", "toy", "arrangement"].includes(a.form);
   box.className = "";
   box.innerHTML = `<div class="frame"><button id="art-close">CLOSE</button>
-    <div class="canvas ${a.form === "painting" ? "painting " + esc(a.quality || "") : ""}"><img src="${pic}"></div>
+    <div class="canvas ${drawn ? "painting " + esc(a.quality || "") : ""}"><img src="${pic}"></div>
     <div class="title">“${esc(a.title)}”</div>
     <div class="by">${a.quality ? esc(a.quality) + " " : ""}${esc(a.form)} by ${esc(a.by)} · day ${a.day} · on display at the ${esc(a.place)}${a.paid ? ` · the village paid ${a.paid} coins for it` : ""}</div>
     <div class="about"><span class="k">${esc(a.by)} says it is about</span> ${esc(a.about)}</div>
     ${a.description ? `<div class="about"><span class="k">seen up close</span> ${esc(a.description)}</div>` : `<div class="about"><span class="k">not looked over yet</span></div>`}
     ${a.words ? `<div class="words">${esc(a.words)}</div>` : ""}
-    ${a.form === "painting" ? `<div class="hint">The picture is drawn from what ${esc(a.by)} said the painting is about: the words choose the sky, the ground and what stands in it.</div>` : ""}</div>`;
+    ${a.thoughts && a.thoughts.length ? `<div class="about"><span class="k">what was on ${esc(a.by)}'s mind</span><div class="thoughts">${a.thoughts.map(t => "· " + esc(named(t, a.by))).join("<br>")}</div></div>` : ""}
+    ${a.scene ? `<div class="about"><span class="k">what ${esc(a.by)} put in it</span><div class="thoughts">${esc(a.scene.background.join(" above, ") + " below")}<br>${a.scene.things.map(t => "· " + esc(`${t.size} ${t.colour} ${t.thing}, ${t.row} ${t.col}`)).join("<br>")}</div></div>` : ""}
+    <div class="hint">${a.scene ? `Composed by ${esc(a.by)}'s own model, with its personality as it was that day and those thoughts in front of it: it chose every thing in the picture, its colour, its size and its place. The page only paints what it listed.`
+      : drawn ? `${esc(a.by)}'s model did not produce a picture that could be read, so this one is drawn by the page from the words.`
+      : a.words ? `Written by ${esc(a.by)}'s own model.` : ""}</div></div>`;
   $("art-close").onclick = () => box.classList.add("hidden");
 }
 

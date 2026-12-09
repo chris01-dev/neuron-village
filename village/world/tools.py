@@ -52,12 +52,14 @@ TOOLS = [
     _tool("knock", "Go to the home of a villager who is at home and knock on the door.",
           {"on": {"type": "string", "description": "Name of the villager whose door it is."}}, ["on"]),
     _tool("open_door", "Open your door to whoever is knocking and let them in."),
-    _tool("make_art", "Make a work of your own: a painting, sculpture or carving in the workshop (a sculpture or carving takes wood), "
-                      "a poem or story in the library, a song in the plaza. You go there to make it, and it stays on display there.",
-          {"form": {"type": "string", "enum": ["painting", "sculpture", "carving", "poem", "story", "song"], "description": "Which sort of work."},
+    _tool("make_art", "Make a work of your own: a painting, sculpture, carving or toy in the workshop (a sculpture, carving or toy takes "
+                      "wood), a poem, story or journal in the library, a song in the plaza, a recipe in the kitchen, a flower arrangement "
+                      "in the meadow (it takes a flower), a tune on a flute of your own. You go there to make it, and it stays on display.",
+          {"form": {"type": "string", "enum": ["painting", "sculpture", "carving", "toy", "poem", "story", "journal", "song", "recipe",
+                                               "arrangement", "tune"], "description": "Which sort of work."},
            "title": {"type": "string", "description": "Its title."},
            "about": {"type": "string", "description": "What it shows or tells, in a sentence."},
-           "words": {"type": "string", "description": "For a poem, story or song: its words."}}, ["form", "title", "about"]),
+           "words": {"type": "string", "description": "For a written work: its words."}}, ["form", "title", "about"]),
     _tool("give", "Give one item you carry, or coins, to a villager at the same place.",
           {"to": _who, "item": {"type": "string", "description": 'Name of an item you carry, or coins, such as "3 coins".'}}, ["to", "item"]),
     _tool("propose_family", "Propose starting a family with a villager at the same place.", {"to": _who}, ["to"]),

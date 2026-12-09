@@ -48,8 +48,11 @@ GESTURES = {
     "glare": ("You glared at {o}.", "{v} glared at you.", "glares at {o}", {}),
     "push": ("You pushed {o} out of the way.", "{v} pushed you out of the way.", "pushes {o} out of the way", {}),
 }
-ART = {"painting": ("workshop", None), "sculpture": ("workshop", "wood"), "carving": ("workshop", "wood"), "poem": ("library", None),
-       "story": ("library", None), "song": ("plaza", None)}      # form -> (where it is made, what it uses up)
+# form -> (where it is made, what it uses up). A tune is played where one stands, on a flute of one's own.
+ART = {"painting": ("workshop", None), "sculpture": ("workshop", "wood"), "carving": ("workshop", "wood"), "toy": ("workshop", "wood"),
+       "poem": ("library", None), "story": ("library", None), "journal": ("library", None), "song": ("plaza", None),
+       "recipe": ("kitchen", None), "arrangement": ("meadow", "flower"), "tune": (None, None)}
+DRAWN = ("painting", "sculpture", "carving", "toy", "arrangement")      # what its maker draws; the others are written
 BEDTIMES = [20 * 60, 20 * 60 + 30, 21 * 60, 21 * 60 + 30, 22 * 60, 22 * 60 + 30, 23 * 60]   # a new villager's usual bedtime is one of these
 BED_DRIFT = 0.25                                # how far a usual bedtime moves toward the hour it really went to bed
 IDLE_LIMIT, IDLE_HIDE = 3, 5                    # look or wait this many turns running: both are put away for a few turns
@@ -524,10 +527,14 @@ class World:
         if form not in ART:
             return False, f"You can make: {', '.join(ART)}."
         where, uses = ART[form]
+        if form == "tune":
+            if not v.has("flute"):
+                return False, "A tune is made on a flute of your own. The market sells one."
+            where = v.place if v.place in PLACES else "plaza"
         if form == "painting" and v.has("paints") and v.place in PLACES and v.place != "home":
             where = v.place                         # with paints of one's own a painting is made wherever one stands
         if uses and not v.has(uses):
-            return False, f"A {form} takes a piece of {uses}. Wood is in the forest."
+            return False, f"A {form} takes a {'piece of wood. Wood is in the forest' if uses == 'wood' else 'flower. Flowers grow in the meadow'}."
         went = ""
         if v.place != where:                        # going there is part of making it: villagers spoke of paintings for hours and never set out
             v.place, v.home_of, v.knocking, v.arrived = where, -1, "", self.minute
@@ -539,7 +546,7 @@ class World:
         if uses:
             v.drop(uses)
         art = {"id": len(self.artworks) + 1, "by": v.name, "form": form, "title": title, "about": about, "place": where, "day": self.day,
-               "minute": self.minute, "words": " ".join(str(words).split())[:500] if form in ("poem", "story", "song") else ""}
+               "minute": self.minute, "words": " ".join(str(words).split())[:500] if form not in DRAWN else ""}
         self.artworks.append(art)
         v.needs["fun"] = min(100.0, v.needs["fun"] + (45 if form == "painting" and v.has("paints") else 30))
         v.last["fun"] = self.minute

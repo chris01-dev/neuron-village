@@ -104,7 +104,7 @@ export function paintGround(map) {
   return c;
 }
 
-import { furniture, FURN_SPOT, stall } from "/static/items.js?v=11";
+import { furniture, FURN_SPOT, stall } from "/static/items.js?v=13";
 // ---------- sprites for things ----------
 const cache = {};
 function made(name, w, h, paint) {

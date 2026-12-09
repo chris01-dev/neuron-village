@@ -56,6 +56,20 @@ _ONE = {"type": "object", "properties": {"valence": {"type": "number"}, "intensi
 ART = ('In a village simulation, {by} made a {form} called "{title}". It is about: {about}{words}\n\n'
        "Say how it came out, going by how much there is to it: rough, plain, fine, splendid or masterwork. And describe the piece "
        "itself in one sentence, as someone standing in front of it (or hearing it) would.\nAnswer as JSON.")
+# A work is made by its maker's own model, with its personality on, from what has been on its mind. What is drawn is
+# composed thing by thing (what, how big, which colour, where) and painted from that; what is written is written out.
+COLOURS = ("red", "orange", "yellow", "green", "blue", "purple", "pink", "brown", "grey", "white", "black")
+THINGS = ("sun", "moon", "star", "cloud", "hill", "tree", "flower", "house", "villager", "fish", "bird", "water", "fire", "heart", "stone", "path")
+DRAW = ('You are {name}, a villager. You are making a {form} called "{title}". It is about: {about}\n'
+        "What has been on your mind lately:\n{thoughts}\n\n"
+        "Say what is in it, as a list: one thing a line, at most twelve lines, and nothing else.\n"
+        'First line: "background: COLOUR above, COLOUR below".\n'
+        'Every other line: "SIZE COLOUR THING at PLACE". SIZE is small, medium or large. COLOUR is one of ' + ", ".join(COLOURS) + ". "
+        "THING is one of " + ", ".join(THINGS) + ". PLACE is top, middle or bottom, then left, centre or right.\n"
+        'For example: "large blue water at bottom centre".')
+WRITE = ('You are {name}, a villager. You are making a {form} called "{title}". It is about: {about}\n'
+         "What has been on your mind lately:\n{thoughts}\n\n"
+         "Write the {form} itself, in at most eight short lines, and nothing else.")
 ART_SCHEMA = {"type": "object", "properties": {"quality": {"type": "string", "enum": ["rough", "plain", "fine", "splendid", "masterwork"]},
                                                "description": {"type": "string"}},
               "required": ["quality", "description"], "additionalProperties": False}
@@ -70,6 +84,26 @@ TRAIT = re.compile(r"\byou(?:'re| are| were| seem(?:ed)?| tend| always| never)\b
 SCALES = [("cold", "warm"), ("gloomy", "cheerful"), ("timid", "bold"), ("quiet", "talkative"), ("serious", "playful"), ("anxious", "calm")]
 READOUT = ('These are things one speaker said recently:\n{lines}\n\nHow does the speaker come across, from 0 (very {lo}) '
            "to 9 (very {hi})? Answer with one digit.")
+
+
+def scene(text):
+    """The picture in a model's answer: {"background": [above, below], "things": [{size, colour, thing, row, col}]}, read
+    line by line (a line that names no thing from the list is left out). None when it names fewer than two things."""
+    text = re.sub(r"<think>.*?</think>", "", text or "", flags=re.S).split("</think>")[-1].lower()
+    back, things = None, []
+    for line in text.splitlines():
+        words = re.findall(r"[a-z]+", line)
+        cols = [w for w in words if w in COLOURS]
+        if "background" in words and back is None:
+            back = (cols + ["blue", "green"])[:2] if len(cols) >= 2 else [cols[0], cols[0]] if cols else ["blue", "green"]
+            continue
+        thing = next((w.rstrip("s") if w.rstrip("s") in THINGS else w for w in words if w in THINGS or w.rstrip("s") in THINGS), None)
+        if thing is None:
+            continue
+        things.append({"size": next((w for w in words if w in ("small", "medium", "large")), "medium"), "colour": cols[0] if cols else "white", "thing": thing,
+                       "row": next((w for w in words if w in ("top", "middle", "bottom")), "middle"),
+                       "col": next(("centre" if w == "center" else w for w in words if w in ("left", "centre", "center", "right")), "centre")})
+    return {"background": back or ["blue", "green"], "things": things[:12]} if len(things) >= 2 else None
 
 
 def clamp(x, lo, hi, default=0.0):
@@ -339,9 +373,35 @@ class Experience:
         del self.marks[name][:-120]
 
     # ---------- a work of art ----------
+    def make(self, work):
+        """The work itself, from its maker's model as it is now: what is in the picture and where, for what is drawn, the
+        words for what is written (unless it already gave them). What was on its mind goes in, and is kept."""
+        from .state import DRAWN
+        mind, name = self.mind(work["by"]), work["by"]
+        thoughts = [t for _, t in self.v.memory.recent(name, 10) if not t.startswith("You made a")][-7:]
+        work["thoughts"] = thoughts
+        shown = "\n".join("- " + t[:200] for t in thoughts) or "- (nothing in particular)"
+        fill = dict(name=name, form=work["form"], title=work["title"], about=work["about"], thoughts=shown)
+        mind.wear()
+        if work["form"] in DRAWN:
+            g = mind.lm.generate([[{"role": "user", "content": DRAW.format(**fill)}]], max_new=220, sample=(0.7, 0.95), seed=work["id"])[0]
+            work["scene"] = scene(g.get("text") or g.get("raw") or "")
+        elif not work.get("words"):
+            g = mind.lm.generate([[{"role": "user", "content": WRITE.format(**fill)}]], max_new=160, sample=(0.7, 0.95), seed=work["id"])[0]
+            text = re.sub(r"<think>.*?</think>", "", g.get("text") or "", flags=re.S).split("</think>")[-1].strip()
+            work["words"] = "\n".join(x.strip() for x in text.splitlines() if x.strip())[:600]
+
     def art(self, e):
         """How a new work came out, and what it is like to stand in front of: the orchestrator's reading, kept with
         the work. The maker remembers how it came out."""
+        work = next((a for a in self.v.world.artworks if a["id"] == e["id"]), None)
+        if work is not None and self.mind(e["by"]) is not None:
+            self.v.status = f"{e['by']} is making the {e['form']}"
+            try:
+                self.make(work)
+            finally:
+                self.v.status = ""
+            e = {**e, **work}
         words = f'\nIts words: "{e["words"]}"' if e.get("words") else ""
         out = self.orch.chat(ART.format(by=e["by"], form=e["form"], title=e["title"], about=e["about"], words=words),
                              schema=ART_SCHEMA, max_tokens=120)["json"]

@@ -136,3 +136,42 @@ export function artObject(a) {
       for (let k = 0; k < n; k++) px(14, 8 + k * 3, 14 + Math.floor(r() * 22), 1, "#6a6480"); if (a.form === "song") for (let k = 0; k < 5; k++) { const nx = 16 + k * 8, ny = 34 + Math.floor(r() * 5); px(nx, ny, 3, 2, K); px(nx + 2, ny - 6, 1, 6, K); } }
   });
 }
+
+// ---------- a picture as its maker composed it ----------
+// a.scene = {background: [above, below], things: [{size, colour, thing, row, col}]}: every thing, colour, size and place
+// is the villager's model's own choice; this only paints them.
+const HUE = { red: "#e2493f", orange: "#ff8a3d", yellow: "#ffd95e", green: "#5aa84f", blue: "#4f8fd6", purple: "#8e5fb0", pink: "#ff8fc7", brown: "#8a5a2b", grey: "#9d97a8", white: "#f3ead7", black: "#1b1726" };
+const SHADE = { red: "#a52f28", orange: "#c9601c", yellow: "#c9a52e", green: "#2f6b3a", blue: "#2c5a96", purple: "#5e3a7a", pink: "#c95a92", brown: "#5e3d22", grey: "#6a6480", white: "#c9c0ad", black: "#000000" };
+export function paintScene(a) {
+  const W3 = 96, H3 = 72, sc = a.scene;
+  return canvas("scene:" + a.id, W3, H3, px => {
+    const r = seeded(a.id * 7 + 3), [above, below] = sc.background, horizon = 44;
+    px(0, 0, W3, horizon, HUE[above] || HUE.blue); px(0, horizon, W3, H3 - horizon, HUE[below] || HUE.green);
+    for (let k = 0; k < 60; k++) px(Math.floor(r() * W3), horizon + Math.floor(r() * (H3 - horizon)), 2, 1, SHADE[below] || SHADE.green);
+    const used = {};
+    sc.things.forEach(t => {
+      const key = t.row + t.col, n = used[key] = (used[key] || 0) + 1;                 // things given the same place stand side by side
+      const cx = { left: 18, centre: 48, right: 78 }[t.col] + ((n - 1) % 3 - (n > 1 ? 1 : 0)) * 11, cy = { top: 12, middle: 36, bottom: 60 }[t.row] + Math.floor((n - 1) / 3) * 6;
+      const s = { small: 1, medium: 2, large: 3 }[t.size] || 2, c = HUE[t.colour] || HUE.white, d = SHADE[t.colour] || SHADE.white;
+      const T2 = {
+        sun: () => { disc(px, cx, cy, 3 * s, c); for (let k = 0; k < 8; k++) { const an = k * Math.PI / 4; px(Math.round(cx + Math.cos(an) * (4 * s + 2)), Math.round(cy + Math.sin(an) * (4 * s + 2)), s, s, c); } },
+        moon: () => { disc(px, cx, cy, 3 * s, c); disc(px, cx + 2 * s, cy - s, 3 * s - 1, HUE[above] || HUE.blue); },
+        star: () => { for (let k = 0; k < 2 + s * 2; k++) { const x = cx + Math.round((r() - 0.5) * 14 * s), y = cy + Math.round((r() - 0.5) * 8 * s); px(x, y - 1, 1, 3, c); px(x - 1, y, 3, 1, c); } },
+        cloud: () => { disc(px, cx - 3 * s, cy, 2 * s, c); disc(px, cx, cy - s, 3 * s, c); disc(px, cx + 3 * s, cy, 2 * s, c); px(cx - 5 * s, cy, 10 * s, 2 * s, c); },
+        hill: () => { for (let x = -9 * s; x <= 9 * s; x++) { const h = Math.round(6 * s * Math.cos(x / (9 * s) * Math.PI / 2)); px(cx + x, cy + 3 * s - h, 1, h, c); } },
+        tree: () => { px(cx - s, cy, 2 * s, 5 * s, SHADE.brown); disc(px, cx, cy - 2 * s, 4 * s, d); disc(px, cx - s, cy - 3 * s, 3 * s, c); },
+        flower: () => { for (let k = 0; k < 1 + s; k++) { const x = cx + (k - s / 2) * 5; px(x, cy, 1, 3 * s, HUE.green); disc(px, x, cy - s, s, c); px(x, cy - s, 1, 1, HUE.yellow); } },
+        house: () => { px(cx - 4 * s, cy - 2 * s, 8 * s, 6 * s, c); for (let k = 0; k < 4 * s; k++) px(cx - 5 * s + k, cy - 2 * s - k, 10 * s - 2 * k, 1, d); px(cx - s, cy + s, 2 * s, 3 * s, SHADE.brown); px(cx + 2 * s, cy - s, s + 1, s + 1, HUE.yellow); },
+        villager: () => { px(cx - 2 * s, cy - 5 * s, 4 * s, 4 * s, c); px(cx - 3 * s, cy - s, 6 * s, 4 * s, d); px(cx - s, cy - 4 * s, 1, 1, K); px(cx + s, cy - 4 * s, 1, 1, K); px(cx - 2 * s, cy + 3 * s, s, s, K); px(cx + s, cy + 3 * s, s, s, K); px(cx - 2 * s, cy - 6 * s, s, s, c); px(cx + s, cy - 6 * s, s, s, c); },
+        fish: () => { px(cx - 2 * s, cy - s, 4 * s, 2 * s, c); px(cx - s, cy - s - 1, 2 * s, 1, c); px(cx + 2 * s, cy - 2 * s, s, 4 * s, d); px(cx - s, cy - s + 1, 1, 1, K); },
+        bird: () => { for (let k = 0; k < s + 1; k++) { const x = cx + (k - s / 2) * 8, y = cy + (k % 2) * 3; px(x - 3, y, 3, 1, c); px(x + 1, y, 3, 1, c); px(x, y + 1, 1, 1, c); } },
+        water: () => { for (let y = -2 * s; y <= 2 * s; y++) { const half = Math.round(9 * s * Math.sqrt(1 - (y / (2 * s + 0.5)) ** 2)); px(cx - half, cy + y, half * 2, 1, c); } for (let k = 0; k < 3 * s; k++) px(cx - 6 * s + Math.floor(r() * 12 * s), cy - s + Math.floor(r() * 2 * s), 3, 1, "#ffffff88"); },
+        fire: () => { px(cx - 2 * s, cy + 2 * s, 5 * s, s, SHADE.brown); px(cx - s, cy - 2 * s, 3 * s, 4 * s, c); px(cx, cy - 3 * s, s, 5 * s, HUE.yellow); px(cx - 2 * s, cy, s, 2 * s, c); px(cx + 2 * s, cy - s, s, 3 * s, c); },
+        heart: () => { disc(px, cx - s, cy - s, s, c); disc(px, cx + s, cy - s, s, c); for (let k = 0; k <= 2 * s; k++) px(cx - 2 * s + k, cy - s + k + 1, 4 * s - 2 * k + 1, 1, c); },
+        stone: () => { disc(px, cx, cy, 2 * s, c); px(cx - 2 * s, cy, 4 * s + 1, 2 * s, d); px(cx - s, cy - s, s, 1, "#ffffff66"); },
+        path: () => { for (let k = 0; k < 10 * s; k++) px(cx - 5 * s + k, cy + Math.round(Math.sin(k / 3) * s), 2, 2 * s, c); },
+      };
+      (T2[t.thing] || T2.stone)();
+    });
+  });
+}

@@ -110,3 +110,4 @@ img.ic { width: 12px; height: 12px; image-rendering: pixelated; vertical-align: 
 #art .title { font-size: 16px; color: var(--ink); text-align: center; } #art .by { color: var(--dim); text-align: center; margin-bottom: 8px; }
 #art .about { margin: 4px 0; } #art .k { color: var(--gold); margin-right: 6px; }
 #art .words { margin: 8px 0; padding: 8px; background: #15121e; border-left: 3px solid var(--gold); white-space: pre-wrap; font-style: italic; }
+#art .thoughts { color: var(--dim); font-size: 11px; margin-top: 2px; max-height: 110px; overflow-y: auto; }

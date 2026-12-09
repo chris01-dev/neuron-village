@@ -67,6 +67,8 @@ def spoken_card(line, extra_system=None, looked=False):
     w.minute = (1 + k % 3) * 1440 + 480 + (k % 60) * 10
     me, other = w.add(ME, "test", slot=0), w.add(OTHER, "test", slot=1)
     me.place = other.place = PLACES[k % len(PLACES)]
+    me.arrived = other.arrived = w.minute - 10            # just come: the card does not say it has stood here for days
+    me.bedtime = other.bedtime = 22 * 60
     me.needs.update({n: float(62 + (k + 7 * i) % 25) for i, n in enumerate(NEEDS)})
     me.last = {n: w.minute for n in NEEDS}
     where = me.place
@@ -211,6 +213,7 @@ def situations():
         w.minute = (day - 1) * 1440 + clock
         me = w.add(ME, "test", slot=0)
         me.place = place
+        me.arrived, me.bedtime = w.minute - 10, 22 * 60    # just come (the card would otherwise say it has stood here for days)
         me.needs.update({n: 70.0 for n in NEEDS})
         me.needs.update(needs)
         me.last = {n: w.minute for n in NEEDS}
