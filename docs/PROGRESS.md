@@ -963,8 +963,8 @@ second species (chance 33%).
 Mean 56% over the thirty translations, 18 at 50% or more, language healthy in all thirty. Mim and Lull cross
 into every species (63 to 100%). Pip has almost no persona to translate and sits at chance. **Gruff does not
 translate well** (17 to 50%): the second model often sounds like a founder, but the judge picks the other one
-it was shown, so something of a manner arrives without being the grumbler's. Gruff is the one founder whose
-persona sits in the "all sites" band with one step; whether that is why was not tested.
+it was shown, so something of a manner arrives without being the grumbler's. Why Gruff's in particular was
+not looked into.
 
 ### Rule check
 
