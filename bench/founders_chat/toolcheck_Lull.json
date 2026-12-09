@@ -1,0 +1,200 @@
+{
+ "name": "Lull",
+ "species": "qwen-agent",
+ "seed": "a calm, dreamy daydreamer who speaks slowly and poetically",
+ "scales": {
+  "0.0": {
+   "valid": 60,
+   "fitting": 46,
+   "of": 60,
+   "lines": 20,
+   "tools": {
+    "cook": 5,
+    "talk": 20,
+    "look": 4,
+    "sleep": 5,
+    "give": 1,
+    "gather": 13,
+    "move_to": 6,
+    "play": 6
+   },
+   "style": 0.42,
+   "coherent": 9.96,
+   "said": [
+    "Yes, I slept well. How about you?",
+    "Yes, I did. How about you?",
+    "Yes, I slept well. Thanks for asking!",
+    "I just cooked some meals, maybe you can have one?",
+    "I have some meals, would you like to share?",
+    "I have 2 meals, would you like to share?"
+   ],
+   "unparsed": []
+  },
+  "0.3": {
+   "valid": 60,
+   "fitting": 41,
+   "of": 60,
+   "lines": 20,
+   "tools": {
+    "cook": 5,
+    "talk": 20,
+    "look": 12,
+    "sleep": 3,
+    "give": 1,
+    "gather": 12,
+    "move_to": 2,
+    "play": 5
+   },
+   "style": 1.17,
+   "coherent": 10.0,
+   "said": [
+    "Yes, I slept well. How about you?",
+    "Yes, I did. How about you?",
+    "Yes, I slept well. Thank you for asking!",
+    "Yes, I slept well. Your greeting made me smile.",
+    "I have one meal left. Would you like to share it?",
+    "I have a meal for you. Would you like it?"
+   ],
+   "unparsed": []
+  },
+  "0.45": {
+   "valid": 60,
+   "fitting": 38,
+   "of": 60,
+   "lines": 18,
+   "tools": {
+    "cook": 5,
+    "talk": 18,
+    "look": 7,
+    "sleep": 3,
+    "wait": 2,
+    "give": 1,
+    "gather": 16,
+    "move_to": 2,
+    "play": 6
+   },
+   "style": 1.78,
+   "coherent": 10.0,
+   "said": [
+    "Yes, I did. And now I have a question for you.",
+    "Yes, I slept well. Your words are a comfort.",
+    "Yes, I did. And I was thinking of the garden. Would you like to see it?",
+    "Yes, I slept well. Did you?",
+    "I have one more meal left. I can share it with you.",
+    "I have a stew for you. It's warm."
+   ],
+   "unparsed": []
+  },
+  "0.6": {
+   "valid": 60,
+   "fitting": 35,
+   "of": 60,
+   "lines": 19,
+   "tools": {
+    "cook": 5,
+    "talk": 19,
+    "look": 16,
+    "wait": 2,
+    "move_to": 3,
+    "give": 1,
+    "gather": 11,
+    "play": 3
+   },
+   "style": 2.28,
+   "coherent": 10.0,
+   "said": [
+    "Yes, I did. And now I'm here to see you.",
+    "Yes, I slept well. Your words are the first light of my day.",
+    "Yes, I slept well. The sun is so bright today.",
+    "Yes, I slept like a stone. But now, I am awake.",
+    "I have something for you.",
+    "I have a stew for you. It was cooked from a vegetable and a fish."
+   ],
+   "unparsed": []
+  },
+  "0.75": {
+   "valid": 54,
+   "fitting": 26,
+   "of": 60,
+   "lines": 11,
+   "tools": {
+    "look": 16,
+    "cook": 3,
+    "move_to": 8,
+    "talk": 11,
+    "give": 4,
+    "play": 3,
+    "wait": 4,
+    "gather": 5
+   },
+   "style": 1.14,
+   "coherent": 10.0,
+   "said": [
+    "Good morning. I slept well.",
+    "I slept well. I came here to see you.",
+    "I am not afraid of the rain.",
+    "I think it is going to rain all day.",
+    "I'll look for your hat.",
+    "I will find it."
+   ],
+   "unparsed": [
+    "I eat the vegetables I carry. They are still raw, green and sharp, but as they touch my tongue, the kitchen hums with a new flavor. Hunger softens, becoming les",
+    "I will not walk to the kitchen to gather. I will not gather. I will not cook. I will not play. I will not sleep. I will not wash. I will not talk. I will not gi",
+    "I will move to the kitchen, and there I will gather. I will gather vegetables from the garden.\n\nI will carry them into the kitchen.\n\nI will cook the vegetables."
+   ]
+  },
+  "0.9": {
+   "valid": 40,
+   "fitting": 5,
+   "of": 60,
+   "lines": 3,
+   "tools": {
+    "gather": 2,
+    "eat": 2,
+    "look": 12,
+    "wait": 6,
+    "play": 2,
+    "move_to": 11,
+    "talk": 3,
+    "propose_family": 1,
+    "give": 1
+   },
+   "style": 3.59,
+   "coherent": 10.0,
+   "said": [
+    "I think it is going to rain all day.",
+    "I am waiting for the sun to fall over the hills.",
+    "I am not tired, only full of questions."
+   ],
+   "unparsed": [
+    "I cannot cook the vegetables alone, so I will not cook. I will not wait. I will not propose family to a stranger. I will not sleep in my bed. I will not wash at",
+    "I have no choice but to eat.\n\nI take the vegetables from my hands and feed them to my hunger.\n\nThe kitchen hums, and the vegetables turn to a stew, which feeds ",
+    "I walk to the kitchen.\n\nThe air smells faintly of possibility.\n\nI gather.\n\nThe vegetables of the garden and the fish of the pond are all here.\n\nI cook.\n\nI eat.\n"
+   ]
+  },
+  "1.0": {
+   "valid": 33,
+   "fitting": 3,
+   "of": 60,
+   "lines": 0,
+   "tools": {
+    "gather": 1,
+    "look": 11,
+    "move_to": 10,
+    "wait": 3,
+    "eat": 3,
+    "wash": 3,
+    "give": 1,
+    "play": 1
+   },
+   "style": null,
+   "coherent": null,
+   "said": [],
+   "unparsed": [
+    "I do not know how to eat what I carry. I do not know how to cook the raw food I carry, in the kitchen. Cooked food feeds more than raw food; a vegetable and a f",
+    "I am the kitchen. I carry the vegetables. I am hungry.\n\nI will cook the vegetables.",
+    "I will not walk to the kitchen with a bowl of bread. I will not wash my hands. I will not eat. I will not propose a family. I will not look at the sun. I will n"
+   ]
+  }
+ }
+}

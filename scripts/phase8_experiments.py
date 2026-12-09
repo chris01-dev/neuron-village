@@ -28,7 +28,7 @@ import torch
 
 from village.genetics.birth import band_push, fit_budget, realize, resemblance
 from village.genetics.founders import load_config, tell_apart_by_voice
-from village.genetics.probes import PROBES, read_persona
+from village.genetics.probes import read_persona
 from village.models.lm import LM, TOOL_TEMP, TOOL_TOP_P
 from village.models.orchestrator import Orchestrator
 from village.shared_space import space
@@ -137,14 +137,13 @@ def rulecheck():
     rows = []
     for f in founders():
         lm = LM(f["species"], gate).load()
-        ask = [[{"role": "user", "content": p}] for p in PROBES]
         sets = []
         for seed in (11, 12):     # two villagers with no bias: the same model, sampled as in the village
             lm.set_bias({})
-            sets.append(("", [(p, g["text"]) for p, g in zip(PROBES, lm.generate(ask, max_new=64, sample=(TOOL_TEMP, TOOL_TOP_P), seed=seed))]))
+            sets.append(("", read_persona(lm, sample=(TOOL_TEMP, TOOL_TOP_P), seed=seed)))
         same = tell_apart_by_voice(orch, sets)
         Bias.load(os.path.join(FOUNDERS, f["name"])).apply(lm)
-        biased = ("", [(p, g["text"]) for p, g in zip(PROBES, lm.generate(ask, max_new=64, sample=(TOOL_TEMP, TOOL_TOP_P), seed=13))])
+        biased = ("", read_persona(lm, sample=(TOOL_TEMP, TOOL_TOP_P), seed=13))
         diff = tell_apart_by_voice(orch, [sets[0], biased])
         rows.append({"species": f["species"], "two_plain_told_apart": same["accuracy"], "plain_and_founder_told_apart": diff["accuracy"], "founder": f["name"]})
         print(f"{f['species']}: two plain villagers told apart {same['accuracy']:.0%} (chance 50%); plain against {f['name']} {diff['accuracy']:.0%}", flush=True)

@@ -34,6 +34,7 @@ from ..steering.health import d4, healthy, language_check
 from ..steering.imitate import Imitation, Options
 from ..steering.trials import rounded
 from . import chromosome as ch
+from ..world.spoken import Spoken, tool_check
 from .probes import read_persona
 
 PARENT_MIN, PLAIN_MAX = 0.25, 0.40
@@ -265,13 +266,14 @@ class Gestation:
         # on one probe while both replies of the check were fine).
         texts = [t for _, t in child]
         well = sum(healthy(c, d4(t)) for c, t in zip(self.judge.coherent(texts), texts)) / max(1, len(texts))
-        ok = bool(ok and well >= PROBES_HEALTHY)
-        res.update(language_ok=ok, probes_healthy=round(well, 2), label=label, seconds=round(self.spent(), 1), neurons=len(self.bias),
+        acts = tool_check(self.lm)     # and, as every villager, it has to act through tools
+        ok = bool(ok and well >= PROBES_HEALTHY and acts["ok"])
+        res.update(language_ok=ok, probes_healthy=round(well, 2), tool_calls_valid=acts["valid_rate"], tool_calls_fitting=acts["fitting_rate"], label=label, seconds=round(self.spent(), 1), neurons=len(self.bias),
                    weights=dict(self.w), child=child)
         self.report["rounds"].append({k: x for k, x in res.items() if k != "child"})
         self.say(f"resemblance after {label}: parent A {res['a']:.0%}, parent B {res['b']:.0%}, plain species {res['plain']:.0%} "
                  f"(held-out probes {res['held']['a']:.0%}/{res['held']['b']:.0%}/{res['held']['plain']:.0%}); "
-                 f"language {'ok' if ok else 'BROKEN'} ({well:.0%} of the probe replies healthy); "
+                 f"language {'ok' if ok else 'BROKEN'} ({well:.0%} of the probe replies healthy, {acts['valid_rate']:.0%} valid tool calls); "
                  f"{'passes' if res['passed'] and ok else 'does not pass'}")
         return res
 
@@ -335,7 +337,7 @@ class Gestation:
             need = "a" if res["a"] <= res["b"] else "b"
             self.say(f"nurture {step}: imitating parent {need.upper()} from its replies to the probes")
             train = [p for i, p in enumerate(self.parents[need]) if (i + 1) % HELD_OUT]
-            im = Imitation(lm, self.judge, [r for _, r in train], prompts=[p for p, _ in train],
+            im = Imitation(lm, self.judge, [r for _, r in train], prompts=[p for p, _ in train], frame=Spoken(),
                            options=Options(budget_s=min(240.0, max(60.0, self.budget_s - self.spent() - 30)), rounds=2, prune=False))
             for label in im.steps():
                 yield "nurture: " + label

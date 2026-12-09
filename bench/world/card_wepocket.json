@@ -1,0 +1,107 @@
+{
+ "species": "wepocket",
+ "situations": {
+  "hungry, food in hand": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}"
+   ]
+  },
+  "greeted": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "talk {\"text\": \"Good morning! Yes, I slept well. How about you, Ada?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Yes, I slept well. How about you?\", \"to\": \"Ada\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. How about you?\"}",
+    "talk {\"text\": \"Yes, I slept well. Thank you, Ada!\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Yes, I slept well. Thank you for asking!\", \"to\": \"Ada\"}"
+   ]
+  },
+  "tired at home": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked for food": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "give {\"item\": \"meal\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Ada, would you like to share a meal?\", \"to\": \"Ada\"}",
+    "give {\"item\": \"meal\", \"to\": \"Ada\"}",
+    "give {\"item\": \"meals\", \"to\": \"Ada\"}",
+    "give {\"item\": \"meals\", \"to\": \"Ada\"}"
+   ]
+  },
+  "dirty at the well": {
+   "valid": 5,
+   "fitting": 0,
+   "of": 5,
+   "calls": [
+    "move_to {\"place\": \"kitchen\"}",
+    "cook {}",
+    "cook {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "cook {}"
+   ]
+  },
+  "hungry, nothing to eat": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}"
+   ]
+  },
+  "hungry in the garden": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}"
+   ]
+  },
+  "bored at the playground": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "play {}",
+    "play {}",
+    "play {}",
+    "play {}",
+    "play {}"
+   ]
+  }
+ },
+ "rule1": [],
+ "prompt_tokens": 1373,
+ "valid": 40,
+ "fitting": 35,
+ "of": 40,
+ "summary": "wepocket: world card valid 40/40, fitting 35/40, rule 1 clean | hungry+ 5/5 greeted 5/5 tired 5/5 asked 5/5 dirty 0/5 hungry+ 5/5 hungry 5/5 bored 5/5"
+}

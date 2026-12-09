@@ -1,0 +1,35 @@
+{
+ "species": "granite41",
+ "begins": "<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Ada\", \"text\": \"",
+ "ends": "\"}}\n</tool_call>",
+ "json": true,
+ "closer": "\"",
+ "head_tokens": 21,
+ "prompt_tokens": 1208,
+ "said": {
+  "I think it is going to rain later.": "I think it might rain too.",
+  "Have you eaten anything today?": "Yes, I had a vegetable earlier.",
+  "The garden looks different this week.": "The garden looks different this week."
+ },
+ "raw": [
+  "I think it might rain too.\"}}\n</tool_call>",
+  "Yes, I had a vegetable earlier.\"}}\n</tool_call>",
+  "The garden looks different this week.\"}}\n</tool_call>"
+ ],
+ "a_target_as_written": "Oh, \\\"that\\\" old thing? Fine.\"}}\n</tool_call>",
+ "valid": 60,
+ "fitting": 42,
+ "of": 60,
+ "tools": {
+  "eat": 4,
+  "cook": 1,
+  "talk": 15,
+  "sleep": 6,
+  "give": 5,
+  "wash": 5,
+  "look": 7,
+  "move_to": 2,
+  "gather": 10,
+  "wait": 5
+ }
+}

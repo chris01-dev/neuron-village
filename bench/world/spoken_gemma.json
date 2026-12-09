@@ -1,0 +1,35 @@
+{
+ "species": "gemma",
+ "begins": "<|tool_call>call:talk{text:<|\"|>",
+ "ends": "<|\"|>,to:<|\"|>Ada<|\"|>}<tool_call|>",
+ "json": false,
+ "closer": "<|\"|>",
+ "head_tokens": 8,
+ "prompt_tokens": 949,
+ "said": {
+  "I think it is going to rain later.": "I hope you're right about the rain.",
+  "Have you eaten anything today?": "No, I haven't eaten yet.",
+  "The garden looks different this week.": "What do you mean?"
+ },
+ "raw": [
+  "I hope you're right about the rain.<|\"|>,to:<|\"|>Ada<|\"|>}<tool_call|>",
+  "No, I haven't eaten yet.<|\"|>,to:<|\"|>Ada<|\"|>}<tool_call|>",
+  "What do you mean?<|\"|>,to:<|\"|>Ada<|\"|>}<tool_call|>"
+ ],
+ "a_target_as_written": "Oh, \"that\" old thing? Fine.<|\"|>,to:<|\"|>Ada<|\"|>}<tool_call|>",
+ "valid": 57,
+ "fitting": 48,
+ "of": 60,
+ "tools": {
+  "cook": 5,
+  "talk": 22,
+  "sleep": 5,
+  "give": 3,
+  "wash": 4,
+  "move_to": 9,
+  "look": 2,
+  "gather": 5,
+  "play": 1,
+  "wait": 1
+ }
+}

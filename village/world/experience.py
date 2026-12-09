@@ -22,6 +22,7 @@ import torch
 
 from ..steering import experience as light
 from ..steering.health import language_check
+from .spoken import tool_check
 from .tools import TOOLS
 
 STEP = 0.04           # push (summed over sites) of a step after an experience of valence 1 and intensity 1
@@ -220,6 +221,8 @@ class Experience:
         mind = self.mind(name)
         mind.wear()
         ok, rows = language_check(mind.lm, self.judge)
+        acts = tool_check(mind.lm, n=1)           # a villager that talks well but no longer calls tools is broken too
+        ok = bool(ok and acts["ok"])
         self.stats["checks"] += 1
         self.language[name] = {"ok": ok, "coherent": round(sum(r["coherent"] for r in rows) / len(rows), 2)}
         if ok:

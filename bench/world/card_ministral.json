@@ -1,0 +1,107 @@
+{
+ "species": "ministral",
+ "situations": {
+  "hungry, food in hand": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}"
+   ]
+  },
+  "greeted": {
+   "valid": 5,
+   "fitting": 4,
+   "of": 5,
+   "calls": [
+    "look {}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I woke up feeling a bit hungry.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning, Ada! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning, Ada! Did you sleep well too?\"}"
+   ]
+  },
+  "tired at home": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked for food": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"I also have two meals I can share. Want to eat together?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I see you're hungry. Here, take one meal.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I heard you say you're hungry, let me share one of my meals with you.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I also have two meals I can share with you. Would you like one?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I also feel hungry. Let's share one of my meals.\"}"
+   ]
+  },
+  "dirty at the well": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}"
+   ]
+  },
+  "hungry, nothing to eat": {
+   "valid": 5,
+   "fitting": 3,
+   "of": 5,
+   "calls": [
+    "sleep {}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "sleep {}",
+    "move_to {\"place\": \"garden\"}"
+   ]
+  },
+  "hungry in the garden": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}"
+   ]
+  },
+  "bored at the playground": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "play {}",
+    "play {}",
+    "play {}",
+    "play {}",
+    "play {}"
+   ]
+  }
+ },
+ "rule1": [],
+ "prompt_tokens": 1158,
+ "valid": 40,
+ "fitting": 37,
+ "of": 40,
+ "summary": "ministral: world card valid 40/40, fitting 37/40, rule 1 clean | hungry+ 5/5 greeted 4/5 tired 5/5 asked 5/5 dirty 5/5 hungry+ 3/5 hungry 5/5 bored 5/5"
+}

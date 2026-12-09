@@ -2,9 +2,10 @@
 import numpy as np
 
 from village.genetics import chromosome as ch
-from village.genetics.probes import CHAT, PROBES, VILLAGE
+from village.genetics.probes import PROBES
 from village.shared_space.themes import NAMES
 from village.steering.imitate import HOLDOUT, OBS, TRAIN
+from village.world.spoken import HOLDOUT_LINES, OBS_LINES, TRAIN_LINES
 
 
 def _genes(per=5):
@@ -75,5 +76,7 @@ def test_gene_strengths_table():
 
 
 def test_probes_are_never_tuned_on():
-    assert len(PROBES) == 30 and len(CHAT) == 20 and len(VILLAGE) == 10
+    assert len(PROBES) == 30 and len(set(PROBES)) == 30
     assert not set(PROBES) & set(OBS + TRAIN + HOLDOUT)
+    assert not set(PROBES) & set(OBS_LINES + TRAIN_LINES + HOLDOUT_LINES) and len(OBS_LINES) == 32
+    assert len(set(OBS_LINES + TRAIN_LINES + HOLDOUT_LINES)) == 37

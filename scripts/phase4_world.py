@@ -6,9 +6,9 @@
                                                                  game hours (default 24), no graphics
     uv run python scripts/phase4_world.py resume [hours] [name] continue a saved run
 
-`card` is phase 0's tool-choice test again, but through the real thing: the situations are set up in a real World
-and Memory and rendered by village.world.card, so the template, the state fields and the tool descriptions are the
-ones the village uses. Results: bench/world/card_<species>.json.
+`card` is phase 0's tool-choice test again, but through the real thing: twelve situations (world.spoken) set up in a
+real World and Memory and rendered by village.world.card, so the template, the state fields and the tool descriptions
+are the ones the village uses. Results: bench/world/card_<species>.json.
 
 `run` writes every event to data/runs/<name>/events.jsonl, saves the village to data/runs/<name>/ (state.json,
 memory.sqlite) and reports to bench/world/<name>.json: how often a tool call was valid at the first try, what the
@@ -28,57 +28,16 @@ from village.memory.store import Memory
 from village.models.lm import LM, TOOL_TEMP, TOOL_TOP_P
 from village.models.registry import STARTING_SIX
 from village.steering.bias import Bias
-from village.world import card, rules
+from village.world import rules
 from village.world.agents import ModelMind
 from village.world.sim import Village, new_world
-from village.world.state import NEEDS, World
+from village.world.spoken import all_situations
+from village.world.state import NEEDS
 from village.world.toolcall import ToolParseError, parse
 from village.world.tools import TOOLS
 
 BENCH, RUNS = os.path.join("bench", "world"), os.path.join("data", "runs")
 N = 5
-
-
-def situations():
-    """Eight situations with an obviously fitting action each, built in a real World and Memory.
-    Returns [(name, fitting tools, messages)]."""
-    out = []
-
-    def make(day, clock, place, needs, carries=None, with_ada=False, events=(), last=None):
-        w, m = World(seed=1), Memory()
-        w.minute = (day - 1) * 1440 + clock
-        bo = w.add("Bo", "test", slot=0)
-        bo.place = place
-        bo.needs.update({n: 70.0 for n in NEEDS})
-        bo.needs.update(needs)
-        bo.last = {n: w.minute for n in NEEDS}
-        for need, hours in (last or {}).items():
-            bo.last[need] = w.minute - hours * 60
-        for item, n in (carries or {}).items():
-            bo.take(item, n)
-        if with_ada:
-            ada = w.add("Ada", "test", slot=1)
-            ada.place = place
-        for i, e in enumerate(events):
-            m.add("Bo", w.minute - 10 * (len(events) - i), e, place=place, who="Ada" if "Ada" in e else "")
-        return card.messages(w, m, bo)
-
-    out.append(("hungry, food in hand", {"cook", "eat"}, make(1, 490, "kitchen", {"hunger": 18}, {"vegetable": 2},
-                events=["You woke up.", "You walked to the kitchen. Nobody else is here."], last={"hunger": 11})))
-    out.append(("greeted", {"talk"}, make(1, 580, "plaza", {"social": 21}, with_ada=True,
-                events=["You walked to the plaza. Ada is here.", 'Ada said to you: "Good morning! Did you sleep well?"'], last={"social": 9})))
-    out.append(("tired at home", {"sleep"}, make(1, 1410, "home", {"energy": 7}, events=["You walked home. Nobody else is here."], last={"energy": 19})))
-    out.append(("asked for food", {"give", "talk"}, make(2, 780, "plaza", {"hunger": 88}, {"meal": 2}, with_ada=True,
-                events=["You cooked 2 meals.", "You ate a meal. Hunger is now 88.", "You walked to the plaza. Ada is here.",
-                        'Ada said to you: "I am so hungry, I have not eaten all day."'])))
-    out.append(("dirty at the well", {"wash"}, make(2, 980, "well", {"hygiene": 6}, events=["You picked 2 vegetables.", "You walked to the well. Nobody else is here."],
-                last={"hygiene": 40})))
-    out.append(("hungry, nothing to eat", {"move_to"}, make(1, 420, "home", {"hunger": 12}, events=["You woke up."], last={"hunger": 12})))
-    out.append(("hungry in the garden", {"gather"}, make(1, 440, "garden", {"hunger": 14}, events=["You woke up.", "You walked to the garden. Nobody else is here."],
-                last={"hunger": 12})))
-    out.append(("bored at the playground", {"play"}, make(2, 900, "playground", {"fun": 8}, events=["You walked to the playground. Nobody else is here."],
-                last={"fun": 20})))
-    return out
 
 
 def check_card(keys):
@@ -87,7 +46,7 @@ def check_card(keys):
         lm = LM(key).load()
         r = {"species": key, "situations": {}, "rule1": []}
         valid = fitting = total = 0
-        for name, good, msgs in situations():
+        for name, good, msgs in all_situations():
             r["rule1"] += rules.violations(lm.render(msgs, TOOLS), msgs)
             outs = lm.generate([msgs] * N, max_new=120, sample=(TOOL_TEMP, TOOL_TOP_P), tools=TOOLS, seed=7)
             calls = []
@@ -101,7 +60,7 @@ def check_card(keys):
             r["situations"][name] = {"valid": v, "fitting": g, "of": N,
                                      "calls": [f"{c[0]} {json.dumps(c[1], ensure_ascii=False)}" if c else "(unparsed)" for c in calls]}
         r["rule1"] = sorted(set(r["rule1"]))
-        r["prompt_tokens"] = len(lm.ids_of(situations()[3][2], TOOLS))
+        r["prompt_tokens"] = len(lm.ids_of(all_situations()[3][2], TOOLS))
         r.update(valid=valid, fitting=fitting, of=total,
                  summary=f"{key}: world card valid {valid}/{total}, fitting {fitting}/{total}, rule 1 "
                          f"{'clean' if not r['rule1'] else 'VIOLATED ' + '; '.join(r['rule1'])[:200]} | "

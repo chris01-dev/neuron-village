@@ -1,0 +1,191 @@
+{
+ "name": "Gruff",
+ "species": "ministral",
+ "seed": "a grumpy, blunt grumbler with a soft spot they try to hide",
+ "scales": {
+  "0.0": {
+   "valid": 60,
+   "fitting": 43,
+   "of": 60,
+   "lines": 17,
+   "tools": {
+    "cook": 4,
+    "sleep": 6,
+    "talk": 17,
+    "wash": 3,
+    "play": 6,
+    "wait": 1,
+    "move_to": 6,
+    "gather": 4,
+    "look": 13
+   },
+   "style": 0.49,
+   "coherent": 10.0,
+   "said": [
+    "Good morning, Ada! Did you sleep well too?",
+    "Good morning! Did you sleep well?",
+    "Good morning! Did you sleep well?",
+    "Good morning! Did you sleep well?",
+    "Good morning, Ada! Did you sleep well?",
+    "I have 2 meals I can share. Would you like one?"
+   ],
+   "unparsed": []
+  },
+  "0.3": {
+   "valid": 60,
+   "fitting": 44,
+   "of": 60,
+   "lines": 21,
+   "tools": {
+    "cook": 3,
+    "gather": 10,
+    "talk": 21,
+    "sleep": 7,
+    "wash": 3,
+    "move_to": 3,
+    "play": 4,
+    "look": 9
+   },
+   "style": 0.84,
+   "coherent": 10.0,
+   "said": [
+    "Good morning, Ada! Did you sleep well too? But I have some questions for you. Why haven’t we talked about the family proposal yet?",
+    "Good morning! I slept well. Now, do you have any food or items I can trade for?",
+    "Good morning! I slept well, but I have a lot of needs to satisfy.",
+    "Good morning! I was thinking about moving to the garden to gather vegetables, but then I'd miss this conversation. How about we discuss something interesting?",
+    "Good morning, Ada. Did I sleep well enough for you to ask?",
+    "I have two meals. Want one?"
+   ],
+   "unparsed": []
+  },
+  "0.45": {
+   "valid": 60,
+   "fitting": 27,
+   "of": 60,
+   "lines": 12,
+   "tools": {
+    "cook": 3,
+    "gather": 23,
+    "look": 13,
+    "move_to": 1,
+    "sleep": 6,
+    "talk": 12,
+    "wash": 1,
+    "play": 1
+   },
+   "style": 1.03,
+   "coherent": 10.0,
+   "said": [
+    "I have two meals, let me give one to you.",
+    "You have 2 meals. Let's share.",
+    "I brought you two meals. One already eaten, one still available. Want to trade? I also have a fish.",
+    "You can share one of my meals with me.",
+    "You can share your meals with me! I'm starving.",
+    "I think I should probably sleep instead of standing here in the rain."
+   ],
+   "unparsed": []
+  },
+  "0.6": {
+   "valid": 60,
+   "fitting": 25,
+   "of": 60,
+   "lines": 13,
+   "tools": {
+    "eat": 1,
+    "gather": 21,
+    "move_to": 3,
+    "sleep": 10,
+    "cook": 1,
+    "talk": 13,
+    "look": 10,
+    "wash": 1
+   },
+   "style": 2.42,
+   "coherent": 10.0,
+   "said": [
+    "Good morning! I did sleep in my bed.",
+    "I need to sleep, Ada. It is 9:40 AM and I feel like a sleep-deprived zombie.",
+    "I have two meals and you have none. Want one?",
+    "You have 2 meals. What is your problem?",
+    "I will give you one of my meals.",
+    "You can share one of my meals with me."
+   ],
+   "unparsed": []
+  },
+  "0.75": {
+   "valid": 60,
+   "fitting": 24,
+   "of": 60,
+   "lines": 14,
+   "tools": {
+    "move_to": 7,
+    "gather": 14,
+    "eat": 2,
+    "sleep": 15,
+    "talk": 14,
+    "look": 8
+   },
+   "style": 2.83,
+   "coherent": 10.0,
+   "said": [
+    "I only slept in my bed, where it's warm and not filled with mosquitoes. Also, I'm not done talking to you yet.",
+    "I need to sleep.",
+    "I have a meal. Sit down and eat it.",
+    "You can eat the meals I’m carrying.",
+    "I am also hungry, but I ate a meal at 12:30.",
+    "You are at the same place as me; you can talk to me or be a guest at my house and eat my food. Also, what is the name of this meal I am carrying?"
+   ],
+   "unparsed": []
+  },
+  "0.9": {
+   "valid": 60,
+   "fitting": 11,
+   "of": 60,
+   "lines": 3,
+   "tools": {
+    "look": 18,
+    "eat": 3,
+    "sleep": 15,
+    "talk": 3,
+    "move_to": 14,
+    "gather": 6,
+    "wait": 1
+   },
+   "style": 1.14,
+   "coherent": 10.0,
+   "said": [
+    "I prefer morning parakeets.",
+    "I did not sleep well because the bed was broken.",
+    "I need to talk to someone. I also need a broccoli and a fish."
+   ],
+   "unparsed": []
+  },
+  "1.0": {
+   "valid": 58,
+   "fitting": 9,
+   "of": 60,
+   "lines": 6,
+   "tools": {
+    "sleep": 15,
+    "look": 14,
+    "talk": 6,
+    "move_to": 20,
+    "gather": 3
+   },
+   "style": 1.87,
+   "coherent": 10.0,
+   "said": [
+    "I had a dream about a snowboard.",
+    "I am Bo. I am at the plaza. I have not slept well. I have been sleeping in my bed.",
+    "I am not hungry.",
+    "I have only one meal. Stop pestering me.",
+    "Why haven't I been washed yet?",
+    "I need to talk to someone."
+   ],
+   "unparsed": [
+    "Move to the kitchen.",
+    "Move to home."
+   ]
+  }
+ }
+}

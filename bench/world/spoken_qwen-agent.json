@@ -1,0 +1,33 @@
+{
+ "species": "qwen-agent",
+ "begins": "<tool_call>\n<function=talk>\n<parameter=to>\nAda\n</parameter>\n<parameter=text>\n",
+ "ends": "\n</parameter>\n</function>\n</tool_call>",
+ "json": false,
+ "closer": "</",
+ "head_tokens": 25,
+ "prompt_tokens": 1363,
+ "said": {
+  "I think it is going to rain later.": "That's good to know. Should I bring an umbrella?",
+  "Have you eaten anything today?": "No, I haven't eaten yet.",
+  "The garden looks different this week.": "Really? What's different?"
+ },
+ "raw": [
+  "That's good to know. Should I bring an umbrella?\n</parameter>\n</function>\n</tool_call>",
+  "No, I haven't eaten yet.\n</parameter>\n</function>\n</tool_call>",
+  "Really? What's different?\n</parameter>\n</function>\n</tool_call>"
+ ],
+ "a_target_as_written": "Oh, \"that\" old thing? Fine.\n</parameter>\n</function>\n</tool_call>",
+ "valid": 60,
+ "fitting": 46,
+ "of": 60,
+ "tools": {
+  "cook": 4,
+  "move_to": 10,
+  "look": 2,
+  "talk": 19,
+  "sleep": 5,
+  "give": 3,
+  "gather": 11,
+  "play": 6
+ }
+}

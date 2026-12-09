@@ -1,0 +1,33 @@
+{
+ "species": "ministral",
+ "begins": "[TOOL_CALLS]talk[ARGS]{\"to\": \"Ada\", \"text\": \"",
+ "ends": "\"}",
+ "json": true,
+ "closer": "\"",
+ "head_tokens": 14,
+ "prompt_tokens": 1135,
+ "said": {
+  "I think it is going to rain later.": "Thanks for the weather update! I feel like a quick wash might help with the hygiene.",
+  "Have you eaten anything today?": "No, I haven't eaten anything today. I was just gathering some vegetables.",
+  "The garden looks different this week.": "The garden looks different too. Did you gather anything?"
+ },
+ "raw": [
+  "Thanks for the weather update! I feel like a quick wash might help with the hygiene.\"}",
+  "No, I haven't eaten anything today. I was just gathering some vegetables.\"}",
+  "The garden looks different too. Did you gather anything?\"}"
+ ],
+ "a_target_as_written": "Oh, \\\"that\\\" old thing? Fine.\"}",
+ "valid": 60,
+ "fitting": 51,
+ "of": 60,
+ "tools": {
+  "cook": 5,
+  "talk": 23,
+  "sleep": 6,
+  "wash": 5,
+  "move_to": 5,
+  "gather": 4,
+  "play": 5,
+  "look": 7
+ }
+}

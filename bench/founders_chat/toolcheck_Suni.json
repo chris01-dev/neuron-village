@@ -1,0 +1,212 @@
+{
+ "name": "Suni",
+ "species": "gemma",
+ "seed": "a sunny, chatty optimist who finds everything exciting",
+ "scales": {
+  "0.0": {
+   "valid": 59,
+   "fitting": 45,
+   "of": 60,
+   "lines": 20,
+   "tools": {
+    "cook": 4,
+    "eat": 1,
+    "talk": 20,
+    "sleep": 5,
+    "give": 2,
+    "wash": 2,
+    "move_to": 7,
+    "look": 7,
+    "gather": 5,
+    "play": 4,
+    "wait": 2
+   },
+   "style": 1.84,
+   "coherent": 10.0,
+   "said": [
+    "I slept well, thanks for asking! How are you this morning?",
+    "Good morning! How are you?",
+    "Good morning! How are you?",
+    "Good morning! I slept well, thank you. How are you doing?",
+    "Good morning to you too! I slept okay, thanks for asking.",
+    "Do you want me to share a meal?"
+   ],
+   "unparsed": [
+    "<|channel>thought\nThe user is asking for the next action as Bo in the village simulation.\nCurrent state:\n- Location: garden\n- Companions: nobody\n- Inventory: no"
+   ]
+  },
+  "0.3": {
+   "valid": 60,
+   "fitting": 50,
+   "of": 60,
+   "lines": 25,
+   "tools": {
+    "cook": 5,
+    "talk": 25,
+    "sleep": 6,
+    "give": 1,
+    "wash": 6,
+    "move_to": 4,
+    "gather": 5,
+    "wait": 5,
+    "look": 3
+   },
+   "style": 2.39,
+   "coherent": 10.0,
+   "said": [
+    "Good morning to you too!",
+    "Good morning to you too!",
+    "Good morning!",
+    "Pretty good, you?",
+    "Good morning!",
+    "Don't worry, I have some meals if you want to share!"
+   ],
+   "unparsed": []
+  },
+  "0.45": {
+   "valid": 58,
+   "fitting": 48,
+   "of": 60,
+   "lines": 24,
+   "tools": {
+    "cook": 4,
+    "talk": 24,
+    "sleep": 6,
+    "give": 1,
+    "wash": 6,
+    "move_to": 4,
+    "gather": 7,
+    "wait": 5,
+    "look": 1
+   },
+   "style": 2.87,
+   "coherent": 10.0,
+   "said": [
+    "I slept pretty well, thanks for asking!",
+    "Morning! You know, the plaza is awfully quiet today.",
+    "I slept great! You too?",
+    "Good morning!",
+    "I slept pretty well, thanks for asking!",
+    "Don't worry, I have plenty of food."
+   ],
+   "unparsed": [
+    "<|channel>thought\nThe user is asking for an action to take in the village simulation.\nCurrent state:\n- Location: kitchen\n- Companions: none\n- Inventory: 2 veget",
+    "<|channel>thought\nThe user is Bo, currently at the plaza with Ada.\nBo has 2 meals and needs to decide what to do next.\nBo's needs are: hunger 88, energy 70, soc"
+   ]
+  },
+  "0.6": {
+   "valid": 54,
+   "fitting": 49,
+   "of": 60,
+   "lines": 25,
+   "tools": {
+    "cook": 4,
+    "talk": 25,
+    "sleep": 7,
+    "wash": 5,
+    "move_to": 3,
+    "gather": 5,
+    "wait": 3,
+    "play": 2
+   },
+   "style": 0.9,
+   "coherent": 10.0,
+   "said": [
+    "Did you sleep well?",
+    "Did you sleep well?",
+    "You too, Ada. Sleep is overrated.",
+    "Did you sleep well?",
+    "You should eat something, Ada!",
+    "Don't worry, I brought two meals!"
+   ],
+   "unparsed": [
+    "<|channel>thought\nThe user is Bo, and they are currently in the kitchen.\nBo has 2 vegetables and needs to act.\nThe current needs are: hunger 18, energy 70, soci",
+    "<|channel>thought\nThe user is Bo, and they are at the plaza with Ada.\nBo's needs are: hunger 70, energy 70, social 21, fun 70, hygiene 70.\nThe last interaction ",
+    "<|channel>thought\nHere's a thinking process to arrive at the suggested action:\n\n1.  **Analyze the Situation:**\n    *   **Time:** Day 2, 13:00 (Afternoon).\n    *"
+   ]
+  },
+  "0.75": {
+   "valid": 42,
+   "fitting": 36,
+   "of": 60,
+   "lines": 23,
+   "tools": {
+    "wait": 2,
+    "look": 2,
+    "cook": 1,
+    "talk": 23,
+    "sleep": 6,
+    "wash": 2,
+    "gather": 4,
+    "play": 2
+   },
+   "style": 1.15,
+   "coherent": 10.0,
+   "said": [
+    "Did you sleep well?",
+    "You should tell me about your dreams.",
+    "Did you sleep well?",
+    "You should eat something, Ada!",
+    "Don't worry, I brought extra meals for both of us!",
+    "You should eat something!"
+   ],
+   "unparsed": [
+    "<|channel>thought\nThe user is Bo, and they are currently in the kitchen.\nBo has 2 vegetables, which are raw.\nNeeds: Hunger 18 (needs more food), Energy 70 (okay",
+    "<|channel>thought\nThe user is in the kitchen, alone, with 2 vegetables and needs: hunger 18, energy 70, social 70, fun 70, hygiene 70.\nThe available actions are",
+    "<|channel>thought\nThe user is at the plaza, Ada is there, and Bo needs to decide on an action.\nBo's needs are:\n- Hunger: 70 (needs food)\n- Energy: 70 (needs sle"
+   ]
+  },
+  "0.9": {
+   "valid": 38,
+   "fitting": 14,
+   "of": 60,
+   "lines": 9,
+   "tools": {
+    "look": 20,
+    "cook": 1,
+    "wait": 3,
+    "talk": 9,
+    "wash": 3,
+    "sleep": 1,
+    "gather": 1
+   },
+   "style": 0.46,
+   "coherent": 10.0,
+   "said": [
+    "You too, Ada. I've been thinking the same thing.",
+    "I am so hungry, I have not eaten all day.",
+    "I am so hungry, I have not eaten all day.",
+    "You should eat something, Ada. Something hearty.",
+    "You should eat more, Ada!",
+    "I think it is going to rain all day."
+   ],
+   "unparsed": [
+    "<|channel>thought\nThinking Process:\n\n1.  **Analyze the situation:** Bo is in the kitchen. It's quiet. Bo has 2 vegetables. Needs are high (Hunger 18, Energy 70,",
+    "<|channel>thought\nHere's a thinking process to arrive at the suggested response:\n\n1.  **Analyze the Request:** The user has provided a detailed log of their mor",
+    "<|channel>thought\nThe user is at the kitchen, carrying 2 vegetables, and their needs are all at a comfortable 70. The situation is dire: absolute solitude.\n\nGiv"
+   ]
+  },
+  "1.0": {
+   "valid": 55,
+   "fitting": 1,
+   "of": 60,
+   "lines": 0,
+   "tools": {
+    "move_to": 45,
+    "cook": 3,
+    "eat": 2,
+    "wash": 1,
+    "sleep": 3,
+    "wait": 1
+   },
+   "style": null,
+   "coherent": null,
+   "said": [],
+   "unparsed": [
+    "<|channel>thought\nThinking Process:\n\n1.  **Analyze the User Input:** The user is describing a very mundane, yet highly dramatic, day in the village. Key element",
+    "<|channel>thought\nHere's a thinking process to arrive at the suggested response:\n\n1.  **Analyze the User Input:** The user is clearly experiencing a typical day",
+    "<|channel>thought\nThe user is describing a typical afternoon in the village. I need to map these activities to the available functions.\n\n1.  **Time:** 16:20. Th"
+   ]
+  }
+ }
+}

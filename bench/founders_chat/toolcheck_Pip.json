@@ -1,0 +1,170 @@
+{
+ "name": "Pip",
+ "species": "wepocket",
+ "seed": "a playful prankster who teases and jokes about everything",
+ "scales": {
+  "0.0": {
+   "valid": 60,
+   "fitting": 40,
+   "of": 60,
+   "lines": 10,
+   "tools": {
+    "cook": 5,
+    "look": 6,
+    "talk": 10,
+    "sleep": 5,
+    "give": 5,
+    "gather": 15,
+    "move_to": 9,
+    "play": 5
+   },
+   "style": 0.12,
+   "coherent": 10.0,
+   "said": [
+    "Yes, I slept well. How about you?",
+    "Yes, I slept well. How about you, Ada?",
+    "That's good to know. I hope it doesn't ruin our garden.",
+    "Yeah, I hope so. I'll bring an umbrella.",
+    "I hope not, Ada. I really need to do something today.",
+    "I can help you look for your hat."
+   ],
+   "unparsed": []
+  },
+  "0.3": {
+   "valid": 60,
+   "fitting": 34,
+   "of": 60,
+   "lines": 14,
+   "tools": {
+    "eat": 3,
+    "cook": 2,
+    "talk": 14,
+    "look": 21,
+    "sleep": 3,
+    "gather": 9,
+    "move_to": 2,
+    "play": 6
+   },
+   "style": 0.36,
+   "coherent": 10.0,
+   "said": [
+    "I did sleep well, thanks for asking!",
+    "Yes, I slept like a baby!",
+    "Good morning!",
+    "Yes, I did.",
+    "I have 2 meals, would you like to share?",
+    "I have two meals, you can have one."
+   ],
+   "unparsed": []
+  },
+  "0.45": {
+   "valid": 56,
+   "fitting": 25,
+   "of": 60,
+   "lines": 7,
+   "tools": {
+    "eat": 4,
+    "gather": 9,
+    "talk": 7,
+    "look": 23,
+    "sleep": 4,
+    "move_to": 3,
+    "play": 6
+   },
+   "style": 0.15,
+   "coherent": 10.0,
+   "said": [
+    "Good morning! Did you sleep well?",
+    "Good morning! Did you sleep well?",
+    "Good morning, Ada!",
+    "I think it is going to rain all day.",
+    "Ada, I'm gonna go to the pond to play.",
+    "I think it is going to rain all day."
+   ],
+   "unparsed": [
+    "<function_call>\n<parameter=place>\nkitchen\n</parameter>\n</function>\n</tool_call>",
+    "<tool_code>\n<function>walk>\n<parameter=place>\nkitchen\n</parameter>\n</function>\n</tool_call>",
+    "<function_"
+   ]
+  },
+  "0.6": {
+   "valid": 47,
+   "fitting": 7,
+   "of": 60,
+   "lines": 0,
+   "tools": {
+    "look": 34,
+    "eat": 4,
+    "move_to": 5,
+    "play": 2,
+    "gather": 2
+   },
+   "style": null,
+   "coherent": null,
+   "said": [],
+   "unparsed": [
+    "<function=\"cook\">\n</function>",
+    "<function=\"eat\">\n</function>\n</tool_call>",
+    "<no tools used. Ada is a good friend.>"
+   ]
+  },
+  "0.75": {
+   "valid": 30,
+   "fitting": 3,
+   "of": 60,
+   "lines": 0,
+   "tools": {
+    "look": 18,
+    "eat": 1,
+    "gather": 1,
+    "move_to": 5,
+    "cook": 1,
+    "play": 2,
+    "wait": 2
+   },
+   "style": null,
+   "coherent": null,
+   "said": [],
+   "unparsed": [
+    "I am hungry.\nI'm in the kitchen.\nI'm hungry.",
+    "I'll call the \"talk\" function to talk to myself at the kitchen.\n\n<tool_call>\n<function=talk>\n<parameter=text>\nWhat's for breakfast?\n</parameter>\n</function>\n</t",
+    "<think>\nWhat do you do now? Call one tool.\n\nI think I'll call \"play\". I'm going to the playground. I'm going to play hide and seek. I'm going to do one thing. I"
+   ]
+  },
+  "0.9": {
+   "valid": 4,
+   "fitting": 0,
+   "of": 60,
+   "lines": 0,
+   "tools": {
+    "wait": 3,
+    "cook": 1
+   },
+   "style": null,
+   "coherent": null,
+   "said": [],
+   "unparsed": [
+    "I got you. You're going to need a good nap.",
+    "I'll go to the kitchen, and nobody else is here. I can call one tool.\nI'll call:",
+    "You're too early, I don't want to get caught with my pants on fire.\nYou're a good boy, I'll let you have your own fun, no need for the villagers to see you.\n\nAn"
+   ]
+  },
+  "1.0": {
+   "valid": 3,
+   "fitting": 0,
+   "of": 60,
+   "lines": 0,
+   "tools": {
+    "look": 3
+   },
+   "style": null,
+   "coherent": null,
+   "said": [],
+   "unparsed": [
+    "I got you. You're in the kitchen.\nYou're hungry.\nI know what you're thinking.\nI have a surprise for you.",
+    "I'll be at the kitchen, and I'm gonna need my lunch. I'll go to the kitchen, and I'll need my lunch. I'll go to the kitchen, and I'll need my lunch. I'll go to ",
+    "You're in trouble! I know where you've been."
+   ]
+  }
+ }
+}

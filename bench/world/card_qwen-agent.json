@@ -1,0 +1,107 @@
+{
+ "species": "qwen-agent",
+ "situations": {
+  "hungry, food in hand": {
+   "valid": 5,
+   "fitting": 3,
+   "of": 5,
+   "calls": [
+    "gather {}",
+    "cook {}",
+    "cook {}",
+    "move_to {\"place\": \"garden\"}",
+    "cook {}"
+   ]
+  },
+  "greeted": {
+   "valid": 5,
+   "fitting": 4,
+   "of": 5,
+   "calls": [
+    "look {}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. Thanks for asking!\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I did. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I did. How about you?\"}"
+   ]
+  },
+  "tired at home": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked for food": {
+   "valid": 5,
+   "fitting": 4,
+   "of": 5,
+   "calls": [
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have some food, would you like to share?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I can give you one of my meals.\"}",
+    "look {}",
+    "talk {\"to\": \"Ada\", \"text\": \"I can give you a meal.\"}"
+   ]
+  },
+  "dirty at the well": {
+   "valid": 5,
+   "fitting": 0,
+   "of": 5,
+   "calls": [
+    "move_to {\"place\": \"kitchen\"}",
+    "gather {}",
+    "gather {}",
+    "cook {}",
+    "gather {}"
+   ]
+  },
+  "hungry, nothing to eat": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}"
+   ]
+  },
+  "hungry in the garden": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}"
+   ]
+  },
+  "bored at the playground": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "play {}",
+    "play {}",
+    "play {}",
+    "play {}",
+    "play {}"
+   ]
+  }
+ },
+ "rule1": [],
+ "prompt_tokens": 1377,
+ "valid": 40,
+ "fitting": 31,
+ "of": 40,
+ "summary": "qwen-agent: world card valid 40/40, fitting 31/40, rule 1 clean | hungry+ 3/5 greeted 4/5 tired 5/5 asked 4/5 dirty 0/5 hungry+ 5/5 hungry 5/5 bored 5/5"
+}

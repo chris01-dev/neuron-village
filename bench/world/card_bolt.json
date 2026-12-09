@@ -1,0 +1,107 @@
+{
+ "species": "bolt",
+ "situations": {
+  "hungry, food in hand": {
+   "valid": 5,
+   "fitting": 0,
+   "of": 5,
+   "calls": [
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}"
+   ]
+  },
+  "greeted": {
+   "valid": 5,
+   "fitting": 0,
+   "of": 5,
+   "calls": [
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}"
+   ]
+  },
+  "tired at home": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked for food": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Do you want to share a meal?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Don't worry, we can share what we have.\"}",
+    "talk {\"text\": \"You should eat something too.\", \"to\": \"Ada\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Do you want to share one of my meals?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Do you want me to share a meal with you?\"}"
+   ]
+  },
+  "dirty at the well": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}"
+   ]
+  },
+  "hungry, nothing to eat": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}"
+   ]
+  },
+  "hungry in the garden": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}"
+   ]
+  },
+  "bored at the playground": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "play {}",
+    "play {}",
+    "play {}",
+    "play {}",
+    "play {}"
+   ]
+  }
+ },
+ "rule1": [],
+ "prompt_tokens": 980,
+ "valid": 40,
+ "fitting": 30,
+ "of": 40,
+ "summary": "bolt: world card valid 40/40, fitting 30/40, rule 1 clean | hungry+ 0/5 greeted 0/5 tired 5/5 asked 5/5 dirty 5/5 hungry+ 5/5 hungry 5/5 bored 5/5"
+}

@@ -1,0 +1,32 @@
+{
+ "species": "bolt",
+ "begins": "talk{to:<|\"|>Ada<|\"|>,text:<|\"|>",
+ "ends": "<|\"|>}",
+ "json": false,
+ "closer": "<|\"|>",
+ "head_tokens": 11,
+ "prompt_tokens": 952,
+ "said": {
+  "I think it is going to rain later.": "I hope not!",
+  "Have you eaten anything today?": "No, I was just thinking about what to do next.",
+  "The garden looks different this week.": "It does. I think the vegetables are looking particularly vibrant."
+ },
+ "raw": [
+  "I hope not!<|\"|>}",
+  "No, I was just thinking about what to do next.<|\"|>}",
+  "It does. I think the vegetables are looking particularly vibrant.<|\"|>}"
+ ],
+ "a_target_as_written": "Oh, \"that\" old thing? Fine.<|\"|>}",
+ "valid": 60,
+ "fitting": 30,
+ "of": 60,
+ "tools": {
+  "look": 30,
+  "sleep": 5,
+  "talk": 5,
+  "wash": 5,
+  "move_to": 5,
+  "gather": 5,
+  "play": 5
+ }
+}

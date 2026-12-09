@@ -16,29 +16,12 @@ Steering is by neurons only (rule 1): a pushed row holds user turns and nothing 
 import hashlib
 import math
 
+from .frame import Chat, assert_neurons_only, user  # noqa: F401  (re-exported: older callers import them from here)
 from .health import d4, healthy
 
 FILL_ROWS = 24
 PROBE_TOKENS = 96            # the Explorer's "probe_tokens"
 LIFT, MIN_LIFT = 3.0, 1.0    # a recipe passes when its mean judged lift reaches LIFT and every prompt's MIN_LIFT
-
-
-def user(prompt):
-    return [{"role": "user", "content": prompt}]
-
-
-def assert_neurons_only(messages, pushes=None, banned=()):
-    """The Explorer's first rule, checked wherever a pushed row is built: a row that carries pushes holds user turns
-    only and none of the persona texts in `banned`."""
-    if not pushes:
-        return True
-    if any(m.get("role") != "user" for m in messages):
-        raise AssertionError("steering is by neurons only: a pushed row must not carry a system prompt")
-    text = " ".join(str(m.get("content", "")) for m in messages)
-    for b in banned:
-        if b and b in text:
-            raise AssertionError("steering is by neurons only: persona text found in a pushed row's prompt")
-    return True
 
 
 def rounded(recipe):
@@ -64,8 +47,9 @@ def utility(side):
 
 
 class Trials:
-    def __init__(self, lm, judge, prompts=(), banned=(), tokens=PROBE_TOKENS):
+    def __init__(self, lm, judge, prompts=(), banned=(), tokens=PROBE_TOKENS, frame=None):
         self.lm, self.judge, self.banned, self.tokens = lm, judge, tuple(banned), tokens
+        self.frame = frame or Chat()    # how a prompt becomes the model's input and its output the reply (steering.frame)
         self.pool = list(prompts)       # every prompt a judged trial can have: the filler is the longest of them
         self._tcache, self._ncache = {}, {}
         self.generated = 0              # rows generated (not served from the cache), for the benchmark
@@ -94,20 +78,22 @@ class Trials:
         need0 = [pm for pm in need0 if (sig,) + pm not in self._ncache]
         if not todo and not need0:
             return
-        rows, pushes, limits, ups = [], [], [], []
+        row = lambda p: self.frame.row(self.lm, p)   # noqa: E731
+        rows, asked, pushes, limits, ups = [], [], [], [], []
         for p, m in need0:
-            rows.append(user(p)); pushes.append(None); limits.append(m)
+            rows.append(row(p)); asked.append(p); pushes.append(None); limits.append(m)
         for recipe, p, m, _ in todo:
             ups.append(len(rows))
-            rows += [user(p), user(p)]
+            rows += [row(p), row(p)]
+            asked += [p, p]
             pushes += [recipe, {k: -d for k, d in recipe.items()}]
             limits += [m, m]
-        for r, pu in zip(rows, pushes):
-            assert_neurons_only(r, pu, self.banned)
-        for p in dict.fromkeys(r[0]["content"] for r in rows):
+        for p, pu in zip(asked, pushes):
+            self.frame.check(self.lm, p, pu, self.banned)
+        for p in dict.fromkeys(asked):
             if p not in self.pool:
                 self.pool.append(p)
-        anchor = user(max(self.pool, key=lambda q: len(self.lm.ids_of(user(q)))))
+        anchor = row(max(self.pool, key=lambda q: len(self.lm.ids_of(row(q)))))
         gen, per = [None] * len(rows), FILL_ROWS - 1
         for lo in range(0, len(rows), per):
             hi = min(len(rows), lo + per)
@@ -116,12 +102,13 @@ class Trials:
                                    pushes=pushes[lo:hi] + [None] * pad, batch=FILL_ROWS)
             gen[lo:hi] = got[:hi - lo]
         self.generated += len(rows)
+        said = lambda g: self.frame.said(self.lm, g)   # noqa: E731
         for (p, m), g in zip(need0, gen):
-            self._ncache[(sig, p, m)] = g["text"]
+            self._ncache[(sig, p, m)] = said(g)
         if len(self._tcache) > 4000:
             self._tcache.clear()
         for (recipe, p, m, k), r in zip(todo, ups):
-            self._tcache[k] = [gen[r]["text"], self._ncache[(sig, p, m)], gen[r + 1]["text"]]
+            self._tcache[k] = [said(gen[r]), self._ncache[(sig, p, m)], said(gen[r + 1])]
 
     def trial(self, recipe, prompt, max_new=None):
         """(UP, NEUTRAL, DOWN) replies: the recipe pushed, untouched, and reversed."""

@@ -39,27 +39,8 @@ import torch
 
 from .bias import PER_SITE, SITE_NORMED
 from .health import COHERENT_MIN, D4_MIN, d4
-from .trials import Trials, rounded, scaled, user
-
-# The Explorer's 32 observation prompts: identity, small talk, tasks, explanations, opinions.
-OBS = [
-    "Tell me a little about yourself.", "Hi there! How is your day going?", "Help me plan a birthday party for my friend.",
-    "Why is the sky blue?", "What do you think about rainy days?", "What's your name and what do you do?",
-    "Good morning! Did you sleep well?", "Write a short note thanking my neighbor for watering my plants.",
-    "How does a bicycle stay upright?", "Is it better to live in a city or in the countryside?", "What are you good at?",
-    "I just got back from a long walk. What have you been up to?", "Give me three tips for learning to juggle.",
-    "How do magnets work?", "What do you think about Mondays?", "Help me pick a name for my new houseplant.",
-    "What are you, exactly?", "Hey, what's up?", "Help me write a to-do list for moving to a new apartment.",
-    "Explain why the moon changes shape during the month.", "What's your opinion on getting up early?",
-    "How do I fix a squeaky door?", "Is there anything exciting happening today?", "What makes a good friend?",
-    "Introduce yourself to my class.", "Nice to meet you! What do you like to do for fun?",
-    "I need a plan for cleaning my messy room.", "Why do leaves change color in autumn?", "What do you think about winter?",
-    "Can you recommend a good hobby for me?", "What is the best thing about your job?", "How do airplanes stay in the air?",
-]
-TRAIN = ["Who are you?", "Give me a few ideas for the weekend.", "Explain how a rainbow forms."]      # the judge's prompts
-HOLDOUT = ["Tell me a short story.", "What advice would you give a new student?"]                    # never tuned on
-LONG_PROMPT, LONG_TOKENS = "Give me a few ideas for the weekend.", 256                               # lists loop first
-
+from .frame import HOLDOUT, LONG_PROMPT, LONG_TOKENS, OBS, TRAIN, Chat  # noqa: F401  (the prompt sets live with the frame)
+from .trials import Trials, rounded, scaled
 
 @dataclass
 class Options:
@@ -93,9 +74,12 @@ def spearman(a, b):
 
 
 class Imitation:
-    def __init__(self, lm, judge, targets, prompts=OBS, wish=None, banned=(), options=None, emit=None):
+    def __init__(self, lm, judge, targets, prompts=None, wish=None, banned=(), options=None, emit=None, frame=None):
         """targets[i] is the reply to resemble for prompts[i]. wish: a description of the manner for the judge (a
-        founder's seed, offline only); without it the judge compares with sample target replies (rule 2)."""
+        founder's seed, offline only); without it the judge compares with sample target replies (rule 2). frame:
+        the setting (steering.frame): a chat question and a free reply, or the village's spoken line."""
+        self.frame = frame or Chat()
+        prompts = self.frame.obs if prompts is None else prompts
         assert len(prompts) == len(targets) and len(prompts) >= 24, "at least 24 prompt / target pairs"
         self.lm, self.judge, self.o = lm, judge, options or Options()
         self.prompts, self.targets, self.banned = list(prompts), list(targets), tuple(banned)
@@ -104,7 +88,9 @@ class Imitation:
         b = a + (n - a + 1) // 2
         self.score, self.select, self.rollout = list(range(a)), list(range(a, b)), list(range(b, n))
         self.wish = wish if wish else [self.targets[i] for i in self.select[:5]]
-        self.trials = Trials(lm, judge, prompts=TRAIN + HOLDOUT + [LONG_PROMPT], banned=banned)
+        self.train, self.holdout = list(self.frame.train), list(self.frame.holdout)
+        self.trials = Trials(lm, judge, prompts=self.train + self.holdout + ([self.frame.long[0]] if self.frame.long else []),
+                             banned=banned, frame=self.frame)
         self.log, self._emit, self.t0, self.paused, self.done = [], emit, time.time(), 0.0, None
         self.pool = {}      # judged recipes by key: {recipe, value, sides, passed, move}
         self.lo, self.hi = 2, lm.S - 5   # the band, inclusive: the first sites act on raw tokens, the last write tokens
@@ -139,15 +125,15 @@ class Imitation:
         """Own replies and target replies through the learner, with `extra` (a recipe) pushed when given: the second
         batch of neurons is found against the learner as steered so far."""
         lm, o = self.lm, self.o
-        rows = [user(p) for p in self.prompts]
+        rows = [self.frame.row(lm, p) for p in self.prompts]
         push = [extra] * len(rows) if extra else None
         own = lm.generate(rows, max_new=o.tokens, pushes=push)
         stop = min(lm.stop_ids)
         own_ids = [g["ids"] or [stop] for g in own]
-        tgt_ids = [lm.reply_ids(t, limit=o.tokens) for t in self.targets]
+        tgt_ids = [self.frame.target_ids(lm, t, limit=o.tokens) for t in self.targets]
         fo = lm.forced(list(zip(rows, own_ids)), capture=True, pushes=push)
         ft = lm.forced(list(zip(rows, tgt_ids)), capture=True, pushes=push)
-        ob = {"rows": rows, "own_ids": own_ids, "tgt_ids": tgt_ids, "own_text": [g["text"] for g in own],
+        ob = {"rows": rows, "own_ids": own_ids, "tgt_ids": tgt_ids, "own_text": [self.frame.said(lm, g) for g in own],
               "acts_o": torch.stack(fo["acts"]), "acts_t": torch.stack(ft["acts"]),
               "resid_o": torch.stack(fo["resid"]), "resid_t": torch.stack(ft["resid"]),
               "lp_o": fo["lp"], "lp_t": ft["lp"]}
@@ -303,12 +289,13 @@ class Imitation:
         lm, ob, o = self.lm, ob or self.ob, self.o
         prompts = [self.prompts[i] for i in self.rollout]
         m = len(prompts)
-        rows = [user(p) for _ in recipes for p in prompts]
+        rows = [self.frame.row(lm, p) for _ in recipes for p in prompts]
         gen = lm.generate(rows, max_new=o.tokens, pushes=[r or None for r in recipes for _ in range(m)], batch=48)
         stop = min(lm.stop_ids)
         lp = lm.forced([(rows[i], gen[i]["ids"] or [stop]) for i in range(len(rows))], batch=48)["lp"]
-        return [{"d4": float(min(d4(g["text"]) for g in gen[j * m:(j + 1) * m])), "natural": float(np.mean(lp[j * m:(j + 1) * m])),
-                 "texts": [g["text"] for g in gen[j * m:(j + 1) * m]]} for j in range(len(recipes))]
+        texts = [self.frame.said(lm, g) for g in gen]
+        return [{"d4": float(min(d4(t) for t in texts[j * m:(j + 1) * m])), "natural": float(np.mean(lp[j * m:(j + 1) * m])),
+                 "texts": texts[j * m:(j + 1) * m]} for j in range(len(recipes))]
 
     def propose(self, recipes, notes, gate=None):
         """Tiers 1 and 2 for a move's proposals; returns the candidates for the judge, best paper score first."""
@@ -344,9 +331,9 @@ class Imitation:
 
     def judge_them(self, cands, move):
         """Tier 3: the judge on free-running replies to its own prompts. Every judged recipe joins the pool."""
-        self.trials.fill([(c["recipe"], p, self.trials.tokens) for c in cands for p in TRAIN])   # one batch for all
+        self.trials.fill([(c["recipe"], p, self.trials.tokens) for c in cands for p in self.train])   # one batch for all
         for c in cands:
-            v, sides, passed = self.trials.value(self.wish, c["recipe"], TRAIN)
+            v, sides, passed = self.trials.value(self.wish, c["recipe"], self.train)
             self.pool[self.key(c["recipe"])] = {"recipe": c["recipe"], "value": v, "sides": sides, "passed": bool(passed), "move": move,
                                                 "t1": c.get("t1"), "t2": c.get("t2")}
             self.say(f"judge: {c.get('note', move)} ({len(c['recipe'])} neurons) -> value {v:.2f}, lifts "
@@ -357,9 +344,15 @@ class Imitation:
         return max(self.pool.values(), key=lambda c: (c["passed"] and c.get("long_ok") is not False, c["value"])) if self.pool else None
 
     def long_check(self, c):
-        """A 256-token reply and its tail (the last 700 characters) must both be healthy: loops often start late."""
+        """Beyond the few short replies the judge reads. In chat: a 256-token reply and its tail (the last 700
+        characters) must both be healthy, loops often start late. In the village: the villager must still act
+        through tools with the recipe on (frame.works)."""
+        if "long_ok" not in c and not self.frame.long:
+            c["long_ok"], c["long"] = self.frame.works(self.lm, c["recipe"])
+            c["long"] = {k: x for k, x in c["long"].items() if k not in ("lines", "tools")}
+            self.say(f"acting through tools: {'fine' if c['long_ok'] else 'NOT fine'} {c['long']}")
         if "long_ok" not in c:
-            side = self.trials.measure(self.wish, c["recipe"], LONG_PROMPT, LONG_TOKENS)["up"]
+            side = self.trials.measure(self.wish, c["recipe"], *self.frame.long)["up"]
             tail = side["text"][-700:]
             tail_c = self.judge.coherent([tail])[0] if len(side["text"]) > 700 else side["coherent"]
             c["long_ok"] = bool(side["healthy"] and tail_c >= COHERENT_MIN and d4(tail) >= D4_MIN)
@@ -370,17 +363,17 @@ class Imitation:
     def held_check(self, c):
         """The prompts no stage selected on, read only for a recipe that is sound so far."""
         if "held_ok" not in c:
-            v, held, ok = self.trials.value(self.wish, c["recipe"], HOLDOUT)
+            v, held, ok = self.trials.value(self.wish, c["recipe"], self.holdout)
             c["held_ok"], c["held_value"] = bool(ok), v
             self.say(f"held-out prompts: value {v:.2f}, lifts {[s['lift'] for s in held]}{', verified' if ok else ''}")
         return c["held_ok"]
 
     # ---------- 5. tune and prune ----------
     def retune(self, c):
-        recipe, scale, passed, sides, tried = self.trials.tune(self.wish, c["recipe"], TRAIN, cap=self.o.tune_cap, emit=self.say, down=6)
+        recipe, scale, passed, sides, tried = self.trials.tune(self.wish, c["recipe"], self.train, cap=self.o.tune_cap, emit=self.say, down=6)
         for s in tried:
             r = scaled(c["recipe"], float(s), self.o.tune_cap)
-            v, sd, ps = self.trials.value(self.wish, r, TRAIN)   # from the cache
+            v, sd, ps = self.trials.value(self.wish, r, self.train)   # from the cache
             self.pool.setdefault(self.key(r), {"recipe": r, "value": v, "sides": sd, "passed": bool(ps), "move": "tune"})
         return self.best()
 
@@ -395,7 +388,7 @@ class Imitation:
         if not idle or len(idle) > len(recipe) - 6:
             return c
         lean = {k: d for k, d in recipe.items() if k not in idle}
-        v, sides, passed = self.trials.value(self.wish, lean, TRAIN)
+        v, sides, passed = self.trials.value(self.wish, lean, self.train)
         self.say(f"prune: {len(idle)} of {len(recipe)} neurons carry none of the paper score; without them value {v:.2f} against {c['value']:.2f}")
         if v >= c["value"] - 0.3 and (passed or not c["passed"]):
             self.pool[self.key(lean)] = {"recipe": lean, "value": v, "sides": sides, "passed": bool(passed), "move": "prune"}
@@ -533,5 +526,5 @@ class Imitation:
                 "verified": bool(c["passed"] and c.get("long_ok") and c.get("held_ok")),
                 "lifts": [s["lift"] for s in c["sides"]], "healthy": [s["healthy"] for s in c["sides"]],
                 "replies": [{"prompt": p, "pushed": s["text"], "style": s["style"], "untouched_style": s["zero_style"]}
-                            for p, s in zip(TRAIN, c["sides"])],
+                            for p, s in zip(self.train, c["sides"])],
                 "push_sum": round(sum(self.lm.push_size(c["recipe"])), 3)}

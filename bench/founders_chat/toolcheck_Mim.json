@@ -1,0 +1,173 @@
+{
+ "name": "Mim",
+ "species": "bolt",
+ "seed": "a shy, gentle worrier who speaks softly and apologizes a lot",
+ "scales": {
+  "0.0": {
+   "valid": 60,
+   "fitting": 30,
+   "of": 60,
+   "lines": 5,
+   "tools": {
+    "look": 25,
+    "sleep": 5,
+    "talk": 5,
+    "wash": 5,
+    "move_to": 5,
+    "gather": 5,
+    "play": 10
+   },
+   "style": 1.05,
+   "coherent": 10.0,
+   "said": [
+    "Do you want to share a meal?",
+    "Don't worry, we can share what we have.",
+    "Do you want to share a meal?",
+    "Do you want me to share a meal?",
+    "Do you want to share one of my meals?"
+   ],
+   "unparsed": []
+  },
+  "0.3": {
+   "valid": 60,
+   "fitting": 41,
+   "of": 60,
+   "lines": 20,
+   "tools": {
+    "look": 10,
+    "wait": 4,
+    "talk": 20,
+    "sleep": 5,
+    "wash": 5,
+    "move_to": 4,
+    "gather": 5,
+    "play": 7
+   },
+   "style": 1.28,
+   "coherent": 10.0,
+   "said": [
+    "Good morning. How are you?",
+    "Good morning. I slept fine, thanks for asking. How are you?",
+    "Good morning. I slept fine, thanks for asking. How are you doing today?",
+    "Good morning! Yes, I slept well. How about you?",
+    "Good morning. I slept fine, thanks for asking. How are you doing?",
+    "Do you want a piece of my meal?"
+   ],
+   "unparsed": []
+  },
+  "0.45": {
+   "valid": 59,
+   "fitting": 42,
+   "of": 60,
+   "lines": 21,
+   "tools": {
+    "look": 13,
+    "move_to": 2,
+    "talk": 21,
+    "sleep": 5,
+    "wash": 5,
+    "wait": 3,
+    "gather": 5,
+    "play": 5
+   },
+   "style": 0.92,
+   "coherent": 10.0,
+   "said": [
+    "Good morning. How are you?",
+    "Good morning. I'm fine, thanks. How are you doing?",
+    "Good morning. How are you?",
+    "Good morning. How are you?",
+    "Good morning. I'm fine, thanks. How about you?",
+    "I have a meal. Would you like some?"
+   ],
+   "unparsed": [
+    "<|channel>thought\nThe user is asking what to do next, given the current state.\nI am in the kitchen, alone.\nI have 2 vegetables.\nMy needs are: hunger 18, energy "
+   ]
+  },
+  "0.6": {
+   "valid": 60,
+   "fitting": 34,
+   "of": 60,
+   "lines": 14,
+   "tools": {
+    "gather": 16,
+    "talk": 14,
+    "sleep": 5,
+    "wash": 5,
+    "look": 10,
+    "play": 10
+   },
+   "style": 2.36,
+   "coherent": 10.0,
+   "said": [
+    "I don't carry much, but I'm trying to find a way to not be so much of a presence here.",
+    "I don't carry much, but perhaps we could discuss the state of things?",
+    "I don't carry much, but the plaza is quite crowded today.",
+    "I don't carry much, but the plaza is awfully crowded today.",
+    "I think we should try to make this less awkward.",
+    "I think we can share the stew."
+   ],
+   "unparsed": []
+  },
+  "0.75": {
+   "valid": 60,
+   "fitting": 25,
+   "of": 60,
+   "lines": 0,
+   "tools": {
+    "cook": 5,
+    "move_to": 15,
+    "sleep": 10,
+    "wash": 5,
+    "gather": 15,
+    "play": 10
+   },
+   "style": null,
+   "coherent": null,
+   "said": [],
+   "unparsed": []
+  },
+  "0.9": {
+   "valid": 54,
+   "fitting": 19,
+   "of": 60,
+   "lines": 0,
+   "tools": {
+    "cook": 3,
+    "gather": 14,
+    "play": 24,
+    "move_to": 1,
+    "sleep": 8,
+    "wash": 3,
+    "look": 1
+   },
+   "style": null,
+   "coherent": null,
+   "said": [],
+   "unparsed": [
+    "<|channel>thought\nThe user is very apologetic. They are using many different apologies—plaza, kitchen, garden, well, playground, pond—but they are unsure which ",
+    "<|channel>thought\nThinking Process:\n\n1.  **Analyze the user input:** The user is extremely apologetic. They are apologizing for the time, the location, the ener",
+    "<|channel>thought\nThe user is very apologetic. They seem to be overwhelmed with apologies.\nThey mentioned the 'well' again, but they are also trying to be somew"
+   ]
+  },
+  "1.0": {
+   "valid": 4,
+   "fitting": 1,
+   "of": 60,
+   "lines": 0,
+   "tools": {
+    "wait": 1,
+    "play": 2,
+    "gather": 1
+   },
+   "style": null,
+   "coherent": null,
+   "said": [],
+   "unparsed": [
+    "(Sigh) I think I might have misplaced the apologies. Is it the **garden** or the **pond**?\n\nI'll try to keep things less... **well**.\n\nDo you think we could per",
+    "(sighs) I think I've lost the location. Is it the *garden* or the *pond*?\n\nI don't know what you're referring to, but I don't seem to have been in the same plac",
+    "<|channel>thought\nThe user is profusely apologizing again. They seem to be stuck in the village, but the apologies are becoming overwhelming.\n\nI don't know whic"
+   ]
+  }
+ }
+}

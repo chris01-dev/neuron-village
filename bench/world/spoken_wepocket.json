@@ -1,0 +1,33 @@
+{
+ "species": "wepocket",
+ "begins": "<think>\n\n</think>\n\n<tool_call>\n<function=talk>\n<parameter=text>\n",
+ "ends": "\n</parameter>\n<parameter=to>\nAda\n</parameter>\n</function>\n</tool_call>",
+ "json": false,
+ "closer": "</",
+ "head_tokens": 17,
+ "prompt_tokens": 1351,
+ "said": {
+  "I think it is going to rain later.": "Yes, I hope so. I should bring an umbrella.",
+  "Have you eaten anything today?": "No, I haven't eaten yet.",
+  "The garden looks different this week.": "What do you mean?"
+ },
+ "raw": [
+  "Yes, I hope so. I should bring an umbrella.\n</parameter>\n<parameter=to>\nAda\n</parameter>\n</function>\n</tool_call>",
+  "No, I haven't eaten yet.\n</parameter>\n<parameter=to>\nAda\n</parameter>\n</function>\n</tool_call>",
+  "What do you mean?\n</parameter>\n<parameter=to>\nAda\n</parameter>\n</function>\n</tool_call>"
+ ],
+ "a_target_as_written": "Oh, \"that\" old thing? Fine.\n</parameter>\n<parameter=to>\nAda\n</parameter>\n</function>\n</tool_call>",
+ "valid": 60,
+ "fitting": 40,
+ "of": 60,
+ "tools": {
+  "cook": 5,
+  "talk": 10,
+  "look": 8,
+  "move_to": 10,
+  "sleep": 6,
+  "give": 5,
+  "gather": 11,
+  "play": 5
+ }
+}

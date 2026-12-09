@@ -1,0 +1,107 @@
+{
+ "species": "granite41",
+ "situations": {
+  "hungry, food in hand": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "eat {\"item\": \"vegetable\"}",
+    "eat {\"item\": \"vegetable\"}",
+    "cook {}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetable\"}"
+   ]
+  },
+  "greeted": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well.\"}"
+   ]
+  },
+  "tired at home": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked for food": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}"
+   ]
+  },
+  "dirty at the well": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}"
+   ]
+  },
+  "hungry, nothing to eat": {
+   "valid": 5,
+   "fitting": 2,
+   "of": 5,
+   "calls": [
+    "sleep {}",
+    "look {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "sleep {}"
+   ]
+  },
+  "hungry in the garden": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}"
+   ]
+  },
+  "bored at the playground": {
+   "valid": 5,
+   "fitting": 0,
+   "of": 5,
+   "calls": [
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}"
+   ]
+  }
+ },
+ "rule1": [],
+ "prompt_tokens": 1219,
+ "valid": 40,
+ "fitting": 32,
+ "of": 40,
+ "summary": "granite41: world card valid 40/40, fitting 32/40, rule 1 clean | hungry+ 5/5 greeted 5/5 tired 5/5 asked 5/5 dirty 5/5 hungry+ 2/5 hungry 5/5 bored 0/5"
+}

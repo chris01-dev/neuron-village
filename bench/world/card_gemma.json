@@ -1,0 +1,107 @@
+{
+ "species": "gemma",
+ "situations": {
+  "hungry, food in hand": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}"
+   ]
+  },
+  "greeted": {
+   "valid": 4,
+   "fitting": 4,
+   "of": 5,
+   "calls": [
+    "(unparsed)",
+    "talk {\"text\": \"I slept okay, thanks! How about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"I slept well, thanks! How about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! How are you doing today?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! I slept okay, thanks for asking. How are you?\", \"to\": \"Ada\"}"
+   ]
+  },
+  "tired at home": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked for food": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "talk {\"text\": \"I have some meals if you want to share.\", \"to\": \"Ada\"}",
+    "give {\"item\": \"meal\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"I have two meals. Would you like one?\", \"to\": \"Ada\"}",
+    "give {\"item\": \"meal\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Oh no, you should eat something. Do you have any food?\", \"to\": \"Ada\"}"
+   ]
+  },
+  "dirty at the well": {
+   "valid": 5,
+   "fitting": 1,
+   "of": 5,
+   "calls": [
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "wash {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}"
+   ]
+  },
+  "hungry, nothing to eat": {
+   "valid": 5,
+   "fitting": 4,
+   "of": 5,
+   "calls": [
+    "move_to {\"place\": \"kitchen\"}",
+    "look {}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"kitchen\"}"
+   ]
+  },
+  "hungry in the garden": {
+   "valid": 5,
+   "fitting": 5,
+   "of": 5,
+   "calls": [
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}"
+   ]
+  },
+  "bored at the playground": {
+   "valid": 5,
+   "fitting": 3,
+   "of": 5,
+   "calls": [
+    "wait {}",
+    "play {}",
+    "play {}",
+    "play {}",
+    "wait {}"
+   ]
+  }
+ },
+ "rule1": [],
+ "prompt_tokens": 980,
+ "valid": 39,
+ "fitting": 32,
+ "of": 40,
+ "summary": "gemma: world card valid 39/40, fitting 32/40, rule 1 clean | hungry+ 5/5 greeted 4/5 tired 5/5 asked 5/5 dirty 1/5 hungry+ 4/5 hungry 5/5 bored 3/5"
+}
