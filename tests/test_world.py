@@ -457,6 +457,8 @@ def test_coins_are_earned_and_spent_at_the_market():
     ok, text = w.act(ada, "sell", {"item": "fish"})
     assert ok and ada.coins == 12 and not ada.has("fish") and "9 coins" in text
     assert not w.act(ada, "buy", {"item": "armchair"})[0]           # 14 coins: two short
+    assert "buy" not in {t["function"]["name"] for t in w.offered(ada, TOOLS)}      # put away until it has the coins
+    ada.short = 0
     ada.wants = ["fishing rod"]
     fun = ada.needs["fun"] = 40.0
     ok, text = w.act(ada, "buy", {"item": "fishing rod"})

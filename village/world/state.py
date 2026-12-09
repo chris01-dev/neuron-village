@@ -78,6 +78,7 @@ class Villager:
     parents: tuple = ()
     retired: bool = False
     hidden: dict = field(default_factory=dict)             # tool -> turns it is still not offered (after a loop on it)
+    short: int = 0                                          # the price of what it last could not afford (buying is put away until it has that much)
     skills: dict = field(default_factory=dict)              # place -> turns of work done there
     turns: int = 0                                          # turns taken, and how many of them were about money (for the page)
     money_turns: int = 0
@@ -263,7 +264,7 @@ class World:
             gone.add("knock")                   # only when someone is awake in their own home
         if v.name not in self.offers:
             gone.add("accept")                  # only when a trade has just been offered
-        if v.place != "market" or v.coins < min(p for p, _, _ in eco.GOODS.values()):
+        if v.place != "market" or v.coins < max(v.short, min(p for p, _, _ in eco.GOODS.values())):
             gone.add("buy")                     # nothing can be bought with what it has
         if v.place != "market" or not any(i in eco.SELL for i in v.carries):
             gone.add("sell")
@@ -625,10 +626,13 @@ class World:
             return False, f"The market sells: {eco.catalogue()}."
         price, kind, what = eco.GOODS[item]
         if v.coins < price:
-            return False, f"A {item} costs {price} coins. You have {v.coins}. Coins are earned by selling things here, by working, and for works of art."
+            v.short = price                       # no use standing at the stall: buying is on offer again once it has the coins
+            return False, (f"A {item} costs {price} coins. You have {v.coins}. Coins are earned elsewhere: gather in the garden, orchard, pond or forest and "
+                           "sell it here, work in the garden, orchard, kitchen, workshop or library, or make a work of art.")
         if kind in ("tool", "furniture") and (v.has(item) or item in v.furniture):
             return False, f"You already have a {item}."
         v.coins -= price
+        v.short = 0
         v.take(item)
         wanted = item in v.wants
         if wanted:
