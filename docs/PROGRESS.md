@@ -207,7 +207,7 @@ Nothing is loaded or unloaded during play. With the starting six and the orchest
 
 ### Deviations from the plan, and why
 
-1. **Folder**: the project lives in `C:\Users\502ch\neuron village` (the folder the session was opened in),
+1. **Folder**: the project lives in `C:\...\neuron village` (the folder the session was opened in),
    not `neuron-village`. The GitHub repo is `chris01-dev/neuron-village` (private).
 2. **The species list changed.** Of the brief's eight, four remain (gemma, ministral, qwen-agent, qwen-dist);
    six measured replacements joined them (sections above). The roster holds ten species instead of eight.

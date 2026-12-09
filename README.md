@@ -1,46 +1,147 @@
 # Neuron Village
 
-A pixel-art village of small language models whose personalities live in their neurons, change through
-experience, and are inherited.
-
-Six small models ("villagers", from a roster of ten species) share a top-down village. They have needs, use
-objects through tool calls and talk to each other. A larger orchestrator model watches every interaction, and
-the system changes each villager's neurons according to how it went. Villagers can have offspring that act like
-a mix of both parents, even across model families.
-
-No villager is ever told who it is. Every villager receives the same neutral world card; what makes one grumpy
-and another dreamy is a sparse set of neuron pushes, `{(site, neuron): dose}`, applied as a bias on its MLP
-down projections. Click a villager and you see those neurons, and its last turn replayed token by token.
+A pixel village where every villager is a small language model, and its personality is not in a prompt. It is a
+handful of neurons inside the model that are pushed up or down. What happens to a villager during the day moves
+those neurons, and two villagers can have a child that inherits a mix of both, even when the parents are
+different model families.
 
 ![The village](docs/screenshots/village.jpg)
 
-![A villager's neurons](docs/screenshots/neurons.jpg)
+I built this to see if you could watch models change over time through their weights instead of through
+their context window. Parts of it worked better than I expected and parts did not, both are written up below.
 
-`docs/SPEC.md` is the brief the project was built from, `docs/PLAN.md` the working plan, and
-`docs/PROGRESS.md` the report: per phase what works, what was measured, what deviates from the brief and why,
-and what did not work.
+## The short version
 
-## What it does
+- Six villagers, each a different open 3 to 4B model loaded in 4 bit (Gemma, Ministral, Granite, a few Qwen
+  family tunes, DR Tulu). A bigger model (Gemma 12B in llama.cpp) sits on the side as a reader and judge.
+- Every villager gets the **same neutral prompt**: the time, where it is, who is around, its needs, what just
+  happened. Nothing in it says who the villager is. A test fails if a personality word ever shows up in it.
+- Personality is a sparse set of neuron pushes, `{(layer, neuron): dose}`, added on the MLP outputs. Gruff is
+  rude because of about 30 neurons, not because anything told him to be.
+- After every interaction the reader model says how it went for each villager, and a few of that villager's
+  neurons get moved to match. Every change is logged with what caused it.
+- A genetic algorithm runs on top: personas are written into a shared space all the model families can be read
+  in, crossed over and mutated, and a child is only born if a blind judge can see both parents in it.
 
-- **Personality is a weight change.** A founder gets its persona once, offline: the orchestrator writes what
-  such a character would say back to neutral lines, and imitation by contrast finds the neurons that make the
-  villager's own spoken lines sound like that, while it keeps acting through tools. The seed text is then
-  discarded; it never reaches the villager.
-- **One neutral world card** for everyone: time, place, who is here, needs, recent events, a few memories.
-  A test checks the template and the fully rendered prompt of every species for anything describing a manner.
-- **Experience changes neurons.** After every conversation, gift or snub the orchestrator returns a verdict;
-  a good experience steps the villager toward the state it was in and toward the other's manner, a bad one
-  away. Every change is logged with its cause, and one that breaks a villager's language or its tool use is
-  rolled back.
-- **A shared space between model families.** 3,000 anchor lines read by every species give a common
-  coordinate system; a persona written in it (the chromosome) can be expressed in any species.
-- **Offspring.** Two villagers who like each other and both choose `propose_family` have a child: their
-  chromosomes are crossed and mutated, expressed in the child's species, and the child is delivered only if a
-  blind judge finds it takes after both parents.
+## Personality lives in the weights
+
+A founder gets its personality once, offline. The reader model writes what a character like "a blunt grumbler
+who complains about everything" would say back to a set of neutral lines. Then the system finds the neurons in
+the villager's own model that make its lines sound like that (I call it imitation by contrast: compare the
+activations on its own lines against the target lines, keep the neurons that differ consistently and write in
+the direction of the difference). The seed text is thrown away after that. The model never sees it.
+
+What you get is a model that answers the same neutral prompt differently:
+
+> **Gruff to Nib:** "Look what you've done. Another song to wallow in, and another meek apology to perform. Get
+> off your backside and earn your coins like a proper villager, or leave me alone with my shame."
+
+Same prompt template as everyone else. The difference is in the MLP biases.
+
+## The neuron explorer
+
+Click any villager and open its neurons. Layers run left to right, each sheet is one MLP. Amber and pink are the
+neurons its personality pushes up and down. Cyan and violet light up as its last turn replays token by token.
+Hover a neuron and it tells you why it is pushed (seeded as a founder, a lesson from an experience, inherited
+from a parent), what tokens it writes toward and away from, and where it fired in the last turn.
+
+![The neuron explorer](docs/screenshots/neurons.jpg)
+
+## Experience changes neurons
+
+After a conversation, a gift, a trade, a shove or being ignored, the reader model returns for each villager:
+how it went, how it felt, and what it leaves them a bit more of from now on (more guarded, more trusting,
+bolder, more apologetic, more money minded and so on). Three small steps are then taken on that villager's
+neurons:
+
+- **reinforcement**: toward the state it was in if it went well, away if it went badly
+- **influence**: toward or away from the other villager's manner, scaled by how much it likes them
+- **the lesson**: toward that trait, found by running lines that show the trait against lines that show its
+  opposite through the villager's own model
+
+If a change breaks how the villager speaks or uses its tools, it is rolled back.
+
+Some real ones from a run:
+
+| what happened | how it felt | what it left | neurons moved |
+|---|---|---|---|
+| Gruff pushed Nib out of the way, Nib walked home | hurt | more guarded | 32 |
+| Gruff criticised Nib's song, Nib apologised | hurt | more timid | 48 |
+| Mim apologised to Pip and got no answer | guilty | more timid | 32 |
+| Nib reassured Mim after her mistake | grateful | more trusting | 48 |
+| Pip gave Lull more coins than asked in a trade | happy | more generous | 32 |
+
+The panel for each villager shows all of it in words, where its lessons have leaned it, and where its
+personality came from (seeding vs. experience).
+
+![A villager's panel](docs/screenshots/panel.png)
+
+## Genetics across model families
+
+Different models have different neurons, so you cannot copy a persona from one to another. To get around that
+every species reads the same 3,000 anchor lines, which gives a common coordinate system. A persona written in
+that space is the chromosome: 4 depth bands by 24 themes of talk (greeting, conflict, apology, humour, food...).
+
+- crossover and mutation happen on the chromosome
+- the child's species can be either parent's or a new one from the roster
+- the child's neurons are found so that it expresses the crossed chromosome, then it is tested: a blind judge
+  gets lines from the child, both parents and the plain model and has to say who each one takes after
+- an optional Wisdom of Crowds consensus chromosome pulls the population together, with a guard against everyone
+  converging
+
+In the run in the screenshots, Suni (Gemma) and Mim (DR Tulu, a Qwen family model) had Nib. The judge picked
+parent A 50% of the time, parent B 30% and the plain model 20%, the child still spoke and used tools fine, so
+it was born and Suni retired. Villagers get there on their own by going on dates until they are a couple, or
+the village pairs the two fittest that like each other.
+
+## The world they live in
+
+- 48 x 32 tile village drawn in code: homes, kitchen, library, workshop, market, garden, orchard, forest, pond,
+  meadow, plaza, playground, campfire. Day and night lighting. Villagers path around walls.
+- 23 tools. They gather, cook, eat, sleep, wash, play, talk, and do things to each other: wave, hug, comfort,
+  tease, glare, push. Whoever it is done to answers right away with whatever it wants.
+- Invitations and dates that actually get acted on, knocking on doors, visiting.
+- **Economy**: coins from selling what they gather or cook, from jobs that pay more with practice, and from
+  art. A market that stocks what villagers sell to it and drops its price when it has too much. Tools for
+  hobbies (a fishing rod, paints, a flute), gifts, furniture they carry home and place. Villagers trade with
+  each other and each one wants something different each day.
+- **Relationships** decide how much two villagers say to each other: a few words for someone they are on bad
+  terms with, long conversations for a close friend.
+- **Art**: paintings, sculptures, poems, recipes, songs. Each one is made by the villager's own model from what
+  has been on its mind. For a picture the model lists what is in it, where, and in what colour, and the page
+  paints exactly that. You can click any work to inspect it.
+
+![A painting composed by a villager's model](docs/screenshots/art.jpg)
+
+![Who feels what toward whom, the purse, the gallery](docs/screenshots/society.jpg)
+
+![Up close](docs/screenshots/map-close.png)
+
+There is also an admin tab: drag villagers around, give one a trait (it moves real neurons), hand out items,
+make two villagers have a child.
+
+## What worked and what did not
+
+Being straight about it:
+
+- **Worked**: personality from neurons only, visible in what villagers say. Translating a persona between
+  model families well enough for a blind judge to see the parents in a child. Logged, explainable neuron
+  changes from interactions, with rollback when they break something.
+- **Did not work as I hoped**: the same weights have to hold the personality and get the tool call format
+  right, and those fight each other. Push a villager hard and it gets more in character and worse at acting.
+  To keep tools working the steering protects what villagers *do*, so personality mostly shows in what they
+  *say*, and their days end up looking alike.
+- **Not measured**: whether a villager's character really drifts over many days. Each interaction moves it by
+  a few hundredths of its whole personality, so it needs long runs that I did not do.
+- If I picked it up again I would split it: the steered model decides in plain words, a separate unsteered
+  step turns that into the tool call. Then you could push the neurons a lot harder.
+
+`docs/PROGRESS.md` has the long report: what was measured at each phase, what deviated from the plan and what
+failed. `docs/SPEC.md` is the brief it was built from.
 
 ## Setup
 
-Windows, an NVIDIA GPU with 32 GB (built on an RTX 5090), Python through `uv`.
+Windows, an NVIDIA GPU with 32 GB (built on an RTX 5090), Python through `uv`. It is tight on 32 GB: six models and the reader are loaded at once.
 
 ```powershell
 uv sync
@@ -79,18 +180,15 @@ To work on the page without a GPU: `uv run python scripts/dev_web.py` (scripted 
 
 ## The page
 
-- The village on a 480 x 320 canvas at whole-number scale. Sprites are drawn in code: body shape from the
-  species, colours and features from the chromosome, so a child visibly takes after its parents.
-- **Villager**: needs, the personality readout (rated by the orchestrator from what the villager said; never
-  shown to it), the chromosome as a heat strip, relationships, the change log ("after talking with Gruff:
-  stepped toward Gruff's manner; 14 neurons ..."), memories.
-- **View neurons**: the Neuron Explorer's 3D map in the village's pixel look. Layers run left to right along
-  the residual stream; each MLP is a sheet of its neurons. Amber and magenta are the neurons the personality
-  pushes up and down; cyan and violet are what fires unusually at each token of the villager's last turn.
-- **Village**: who is expecting, the lineage with each child's resemblance to both parents, the consensus
-  chromosome, fitness by day.
-- **Log** and **Debug**: every event; click one for the exact prompt and raw output of that turn, or what the
-  orchestrator was asked and answered.
+- **Villager**: needs, belongings, how it comes across (rated by the reader model from what it said, never
+  shown to it), what has shaped it, where its lessons have leaned it, relationships, its strongest genes, the
+  neuron change log, memories.
+- **Neuron explorer**: described above. Drag to turn, scroll to zoom, hover a neuron.
+- **Village**: money, who feels what toward whom, the gallery, families and lineage, fitness by day.
+- **Log** and **Debug**: every event. Click a line for the exact prompt and raw output of that turn, or what the
+  reader model was asked and answered. Click a work of art to open it.
+- **Admin**: things done by hand.
+- The bar at the top right says what the village is doing and for how long.
 
 ## Checks and experiments
 

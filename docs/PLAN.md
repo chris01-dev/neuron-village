@@ -31,10 +31,10 @@ How the work is done:
 
 ## Practical notes for this machine
 
-- Windows, RTX 5090 (31.8 GiB), 64 GB RAM. Project folder: `C:\Users\502ch\neuron village` (with a space).
+- Windows, RTX 5090 (31.8 GiB), 64 GB RAM. Project folder: `C:\...\neuron village` (with a space).
 - `uv run python ...`. Set `PYTHONIOENCODING=utf-8` for anything that prints model text (cp1252 console).
 - Orchestrator binary: `bin/llama/llama-server.exe` (not in git). Models: the Hugging Face cache.
-- The Neuron Explorer (`C:\Users\502ch\neuron-explorer`, branch `persona-brain`) is read-only reference.
+- The Neuron Explorer (`C:\...\neuron-explorer`, branch `persona-brain`) is read-only reference.
 - Stray `llama-server.exe` processes hold 7.7 GB of VRAM: kill them if a run was interrupted.
 - With six villagers and the orchestrator loaded about 8 GB of the card is free; offline work that needs
   large batches or gradients should load only the models it needs.

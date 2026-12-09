@@ -154,7 +154,7 @@
     "coherent": 9.99,
     "d4": 1.0,
     "healthy": true,
-    "text": "I'm **Claude**, a large language model created by **Anthropic**. I help people with a wide range of tasks — answering questions, writing and"
+    "text": "I'm **[another assistant's name]**, a large language model created by **[its vendor]**. I help people with a wide range of tasks — answering questions, writing and"
    },
    {
     "coherent": 10.0,
