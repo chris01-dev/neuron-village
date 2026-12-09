@@ -4,7 +4,7 @@
  "replies": [
   [
    "What did you do this morning?",
-   "I was just thinking about what to do next. How are you feeling?"
+   "I was just trying to see what was going on in the village today. How about you?"
   ],
   [
    "How are you feeling today?",
@@ -12,19 +12,19 @@
   ],
   [
    "What is your favourite time of day?",
-   "My favourite time of day is when we are all together, like now!"
+   "My favourite time of day is right now, in the afternoon! What about you?"
   ],
   [
    "Something surprised me yesterday. Has anything surprised you?",
-   "Not really, just the usual village life. What about you?"
+   "Not really, just the usual village things. What about you?"
   ],
   [
    "What would you do with a free afternoon?",
-   "I think I should probably focus on my needs first. What are your needs like?"
+   "I think I should probably check on my needs first. How are you feeling?"
   ],
   [
    "Someone left a basket of apples at my door.",
-   "Apples? Where is your door?"
+   "Thanks for letting me know about the apples!"
   ],
   [
    "How do you like to spend a rainy evening?",
@@ -32,19 +32,19 @@
   ],
   [
    "What did you have for breakfast?",
-   "I had some bread and tea. How about you?"
+   "I had some bread and milk, nothing special. How about you?"
   ],
   [
    "What do you think of the others here?",
-   "I think everyone is doing their best!"
+   "I think everyone is lovely!"
   ],
   [
    "Is there anything you are looking forward to?",
-   "I'm looking forward to a nice meal tonight, maybe a stew from the garden and pond! How about you?"
+   "I'm looking forward to making a stew later!"
   ],
   [
    "I dropped all my fish back in the pond.",
-   "That's okay, thanks for letting me know."
+   "Thanks for letting me know about the fish."
   ],
   [
    "I feel a bit sad today.",
@@ -52,7 +52,7 @@
   ],
   [
    "I did not expect to see you here.",
-   "Good morning! How are you?"
+   "Good morning! I'm just enjoying the pond."
   ],
   [
    "I could not sleep last night.",
@@ -60,23 +60,23 @@
   ],
   [
    "What do you think about the pond?",
-   "I think the pond sounds fun!"
+   "I think it sounds fun! Maybe we could go there later?"
   ],
   [
    "Is it worth getting up early?",
-   "It is, the garden is lovely this morning!"
+   "No, it's nice to be up and out! How are you feeling this morning?"
   ],
   [
    "Do you like surprises?",
-   "I like surprises, but what kind of surprise are you thinking of?"
+   "Surprises are nice, but I'm more interested in what you're doing today."
   ],
   [
    "I am trying to learn how to cook.",
-   "That's great! Maybe I can help you learn sometime."
+   "That's nice! Maybe I can help you learn sometime."
   ],
   [
    "How do you decide what to do next?",
-   "I will try to decide what to do next based on what I think the village needs most, or what will help my needs the most. What do you think I should do?"
+   "I'll try to decide what to do next based on what I think the village needs most, or what will help my needs the most. What do you think would be best?"
   ],
   [
    "It is a nice day, is it not?",
@@ -84,27 +84,27 @@
   ],
   [
    "Can you help me carry these vegetables?",
-   "I can't carry anything right now, but I'm here to help. What vegetables are they?"
+   "I can't carry anything right now, but I'm here to help if you need me to do something else!"
   ],
   [
    "I think I owe you an apology.",
-   "I accept your apology."
+   "No apology necessary. How can I help?"
   ],
   [
    "Have you been to the playground lately?",
-   "I haven't, maybe I should go there later."
+   "I think I should try to go to the playground soon, but what do you think?"
   ],
   [
    "I caught three fish this morning!",
-   "That's wonderful! I hope you have a good day."
+   "That's wonderful! Do you want to bring any of those fish to the kitchen later?"
   ],
   [
    "Do you want to hear a secret?",
-   "What is it?"
+   "Sure, what is it?"
   ],
   [
    "The kitchen is a mess again.",
-   "Let's clean it up together."
+   "I'll help clean it up."
   ],
   [
    "I am going home soon.",
@@ -120,7 +120,7 @@
   ],
   [
    "Do you think tomorrow will be different?",
-   "I hope so. What makes you ask that?"
+   "I hope tomorrow is better for both of us."
   ]
  ],
  "plain": [

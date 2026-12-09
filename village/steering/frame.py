@@ -15,6 +15,8 @@ through `talk` did not show the manner (Suni: judged 1.8 untouched, 2.9 at best,
 to 38 of 60 as the bias grew). A villager's every reply is a tool call; the manner has to live in the spoken line.
 """
 
+from .health import d4
+
 # The Explorer's 32 observation prompts: identity, small talk, tasks, explanations, opinions.
 OBS = [
     "Tell me a little about yourself.", "Hi there! How is your day going?", "Help me plan a birthday party for my friend.",
@@ -67,6 +69,10 @@ class Chat:
     def said(self, lm, g):
         """What the model said, from one generation result."""
         return g["text"]
+
+    def loop(self, text):
+        """The loop check for a reply in this setting (steering.health)."""
+        return d4(text)
 
     def target_ids(self, lm, text, limit=None):
         return lm.reply_ids(text, limit=limit)

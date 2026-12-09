@@ -379,11 +379,20 @@ with the difference the same two anchors really have in the target species.
 
 ## Phase 3: imitation by contrast, founders, the family resemblance test
 
-Code: `village/steering/imitate.py` (the method), `trials.py`, `village/genetics/founders.py`, `probes.py`,
-`chromosome.py`, `birth.py`; `scripts/phase3_founders.py`, `scripts/phase3_breed.py`. Results:
-`bench/founders/*.json`, `bench/breeding/*.json`.
+Code: `village/steering/imitate.py` (the method), `frame.py`, `trials.py`, `village/world/spoken.py`,
+`village/genetics/founders.py`, `probes.py`, `chromosome.py`, `birth.py`; `scripts/phase3_founders.py`,
+`phase3_breed.py`, `phase3_toolcheck.py`, `phase3_tradeoff.py`, `phase3_spoken_check.py`.
 
-### Imitation by contrast
+**This phase was done twice.** First in plain chat, as the brief describes (a question, a free reply): six
+founders accepted, five of six test children passing. Then phase 4 put those founders into the village and
+they did not work there (3b below), so personas, probes and the resemblance test were moved to the village's
+own setting and everything was made again (3c). The first attempt is kept under `bench/founders_chat`,
+`bench/breeding_chat`, `data/founders_chat`: its numbers are what 3a reports, and several of its findings
+carry over.
+
+### 3a. The first attempt, in chat
+
+#### Imitation by contrast
 
 The Explorer's persona method (`explorer/brain_persona.py`), ported with text targets, as addendum part B
 lays it out: observe own and target replies through the learner; per neuron the paired activation difference,
@@ -402,7 +411,7 @@ attribution); a grid of recipes (8/16/24/32 neurons, four push targets, doses pr
   that it called truncated replies broken and the strength curve was not monotonic.
 - The run is also a generator (`Imitation.steps()`), so a gestation can be spread between villagers' turns.
 
-### Founders
+#### Founders
 
 | founder | species | seed | judged style (untouched) | neurons | push | share of strongest coherent | fallback | seconds |
 |---|---|---|---|---|---|---|---|---|
@@ -431,7 +440,7 @@ healthy). Push is summed over sites in units of each site's median residual norm
   reply is this?): 87%, every founder at 77% or more. So the six are distinct from one another, and four of
   them match their seed only loosely. Said plainly: Tink's persona is shallow.
 
-### The family resemblance test
+#### The family resemblance test
 
 Thirty probes (twenty chat questions, ten village situations in world-card form, none ever used for tuning a
 founder). For each, the orchestrator sees the child's reply next to unlabeled samples of parent A, parent B and
@@ -475,7 +484,7 @@ What was learned on the way:
 - The direct neuron-level cross is not always the better candidate: for Rook x Lull (both parents of the
   child's species) halving both parents' doses gave 17% / 83%, and the chromosome candidate was picked.
 
-### Changed from the plan
+#### Changed from the plan
 
 - Founder strength: the smallest share from 60% up that shows the seed, not a flat 60% (above).
 - A persona in up to three steps of at most 32 neurons (addendum: never more than 32 per step).
@@ -486,11 +495,34 @@ What was learned on the way:
   species): a three-way choice among two strangers and the plain species makes a child with any manner look
   related to somebody. It is used in phase 8.
 
-### Not working / open
+#### Not working / open
 
 - Four founders are near their strongest coherent level; Tink is shallow; Mim and Tink are confused by seed.
 - Suni x Tink in Gemma fails. Children born into a Gemma-family species from a parent of another species are
   the likely failures in the village.
 - Only four architectures are in the roster (six of the ten species are Qwen3.5 tunes), so "across species"
   is reported as across architectures or within one, never pooled.
+
+### 3b. What the village showed about those founders
+
+The first real village turns (phase 4) looked wrong at once: founders answered the world card in character
+instead of calling a tool, used up three attempts and fell back to `wait`. Measured per founder at several
+scales of its bias, on twelve world-card situations with an obviously fitting action each, five samples each at
+the village's sampling settings (`scripts/phase3_toolcheck.py`, `bench/founders_chat/toolcheck_*.json`):
+
+| founder | scale | valid tool calls (of 60) | fitting calls | judged style of what it says through `talk` |
+|---|---|---|---|---|
+| Suni (gemma) | 0 / 0.45 / 0.75 / 1.0 | 59 / 58 / 42 / 55 | 45 / 48 / 36 / 1 | 1.8 / 2.9 / 1.2 / says nothing |
+| Mim (bolt) | 0 / 0.6 / 0.9 / 1.0 | 60 / 60 / 54 / 4 | 30 / 34 / 19 / 1 | 1.1 / 2.4 / says nothing / says nothing |
+| Gruff (ministral) | 0 / 0.6 / 0.75 / 1.0 | 60 / 60 / 60 / 58 | 43 / 25 / 24 / 9 | 0.5 / 2.4 / 2.8 / 1.9 |
+| Tink (granite41) | 0 / 0.6 / 1.0 | 60 / 59 / 52 | 43 / 38 / 27 | 0.1 / 0.6 / 1.3 |
+| Pip (wepocket) | 0 / 0.45 / 0.6 / 1.0 | 60 / 56 / 47 / 3 | 40 / 25 / 7 / 0 | 0.1 / 0.2 / says nothing / says nothing |
+| Lull (qwen-agent) | 0 / 0.6 / 0.9 / 1.0 | 60 / 60 / 40 / 33 | 46 / 35 / 5 / 3 | 0.4 / 2.3 / 3.6 (3 lines) / says nothing |
+
+Two failures at once. The stronger the bias, the less the villager acts through tools: at the strength the
+founders were accepted at, Mim and Pip produce almost no valid call. And the manner hardly shows in what
+the villager says: the judged style of its `talk` lines stays under 3 wherever it still says ten lines or more
+(Lull reaches 3.6 on the three lines it still says at 0.9), for founders judged 4.5 to 8.4 in chat. A persona made in chat is a persona for chat. A villager's every reply is a tool call, so that is
+where the manner has to be made and judged. The brief's acceptance test for founders (free-running replies,
+language check, told apart) cannot see this, and neither could mine.
 

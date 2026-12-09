@@ -18,6 +18,14 @@ def d4(text):
     return len(set(t)) / len(t) if len(t) >= 3 else 0.0
 
 
+def d4_line(text):
+    """The loop check for a line spoken in the village: as d4, except that one or two words are a whole line there
+    ("Yes, please!"), not a broken reply. Found when every recipe on WePocket "broke a line" at a fifth of the
+    strength the others took: its lines are short."""
+    n = len(re.findall(r"[^\W\d_]+", str(text).lower()))
+    return 1.0 if 1 <= n < 3 else d4(text)
+
+
 def healthy(coherent, loop):
     """The health rule: judged coherence (0-10) and the loop check both hold."""
     return coherent >= COHERENT_MIN and loop >= D4_MIN

@@ -30,7 +30,7 @@ import torch
 
 from ..shared_space.themes import NAMES
 from ..steering.bias import PER_SITE, SITE_NORMED
-from ..steering.health import d4, healthy, language_check
+from ..steering.health import d4_line, healthy, language_check
 from ..steering.imitate import Imitation, Options
 from ..steering.trials import rounded
 from ..world.spoken import Spoken, tool_check
@@ -265,8 +265,10 @@ class Gestation:
         # are read as well: most of them must be healthy (the first passing child said "I am not a cat. I am a cat."
         # on one probe while both replies of the check were fine).
         texts = [t for _, t in child]
-        well = sum(healthy(c, d4(t)) for c, t in zip(self.judge.coherent(texts), texts)) / max(1, len(texts))
-        acts = tool_check(self.lm)     # and, as every villager, it has to act through tools
+        well = sum(healthy(c, d4_line(t)) for c, t in zip(self.judge.coherent(texts), texts)) / max(1, len(texts))
+        acts = tool_check(self.lm, n=1)     # and, as every villager, it has to act through tools: twelve calls ...
+        if acts["ok"] and ok and well >= PROBES_HEALTHY and passes(res):
+            acts = tool_check(self.lm, n=3)     # ... and thirty-six before a child is let into the village
         ok = bool(ok and well >= PROBES_HEALTHY and acts["ok"])
         res.update(language_ok=ok, probes_healthy=round(well, 2), tool_calls_valid=acts["valid_rate"], tool_calls_fitting=acts["fitting_rate"], label=label, seconds=round(self.spent(), 1), neurons=len(self.bias),
                    weights=dict(self.w), child=child)

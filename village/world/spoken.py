@@ -16,6 +16,7 @@ import json
 
 from ..memory.store import Memory
 from ..models.lm import TOOL_TEMP, TOOL_TOP_P
+from ..steering.health import d4_line
 from . import card
 from .state import NEEDS, World
 from .toolcall import ToolParseError, parse
@@ -172,6 +173,9 @@ class Spoken:
                 return cut.replace('\\"', '"').replace("\\n", " ").strip()
         i = raw.find(sc["closer"]) if sc["closer"] else -1
         return (raw if i < 0 else raw[:i]).strip()
+
+    def loop(self, text):
+        return d4_line(text)
 
     def target_ids(self, lm, text, limit=None):
         """A line as this species would have written it inside the call, with the call's ending."""

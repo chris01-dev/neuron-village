@@ -35,7 +35,7 @@ def seed(names, extra=None):
     os.makedirs(DATA, exist_ok=True)
     os.makedirs(BENCH, exist_ok=True)
     gate = threading.RLock()
-    orch = Orchestrator(gate, slots=4, ctx_per_slot=4096).start()
+    orch = Orchestrator(gate, slots=2, ctx_per_slot=4096).start()   # two slots: the backward passes need the room (see imitate.stats)
     judge = Judge(orch)
     for f in (extra or load_config()["founders"]):
         if names and f["name"] not in names:

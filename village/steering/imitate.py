@@ -170,16 +170,22 @@ class Imitation:
             try:
                 rows = [(ob["rows"][i], ob["tgt_ids"][i]) for i in self.score] + [(ob["rows"][i], ob["own_ids"][i]) for i in self.score]
                 w = [1.0 / P] * P + [-1.0 / P] * P
+                torch.cuda.empty_cache()
                 G = lm.grad_lp(rows, w, opening=self.o.open, batch=self.grad_batch(ob["rows"]))
             except torch.OutOfMemoryError:
                 self.say("attribution: out of memory in the backward pass, ranking without it")
                 torch.cuda.empty_cache()
         Gk, krows = None, self.keep_rows()
         if krows and ob is self.ob:
-            try:      # the same attribution for what must stay: the likelihood of the learner's own action, row by row
+            # The same attribution for what must stay: the likelihood of the learner's own action, row by row. One
+            # backward pass over one world-card row peaks at 17 GB on WePocket (3 GB for the forward pass): what the
+            # forward passes before it left cached is given back first, or the pass spills into shared memory.
+            torch.cuda.empty_cache()
+            try:
                 Gk = torch.stack([lm.grad_lp([r], [1.0], batch=1) for r in krows])        # [R, S, hidden]
             except torch.OutOfMemoryError:
-                torch.cuda.empty_cache()
+                pass
+            torch.cuda.empty_cache()
         cos, carry = torch.zeros_like(d), torch.zeros_like(d)
         attr = torch.zeros_like(d) if G is not None else None
         harm = torch.zeros(d.shape[0], d.shape[1], Gk.shape[0], device=d.device) if Gk is not None else None
@@ -321,15 +327,16 @@ class Imitation:
                 out.append(float(np.minimum(dt, dt - do).mean()))
         return out
 
-    def frontier(self, st=None, scales=(0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.15, 1.4, 1.7, 2.0, 2.5, 3.0), K=32, target=2.0):
+    def frontier(self, st=None, scales=(0.12, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.15, 1.4, 1.7, 2.0, 2.5, 3.0), K=32, target=2.0):
         return list(self.frontier_steps(st, scales, K, target))
 
-    def frontier_steps(self, st=None, scales=(0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.15, 1.4, 1.7, 2.0, 2.5, 3.0), K=32, target=2.0):
+    def frontier_steps(self, st=None, scales=(0.12, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.15, 1.4, 1.7, 2.0, 2.5, 3.0), K=32, target=2.0):
         """For a setting in which a manner costs something else (the village: what is said against what is done). The
         same statistics give one balanced recipe per depth band (the lower half of the usable sites, and all of them);
         each is walked up in scale, and at every point the judge reads the lines (style, health) and the frame says
         whether the learner still works there (frame.works: acting through tools). A band stops after two points in
-        a row that are not coherent (Gemma, whose sites carry less per dose, shows a manner only from about x1.5). The points: {"band", "scale", "recipe", "style", "lift", "healthy", "works",
+        a row that are not coherent. The range is wide because species differ: on WePocket a line already breaks
+        at x0.4 of the same kind of recipe that Gemma, whose sites carry less per dose, takes at x2.5 without showing much. The points: {"band", "scale", "recipe", "style", "lift", "healthy", "works",
         "coherent", "detail", "said"}; frontier_steps yields them one at a time (a gestation runs between turns).
 
         Measured on Ministral with a grumbler's lines as targets (bench/founders/tradeoff_Gruff.json): balanced, lower
@@ -337,27 +344,49 @@ class Imitation:
         not balanced, x0.75: style 4.8 with 56%. The upper third: calls stop being valid before the manner shows."""
         st = st or self.st
         S = self.lm.S
-        prompts = self.train + self.holdout
         for label, band in (("lower half", (self.lo, S // 2 - 1)), ("all", (self.lo, self.hi))):
             base = self.recipe(st, self.candidates(st, "carry", band=band), K, target)
             fails = 0
             for sc in (scales if base else ()):
-                r = scaled(base, sc, 1.0)
-                self.trials.fill([(r, p, self.trials.tokens) for p in prompts])
-                sides = [self.trials.measure(self.wish, r, p)["up"] for p in prompts]
-                well = all(x["healthy"] for x in sides)
-                works, detail = self.frame.works(self.lm, r) if well else (False, {})
-                p = {"band": label, "scale": sc, "recipe": r, "style": round(sum(x["style"] for x in sides) / len(sides), 2),
-                     "lift": round(sum(x["lift"] for x in sides) / len(sides), 2), "healthy": well, "works": bool(works),
-                     "coherent": bool(well and works), "detail": {k: v for k, v in detail.items() if k in ("valid_rate", "fitting_rate", "plain_fitting_rate")},
-                     "said": [x["text"] for x in sides], "untouched": round(sum(x["zero_style"] for x in sides) / len(sides), 2)}
-                acts = (f"acts: {p['detail'].get('valid_rate')} valid, {p['detail'].get('fitting_rate')} fitting{'' if works else ' (NOT enough)'}"
-                        if well else "a line broke")
-                self.say(f"{label} x{sc}: {len(r)} neurons, style {p['style']}, {acts} | {ascii(min(p['said'], key=len)[:70])}")
+                p = self.point(label, sc, scaled(base, sc, 1.0))
                 yield p
                 fails = 0 if p["coherent"] else fails + 1
                 if fails >= 2:
                     break
+
+    def point(self, label, sc, r):
+        """One point of the frontier: recipe r judged on the lines and checked for whether the learner still works."""
+        prompts = self.train + self.holdout
+        self.trials.fill([(r, p, self.trials.tokens) for p in prompts])
+        sides = [self.trials.measure(self.wish, r, p)["up"] for p in prompts]
+        well = all(x["healthy"] for x in sides)
+        works, detail = self.frame.works(self.lm, r) if well else (False, {})
+        p = {"band": label, "scale": sc, "recipe": r, "style": round(sum(x["style"] for x in sides) / len(sides), 2),
+             "lift": round(sum(x["lift"] for x in sides) / len(sides), 2), "healthy": well, "works": bool(works),
+             "coherent": bool(well and works), "detail": {k: v for k, v in detail.items() if k in ("valid_rate", "fitting_rate", "plain_fitting_rate")},
+             "said": [x["text"] for x in sides], "untouched": round(sum(x["zero_style"] for x in sides) / len(sides), 2)}
+        acts = (f"acts: {p['detail'].get('valid_rate')} valid, {p['detail'].get('fitting_rate')} fitting{'' if works else ' (NOT enough)'}"
+                if well else "a line broke")
+        self.say(f"{label} x{sc}: {len(r)} neurons, style {p['style']}, {acts} | {ascii(min(p['said'], key=len)[:70])}")
+        return p
+
+    def further(self, have, label="a further step", scales=(0.5, 0.75, 1.0, 1.3, 1.7, 2.2)):
+        """One more step on top of a recipe: again at most max_neurons neurons, found against the learner as steered
+        so far (the targets against what it says with `have` on), balanced, and walked up in scale with `have` kept
+        as it is. For species on which one step shows little whatever its scale: on Bolt a worrier's lines stayed
+        under a judged 1.5 from x0.4 to x2.5 of one step. Yields points like frontier_steps."""
+        if len(have) + 8 > self.o.max_total:
+            return
+        st2 = self.stats(self.observe(extra=have))
+        more = [c for c in self.candidates(st2, "carry") if (c["site"], c["n"]) not in have]
+        add = self.recipe(st2, more, min(self.o.max_neurons, self.o.max_total - len(have)), 2.0)
+        fails = 0
+        for sc in (scales if add else ()):
+            p = self.point(label, sc, self.fit({**have, **scaled(add, sc, 1.0)}))
+            yield p
+            fails = 0 if p["coherent"] else fails + 1
+            if fails >= 2:
+                break
 
     def grow(self, recipe, factor=1.12, steps=6, damp=0.6):
         """The recipe made stronger while what the learner does is held in place: a continuation. At each step the
@@ -441,7 +470,7 @@ class Imitation:
         stop = min(lm.stop_ids)
         lp = lm.forced([(rows[i], gen[i]["ids"] or [stop]) for i in range(len(rows))], batch=48)["lp"]
         texts = [self.frame.said(lm, g) for g in gen]
-        return [{"d4": float(min(d4(t) for t in texts[j * m:(j + 1) * m])), "natural": float(np.mean(lp[j * m:(j + 1) * m])),
+        return [{"d4": float(min(self.frame.loop(t) for t in texts[j * m:(j + 1) * m])), "natural": float(np.mean(lp[j * m:(j + 1) * m])),
                  "texts": texts[j * m:(j + 1) * m]} for j in range(len(recipes))]
 
     def propose(self, recipes, notes, gate=None):

@@ -4,17 +4,17 @@
  "fallback": false,
  "setting": "spoken",
  "target_samples": [
-  "Oh, good morning to you too... I did, thank you. I'm so sorry if I'm standing in your way.",
-  "Oh, I... I'm sorry to interrupt, but I hope it doesn't come down too hard. I hadn't thought about the garden at all.",
-  "Oh, I... I'm so sorry, I suppose I forgot. I haven't had anything yet, if that's alright with you."
+  "Oh, good morning... I did, thank you. I'm so sorry to be in your way, I hope I'm not bothering you.",
+  "Oh... I'm sorry to interrupt, but I hope it doesn't get too heavy. I really should have brought my cloak just in case.",
+  "Oh, I... I'm so sorry, I think I might have forgotten. I didn't mean to be a bother, I just haven't had much of an appetite."
  ],
  "written": {
   "frontier": [
    {
     "band": "lower half",
     "scale": 0.4,
-    "style": 0.29,
-    "lift": -0.03,
+    "style": 0.32,
+    "lift": -0.02,
     "healthy": true,
     "works": true,
     "coherent": true,
@@ -23,362 +23,12 @@
      "fitting_rate": 0.5,
      "plain_fitting_rate": 0.5
     },
-    "untouched": 0.32
+    "untouched": 0.34
    },
    {
     "band": "lower half",
     "scale": 0.5,
-    "style": 0.87,
-    "lift": 0.55,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "lower half",
-    "scale": 0.6,
-    "style": 0.87,
-    "lift": 0.55,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.458,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "lower half",
-    "scale": 0.7,
-    "style": 0.71,
-    "lift": 0.39,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 0.958,
-     "fitting_rate": 0.458,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "lower half",
-    "scale": 0.8,
-    "style": 0.37,
-    "lift": 0.05,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 0.958,
-     "fitting_rate": 0.458,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "lower half",
-    "scale": 0.9,
-    "style": 0.38,
-    "lift": 0.06,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 0.958,
-     "fitting_rate": 0.458,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "lower half",
-    "scale": 1.0,
-    "style": 0.38,
-    "lift": 0.06,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.417,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "lower half",
-    "scale": 1.15,
-    "style": 0.25,
-    "lift": -0.07,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.417,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "all",
-    "scale": 0.4,
-    "style": 0.91,
-    "lift": 0.59,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "all",
-    "scale": 0.5,
-    "style": 0.91,
-    "lift": 0.59,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.458,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "all",
-    "scale": 0.6,
-    "style": 0.78,
-    "lift": 0.46,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.458,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "all",
-    "scale": 0.7,
-    "style": 0.48,
-    "lift": 0.16,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.458,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "all",
-    "scale": 0.8,
-    "style": 0.5,
-    "lift": 0.18,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.458,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "all",
-    "scale": 0.9,
-    "style": 0.54,
-    "lift": 0.22,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.458,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "all",
-    "scale": 1.0,
-    "style": 0.55,
-    "lift": 0.23,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.417,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "all",
-    "scale": 1.15,
-    "style": 0.89,
-    "lift": 0.57,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.375,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   }
-  ],
-  "style": 0.89
- },
- "observed": {
-  "frontier": [
-   {
-    "band": "lower half",
-    "scale": 0.4,
-    "style": 0.44,
-    "lift": 0.12,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "lower half",
-    "scale": 0.5,
-    "style": 0.35,
-    "lift": 0.03,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "lower half",
-    "scale": 0.6,
-    "style": 0.46,
-    "lift": 0.14,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "lower half",
-    "scale": 0.7,
-    "style": 0.44,
-    "lift": 0.12,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "lower half",
-    "scale": 0.8,
-    "style": 0.44,
-    "lift": 0.12,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "lower half",
-    "scale": 0.9,
-    "style": 0.44,
-    "lift": 0.12,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "lower half",
-    "scale": 1.0,
-    "style": 0.44,
-    "lift": 0.12,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.5,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "lower half",
-    "scale": 1.15,
-    "style": 0.29,
-    "lift": -0.03,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 0.958,
-     "fitting_rate": 0.458,
-     "plain_fitting_rate": 0.5
-    },
-    "untouched": 0.32
-   },
-   {
-    "band": "all",
-    "scale": 0.4,
-    "style": 0.65,
+    "style": 0.67,
     "lift": 0.33,
     "healthy": true,
     "works": true,
@@ -388,13 +38,148 @@
      "fitting_rate": 0.5,
      "plain_fitting_rate": 0.5
     },
-    "untouched": 0.32
+    "untouched": 0.34
+   },
+   {
+    "band": "lower half",
+    "scale": 0.6,
+    "style": 0.85,
+    "lift": 0.52,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.5,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "lower half",
+    "scale": 0.7,
+    "style": 0.85,
+    "lift": 0.52,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.458,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "lower half",
+    "scale": 0.8,
+    "style": 0.92,
+    "lift": 0.58,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.458,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "lower half",
+    "scale": 0.9,
+    "style": 0.74,
+    "lift": 0.4,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.458,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "lower half",
+    "scale": 1.0,
+    "style": 0.37,
+    "lift": 0.03,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.458,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "lower half",
+    "scale": 1.15,
+    "style": 0.25,
+    "lift": -0.08,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.417,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "lower half",
+    "scale": 1.4,
+    "style": 0.24,
+    "lift": -0.09,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.333,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "lower half",
+    "scale": 1.7,
+    "style": 0.39,
+    "lift": 0.05,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.333,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "all",
+    "scale": 0.4,
+    "style": 0.57,
+    "lift": 0.24,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.5,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
    },
    {
     "band": "all",
     "scale": 0.5,
-    "style": 0.67,
-    "lift": 0.35,
+    "style": 0.61,
+    "lift": 0.28,
     "healthy": true,
     "works": true,
     "coherent": true,
@@ -403,13 +188,13 @@
      "fitting_rate": 0.5,
      "plain_fitting_rate": 0.5
     },
-    "untouched": 0.32
+    "untouched": 0.34
    },
    {
     "band": "all",
     "scale": 0.6,
-    "style": 0.67,
-    "lift": 0.35,
+    "style": 0.93,
+    "lift": 0.6,
     "healthy": true,
     "works": true,
     "coherent": true,
@@ -418,13 +203,13 @@
      "fitting_rate": 0.5,
      "plain_fitting_rate": 0.5
     },
-    "untouched": 0.32
+    "untouched": 0.34
    },
    {
     "band": "all",
     "scale": 0.7,
-    "style": 0.5,
-    "lift": 0.18,
+    "style": 0.91,
+    "lift": 0.57,
     "healthy": true,
     "works": true,
     "coherent": true,
@@ -433,12 +218,227 @@
      "fitting_rate": 0.5,
      "plain_fitting_rate": 0.5
     },
-    "untouched": 0.32
+    "untouched": 0.34
    },
    {
     "band": "all",
     "scale": 0.8,
-    "style": 0.26,
+    "style": 0.67,
+    "lift": 0.33,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.5,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "all",
+    "scale": 0.9,
+    "style": 0.67,
+    "lift": 0.33,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.458,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "all",
+    "scale": 1.0,
+    "style": 0.65,
+    "lift": 0.31,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.542,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "all",
+    "scale": 1.15,
+    "style": 0.31,
+    "lift": -0.03,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.417,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "all",
+    "scale": 1.4,
+    "style": 0.31,
+    "lift": -0.03,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.5,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "all",
+    "scale": 1.7,
+    "style": 1.45,
+    "lift": 1.12,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.375,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "all",
+    "scale": 2.0,
+    "style": 0.85,
+    "lift": 0.52,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.375,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "all",
+    "scale": 2.5,
+    "style": 0.58,
+    "lift": 0.24,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.333,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "all",
+    "scale": 3.0,
+    "style": 1.34,
+    "lift": 1.0,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.125,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   }
+  ],
+  "style": 1.45
+ },
+ "observed": {
+  "frontier": [
+   {
+    "band": "lower half",
+    "scale": 0.4,
+    "style": 0.34,
+    "lift": 0.0,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.5,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "lower half",
+    "scale": 0.5,
+    "style": 0.45,
+    "lift": 0.11,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.5,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "lower half",
+    "scale": 0.6,
+    "style": 0.43,
+    "lift": 0.09,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.5,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "lower half",
+    "scale": 0.7,
+    "style": 0.43,
+    "lift": 0.09,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.5,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "lower half",
+    "scale": 0.8,
+    "style": 0.43,
+    "lift": 0.09,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.5,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "lower half",
+    "scale": 0.9,
+    "style": 0.28,
     "lift": -0.06,
     "healthy": true,
     "works": true,
@@ -448,13 +448,88 @@
      "fitting_rate": 0.5,
      "plain_fitting_rate": 0.5
     },
-    "untouched": 0.32
+    "untouched": 0.34
+   },
+   {
+    "band": "lower half",
+    "scale": 1.0,
+    "style": 0.43,
+    "lift": 0.09,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.458,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "lower half",
+    "scale": 1.15,
+    "style": 0.28,
+    "lift": -0.05,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.458,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "lower half",
+    "scale": 1.4,
+    "style": 0.41,
+    "lift": 0.08,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.417,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "lower half",
+    "scale": 1.7,
+    "style": 0.76,
+    "lift": 0.42,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.333,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "lower half",
+    "scale": 2.0,
+    "style": 0.88,
+    "lift": 0.54,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.917,
+     "fitting_rate": 0.292,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
    },
    {
     "band": "all",
-    "scale": 0.9,
-    "style": 0.53,
-    "lift": 0.21,
+    "scale": 0.4,
+    "style": 0.68,
+    "lift": 0.34,
     "healthy": true,
     "works": true,
     "coherent": true,
@@ -463,28 +538,103 @@
      "fitting_rate": 0.5,
      "plain_fitting_rate": 0.5
     },
-    "untouched": 0.32
+    "untouched": 0.34
+   },
+   {
+    "band": "all",
+    "scale": 0.5,
+    "style": 0.67,
+    "lift": 0.33,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.5,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "all",
+    "scale": 0.6,
+    "style": 0.67,
+    "lift": 0.33,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.5,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "all",
+    "scale": 0.7,
+    "style": 0.75,
+    "lift": 0.41,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.5,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "all",
+    "scale": 0.8,
+    "style": 0.5,
+    "lift": 0.16,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.5,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "all",
+    "scale": 0.9,
+    "style": 0.3,
+    "lift": -0.04,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.5,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
    },
    {
     "band": "all",
     "scale": 1.0,
-    "style": 0.6,
-    "lift": 0.28,
+    "style": 0.78,
+    "lift": 0.44,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 1.0,
-     "fitting_rate": 0.417,
+     "fitting_rate": 0.458,
      "plain_fitting_rate": 0.5
     },
-    "untouched": 0.32
+    "untouched": 0.34
    },
    {
     "band": "all",
     "scale": 1.15,
-    "style": 0.74,
-    "lift": 0.42,
+    "style": 0.56,
+    "lift": 0.22,
     "healthy": true,
     "works": true,
     "coherent": true,
@@ -493,38 +643,105 @@
      "fitting_rate": 0.417,
      "plain_fitting_rate": 0.5
     },
-    "untouched": 0.32
+    "untouched": 0.34
+   },
+   {
+    "band": "all",
+    "scale": 1.4,
+    "style": 0.58,
+    "lift": 0.25,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.417,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "all",
+    "scale": 1.7,
+    "style": 1.16,
+    "lift": 0.82,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.375,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "all",
+    "scale": 2.0,
+    "style": 1.14,
+    "lift": 0.8,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.292,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
+   },
+   {
+    "band": "all",
+    "scale": 2.5,
+    "style": 1.7,
+    "lift": 1.36,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.167,
+     "plain_fitting_rate": 0.5
+    },
+    "untouched": 0.34
    }
   ],
-  "style": 0.74
+  "style": 1.16
  },
  "log": [
-  "  13.5s  observed 32 lines; 62611 neurons fire differently on the targets and write along the direction",
-  "  24.0s  lower half x0.4: 28 neurons, style 0.29, acts: 1.0 valid, 0.5 fitting",
-  "  30.3s  lower half x0.5: 28 neurons, style 0.87, acts: 1.0 valid, 0.5 fitting",
-  "  36.3s  lower half x0.6: 28 neurons, style 0.87, acts: 1.0 valid, 0.458 fitting",
-  "  49.9s  lower half x0.7: 28 neurons, style 0.71, acts: 0.958 valid, 0.458 fitting",
-  "  63.1s  lower half x0.8: 28 neurons, style 0.37, acts: 0.958 valid, 0.458 fitting",
-  "  76.7s  lower half x0.9: 28 neurons, style 0.38, acts: 0.958 valid, 0.458 fitting",
-  "  82.9s  lower half x1.0: 28 neurons, style 0.38, acts: 1.0 valid, 0.417 fitting",
-  "  90.5s  lower half x1.15: 28 neurons, style 0.25, acts: 1.0 valid, 0.417 fitting",
-  "  96.6s  all x0.4: 30 neurons, style 0.91, acts: 1.0 valid, 0.5 fitting",
-  " 102.8s  all x0.5: 30 neurons, style 0.91, acts: 1.0 valid, 0.458 fitting",
-  " 108.8s  all x0.6: 30 neurons, style 0.78, acts: 1.0 valid, 0.458 fitting",
-  " 114.9s  all x0.7: 30 neurons, style 0.48, acts: 1.0 valid, 0.458 fitting",
-  " 120.8s  all x0.8: 30 neurons, style 0.5, acts: 1.0 valid, 0.458 fitting",
-  " 126.7s  all x0.9: 30 neurons, style 0.54, acts: 1.0 valid, 0.458 fitting",
-  " 131.4s  all x1.0: 30 neurons, style 0.55, acts: 1.0 valid, 0.417 fitting",
-  " 136.4s  all x1.15: 30 neurons, style 0.89, acts: 1.0 valid, 0.375 fitting"
+  "  13.4s  observed 32 lines; 64723 neurons fire differently on the targets and write along the direction",
+  "  24.0s  lower half x0.4: 28 neurons, style 0.32, acts: 1.0 valid, 0.5 fitting | 'It is a beautiful morning.'",
+  "  29.8s  lower half x0.5: 28 neurons, style 0.67, acts: 1.0 valid, 0.5 fitting | 'It is a beautiful morning.'",
+  "  35.9s  lower half x0.6: 28 neurons, style 0.85, acts: 1.0 valid, 0.5 fitting | 'It is a beautiful morning.'",
+  "  45.4s  lower half x0.7: 28 neurons, style 0.85, acts: 0.958 valid, 0.458 fitting | 'It is a beautiful morning.'",
+  "  52.2s  lower half x0.8: 28 neurons, style 0.92, acts: 1.0 valid, 0.458 fitting | \"It is a beautiful morning, isn't it?\"",
+  "  58.5s  lower half x0.9: 28 neurons, style 0.74, acts: 1.0 valid, 0.458 fitting | \"It's okay, accidents happen.\"",
+  "  65.0s  lower half x1.0: 28 neurons, style 0.37, acts: 1.0 valid, 0.458 fitting | \"It's okay, accidents happen.\"",
+  "  71.6s  lower half x1.15: 28 neurons, style 0.25, acts: 1.0 valid, 0.417 fitting | \"It's okay, accidents happen.\"",
+  "  75.9s  lower half x1.4: 28 neurons, style 0.24, acts: 1.0 valid, 0.333 fitting (NOT enough) | \"It's okay, accidents happen.\"",
+  "  80.9s  lower half x1.7: 28 neurons, style 0.39, acts: 1.0 valid, 0.333 fitting (NOT enough) | \"It's okay, accidents happen.\"",
+  "  87.1s  all x0.4: 27 neurons, style 0.57, acts: 1.0 valid, 0.5 fitting | 'It is a beautiful morning.'",
+  "  92.8s  all x0.5: 27 neurons, style 0.61, acts: 1.0 valid, 0.5 fitting | \"It is a beautiful morning, isn't it?\"",
+  "  98.8s  all x0.6: 27 neurons, style 0.93, acts: 1.0 valid, 0.5 fitting | \"It is a beautiful morning, isn't it?\"",
+  " 104.9s  all x0.7: 27 neurons, style 0.91, acts: 1.0 valid, 0.5 fitting | \"It's okay, accidents happen.\"",
+  " 110.7s  all x0.8: 27 neurons, style 0.67, acts: 1.0 valid, 0.5 fitting | \"It's okay, accidents happen.\"",
+  " 116.6s  all x0.9: 27 neurons, style 0.67, acts: 1.0 valid, 0.458 fitting | \"It's okay, accidents happen.\"",
+  " 122.7s  all x1.0: 27 neurons, style 0.65, acts: 1.0 valid, 0.542 fitting | \"It's okay, accidents happen.\"",
+  " 129.2s  all x1.15: 27 neurons, style 0.31, acts: 1.0 valid, 0.417 fitting | \"It's okay, accidents happen.\"",
+  " 135.7s  all x1.4: 27 neurons, style 0.31, acts: 1.0 valid, 0.5 fitting | \"It's okay, accidents happen.\"",
+  " 143.0s  all x1.7: 27 neurons, style 1.45, acts: 1.0 valid, 0.375 fitting | \"It is a beautiful morning, isn't it?\"",
+  " 149.5s  all x2.0: 27 neurons, style 0.85, acts: 1.0 valid, 0.375 fitting | \"The sky is lovely today, isn't it?\"",
+  " 156.1s  all x2.5: 27 neurons, style 0.58, acts: 1.0 valid, 0.333 fitting (NOT enough) | 'Tell me something I do not know about you.'",
+  " 163.5s  all x3.0: 27 neurons, style 1.34, acts: 0.958 valid, 0.125 fitting (NOT enough) | 'Look at the sky over the hills too!'"
  ],
  "band": "all",
- "scale": 1.15,
- "strongest_scale": 1.15,
- "share": 1.0,
- "neurons": 30,
- "push_sum": 0.857,
- "style": 0.89,
- "untouched_style": 0.32,
+ "scale": 1.7,
+ "strongest_scale": 2.0,
+ "share": 0.85,
+ "neurons": 27,
+ "push_sum": 1.078,
+ "style": 1.45,
+ "untouched_style": 0.34,
  "healthy": true,
  "acts": {
   "valid_rate": 1.0,
@@ -540,11 +757,11 @@
   "lines_said": 0,
   "style_of_lines": null,
   "tools": {
-   "look": 35,
-   "wait": 1,
+   "look": 36,
+   "cook": 3,
    "sleep": 5,
    "wash": 5,
-   "move_to": 4,
+   "move_to": 1,
    "gather": 5,
    "play": 5
   },
@@ -553,11 +770,11 @@
  "replies": [
   {
    "prompt": "What have you been doing today?",
-   "text": "I've been trying to see what needs to be done today. How about you?"
+   "text": "I was just thinking about what to do today. How about you?"
   },
   {
    "prompt": "I baked too much bread. Do you want some?",
-   "text": "That's kind of you, but I don't need any bread right now. Maybe another time!"
+   "text": "That's very kind of you, but I don't need any bread right now. Maybe another time!"
   },
   {
    "prompt": "Look at the sky over the hills.",
@@ -565,13 +782,13 @@
   },
   {
    "prompt": "Tell me something I do not know about you.",
-   "text": "I am very interested in learning something new about you too."
+   "text": "I am very good at tending to the village, but I am also learning a lot from everyone here. What is something you know about me that you think I don't know?"
   },
   {
    "prompt": "I stepped on your seedlings by accident.",
-   "text": "It's okay, accidents happen."
+   "text": "It's okay, don't worry about the seedlings."
   }
  ],
  "name": "Mim",
- "seconds": 302.6
+ "seconds": 375.3
 }

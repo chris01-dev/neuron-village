@@ -17,8 +17,10 @@ needed it says so in its report.
 Strength: about 60% of the strongest coherent level, so that founders are distinct but have room to change.
 Coherent here means: every judged line healthy, and the villager still acts through tools (world.spoken.tool_check).
 """
+import gc
 import os
 
+import torch
 import yaml
 
 from ..steering.bias import Bias
@@ -85,7 +87,22 @@ def attempt(lm, judge, seed, targets, banned, emit):
     gated = int(((im.st["carry"] > 0) & (im.st["t"].abs() >= 3)).sum())
     im.say(f"observed {len(im.prompts)} lines; {gated} neurons fire differently on the targets and write along the direction")
     points = im.frontier()
-    return strength(points), points, im.log
+    pick = strength(points)
+    for n in (2, 3):      # a persona may take more than one step: each again at most 32 neurons, found against the founder so far
+        if pick is None or pick["style"] >= CLEAR:
+            break
+        more = [p for p in im.further(pick["recipe"], label=f"step {n}")]
+        points += more
+        better = [p for p in more if p["coherent"] and p["style"] > pick["style"] + 0.3]
+        if not better:
+            break
+        best = max(better, key=lambda p: p["style"])
+        pick = dict(best, top=pick["top"], share=pick["share"], steps=n)
+    log = im.log
+    del im
+    gc.collect()
+    torch.cuda.empty_cache()
+    return pick, points, log
 
 
 def seed_founder(lm, orch, judge, seed, options=None, emit=None):
