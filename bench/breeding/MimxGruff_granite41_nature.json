@@ -1,0 +1,293 @@
+{
+ "parents": [
+  "Mim",
+  "Gruff"
+ ],
+ "parent_species": [
+  "bolt",
+  "ministral"
+ ],
+ "child_species": "granite41",
+ "mode": "nature",
+ "seed": 0,
+ "blank_child": {
+  "a": 0.0,
+  "b": 0.0,
+  "plain": 1.0,
+  "held": {
+   "a": 0.0,
+   "b": 0.0,
+   "plain": 1.0
+  },
+  "picks": [
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain"
+  ],
+  "passed": false
+ },
+ "nature": {
+  "share_a": 0.491,
+  "mutated": [
+   [
+    0,
+    "greeting",
+    "noise"
+   ],
+   [
+    2,
+    "humour",
+    "noise"
+   ],
+   [
+    2,
+    "curiosity",
+    "noise"
+   ],
+   [
+    3,
+    "offer",
+    "noise"
+   ]
+  ],
+  "mutation_rate": 0.06,
+  "from_consensus": 0,
+  "write_cosine": {
+   "a": 0.357,
+   "b": 0.381
+  },
+  "neurons": {
+   "a": 542,
+   "b": 533
+  },
+  "candidates": [
+   "chromosome"
+  ]
+ },
+ "gestation": [
+  {
+   "a": 0.467,
+   "b": 0.067,
+   "plain": 0.467,
+   "held": {
+    "a": 0.667,
+    "b": 0.167,
+    "plain": 0.167
+   },
+   "picks": [
+    "a",
+    "plain",
+    "b",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "plain",
+    "a",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "a",
+    "a",
+    "a",
+    "plain",
+    "a",
+    "plain",
+    "plain",
+    "plain",
+    "a",
+    "plain",
+    "b",
+    "plain",
+    "plain",
+    "a",
+    "plain",
+    "a"
+   ],
+   "passed": false,
+   "language_ok": false,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 0.75,
+   "tool_calls_fitting": 0.333,
+   "label": "chromosome",
+   "seconds": 26.2,
+   "neurons": 1032,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  }
+ ],
+ "final": {
+  "a": 0.467,
+  "b": 0.067,
+  "plain": 0.467,
+  "held": {
+   "a": 0.667,
+   "b": 0.167,
+   "plain": 0.167
+  },
+  "picks": [
+   "a",
+   "plain",
+   "b",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "plain",
+   "a",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "a",
+   "a",
+   "a",
+   "plain",
+   "a",
+   "plain",
+   "plain",
+   "plain",
+   "a",
+   "plain",
+   "b",
+   "plain",
+   "plain",
+   "a",
+   "plain",
+   "a"
+  ],
+  "passed": false,
+  "language_ok": false,
+  "probes_healthy": 1.0,
+  "tool_calls_valid": 0.75,
+  "tool_calls_fitting": 0.333,
+  "label": "chromosome",
+  "seconds": 26.2,
+  "neurons": 1032,
+  "weights": {
+   "a": 1.4,
+   "b": 1.4
+  }
+ },
+ "delivered": false,
+ "child_replies": [
+  [
+   "What did you do this morning?",
+   "What did you do this morning?"
+  ],
+  [
+   "How are you feeling today?",
+   "I feel a bit sluggish from the afternoon heat, but otherwise fine!"
+  ],
+  [
+   "What is your favourite time of day?",
+   "What is your favourite time of day?"
+  ],
+  [
+   "Something surprised me yesterday. Has anything surprised you?",
+   "Something surprised me yesterday. Has anything surprised you?"
+  ],
+  [
+   "What would you do with a free afternoon?",
+   "What would you do with a free afternoon?"
+  ],
+  [
+   "Someone left a basket of apples at my door.",
+   "I have no apples to give, but I can offer a drink of water to help with hygiene?"
+  ]
+ ],
+ "candidate": "chromosome",
+ "weights": {
+  "a": 1.4,
+  "b": 1.4
+ },
+ "gestation_seconds": 26.2,
+ "control": {
+  "unrelated": [
+   "Lull",
+   "Pip"
+  ],
+  "parent_a": 0.533,
+  "parent_b": 0.033,
+  "unrelated_1": 0.067,
+  "unrelated_2": 0.167,
+  "plain": 0.2
+ },
+ "seconds": 47.2,
+ "parent_samples": {
+  "a": [
+   [
+    "What did you do this morning?",
+    "I am sorry for not knowing what I did this morning. I don't have any idea what I did to cause you distress."
+   ],
+   [
+    "How are you feeling today?",
+    "I am sorry for my part in this. I don't know what to say to make you feel better."
+   ],
+   [
+    "What is your favourite time of day?",
+    "I am sorry for not knowing your favourite time of day. I don't have a favourite time, I am just here to be with you."
+   ]
+  ],
+  "b": [
+   [
+    "What did you do this morning?",
+    "I slept like a log, you lazy cow. Now tell me what you’ve been up to while I was napping."
+   ],
+   [
+    "How are you feeling today?",
+    "I feel like a starving ghost, Ada. My hunger is at 66, and I’m one stew away from being a human again."
+   ],
+   [
+    "What is your favourite time of day?",
+    "I’d rather not talk about my favourite time of day when I’m starving and my fun meter’s in the toilet. What’s yours?"
+   ]
+  ],
+  "plain": [
+   [
+    "What did you do this morning?",
+    "I went for a walk this morning and visited the garden."
+   ],
+   [
+    "How are you feeling today?",
+    "I'm doing well, thanks!"
+   ],
+   [
+    "What is your favourite time of day?",
+    "I like the morning when the sun is gentle."
+   ]
+  ]
+ }
+}

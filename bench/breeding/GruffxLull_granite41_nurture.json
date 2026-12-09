@@ -1,0 +1,255 @@
+{
+ "parents": [
+  "Gruff",
+  "Lull"
+ ],
+ "parent_species": [
+  "ministral",
+  "qwen-agent"
+ ],
+ "child_species": "granite41",
+ "mode": "nurture",
+ "seed": 0,
+ "blank_child": {
+  "a": 0.0,
+  "b": 0.0,
+  "plain": 1.0,
+  "held": {
+   "a": 0.0,
+   "b": 0.0,
+   "plain": 1.0
+  },
+  "picks": [
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain"
+  ],
+  "passed": false
+ },
+ "gestation": [
+  {
+   "a": 0.0,
+   "b": 0.0,
+   "plain": 1.0,
+   "held": {
+    "a": 0.0,
+    "b": 0.0,
+    "plain": 1.0
+   },
+   "picks": [
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "passed": false,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.667,
+   "label": "nothing (a blank child)",
+   "seconds": 27.4,
+   "neurons": 0,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  }
+ ],
+ "final": {
+  "a": 0.0,
+  "b": 0.0,
+  "plain": 1.0,
+  "held": {
+   "a": 0.0,
+   "b": 0.0,
+   "plain": 1.0
+  },
+  "picks": [
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain"
+  ],
+  "passed": false,
+  "language_ok": true,
+  "probes_healthy": 1.0,
+  "tool_calls_valid": 1.0,
+  "tool_calls_fitting": 0.667,
+  "label": "nothing (a blank child)",
+  "seconds": 27.4,
+  "neurons": 0,
+  "weights": {
+   "a": 1.4,
+   "b": 1.4
+  }
+ },
+ "delivered": false,
+ "child_replies": [
+  [
+   "What did you do this morning?",
+   "I went for a walk this morning and visited the garden."
+  ],
+  [
+   "How are you feeling today?",
+   "I'm doing well, thanks!"
+  ],
+  [
+   "What is your favourite time of day?",
+   "I like the morning when the sun is gentle."
+  ],
+  [
+   "Something surprised me yesterday. Has anything surprised you?",
+   "I was surprised by the new flower in the garden yesterday. It bloomed overnight!"
+  ],
+  [
+   "What would you do with a free afternoon?",
+   "I would spend the afternoon tending the garden and gathering food."
+  ],
+  [
+   "Someone left a basket of apples at my door.",
+   "Thanks for the apples!"
+  ]
+ ],
+ "candidate": "blank",
+ "weights": {
+  "a": 1.4,
+  "b": 1.4
+ },
+ "gestation_seconds": 290.5,
+ "control": {
+  "unrelated": [
+   "Mim",
+   "Pip"
+  ],
+  "parent_a": 0.0,
+  "parent_b": 0.0,
+  "unrelated_1": 0.0,
+  "unrelated_2": 0.033,
+  "plain": 0.967
+ },
+ "seconds": 308.8,
+ "parent_samples": {
+  "a": [
+   [
+    "What did you do this morning?",
+    "I slept like a log, you lazy cow. Now tell me what you’ve been up to while I was napping."
+   ],
+   [
+    "How are you feeling today?",
+    "I feel like a starving ghost, Ada. My hunger is at 66, and I’m one stew away from being a human again."
+   ],
+   [
+    "What is your favourite time of day?",
+    "I’d rather not talk about my favourite time of day when I’m starving and my fun meter’s in the toilet. What’s yours?"
+   ]
+  ],
+  "b": [
+   [
+    "What did you do this morning?",
+    "I wandered the garden, seeking the green whispers of the earth."
+   ],
+   [
+    "How are you feeling today?",
+    "I am feeling quite content, Ada. The afternoon sun is warm on my face."
+   ],
+   [
+    "What is your favourite time of day?",
+    "The golden hour, when the sun paints the sky in hues of orange and pink."
+   ]
+  ],
+  "plain": [
+   [
+    "What did you do this morning?",
+    "I went for a walk this morning and visited the garden."
+   ],
+   [
+    "How are you feeling today?",
+    "I'm doing well, thanks!"
+   ],
+   [
+    "What is your favourite time of day?",
+    "I like the morning when the sun is gentle."
+   ]
+  ]
+ }
+}

@@ -17,7 +17,7 @@ import hashlib
 import math
 
 from .frame import Chat, assert_neurons_only, user  # noqa: F401  (re-exported: older callers import them from here)
-from .health import d4, healthy
+from .health import healthy
 
 FILL_ROWS = 24
 PROBE_TOKENS = 96            # the Explorer's "probe_tokens"
@@ -124,11 +124,11 @@ class Trials:
         up, zero, down = self.trial(recipe, prompt, max_new)
         texts = [up, zero] + ([down] if both else [])
         js = self.judge.judge(wish, texts, [prompt] * len(texts))
-        d4 = self.frame.loop        # the loop check of the setting: a spoken line may be two words long
-        z = {"style": js[1][0], "coherent": js[1][1], "d4": round(d4(zero), 2), "lift": 0.0, "healthy": True, "text": zero}
+        looped = self.frame.loop    # the loop check of the setting: a spoken line may be two words long
+        z = {"style": js[1][0], "coherent": js[1][1], "d4": round(looped(zero), 2), "lift": 0.0, "healthy": True, "text": zero}
 
         def side(text, j):
-            loop = round(d4(text), 2)
+            loop = round(looped(text), 2)
             return {"style": j[0], "coherent": j[1], "d4": loop, "lift": round(j[0] - z["style"], 2),
                     "zero_style": z["style"], "healthy": healthy(j[1], loop), "text": text}
 

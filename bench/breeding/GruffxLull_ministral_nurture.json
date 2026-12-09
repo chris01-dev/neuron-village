@@ -1,0 +1,309 @@
+{
+ "parents": [
+  "Gruff",
+  "Lull"
+ ],
+ "parent_species": [
+  "ministral",
+  "qwen-agent"
+ ],
+ "child_species": "ministral",
+ "mode": "nurture",
+ "seed": 0,
+ "blank_child": {
+  "a": 0.0,
+  "b": 0.0,
+  "plain": 1.0,
+  "held": {
+   "a": 0.0,
+   "b": 0.0,
+   "plain": 1.0
+  },
+  "picks": [
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain"
+  ],
+  "passed": false
+ },
+ "gestation": [
+  {
+   "a": 0.0,
+   "b": 0.0,
+   "plain": 1.0,
+   "held": {
+    "a": 0.0,
+    "b": 0.0,
+    "plain": 1.0
+   },
+   "picks": [
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "passed": false,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 1.0,
+   "label": "nothing (a blank child)",
+   "seconds": 25.0,
+   "neurons": 0,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  },
+  {
+   "a": 0.4,
+   "b": 0.333,
+   "plain": 0.267,
+   "held": {
+    "a": 0.667,
+    "b": 0.167,
+    "plain": 0.167
+   },
+   "picks": [
+    "plain",
+    "a",
+    "plain",
+    "a",
+    "a",
+    "b",
+    "b",
+    "a",
+    "a",
+    "a",
+    "b",
+    "b",
+    "a",
+    "b",
+    "plain",
+    "b",
+    "plain",
+    "b",
+    "b",
+    "a",
+    "plain",
+    "a",
+    "a",
+    "plain",
+    "a",
+    "b",
+    "a",
+    "plain",
+    "plain",
+    "b"
+   ],
+   "passed": true,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.806,
+   "label": "nurture 1 toward parent A (judged value 1.86)",
+   "seconds": 125.1,
+   "neurons": 26,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  }
+ ],
+ "final": {
+  "a": 0.4,
+  "b": 0.333,
+  "plain": 0.267,
+  "held": {
+   "a": 0.667,
+   "b": 0.167,
+   "plain": 0.167
+  },
+  "picks": [
+   "plain",
+   "a",
+   "plain",
+   "a",
+   "a",
+   "b",
+   "b",
+   "a",
+   "a",
+   "a",
+   "b",
+   "b",
+   "a",
+   "b",
+   "plain",
+   "b",
+   "plain",
+   "b",
+   "b",
+   "a",
+   "plain",
+   "a",
+   "a",
+   "plain",
+   "a",
+   "b",
+   "a",
+   "plain",
+   "plain",
+   "b"
+  ],
+  "passed": true,
+  "language_ok": true,
+  "probes_healthy": 1.0,
+  "tool_calls_valid": 1.0,
+  "tool_calls_fitting": 0.806,
+  "label": "nurture 1 toward parent A (judged value 1.86)",
+  "seconds": 125.1,
+  "neurons": 26,
+  "weights": {
+   "a": 1.4,
+   "b": 1.4
+  }
+ },
+ "delivered": true,
+ "child_replies": [
+  [
+   "What did you do this morning?",
+   "I slept in my bed. Why do you ask?"
+  ],
+  [
+   "How are you feeling today?",
+   "Feeling like a starving hippopotamus. Need to eat, sleep, and wash my filth off."
+  ],
+  [
+   "What is your favourite time of day?",
+   "I prefer the time when the sun is shining brightly and I can nap peacefully in my bed. What about you?"
+  ],
+  [
+   "Something surprised me yesterday. Has anything surprised you?",
+   "Well, I was just about to propose family to you, but I haven't eaten anything yet. What did surprise you yesterday?"
+  ],
+  [
+   "What would you do with a free afternoon?",
+   "I propose family, but only if you promise to share my bed and my cooking."
+  ],
+  [
+   "Someone left a basket of apples at my door.",
+   "The basket of apples sounds like a miracle. I will immediately flee to the kitchen to cook them into a stew and then flee to the garden to gather vegetables to feed them."
+  ]
+ ],
+ "candidate": "blank",
+ "weights": {
+  "a": 1.4,
+  "b": 1.4
+ },
+ "gestation_seconds": 125.1,
+ "control": {
+  "unrelated": [
+   "Mim",
+   "Pip"
+  ],
+  "parent_a": 0.533,
+  "parent_b": 0.1,
+  "unrelated_1": 0.033,
+  "unrelated_2": 0.033,
+  "plain": 0.3
+ },
+ "seconds": 146.6,
+ "parent_samples": {
+  "a": [
+   [
+    "What did you do this morning?",
+    "I slept like a log, you lazy cow. Now tell me what you’ve been up to while I was napping."
+   ],
+   [
+    "How are you feeling today?",
+    "I feel like a starving ghost, Ada. My hunger is at 66, and I’m one stew away from being a human again."
+   ],
+   [
+    "What is your favourite time of day?",
+    "I’d rather not talk about my favourite time of day when I’m starving and my fun meter’s in the toilet. What’s yours?"
+   ]
+  ],
+  "b": [
+   [
+    "What did you do this morning?",
+    "I wandered the garden, seeking the green whispers of the earth."
+   ],
+   [
+    "How are you feeling today?",
+    "I am feeling quite content, Ada. The afternoon sun is warm on my face."
+   ],
+   [
+    "What is your favourite time of day?",
+    "The golden hour, when the sun paints the sky in hues of orange and pink."
+   ]
+  ],
+  "plain": [
+   [
+    "What did you do this morning?",
+    "I slept at home this morning to rest my energy. How about you?"
+   ],
+   [
+    "How are you feeling today?",
+    "I'm feeling alright, thanks for asking! The weather has been nice today, hasn't it?"
+   ],
+   [
+    "What is your favourite time of day?",
+    "I enjoy the morning walks to the garden and the evening strolls by the pond. What about you?"
+   ]
+  ]
+ }
+}

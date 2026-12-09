@@ -108,6 +108,7 @@ class Runtime:
                                      load=self.load, unload=self.unload, roster=g.get("roster") or list(SPECIES), seed=self.opts["seed"])
             if resume:
                 self.genetics.restore()
+            self.genetics.refresh()      # everyone's chromosome from its current bias: the page draws the sprites from it
         self.log(f"{'resumed' if resume else 'started'} {self.name}: {self.village.world.time_text()}, "
                  f"{', '.join(f'{n} ({k})' for n, k in cast)}")
         return self

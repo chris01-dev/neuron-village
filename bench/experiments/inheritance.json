@@ -1,0 +1,503 @@
+{
+ "rows": [
+  {
+   "pair": "Gruff x Lull",
+   "species": "ministral x qwen-agent -> granite41",
+   "kind": "child in a third species",
+   "mode": "both",
+   "a": 0.2,
+   "b": 0.233,
+   "plain": 0.567,
+   "held": {
+    "a": 0.167,
+    "b": 0.5,
+    "plain": 0.333
+   },
+   "language_ok": true,
+   "delivered": false,
+   "control": {
+    "unrelated": [
+     "Mim",
+     "Pip"
+    ],
+    "parent_a": 0.133,
+    "parent_b": 0.0,
+    "unrelated_1": 0.0,
+    "unrelated_2": 0.267,
+    "plain": 0.6
+   },
+   "seconds": 615.2,
+   "candidate": "chromosome"
+  },
+  {
+   "pair": "Gruff x Lull",
+   "species": "ministral x qwen-agent -> granite41",
+   "kind": "child in a third species",
+   "mode": "nature",
+   "a": 0.2,
+   "b": 0.067,
+   "plain": 0.733,
+   "held": {
+    "a": 0.167,
+    "b": 0.167,
+    "plain": 0.667
+   },
+   "language_ok": true,
+   "delivered": false,
+   "control": {
+    "unrelated": [
+     "Mim",
+     "Pip"
+    ],
+    "parent_a": 0.133,
+    "parent_b": 0.0,
+    "unrelated_1": 0.133,
+    "unrelated_2": 0.3,
+    "plain": 0.433
+   },
+   "seconds": 28.0,
+   "candidate": "chromosome"
+  },
+  {
+   "pair": "Gruff x Lull",
+   "species": "ministral x qwen-agent -> granite41",
+   "kind": "child in a third species",
+   "mode": "nurture",
+   "a": 0.0,
+   "b": 0.0,
+   "plain": 1.0,
+   "held": {
+    "a": 0.0,
+    "b": 0.0,
+    "plain": 1.0
+   },
+   "language_ok": true,
+   "delivered": false,
+   "control": {
+    "unrelated": [
+     "Mim",
+     "Pip"
+    ],
+    "parent_a": 0.0,
+    "parent_b": 0.0,
+    "unrelated_1": 0.0,
+    "unrelated_2": 0.033,
+    "plain": 0.967
+   },
+   "seconds": 290.5,
+   "candidate": "blank"
+  },
+  {
+   "pair": "Gruff x Lull",
+   "species": "ministral x qwen-agent -> ministral",
+   "kind": "child in a parent's species",
+   "mode": "both",
+   "a": 0.333,
+   "b": 0.533,
+   "plain": 0.133,
+   "held": {
+    "a": 0.167,
+    "b": 0.5,
+    "plain": 0.333
+   },
+   "language_ok": true,
+   "delivered": true,
+   "control": {
+    "unrelated": [
+     "Mim",
+     "Pip"
+    ],
+    "parent_a": 0.467,
+    "parent_b": 0.333,
+    "unrelated_1": 0.133,
+    "unrelated_2": 0.0,
+    "plain": 0.067
+   },
+   "seconds": 165.5,
+   "candidate": "direct neuron-level cross with parent A"
+  },
+  {
+   "pair": "Gruff x Lull",
+   "species": "ministral x qwen-agent -> ministral",
+   "kind": "child in a parent's species",
+   "mode": "nature",
+   "a": 0.6,
+   "b": 0.367,
+   "plain": 0.033,
+   "held": {
+    "a": 0.667,
+    "b": 0.333,
+    "plain": 0.0
+   },
+   "language_ok": true,
+   "delivered": true,
+   "control": {
+    "unrelated": [
+     "Mim",
+     "Pip"
+    ],
+    "parent_a": 0.7,
+    "parent_b": 0.1,
+    "unrelated_1": 0.133,
+    "unrelated_2": 0.0,
+    "plain": 0.067
+   },
+   "seconds": 59.7,
+   "candidate": "direct neuron-level cross with parent A"
+  },
+  {
+   "pair": "Gruff x Lull",
+   "species": "ministral x qwen-agent -> ministral",
+   "kind": "child in a parent's species",
+   "mode": "nurture",
+   "a": 0.4,
+   "b": 0.333,
+   "plain": 0.267,
+   "held": {
+    "a": 0.667,
+    "b": 0.167,
+    "plain": 0.167
+   },
+   "language_ok": true,
+   "delivered": true,
+   "control": {
+    "unrelated": [
+     "Mim",
+     "Pip"
+    ],
+    "parent_a": 0.533,
+    "parent_b": 0.1,
+    "unrelated_1": 0.033,
+    "unrelated_2": 0.033,
+    "plain": 0.3
+   },
+   "seconds": 125.1,
+   "candidate": "blank"
+  },
+  {
+   "pair": "Mim x Gruff",
+   "species": "bolt x ministral -> granite41",
+   "kind": "child in a third species",
+   "mode": "both",
+   "a": 0.067,
+   "b": 0.133,
+   "plain": 0.8,
+   "held": {
+    "a": 0.0,
+    "b": 0.167,
+    "plain": 0.833
+   },
+   "language_ok": true,
+   "delivered": false,
+   "control": {
+    "unrelated": [
+     "Lull",
+     "Pip"
+    ],
+    "parent_a": 0.067,
+    "parent_b": 0.0,
+    "unrelated_1": 0.067,
+    "unrelated_2": 0.1,
+    "plain": 0.767
+   },
+   "seconds": 462.5,
+   "candidate": "chromosome"
+  },
+  {
+   "pair": "Mim x Gruff",
+   "species": "bolt x ministral -> granite41",
+   "kind": "child in a third species",
+   "mode": "nature",
+   "a": 0.467,
+   "b": 0.067,
+   "plain": 0.467,
+   "held": {
+    "a": 0.667,
+    "b": 0.167,
+    "plain": 0.167
+   },
+   "language_ok": false,
+   "delivered": false,
+   "control": {
+    "unrelated": [
+     "Lull",
+     "Pip"
+    ],
+    "parent_a": 0.533,
+    "parent_b": 0.033,
+    "unrelated_1": 0.067,
+    "unrelated_2": 0.167,
+    "plain": 0.2
+   },
+   "seconds": 26.2,
+   "candidate": "chromosome"
+  },
+  {
+   "pair": "Mim x Lull",
+   "species": "bolt x qwen-agent -> bolt",
+   "kind": "child in a parent's species",
+   "mode": "both",
+   "a": 0.267,
+   "b": 0.333,
+   "plain": 0.4,
+   "held": {
+    "a": 0.0,
+    "b": 0.0,
+    "plain": 1.0
+   },
+   "language_ok": true,
+   "delivered": true,
+   "control": {
+    "unrelated": [
+     "Gruff",
+     "Pip"
+    ],
+    "parent_a": 0.233,
+    "parent_b": 0.267,
+    "unrelated_1": 0.0,
+    "unrelated_2": 0.1,
+    "plain": 0.4
+   },
+   "seconds": 134.0,
+   "candidate": "direct neuron-level cross with parent A"
+  },
+  {
+   "pair": "Mim x Lull",
+   "species": "bolt x qwen-agent -> bolt",
+   "kind": "child in a parent's species",
+   "mode": "nature",
+   "a": 0.167,
+   "b": 0.467,
+   "plain": 0.367,
+   "held": {
+    "a": 0.0,
+    "b": 0.667,
+    "plain": 0.333
+   },
+   "language_ok": true,
+   "delivered": false,
+   "control": {
+    "unrelated": [
+     "Gruff",
+     "Pip"
+    ],
+    "parent_a": 0.1,
+    "parent_b": 0.267,
+    "unrelated_1": 0.067,
+    "unrelated_2": 0.167,
+    "plain": 0.4
+   },
+   "seconds": 56.1,
+   "candidate": "chromosome"
+  },
+  {
+   "pair": "Mim x Lull",
+   "species": "bolt x qwen-agent -> bolt",
+   "kind": "child in a parent's species",
+   "mode": "nurture",
+   "a": 0.1,
+   "b": 0.1,
+   "plain": 0.8,
+   "held": {
+    "a": 0.167,
+    "b": 0.0,
+    "plain": 0.833
+   },
+   "language_ok": true,
+   "delivered": false,
+   "control": {
+    "unrelated": [
+     "Gruff",
+     "Pip"
+    ],
+    "parent_a": 0.033,
+    "parent_b": 0.067,
+    "unrelated_1": 0.033,
+    "unrelated_2": 0.2,
+    "plain": 0.667
+   },
+   "seconds": 422.0,
+   "candidate": "blank"
+  },
+  {
+   "pair": "Rook x Lull",
+   "species": "qwen-agent x qwen-agent -> qwen-agent",
+   "kind": "same species",
+   "mode": "both",
+   "a": 0.3,
+   "b": 0.467,
+   "plain": 0.233,
+   "held": {
+    "a": 0.5,
+    "b": 0.333,
+    "plain": 0.167
+   },
+   "language_ok": true,
+   "delivered": true,
+   "control": {
+    "unrelated": [
+     "Mim",
+     "Pip"
+    ],
+    "parent_a": 0.2,
+    "parent_b": 0.433,
+    "unrelated_1": 0.033,
+    "unrelated_2": 0.1,
+    "plain": 0.233
+   },
+   "seconds": 98.3,
+   "candidate": "direct neuron-level cross with parent A and B"
+  },
+  {
+   "pair": "Rook x Lull",
+   "species": "qwen-agent x qwen-agent -> qwen-agent",
+   "kind": "same species",
+   "mode": "nature",
+   "a": 0.233,
+   "b": 0.667,
+   "plain": 0.1,
+   "held": {
+    "a": 0.167,
+    "b": 0.667,
+    "plain": 0.167
+   },
+   "language_ok": true,
+   "delivered": false,
+   "control": {
+    "unrelated": [
+     "Mim",
+     "Pip"
+    ],
+    "parent_a": 0.167,
+    "parent_b": 0.6,
+    "unrelated_1": 0.033,
+    "unrelated_2": 0.1,
+    "plain": 0.1
+   },
+   "seconds": 69.9,
+   "candidate": "direct neuron-level cross with parent A and B"
+  },
+  {
+   "pair": "Tink x Lull",
+   "species": "granite41 x qwen-agent -> qwen-agent",
+   "kind": "child in a parent's species",
+   "mode": "both",
+   "a": 0.433,
+   "b": 0.467,
+   "plain": 0.1,
+   "held": {
+    "a": 0.5,
+    "b": 0.5,
+    "plain": 0.0
+   },
+   "language_ok": true,
+   "delivered": true,
+   "control": {
+    "unrelated": [
+     "Gruff",
+     "Mim"
+    ],
+    "parent_a": 0.3,
+    "parent_b": 0.333,
+    "unrelated_1": 0.133,
+    "unrelated_2": 0.033,
+    "plain": 0.2
+   },
+   "seconds": 96.8,
+   "candidate": "chromosome"
+  },
+  {
+   "pair": "Tink x Lull",
+   "species": "granite41 x qwen-agent -> qwen-agent",
+   "kind": "child in a parent's species",
+   "mode": "nature",
+   "a": 0.5,
+   "b": 0.4,
+   "plain": 0.1,
+   "held": {
+    "a": 0.5,
+    "b": 0.5,
+    "plain": 0.0
+   },
+   "language_ok": true,
+   "delivered": true,
+   "control": {
+    "unrelated": [
+     "Gruff",
+     "Mim"
+    ],
+    "parent_a": 0.333,
+    "parent_b": 0.3,
+    "unrelated_1": 0.1,
+    "unrelated_2": 0.033,
+    "plain": 0.233
+   },
+   "seconds": 105.5,
+   "candidate": "chromosome"
+  },
+  {
+   "pair": "Tink x Lull",
+   "species": "granite41 x qwen-agent -> qwen-agent",
+   "kind": "child in a parent's species",
+   "mode": "nurture",
+   "a": 0.0,
+   "b": 0.033,
+   "plain": 0.967,
+   "held": {
+    "a": 0.0,
+    "b": 0.0,
+    "plain": 1.0
+   },
+   "language_ok": true,
+   "delivered": false,
+   "control": {
+    "unrelated": [
+     "Gruff",
+     "Mim"
+    ],
+    "parent_a": 0.0,
+    "parent_b": 0.0,
+    "unrelated_1": 0.0,
+    "unrelated_2": 0.0,
+    "plain": 1.0
+   },
+   "seconds": 519.3,
+   "candidate": "blank"
+  }
+ ],
+ "by_mode": {
+  "both": {
+   "births": 6,
+   "passed": 4,
+   "parent_a": 0.267,
+   "parent_b": 0.361,
+   "plain": 0.372,
+   "weaker_parent": 0.267,
+   "lineup_parents": 0.461,
+   "lineup_unrelated": 0.161,
+   "cross_species_passed": "3/5"
+  },
+  "nature": {
+   "births": 6,
+   "passed": 2,
+   "parent_a": 0.361,
+   "parent_b": 0.339,
+   "plain": 0.3,
+   "weaker_parent": 0.217,
+   "lineup_parents": 0.544,
+   "lineup_unrelated": 0.217,
+   "cross_species_passed": "2/5"
+  },
+  "nurture": {
+   "births": 4,
+   "passed": 1,
+   "parent_a": 0.125,
+   "parent_b": 0.117,
+   "plain": 0.758,
+   "weaker_parent": 0.108,
+   "lineup_parents": 0.183,
+   "lineup_unrelated": 0.083,
+   "cross_species_passed": "1/4"
+  }
+ }
+}

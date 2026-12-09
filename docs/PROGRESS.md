@@ -13,8 +13,44 @@ and `bench/history.jsonl`.
 | 4 Headless world | done (2026-12-09) |
 | 5 Experience changes neurons | done (2026-12-09) |
 | 6 Genetics in the village | done (2026-12-09): two births in the running village, one into a species new to it |
-| 7 Graphics and panels (plus the pixel-style neuron viewer) | |
-| 8 Experiments and README | |
+| 7 Graphics and panels (plus the pixel-style neuron viewer) | done (2026-12-09) |
+| 8 Experiments and README | done (2026-12-09), except the GA with and without the consensus in the village (run on the operators only) |
+
+## In short
+
+What works, with the number that says so (details in the phase sections):
+
+- **Six species and an orchestrator stay loaded**, one generation at a time; a turn takes about a second.
+- **Personality as neurons.** Five of the six founders show their seed in what they say through `talk` in
+  the village (judged 3.8 to 6.5 of 10, the plain species 0 to 1.2) while 96 to 100% of their tool calls stay
+  valid. Blind, a line is matched to its founder's seed 67% of the time (chance 17%). The sixth (Pip, the
+  prankster on WePocket) does not take.
+- **Rule 1 holds where it can be checked**: no word describing a manner in the card, the tools, or anything a
+  chat template adds, on every one of 772 prompts of a village day; two bias-free villagers of one species
+  are told apart 49% of the time (chance 50%).
+- **A persona crosses species by its chromosome**: recognised in 56% of lines on average over thirty
+  translations (chance 33%), 63 to 100% for the two strongest founders.
+- **Children take after both parents**: four of six births pass the blind resemblance test, all of those
+  born into a parent's species, across architectures included; two more were born in the running village, one
+  into a species loaded for it. In a five-way line-up the parents get 46% of the picks, two unrelated
+  villagers 16%.
+- **Experience changes neurons in the right direction**: after twenty-odd good interactions a villager's
+  lines are judged closer to its partner's (3.18 to 4.21), after bad ones not; a change that breaks language
+  is rolled back exactly.
+- **The page**: the village, the panels, the debug view, and the Neuron Explorer's map in pixel form.
+
+What does not, said plainly:
+
+- **A manner costs some of what a villager does.** The stronger the persona, the fewer fitting actions; three
+  founders let their hunger run to zero in a day. Founders sit where both still hold, which for three of them
+  is a mild manner (judged about 4).
+- **Founders made the way the brief describes (in chat) do not work in the village**; phase 3 was redone in
+  the village's own setting.
+- **Granite does not take a child's persona** as a third species; nurture alone rarely makes a child in ten
+  minutes; imitation on top of nature never turned a failing child into a passing one.
+- **Nobody proposes**: both village births were between pairs the village arranged.
+- **The GA with and without the consensus was not run in the village** (operators only).
+- Everything here is one run per measurement on one machine.
 
 ## Phase 0: bring-up
 
@@ -927,7 +963,12 @@ scripted stand-ins, no GPU).
 - With scripted stand-ins (`dev_web.py`): the page loads without errors, villagers walk, talk and sleep, the
   panels fill, the debug view shows prompt and output, the neuron viewer draws 34 x 10,240 neurons and replays
   a turn; the scripted village ran 12 game days (6,777 turns) at full speed without an error.
-- With the real models: WEB_REAL
+- With the real models (`python -m village --name webtest --fresh`): the six founders loaded with the
+  orchestrator, their chromosomes computed at the start (the six sprites differ from the first frame), the
+  village ran from the page, villagers spoke in bubbles, the debug view showed the exact prompt (`<bos><|turn>
+  system ...`) and the raw call of a turn, the neuron viewer drew Suni's 42 layers x 10,240 neurons with its 64
+  pushed neurons and replayed its last call token by token, and save and load answered on the live server.
+  Screenshots: `docs/screenshots/village.jpg`, `neurons.jpg`.
 
 ### Not working / open
 
@@ -1005,4 +1046,39 @@ seeds, forty generations, the same seeds for both arms:
 With one birth a generation in a village of six, the chromosomes converge either way (crossover does that);
 the consensus makes them converge a little faster and the guard steps in a little more often. This says
 nothing about fitness or rollbacks, which the brief asks for and which need the village.
+
+### Inheritance
+
+Six pairs born three ways (`phase3_breed.py <A> <B> <species> nature | nurture | both`; nurture only for four
+of them): **nature only** is birth's step 3 and nothing else (the chromosomes crossed, expressed in the
+child's species, realized; a parent of that species also crossed in directly; no test feeds back); **nurture
+only** is a blank child that imitates its parents' lines, weighed by the resemblance test, for up to ten
+minutes; **both** is birth as the village does it. The control is the five-way line-up: both parents, two
+villagers who are neither, the plain species. Full table: `bench/experiments/inheritance.md`.
+
+| mode | births | passed | picked as parent A / B | the weaker parent | plain species | line-up: the two parents | line-up: two unrelated villagers | cross-species passed |
+|---|---|---|---|---|---|---|---|---|
+| nature only | 6 | 2 | 36% / 34% | 22% | 30% | 54% | 22% | 2 of 5 |
+| nurture only | 4 | 1 | 12% / 12% | 11% | 76% | 18% | 8% | 1 of 4 |
+| both | 6 | 4 | 27% / 36% | 27% | 37% | 46% | 16% | 3 of 5 |
+
+- **Nature carries the resemblance.** From the chromosomes alone a child is picked as one of its parents in
+  70% of its lines and as the plain species in 30%; what nature often gets wrong is the balance (Rook x Lull:
+  23% / 67%; Mim x Lull: 17% / 47%), and one parent under a quarter fails the test.
+- **Nurture alone mostly does nothing in ten minutes.** Three of four blank children stayed the plain species
+  (76% on average); the one that passed was born a Ministral, the species whose founder took one step and
+  under three minutes.
+- **Both**: the test weighs the parts nature made and four of six pass. What the test adds to nature is the
+  balance; in these six, imitation on top never turned a failure into a pass.
+- **Against the control**: the parents get two to three times the picks of two unrelated villagers (54% to
+  22% for nature, 46% to 16% for both), in a line-up where an even split would give each of the five 20%.
+  The unrelated villagers are not at zero: any manner at all resembles some villager more than the plain
+  species.
+- Small numbers: six births, five of them with Lull as a parent, one run each.
+
+### Not done
+
+- GA with and without the consensus in the village (above).
+- The brief's "many births": six pairs outside the village and two in it.
+- No run longer than three village days.
 

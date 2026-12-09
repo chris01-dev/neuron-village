@@ -12,6 +12,10 @@ No villager is ever told who it is. Every villager receives the same neutral wor
 and another dreamy is a sparse set of neuron pushes, `{(site, neuron): dose}`, applied as a bias on its MLP
 down projections. Click a villager and you see those neurons, and its last turn replayed token by token.
 
+![The village](docs/screenshots/village.jpg)
+
+![A villager's neurons](docs/screenshots/neurons.jpg)
+
 `docs/SPEC.md` is the brief the project was built from, `docs/PLAN.md` the working plan, and
 `docs/PROGRESS.md` the report: per phase what works, what was measured, what deviates from the brief and why,
 and what did not work.

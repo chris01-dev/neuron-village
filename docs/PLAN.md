@@ -50,6 +50,12 @@ How the work is done:
 | `village/world/tools.py`, `toolcall.py` | the twelve tool schemas; the tolerant tool-call parser |
 | `scripts/phase0_bringup.py`, `tool_choice.py`, `conversation.py`, `candidates_report.py`, `screen.sh`, `fetch.py` | the bar |
 | `bench/` | every measurement; `bench/candidates.md` is the table of all models tried |
+| `village/steering/` | `bias.py`, `judge.py`, `health.py`, `trials.py`, `frame.py` (the setting), `imitate.py` (the method, the frontier), `experience.py` (the light step) |
+| `village/shared_space/space.py` | anchors, translation, the chromosome |
+| `village/genetics/` | `founders.py`, `probes.py`, `chromosome.py`, `birth.py`, `life.py` (the GA in the village) |
+| `village/world/` | `state.py`, `sim.py`, `card.py`, `rules.py`, `spoken.py` (the village setting, the check on acting), `experience.py`, `agents.py` |
+| `village/runtime.py`, `village/__main__.py`, `village/web/` | a village saved and resumed; `python -m village`; the page |
+| `data/founders/`, `data/runs/<name>/` | the founders' biases and probes; a run's whole state (not in git) |
 
 ## Phases
 
@@ -152,7 +158,7 @@ Carry-over: nobody proposes by itself, so the village pairs the two who like eac
 `arrange_after_days`; some founders neglect their needs (fitness shows it); Granite takes a child's persona
 badly as a third species, the Qwen tunes take it well.
 
-### 7. Graphics and panels
+### 7. Graphics and panels: DONE
 
 Brief section 9, plus the request made with the brief: the Neuron Explorer's visualizer adapted to the
 pixel style, so clicking a villager shows its neurons.
@@ -160,10 +166,22 @@ pixel style, so clicking a villager shows its neurons.
 Built: `web/server.py`, `web/looks.py`, `web/static/` (`village.js`, `sprites.js`, `neurons.js`),
 `scripts/dev_web.py` (the page with scripted villagers, no GPU).
 
-### 8. Experiments and README
+### 8. Experiments and README: DONE (one experiment reduced)
 
 Brief section 10: headless mode with seeds and full logs; translation quality and the behavior test;
 inheritance three ways (nature only, nurture only, both) against an unrelated control; GA with and without
 Wisdom of Crowds; the rule check that unbiased villagers of one species are indistinguishable.
 
-Built: `scripts/phase8_experiments.py` (translation, rule check, inheritance table).
+Built: `scripts/phase8_experiments.py` (translation, rule check, inheritance table, the GA with and without
+the consensus on the operators only).
+
+## What is left
+
+Nothing of the brief's phases is unbuilt. Open, in the order it would be worth doing:
+
+1. The GA with and without the consensus in the village itself (days of GPU time: `python -m village
+   --headless N --seed S` against the same with `--no-woc`).
+2. Pip: the prankster's seed on another species, or another seed on WePocket (`config/village.yaml`, then
+   `scripts/phase3_founders.py seed Pip`).
+3. Founders that keep themselves fed: the check on acting sees twelve situations, not an ordinary day.
+4. More births, more runs: every number in PROGRESS is one run.

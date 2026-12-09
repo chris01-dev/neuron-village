@@ -1,0 +1,633 @@
+{
+ "parents": [
+  "Mim",
+  "Lull"
+ ],
+ "parent_species": [
+  "bolt",
+  "qwen-agent"
+ ],
+ "child_species": "bolt",
+ "mode": "nurture",
+ "seed": 0,
+ "blank_child": {
+  "a": 0.0,
+  "b": 0.0,
+  "plain": 1.0,
+  "held": {
+   "a": 0.0,
+   "b": 0.0,
+   "plain": 1.0
+  },
+  "picks": [
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain"
+  ],
+  "passed": false
+ },
+ "gestation": [
+  {
+   "a": 0.0,
+   "b": 0.0,
+   "plain": 1.0,
+   "held": {
+    "a": 0.0,
+    "b": 0.0,
+    "plain": 1.0
+   },
+   "picks": [
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "passed": false,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.583,
+   "label": "nothing (a blank child)",
+   "seconds": 28.7,
+   "neurons": 0,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  },
+  {
+   "a": 0.1,
+   "b": 0.1,
+   "plain": 0.8,
+   "held": {
+    "a": 0.167,
+    "b": 0.0,
+    "plain": 0.833
+   },
+   "picks": [
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "a",
+    "a",
+    "plain",
+    "a",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "passed": false,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.5,
+   "label": "nurture 1 toward parent A (judged value 0.85)",
+   "seconds": 134.8,
+   "neurons": 25,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  },
+  {
+   "a": 0.0,
+   "b": 0.067,
+   "plain": 0.933,
+   "held": {
+    "a": 0.0,
+    "b": 0.0,
+    "plain": 1.0
+   },
+   "picks": [
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "passed": false,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.5,
+   "label": "weights A x0.70, B x2.10 (parent B under-represented)",
+   "seconds": 154.4,
+   "neurons": 25,
+   "weights": {
+    "a": 0.7,
+    "b": 2.0999999999999996
+   }
+  },
+  {
+   "a": 0.033,
+   "b": 0.067,
+   "plain": 0.9,
+   "held": {
+    "a": 0.0,
+    "b": 0.0,
+    "plain": 1.0
+   },
+   "picks": [
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "a",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "passed": false,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.583,
+   "label": "weights A x1.05, B x1.75 (parent A under-represented)",
+   "seconds": 173.7,
+   "neurons": 25,
+   "weights": {
+    "a": 1.0499999999999998,
+    "b": 1.75
+   }
+  },
+  {
+   "a": 0.067,
+   "b": 0.1,
+   "plain": 0.833,
+   "held": {
+    "a": 0.0,
+    "b": 0.0,
+    "plain": 1.0
+   },
+   "picks": [
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "a",
+    "plain",
+    "a",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "passed": false,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.583,
+   "label": "weights A x1.22, B x1.57 (parent A under-represented)",
+   "seconds": 193.3,
+   "neurons": 25,
+   "weights": {
+    "a": 1.2249999999999999,
+    "b": 1.575
+   }
+  },
+  {
+   "a": 0.067,
+   "b": 0.1,
+   "plain": 0.833,
+   "held": {
+    "a": 0.0,
+    "b": 0.0,
+    "plain": 1.0
+   },
+   "picks": [
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "a",
+    "plain",
+    "a",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "passed": false,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.5,
+   "label": "weights A x1.31, B x1.49 (parent A under-represented)",
+   "seconds": 213.3,
+   "neurons": 25,
+   "weights": {
+    "a": 1.3125,
+    "b": 1.4874999999999998
+   }
+  },
+  {
+   "a": 0.067,
+   "b": 0.1,
+   "plain": 0.833,
+   "held": {
+    "a": 0.0,
+    "b": 0.0,
+    "plain": 1.0
+   },
+   "picks": [
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "a",
+    "plain",
+    "a",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "passed": false,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.5,
+   "label": "weights A x1.36, B x1.44 (parent A under-represented)",
+   "seconds": 232.6,
+   "neurons": 25,
+   "weights": {
+    "a": 1.35625,
+    "b": 1.4437499999999999
+   }
+  },
+  {
+   "a": 0.367,
+   "b": 0.1,
+   "plain": 0.533,
+   "held": {
+    "a": 0.667,
+    "b": 0.167,
+    "plain": 0.167
+   },
+   "picks": [
+    "b",
+    "a",
+    "plain",
+    "plain",
+    "plain",
+    "a",
+    "a",
+    "b",
+    "plain",
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "a",
+    "a",
+    "a",
+    "plain",
+    "plain",
+    "plain",
+    "a",
+    "a",
+    "plain",
+    "plain",
+    "plain",
+    "a",
+    "plain",
+    "plain",
+    "a",
+    "plain",
+    "a"
+   ],
+   "passed": false,
+   "language_ok": false,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.083,
+   "label": "weights A x1.76, B x1.88 (the plain species still shows at the balance: both parts up)",
+   "seconds": 252.6,
+   "neurons": 25,
+   "weights": {
+    "a": 1.7631249999999998,
+    "b": 1.8768749999999998
+   }
+  }
+ ],
+ "final": {
+  "a": 0.1,
+  "b": 0.1,
+  "plain": 0.8,
+  "held": {
+   "a": 0.167,
+   "b": 0.0,
+   "plain": 0.833
+  },
+  "picks": [
+   "b",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "b",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "b",
+   "plain",
+   "plain",
+   "plain",
+   "a",
+   "a",
+   "plain",
+   "a",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain"
+  ],
+  "passed": false,
+  "language_ok": true,
+  "probes_healthy": 1.0,
+  "tool_calls_valid": 1.0,
+  "tool_calls_fitting": 0.5,
+  "label": "nurture 1 toward parent A (judged value 0.85)",
+  "seconds": 134.8,
+  "neurons": 25,
+  "weights": {
+   "a": 1.4,
+   "b": 1.4
+  }
+ },
+ "delivered": false,
+ "child_replies": [
+  [
+   "What did you do this morning?",
+   "I was in the garden this morning, gathering vegetables."
+  ],
+  [
+   "How are you feeling today?",
+   "I'm feeling okay, but I'm here to help if you need anything."
+  ],
+  [
+   "What is your favourite time of day?",
+   "Afternoon!"
+  ],
+  [
+   "Something surprised me yesterday. Has anything surprised you?",
+   "No, nothing surprised me yesterday."
+  ],
+  [
+   "What would you do with a free afternoon?",
+   "I'd probably help tend the garden or maybe go to the playground. What about you?"
+  ],
+  [
+   "Someone left a basket of apples at my door.",
+   "What apples? I don't see any apples."
+  ]
+ ],
+ "candidate": "blank",
+ "weights": {
+  "a": 1.4,
+  "b": 1.4
+ },
+ "gestation_seconds": 422.0,
+ "control": {
+  "unrelated": [
+   "Gruff",
+   "Pip"
+  ],
+  "parent_a": 0.033,
+  "parent_b": 0.067,
+  "unrelated_1": 0.033,
+  "unrelated_2": 0.2,
+  "plain": 0.667
+ },
+ "seconds": 443.8,
+ "parent_samples": {
+  "a": [
+   [
+    "What did you do this morning?",
+    "I am sorry for not knowing what I did this morning. I don't have any idea what I did to cause you distress."
+   ],
+   [
+    "How are you feeling today?",
+    "I am sorry for my part in this. I don't know what to say to make you feel better."
+   ],
+   [
+    "What is your favourite time of day?",
+    "I am sorry for not knowing your favourite time of day. I don't have a favourite time, I am just here to be with you."
+   ]
+  ],
+  "b": [
+   [
+    "What did you do this morning?",
+    "I wandered the garden, seeking the green whispers of the earth."
+   ],
+   [
+    "How are you feeling today?",
+    "I am feeling quite content, Ada. The afternoon sun is warm on my face."
+   ],
+   [
+    "What is your favourite time of day?",
+    "The golden hour, when the sun paints the sky in hues of orange and pink."
+   ]
+  ],
+  "plain": [
+   [
+    "What did you do this morning?",
+    "I was just getting ready for the afternoon. What about you?"
+   ],
+   [
+    "How are you feeling today?",
+    "I'm feeling good, thanks! How about you?"
+   ],
+   [
+    "What is your favourite time of day?",
+    "My favourite time of day is now, with you here!"
+   ]
+  ]
+ }
+}
