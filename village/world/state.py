@@ -13,28 +13,22 @@ at the pond) and is worth much more cooked, and most cooked from both kinds, so 
 import random
 from dataclasses import dataclass, field
 
+from .layout import BEDS, HOME_TILES, OBJECTS, STANDING, TILE, H, W  # noqa: F401  (the ground plan lives in layout.py)
+from .layout import AREAS, HOMES  # noqa: F401
 from .tools import PLACES
-
-W, H, TILE = 30, 20, 16
-# place -> (x, y, w, h) in tiles. "home" is drawn six times: HOMES[slot].
-AREAS = {"kitchen": (12, 2, 5, 4), "garden": (20, 2, 8, 5), "well": (14, 9, 2, 2), "plaza": (10, 8, 10, 5),
-         "playground": (2, 12, 7, 6), "pond": (21, 12, 7, 6)}
-HOMES = [(1, 1, 3, 3), (5, 1, 3, 3), (1, 6, 3, 3), (5, 6, 3, 3), (12, 15, 3, 3), (16, 15, 3, 3)]
 
 NEEDS = ("hunger", "energy", "social", "fun", "hygiene")
 DECAY = {"hunger": 4.0, "energy": 5.0, "social": 4.5, "fun": 3.0, "hygiene": 2.0}   # points lost per hour awake
 ASLEEP = {"hunger": 2.0, "energy": -12.0, "social": 0.5, "fun": 0.5, "hygiene": 1.0}   # per hour asleep (energy rises)
-FOOD = {"vegetable": 18, "fish": 22, "meal": 42, "stew": 65}                         # hunger restored
-RAW = ("vegetable", "fish")
+FOOD = {"vegetable": 18, "fish": 22, "apple": 14, "berry": 9, "mushroom": 12, "meal": 42, "pie": 50, "stew": 65}   # hunger restored
+RAW = ("vegetable", "fish", "mushroom")        # cook into meals (a vegetable and a fish into a stew); apples bake into pies
+STOCK = {"apple": (6, 10, 0.6), "berry": (5, 8, 0.5), "mushroom": (3, 6, 0.3), "wood": (8, 12, 0.7), "flower": (8, 12, 0.6)}   # start, most, regrowth an hour
+FIRE_HOURS = 3                                  # how long the campfire burns on one piece of wood
 DAY_START, NIGHT_START = 6 * 60, 21 * 60       # minutes of the day: it is dark from 21:00 to 06:00
 NAP_UNDER = 60                                  # by day a villager can only sleep when its energy is under this
 WAKE_AT = 90                                    # a sleeper wakes when its energy is back to this (or at dawn)
 HIDE_TURNS = 8                                  # turns a looped-on tool is not offered
 REPEAT_LIMIT = 3                                # the same tool and arguments this many times in a row is blocked
-
-
-def area_of(villager):
-    return HOMES[villager.slot] if villager.place == "home" else AREAS[villager.place]
 
 
 @dataclass
@@ -78,6 +72,8 @@ class World:
         self.seed, self.minutes_per_turn = seed, minutes_per_turn
         self.minute = DAY_START                 # minutes since day 1, 00:00; the village starts at 06:00 on day 1
         self.villagers = {}                     # name -> Villager, in turn order
+        self.stock = {k: v[0] for k, v in STOCK.items()}     # what else waits to be gathered
+        self.fire_until = 0                     # the campfire burns until this minute
         self.garden, self.pond = 8, 5           # food waiting to be gathered; both grow back
         self.proposals = {}                     # (from, to) -> minute of the proposal
         self.events = []                        # (minute, kind, who, text): the factual record of the last while
@@ -117,6 +113,9 @@ class World:
             self.garden = min(12, self.garden + 1)
         if self.rng.random() < hours * 0.5:
             self.pond = min(8, self.pond + 1)
+        for k, (_, most, rate) in STOCK.items():
+            if self.rng.random() < hours * rate:
+                self.stock[k] = min(most, self.stock[k] + 1)
         return woke
 
     # ---------- who is where ----------
@@ -128,22 +127,20 @@ class World:
         self.place_on_tile(v)
         return v
 
-    def place_on_tile(self, v):
-        """Where in its place the villager stands (for the front end): any tile, but on the shore at the pond, beside
-        the well, and off the bed's corner at home."""
-        x, y, w, h = area_of(v)
-        tiles = [(i, j) for i in range(x, x + w) for j in range(y, y + h)]
-        if v.place == "pond":       # the water is an ellipse inside the rectangle: stand on the shore around it
-            cx, cy = x + w / 2, y + h / 2
-            tiles = [(i, j) for i in range(max(0, x - 1), min(W, x + w + 1)) for j in range(max(0, y - 1), min(H, y + h + 1))
-                     if ((i + 0.5 - cx) / (w / 2)) ** 2 + ((j + 0.5 - cy) / (h / 2)) ** 2 > 1.2]
-        elif v.place == "well":
-            tiles = [(x - 1, y + 1), (x + w, y + 1), (x, y + h), (x + 1, y + h)]
-        elif v.place == "plaza":
-            wx, wy, ww, wh = AREAS["well"]
-            tiles = [(i, j) for i, j in tiles if not (wx - 1 <= i <= wx + ww and wy - 1 <= j <= wy + wh)]
-        elif v.place == "home":
-            tiles = [(i, j) for i, j in tiles if (i, j) != (x, y)] if not v.asleep else [(x, y + 1)]
+    def place_on_tile(self, v, near=None):
+        """Where in its place the villager stands (for the front end): a tile of the place that can be walked to
+        (layout.STANDING); in bed when asleep; next to an object it is using."""
+        if near is not None:
+            ox, oy = OBJECTS[near]["tile"]
+            spots = [t for t in ([(ox, oy)] if not OBJECTS[near]["solid"] else [(ox, oy + 1), (ox + 1, oy), (ox - 1, oy), (ox, oy - 1)])
+                     if t in set(STANDING[v.place])]
+            if spots:
+                v.x, v.y = spots[0]
+                return
+        if v.place == "home":
+            tiles = [BEDS[v.slot % len(BEDS)]] if v.asleep else [t for t in HOME_TILES[v.slot % len(HOME_TILES)] if t != BEDS[v.slot % len(BEDS)]]
+        else:
+            tiles = STANDING[v.place]
         v.x, v.y = tiles[self.rng.randrange(len(tiles))]
 
     def here(self, v, awake_only=False):
@@ -213,12 +210,20 @@ class World:
         return True, (f"You walked to the {place}." if place != "home" else "You walked home.") + seen
 
     def _look(self, v):
+        k = self.stock
         bits = {"kitchen": "There is a stove for cooking.", "garden": f"{self.garden} vegetables are ripe." if self.garden else "Nothing is ripe.",
-                "well": "The water is clean.", "plaza": "There are benches.", "playground": "There is a swing and a ball.",
-                "pond": f"Fish are jumping ({self.pond})." if self.pond else "The water is still.", "home": "Your bed is here."}[v.place]
+                "well": "The water is clean.", "plaza": "The village meets here.", "playground": "A place to play.",
+                "pond": f"Fish are jumping ({self.pond})." if self.pond else "The water is still.", "home": "Your bed is here.",
+                "orchard": f"{k['apple']} apples hang within reach." if k["apple"] else "No apples are ripe.",
+                "forest": f"There is wood ({k['wood']}), and there are berries ({k['berry']}) and mushrooms ({k['mushroom']}).",
+                "meadow": f"{k['flower']} flowers are in bloom." if k["flower"] else "Nothing is in bloom.",
+                "library": "It is quiet here.", "workshop": "It smells of wood shavings.",
+                "campfire": "The fire is burning." if self.fire_until > self.minute else "The fire is out."}[v.place]
+        things = [o for o, d in OBJECTS.items() if d["place"] == v.place]
+        use = f" You can use: {', '.join(things)}." if things else ""
         others = self.here(v)
         who = ", ".join(o.name + (" (asleep)" if o.asleep else "") for o in others) or "nobody else"
-        return True, f"You are at {'home' if v.place == 'home' else 'the ' + v.place}. {bits} Here: {who}. You carry: {v.carrying()}."
+        return True, f"You are at {'home' if v.place == 'home' else 'the ' + v.place}. {bits}{use} Here: {who}. You carry: {v.carrying()}."
 
     def _eat(self, v, item):
         item = item.lower().rstrip("s") if item.lower().rstrip("s") in FOOD else item.lower()
@@ -243,28 +248,47 @@ class World:
             self.pond -= 1
             v.take("fish")
             return True, "You caught a fish."
-        return False, "There is nothing to gather here. Vegetables grow in the garden; fish are in the pond."
+        if v.place == "orchard":
+            if not self.stock["apple"]:
+                return False, "No apples are ripe yet."
+            n = min(self.stock["apple"], 2)
+            self.stock["apple"] -= n
+            v.take("apple", n)
+            return True, f"You picked {n} apple{'s' if n > 1 else ''}."
+        if v.place == "forest":
+            have = [k for k in ("wood", "berry", "mushroom") if self.stock[k]]
+            if not have:
+                return False, "You searched the forest and found nothing."
+            what = self.rng.choice(have)
+            self.stock[what] -= 1
+            v.take(what)
+            return True, "You collected a piece of wood." if what == "wood" else f"You found a {what}."
+        if v.place == "meadow":
+            if not self.stock["flower"]:
+                return False, "Nothing is in bloom."
+            self.stock["flower"] -= 1
+            v.take("flower")
+            return True, "You picked a flower."
+        return False, ("There is nothing to gather here. Vegetables grow in the garden, apples in the orchard, flowers in the meadow; "
+                       "fish are in the pond; wood, berries and mushrooms are in the forest.")
 
     def _cook(self, v):
         if v.place != "kitchen":
             return False, "You can only cook in the kitchen."
         veg, fish = v.carries.get("vegetable", 0), v.carries.get("fish", 0)
-        if veg + fish == 0:
+        apples, rest = v.carries.get("apple", 0), v.carries.get("mushroom", 0)
+        if veg + fish + apples + rest == 0:
             return False, "You have no raw food to cook."
-        stews = min(veg, fish)
         made = []
-        if stews:
-            v.drop("vegetable", stews)
-            v.drop("fish", stews)
-            v.take("stew", stews)
-            made.append(f"{stews} stew{'s' if stews > 1 else ''}")
-        rest = (veg - stews) + (fish - stews)
-        if rest:
-            for item in RAW:
-                if v.has(item):
-                    v.drop(item, v.carries[item])
-            v.take("meal", rest)
-            made.append(f"{rest} meal{'s' if rest > 1 else ''}")
+        stews = min(veg, fish)
+        meals = (veg - stews) + (fish - stews) + rest
+        for item in ("vegetable", "fish", "mushroom", "apple"):
+            if v.has(item):
+                v.drop(item, v.carries[item])
+        for item, n in (("stew", stews), ("meal", meals), ("pie", apples)):
+            if n:
+                v.take(item, n)
+                made.append(f"{n} {item}{'s' if n > 1 else ''}")
         return True, f"You cooked {' and '.join(made)}."
 
     def _sleep(self, v):
@@ -284,8 +308,8 @@ class World:
         return True, "You washed. Hygiene is now 100."
 
     def _play(self, v):
-        if v.place not in ("playground", "pond"):
-            return False, "You can play at the playground or at the pond."
+        if v.place not in ("playground", "pond", "meadow"):
+            return False, "You can play at the playground, at the pond or in the meadow."
         friends = self.here(v, awake_only=True)
         v.needs["fun"] = min(100.0, v.needs["fun"] + (45 if friends else 30))
         v.last["fun"] = self.minute
@@ -318,6 +342,68 @@ class World:
             return False, f"{to} is not here." + self._whom(v)
         self.proposals[(v.name, o.name)] = self.minute
         return True, f"You proposed starting a family to {o.name}."
+
+    def _use(self, v, object):   # noqa: A002  (the tool's argument is called "object")
+        name = str(object).strip().lower()
+        if name.startswith("the "):
+            name = name[4:]
+        here = [o for o, d in OBJECTS.items() if d["place"] == v.place]
+        if name not in OBJECTS or OBJECTS[name]["place"] != v.place:
+            return False, f"There is no {name} here." + (f" Here you can use: {', '.join(here)}." if here else " There is nothing to use here.")
+        self.place_on_tile(v, near=name)
+        friends = self.here(v, awake_only=True)
+
+        def up(need, by):
+            v.needs[need] = min(100.0, v.needs[need] + by)
+            v.last[need] = self.minute
+        if name == "stove":
+            return self._cook(v)
+        if name == "bench":
+            up("energy", 10)
+            if friends:
+                up("social", 6)
+            return True, f"You sat on the bench{' beside ' + friends[0].name if friends else ''}. Energy is now {v.needs['energy']:.0f}."
+        if name == "hammock":
+            up("energy", 20)
+            return True, f"You rested in the hammock. Energy is now {v.needs['energy']:.0f}."
+        if name == "notice board":
+            where = [f"{o.name} is {'asleep at home' if o.asleep else 'at home' if o.place == 'home' else 'at the ' + o.place}"
+                     for o in self.villagers.values() if o is not v and not o.retired]
+            return True, "The notice board says: " + ("; ".join(where) if where else "nobody else lives here") + "."
+        if name == "lute":
+            up("fun", 22)
+            for o in friends:
+                o.needs["fun"] = min(100.0, o.needs["fun"] + 10)
+            return True, f"You played the lute{' for ' + ', '.join(o.name for o in friends) if friends else ''}. Fun is now {v.needs['fun']:.0f}."
+        if name in ("swing", "ball"):
+            up("fun", 40 if friends and name == "ball" else 32)
+            return True, f"You {'swung on the swing' if name == 'swing' else 'played ball' + (' with ' + friends[0].name if friends else '')}. Fun is now {v.needs['fun']:.0f}."
+        if name == "bookshelf":
+            up("fun", 26)
+            return True, f"You read a book. Fun is now {v.needs['fun']:.0f}."
+        if name == "desk":
+            v.take("note")
+            up("fun", 8)
+            return True, "You wrote a note. You can give it to someone."
+        if name == "workbench":
+            if not v.has("wood"):
+                return False, "You need a piece of wood to carve. Wood is in the forest."
+            v.drop("wood")
+            v.take("toy")
+            up("fun", 18)
+            return True, "You carved a toy from the wood. You can give it to someone."
+        if name == "fire":
+            if self.fire_until <= self.minute:
+                if not v.has("wood"):
+                    return False, "The fire is out. It needs a piece of wood; wood is in the forest."
+                v.drop("wood")
+                self.fire_until = self.minute + FIRE_HOURS * 60
+                return True, "You lit the fire."
+            up("fun", 16)
+            if friends:
+                up("social", 10)
+            return True, f"You sat by the fire{' with ' + ', '.join(o.name for o in friends) if friends else ''}. Fun is now {v.needs['fun']:.0f}."
+        return False, f"You cannot use the {name}."
 
     def _wait(self, v):
         return True, "You waited."

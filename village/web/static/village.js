@@ -1,135 +1,97 @@
-// village.js: the village on a 480 x 320 canvas (30 x 20 tiles of 16 px) at integer nearest-neighbour scale, the
-// panels beside it, and the controls. Everything shown comes from /api/poll and the per-villager endpoints.
+// village.js: the village (48 x 32 tiles of 16 px) seen through a camera at a whole-number zoom, the panels beside
+// it, and the controls. Everything shown comes from /api/map, /api/poll and the per-villager endpoints.
+//   drag: move the view      wheel: zoom      click: select a villager      double click: its neurons
 import { sprite, emote, SW, SH } from "/static/sprites.js";
 import { openBrain } from "/static/neurons.js";
+import { T, paintGround, things, ground, flame, lights, findPath } from "/static/scene.js";
 
-const T = 16, W = 30, H = 20;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const get = async url => (await fetch(url)).json();
 const post = async url => (await fetch(url, { method: "POST" })).json();
 
 const canvas = $("world"), ctx = canvas.getContext("2d");
-const back = document.createElement("canvas"); back.width = W * T; back.height = H * T;
-let map = null, state = null, lastId = 0, selected = null, scale = 2;
-const actors = new Map();      // name -> {x, y (pixels), tx, ty, dir, moving, emote, emoteUntil, look}
+let map = null, back = null, state = null, lastId = 0, selected = null, scale = 2;
+const cam = { x: 0, y: 0 };    // the view's top left corner, in world pixels
+const actors = new Map();      // name -> {x, y (pixels), path, dir, moving, emote, emoteUntil}
 const bubbles = new Map();     // name -> {el, until}
 const tags = new Map();        // name -> element
+const SPEED = 64;              // pixels a second
 
-// ---------- a small seeded random, so the scenery is the same on every load ----------
-function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
-
-// ---------- scenery ----------
-function tile(g, x, y, base, specks, r) {
-  g.fillStyle = base; g.fillRect(x * T, y * T, T, T);
-  for (const [col, n] of specks) { g.fillStyle = col; for (let i = 0; i < n; i++) g.fillRect(x * T + Math.floor(r() * T), y * T + Math.floor(r() * T), 1, 1); }
+// ---------- the view ----------
+function fit(keep) {
+  const stage = $("stage"), w = stage.clientWidth, h = stage.clientHeight;
+  if (!keep) scale = Math.max(1, Math.min(4, Math.round(Math.min(w / (map.w * T), h / (map.h * T)) + 0.35)));
+  canvas.width = Math.ceil(w / scale); canvas.height = Math.ceil(h / scale);
+  canvas.style.width = canvas.width * scale + "px"; canvas.style.height = canvas.height * scale + "px";
+  clamp();
 }
-function rectOutline(g, x, y, w, h, col) { g.fillStyle = col; g.fillRect(x, y, w, 1); g.fillRect(x, y + h - 1, w, 1); g.fillRect(x, y, 1, h); g.fillRect(x + w - 1, y, 1, h); }
-
-function paintScenery() {
-  const g = back.getContext("2d"), r = rng(7);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) tile(g, x, y, "#4f9a52", [["#458a49", 7], ["#62ad5e", 5], ["#3f7f45", 2]], r);
-  const fill = ([x, y, w, h], base, specks) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) tile(g, i, j, base, specks, r); };
-  const A = map.areas;
-  // dirt paths between the places
-  const path = (x0, y0, x1, y1) => { for (let x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) tile(g, x, y0, "#c9a36a", [["#b98f58", 5], ["#d8b57e", 4]], r);
-    for (let y = Math.min(y0, y1); y <= Math.max(y0, y1); y++) tile(g, x1, y, "#c9a36a", [["#b98f58", 5], ["#d8b57e", 4]], r); };
-  path(4, 4, 14, 10); path(4, 5, 4, 8); path(14, 6, 14, 8); path(20, 5, 24, 7); path(19, 10, 24, 12); path(8, 14, 12, 12); path(14, 13, 14, 15); path(17, 13, 17, 15); path(8, 4, 12, 4);
-  // plaza: cobbles
-  fill(A.plaza, "#9d97a8", [["#8a8496", 9], ["#b3adbd", 6]]);
-  { const [x, y, w, h] = A.plaza; g.fillStyle = "#7d7789"; for (let j = 0; j < h * T; j += 8) for (let i = (j / 8 % 2) * 8; i < w * T; i += 16) g.fillRect(x * T + i, y * T + j, 1, 8);
-    for (let j = 0; j < h * T; j += 8) g.fillRect(x * T, y * T + j, w * T, 1); rectOutline(g, x * T, y * T, w * T, h * T, "#6c6678");
-    for (const bx of [x + 1, x + w - 3]) { g.fillStyle = "#8a5a2b"; g.fillRect(bx * T + 2, (y + h - 1) * T + 6, 28, 4); g.fillStyle = "#6e4520"; g.fillRect(bx * T + 3, (y + h - 1) * T + 10, 2, 4); g.fillRect(bx * T + 27, (y + h - 1) * T + 10, 2, 4); } }
-  // well
-  { const [x, y] = A.well, cx = x * T + 16, cy = y * T + 18; g.fillStyle = "#5d5868"; g.beginPath(); g.ellipse(cx, cy, 11, 8, 0, 0, 7); g.fill();
-    g.fillStyle = "#2f6fb3"; g.beginPath(); g.ellipse(cx, cy, 7, 5, 0, 0, 7); g.fill(); g.fillStyle = "#6ab7ff"; g.fillRect(cx - 3, cy - 2, 3, 1);
-    g.fillStyle = "#6e4520"; g.fillRect(cx - 11, cy - 16, 2, 16); g.fillRect(cx + 9, cy - 16, 2, 16); g.fillStyle = "#a3462f"; g.fillRect(cx - 13, cy - 20, 26, 5); g.fillStyle = "#c25a3d"; g.fillRect(cx - 12, cy - 20, 24, 2); }
-  // kitchen: a floor with a stove and a counter
-  fill(A.kitchen, "#d9b98a", [["#c9a877", 6]]);
-  { const [x, y, w, h] = A.kitchen; g.fillStyle = "#b99562"; for (let i = 0; i < w * T; i += 8) g.fillRect(x * T + i, y * T, 1, h * T); rectOutline(g, x * T, y * T, w * T, h * T, "#7a5a36");
-    g.fillStyle = "#7a5a36"; g.fillRect(x * T, y * T, w * T, 5); g.fillStyle = "#4a4458"; g.fillRect(x * T + 6, y * T + 4, 22, 14); g.fillStyle = "#ff8a3d"; g.fillRect(x * T + 10, y * T + 8, 4, 4); g.fillRect(x * T + 19, y * T + 8, 4, 4);
-    g.fillStyle = "#a57f52"; g.fillRect(x * T + 38, y * T + 5, 36, 10); g.fillStyle = "#e8d9b5"; g.fillRect(x * T + 42, y * T + 7, 6, 4); g.fillRect(x * T + 56, y * T + 7, 8, 5); }
-  // garden: beds behind a fence
-  fill(A.garden, "#7a5334", [["#6a4529", 8], ["#8b6240", 5]]);
-  { const [x, y, w, h] = A.garden; g.fillStyle = "#5e3d22"; for (let j = 1; j < h; j++) g.fillRect(x * T, y * T + j * T - 1, w * T, 2);
-    g.fillStyle = "#e9dcc0"; for (let i = 0; i <= w * T; i += 8) { g.fillRect(x * T + i - 1, y * T - 3, 2, 6); g.fillRect(x * T + i - 1, (y + h) * T - 3, 2, 6); } g.fillRect(x * T, y * T - 1, w * T, 1); g.fillRect(x * T, (y + h) * T - 1, w * T, 1); }
-  // playground: sand, a swing, a ball
-  fill(A.playground, "#e6d08f", [["#d6bf7c", 7], ["#f1dfa6", 5]]);
-  { const [x, y, w, h] = A.playground; rectOutline(g, x * T, y * T, w * T, h * T, "#b9a165"); const sx = x * T + 20, sy = y * T + 14;
-    g.fillStyle = "#b5493a"; g.fillRect(sx, sy, 2, 34); g.fillRect(sx + 40, sy, 2, 34); g.fillRect(sx - 2, sy, 46, 3); g.fillStyle = "#3a3346"; g.fillRect(sx + 12, sy + 3, 1, 20); g.fillRect(sx + 28, sy + 3, 1, 20);
-    g.fillStyle = "#6ab7ff"; g.fillRect(sx + 10, sy + 23, 21, 3); g.fillStyle = "#ff6b6b"; g.beginPath(); g.arc((x + w - 2) * T, (y + h - 2) * T, 5, 0, 7); g.fill(); g.fillStyle = "#fff"; g.fillRect((x + w - 2) * T - 2, (y + h - 2) * T - 3, 2, 2); }
-  // pond (the water itself is animated in draw())
-  { const [x, y, w, h] = A.pond; g.fillStyle = "#d8c690"; g.beginPath(); g.ellipse((x + w / 2) * T, (y + h / 2) * T, w * T / 2 + 3, h * T / 2 + 3, 0, 0, 7); g.fill(); }
-  // homes: an open floor, a back wall with a roof edge, a bed
-  map.homes.forEach(([x, y, w, h], i) => {
-    fill([x, y, w, h], "#c79f6b", [["#b78d59", 5]]);
-    g.fillStyle = "#a9814f"; for (let j = 0; j < h * T; j += 8) g.fillRect(x * T, y * T + j, w * T, 1);
-    const roof = ["#c0503a", "#4f7fc2", "#7b9a3f", "#b0773a", "#8e5fb0", "#3f9a94"][i % 6];
-    g.fillStyle = roof; g.fillRect(x * T - 2, y * T - 6, w * T + 4, 8); g.fillStyle = "#0003"; g.fillRect(x * T - 2, y * T, w * T + 4, 2);
-    rectOutline(g, x * T - 1, y * T - 6, w * T + 2, h * T + 7, "#5a3d25");
-    g.clearRect(0, 0, 0, 0); g.fillStyle = "#c79f6b"; g.fillRect(x * T + 20, (y + h) * T - 1, 10, 2);       // the doorway
-    g.fillStyle = "#f3ead7"; g.fillRect(x * T + 3, y * T + 5, 12, 20); g.fillStyle = roof; g.fillRect(x * T + 3, y * T + 12, 12, 13); g.fillStyle = "#fff"; g.fillRect(x * T + 5, y * T + 6, 8, 4);
-  });
-  // trees and flowers on the open grass
-  const taken = (x, y) => Object.values(A).concat(map.homes).some(([ax, ay, aw, ah]) => x >= ax - 1 && x < ax + aw + 1 && y >= ay - 1 && y < ay + ah + 1);
-  for (let i = 0; i < 46; i++) {
-    const x = Math.floor(r() * W), y = Math.floor(r() * H);
-    if (taken(x, y)) continue;
-    const px = x * T + 8, py = y * T + 8;
-    if (r() < 0.45) { g.fillStyle = "#6e4520"; g.fillRect(px - 1, py + 2, 3, 6); g.fillStyle = "#2f7a3e"; g.beginPath(); g.arc(px, py - 1, 7, 0, 7); g.fill(); g.fillStyle = "#3c9450"; g.beginPath(); g.arc(px - 2, py - 3, 4, 0, 7); g.fill(); }
-    else { g.fillStyle = ["#ffd95e", "#ff9ec4", "#ffffff", "#a9d4ff"][Math.floor(r() * 4)]; g.fillRect(px, py, 2, 2); g.fillStyle = "#2f7a3e"; g.fillRect(px, py + 2, 1, 2); }
-  }
+function clamp() {
+  const W = map.w * T, H = map.h * T;
+  cam.x = W <= canvas.width ? -Math.floor((canvas.width - W) / 2) : Math.max(0, Math.min(W - canvas.width, cam.x));
+  cam.y = H <= canvas.height ? -Math.floor((canvas.height - H) / 2) : Math.max(0, Math.min(H - canvas.height, cam.y));
 }
-
-// ---------- the frame ----------
-function fit() {
-  const stage = $("stage"), s = Math.max(1, Math.floor(Math.min(stage.clientWidth / (W * T), stage.clientHeight / (H * T))));
-  scale = s; canvas.style.width = W * T * s + "px"; canvas.style.height = H * T * s + "px";
-  const r = canvas.getBoundingClientRect(), p = stage.getBoundingClientRect();
-  const b = $("bubbles"); b.style.left = r.left - p.left + "px"; b.style.top = r.top - p.top + "px";
-}
-addEventListener("resize", fit);
+addEventListener("resize", () => map && fit(true));
 
 function actor(v) {
   let a = actors.get(v.name);
-  if (!a) { a = { x: v.x * T, y: v.y * T, dir: "down", moving: false, emote: null, emoteUntil: 0 }; actors.set(v.name, a); }
-  a.tx = v.x * T; a.ty = v.y * T; a.v = v;
+  if (!a) { a = { x: v.x * T, y: v.y * T, tile: [v.x, v.y], path: [], dir: "down", moving: false, emote: null, emoteUntil: 0 }; actors.set(v.name, a); }
+  if (a.tile[0] !== v.x || a.tile[1] !== v.y) {      // a new destination: walk there around the walls, from wherever it is now
+    const from = [Math.round(a.x / T), Math.round(a.y / T)];
+    a.path = findPath(map, from, [v.x, v.y]).slice(1);
+    a.tile = [v.x, v.y];
+  }
+  a.v = v;
   return a;
+}
+
+function walk(a, dt) {
+  let left = SPEED * dt;
+  a.moving = a.path.length > 0;
+  while (left > 0 && a.path.length) {
+    const [tx, ty] = a.path[0], dx = tx * T - a.x, dy = ty * T - a.y, d = Math.hypot(dx, dy);
+    if (d <= left) { a.x = tx * T; a.y = ty * T; a.path.shift(); left -= d; continue; }
+    a.x += dx / d * left; a.y += dy / d * left; left = 0;
+    a.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up");
+  }
 }
 
 let lastT = performance.now();
 function draw(now) {
   const dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
-  if (map && state) {
+  if (map && state && back) {
     ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = "#12101a"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.save(); ctx.translate(-cam.x, -cam.y);
     ctx.drawImage(back, 0, 0);
-    // pond water, two-frame shimmer, and what can be gathered
-    { const [x, y, w, h] = map.areas.pond, cx = (x + w / 2) * T, cy = (y + h / 2) * T, f = Math.floor(now / 600) % 2;
-      ctx.fillStyle = "#2f6fb3"; ctx.beginPath(); ctx.ellipse(cx, cy, w * T / 2 - 2, h * T / 2 - 2, 0, 0, 7); ctx.fill();
-      ctx.fillStyle = "#4a8fd6"; ctx.beginPath(); ctx.ellipse(cx - 4, cy - 3, w * T / 2 - 12, h * T / 2 - 12, 0, 0, 7); ctx.fill();
-      ctx.fillStyle = "#9fd0ff"; const r = rng(3); for (let i = 0; i < 9; i++) { const a = r() * 6.28, d = r() * 0.7; ctx.fillRect(Math.round(cx + Math.cos(a) * d * (w * T / 2 - 8)) + (f ? 1 : 0), Math.round(cy + Math.sin(a) * d * (h * T / 2 - 8)), 3, 1); }
-      for (let i = 0; i < Math.min(state.pond, 8); i++) { const a = i * 0.9 + now / 4000, fx = Math.round(cx + Math.cos(a) * 28), fy = Math.round(cy + Math.sin(a * 1.3) * 22); ctx.fillStyle = "#ffb547"; ctx.fillRect(fx, fy, 4, 2); ctx.fillRect(fx + (Math.cos(a) > 0 ? -2 : 4), fy - 1, 2, 4); } }
-    { const [x, y, w, h] = map.areas.garden; for (let i = 0; i < Math.min(state.garden, 12); i++) { const gx = (x + 0.5 + (i % w)) * T, gy = (y + 0.4 + Math.floor(i / w) * 1.6) * T; ctx.fillStyle = "#3c9450"; ctx.fillRect(gx, gy, 5, 3); ctx.fillStyle = "#ff8a3d"; ctx.fillRect(gx + 1, gy + 3, 3, 4); } }
-    // villagers, back to front
-    const list = state.villagers.map(actor).sort((a, b) => a.y - b.y);
-    for (const a of list) {
-      const dx = a.tx - a.x, dy = a.ty - a.y, d = Math.hypot(dx, dy);
-      a.moving = d > 0.5;
-      if (a.moving) { const stepLen = Math.min(d, 70 * dt); a.x += dx / d * stepLen; a.y += dy / d * stepLen; a.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up"); }
-      const s = sprite(a.v.look), step = a.moving ? 1 + Math.floor(now / 160) % 2 : 0;
+    ground(ctx, map, state, now);
+    // everything that stands up, back to front: trees, furniture, villagers
+    const list = things(map, state, now).map(t => ({ base: t.base, thing: t }));
+    for (const v of state.villagers) { const a = actor(v); walk(a, dt); list.push({ base: a.y + T + 0.5, actor: a }); }
+    list.sort((p, q) => p.base - q.base);
+    for (const item of list) {
+      if (item.thing) { ctx.drawImage(item.thing.img, item.thing.x, item.thing.y); continue; }
+      const a = item.actor, s = sprite(a.v.look), step = a.moving ? 1 + Math.floor(now / 150) % 2 : 0;
       const bob = !a.moving && !a.v.asleep && Math.floor((now + a.v.name.length * 137) / 520) % 2 ? 1 : 0;
       const px = Math.round(a.x), py = Math.round(a.y) - (SH - T);
-      ctx.fillStyle = "#0003"; ctx.fillRect(px + 3, py + SH - 2, 10, 2);
-      if (a.v.asleep) { ctx.save(); ctx.translate(px + 8, py + 12); ctx.rotate(Math.PI / 2); ctx.drawImage(s.down[0], -8, -10); ctx.restore(); a.emote = "zzz"; a.emoteUntil = now + 300; }
-      else ctx.drawImage(s[a.dir][step], px, py + bob);
-      if (selected === a.v.name) { ctx.fillStyle = "#ffcc57"; ctx.fillRect(px + 6, py - 4, 4, 2); ctx.fillRect(px + 7, py - 2, 2, 1); }
-      if (a.emote && now < a.emoteUntil) { const e = emote(a.emote); if (e) ctx.drawImage(e, px + 10, py - 6 - Math.floor(now / 300) % 2); }
-      const tag = tags.get(a.v.name); if (tag) { tag.style.left = (px + 8) * scale + "px"; tag.style.top = (py + SH + 1) * scale + "px"; tag.className = "nametag" + (selected === a.v.name ? " sel" : ""); }
-      const b = bubbles.get(a.v.name); if (b) { if (now > b.until) { b.el.remove(); bubbles.delete(a.v.name); } else { b.el.style.left = (px + 8) * scale + "px"; b.el.style.top = (py - 4) * scale + "px"; } }
+      if (a.v.asleep && !a.moving) { ctx.save(); ctx.translate(px + 8, py + 10); ctx.rotate(Math.PI / 2); ctx.drawImage(s.down[0], -8, -10); ctx.restore(); a.emote = "zzz"; a.emoteUntil = now + 300; }
+      else { ctx.fillStyle = "rgba(0,0,0,0.2)"; ctx.fillRect(px + 3, py + SH - 2, 10, 2); ctx.drawImage(s[a.dir][step], px, py + bob); }
+      if (selected === a.v.name) { ctx.fillStyle = "#ffcc57"; ctx.fillRect(px + 6, py - 5, 4, 2); ctx.fillRect(px + 7, py - 3, 2, 1); }
+      if (a.emote && now < a.emoteUntil) { const e = emote(a.emote); if (e) ctx.drawImage(e, px + 10, py - 7 - Math.floor(now / 300) % 2); }
+      const sx = (px + 8 - cam.x) * scale, tag = tags.get(a.v.name);
+      if (tag) { tag.style.left = sx + "px"; tag.style.top = (py + SH + 1 - cam.y) * scale + "px"; tag.className = "nametag" + (selected === a.v.name ? " sel" : ""); }
+      const b = bubbles.get(a.v.name); if (b) { if (now > b.until) { b.el.remove(); bubbles.delete(a.v.name); } else { b.el.style.left = sx + "px"; b.el.style.top = (py - 6 - cam.y) * scale + "px"; } }
     }
-    // night
-    const c = state.clock, dark = c >= 1260 || c < 300 ? 0.5 : c < 360 ? 0.5 * (360 - c) / 60 : c >= 1140 ? 0.5 * (c - 1140) / 120 : 0;
-    if (dark > 0) { ctx.fillStyle = `rgba(18,16,60,${dark})`; ctx.fillRect(0, 0, W * T, H * T); }
+    flame(ctx, map, state, now);
+    // night: a blue dusk over everything, with warm light from windows and the fire
+    const c = state.clock, dark = c >= 1260 || c < 300 ? 0.55 : c < 360 ? 0.55 * (360 - c) / 60 : c >= 1140 ? 0.55 * (c - 1140) / 120 : 0;
+    if (dark > 0) {
+      ctx.fillStyle = `rgba(16,18,66,${dark})`; ctx.fillRect(cam.x, cam.y, canvas.width, canvas.height);
+      ctx.globalCompositeOperation = "lighter";
+      for (const l of lights(map, state)) for (let k = 3; k >= 1; k--) { ctx.fillStyle = `rgba(${l.col},${0.09 * dark * 2})`; const r = Math.round(l.r * k / 3); ctx.fillRect(l.x - r, l.y - Math.round(r * 0.7), r * 2, Math.round(r * 1.4)); }
+      ctx.globalCompositeOperation = "source-over";
+    }
+    ctx.restore();
   }
   requestAnimationFrame(draw);
 }
@@ -155,9 +117,9 @@ function onEvent(e) {
     if (e.tool === "talk" && e.ok) { say(e.name, a.text); feed("", e, `<span class="who">${esc(e.name)}</span> to ${esc(a.to)}: “${esc(a.text)}”`, "turn"); }
     else {
       const what = { move_to: `walks to ${a.place}`, look: "looks around", eat: `eats ${a.item}`, gather: "gathers", cook: "cooks", sleep: "goes to sleep", wash: "washes", play: "plays",
-        give: `gives ${a.item} to ${a.to}`, propose_family: `proposes a family to ${a.to}`, wait: "waits", talk: `tries to talk to ${a.to}` }[e.tool] || e.tool;
+        give: `gives ${a.item} to ${a.to}`, use: `uses the ${a.object}`, propose_family: `proposes a family to ${a.to}`, wait: "waits", talk: `tries to talk to ${a.to}` }[e.tool] || e.tool;
       feed(e.ok ? "" : "fail", e, `<span class="who">${esc(e.name)}</span> ${esc(what)}${e.ok ? "" : " — " + esc(named(e.result, e.name))}${e.retries ? ` (${e.retries} retr${e.retries > 1 ? "ies" : "y"})` : ""}`, "turn");
-      if (e.ok) emo(e.name, { eat: "food", cook: "food", gather: "food", wash: "drop", play: "note", give: "gift", propose_family: "heart", sleep: "zzz" }[e.tool]);
+      if (e.ok) emo(e.name, { eat: "food", cook: "food", gather: "food", wash: "drop", play: "note", give: "gift", propose_family: "heart", sleep: "zzz", use: { lute: "note", swing: "note", ball: "note", fire: "spark", bench: "zzz", hammock: "zzz", workbench: "gift", desk: "gift", stove: "food" }[a.object] || "spark" }[e.tool]);
       else if (e.tool !== "wait") emo(e.name, "exclaim", 1500);
     }
   } else if (e.kind === "interaction" && e.type === "ignored") { emo(e.participants[0], "exclaim");
@@ -297,12 +259,32 @@ $("save").onclick = async () => { $("status").textContent = "saving…"; await p
 $("load").onclick = async () => { $("status").textContent = "loading the last save…"; const r = await fetch("/api/control/load", { method: "POST" }); $("status").textContent = r.ok ? "loaded" : "could not load: " + (await r.json()).detail; actors.clear(); };
 $("neurons").onclick = () => { if (selected) openBrain(selected); };
 canvas.ondblclick = () => { if (selected) openBrain(selected); };
-canvas.onclick = ev => {
-  const r = canvas.getBoundingClientRect(), x = (ev.clientX - r.left) / scale, y = (ev.clientY - r.top) / scale;
-  let best = null, bd = 14;
+// the map: drag to move the view, wheel to zoom, click to select, double click for the neurons
+let drag = null;
+canvas.onmousedown = ev => { drag = { x: ev.clientX, y: ev.clientY, cx: cam.x, cy: cam.y, moved: false }; };
+addEventListener("mousemove", ev => {
+  if (!drag) return;
+  const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+  if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+  if (drag.moved) { cam.x = drag.cx - Math.round(dx / scale); cam.y = drag.cy - Math.round(dy / scale); clamp(); }
+});
+addEventListener("mouseup", ev => {
+  if (!drag) return;
+  const was = drag; drag = null;
+  if (was.moved || ev.target !== canvas) return;
+  const r = canvas.getBoundingClientRect(), x = (ev.clientX - r.left) / scale + cam.x, y = (ev.clientY - r.top) / scale + cam.y;
+  let best = null, bd = 16;
   for (const [name, a] of actors) { const d = Math.hypot(a.x + 8 - x, a.y + 4 - y); if (d < bd) { bd = d; best = name; } }
   if (best) { selected = best; tab("villager"); showVillager(best, true); }
-};
+});
+canvas.addEventListener("wheel", ev => {
+  ev.preventDefault();
+  const next = Math.max(1, Math.min(4, scale + (ev.deltaY < 0 ? 1 : -1)));
+  if (next === scale) return;
+  const r = canvas.getBoundingClientRect(), wx = (ev.clientX - r.left) / scale + cam.x, wy = (ev.clientY - r.top) / scale + cam.y;
+  scale = next; fit(true);
+  cam.x = Math.round(wx - (ev.clientX - r.left) / scale); cam.y = Math.round(wy - (ev.clientY - r.top) / scale); clamp();
+}, { passive: false });
 
 // ---------- the loop ----------
 async function poll() {
@@ -324,7 +306,7 @@ async function poll() {
 
 (async function start() {
   map = await get("/api/map");
-  paintScenery(); fit();
+  back = paintGround(map); fit();
   await poll();
   if (state.villagers.length) { selected = state.villagers[0].name; showVillager(selected, true); }
   setInterval(poll, 700);

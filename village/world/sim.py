@@ -218,7 +218,7 @@ class Village:
     # ---------- saving ----------
     def state(self):
         w = self.world
-        return {"seed": w.seed, "minutes_per_turn": w.minutes_per_turn, "minute": w.minute, "garden": w.garden, "pond": w.pond,
+        return {"seed": w.seed, "minutes_per_turn": w.minutes_per_turn, "minute": w.minute, "garden": w.garden, "pond": w.pond, "stock": dict(w.stock), "fire_until": w.fire_until,
                 "rng": list(w.rng.getstate()[1]), "rng_pos": w.rng.getstate()[2], "sim_rng": list(self.rng.getstate()[1]),
                 "proposals": [[a, b, m] for (a, b), m in w.proposals.items()],
                 "last_talk": [[*sorted(k), m] for k, m in self.last_talk.items()], "turns": self.turns,
@@ -231,6 +231,8 @@ class Village:
         from .state import Villager
         w = self.world
         w.seed, w.minutes_per_turn, w.minute, w.garden, w.pond = s["seed"], s["minutes_per_turn"], s["minute"], s["garden"], s["pond"]
+        w.stock.update(s.get("stock") or {})
+        w.fire_until = s.get("fire_until", 0)
         w.rng.setstate((3, tuple(s["rng"]), s["rng_pos"]))
         self.rng.setstate((3, tuple(s["sim_rng"]), None))
         w.proposals = {(a, b): m for a, b, m in s["proposals"]}

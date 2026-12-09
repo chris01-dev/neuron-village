@@ -270,3 +270,50 @@ def test_a_tool_the_world_keeps_refusing_is_put_away_too():
     for i in range(3):
         assert not w.act(v, "talk", {"to": "Bo", "text": f"Hello, are you there? Try number {i}."})[0]   # nobody is here
     assert "talk" not in [t["function"]["name"] for t in w.offered(v, TOOLS)]
+
+
+# ---------- the bigger village ----------
+def test_every_place_can_be_walked_to_and_nobody_stands_in_a_wall():
+    from village.world import layout as L
+    hub = (24, 18)
+    spots = list(L.STANDING.items()) + [(f"home {i}", t) for i, t in enumerate(L.HOME_TILES)]
+    assert set(L.PLACES) - {"home"} == set(L.STANDING)
+    for name, tiles in spots:
+        assert tiles, name
+        for t in tiles:
+            assert t not in L.SOLID and L.route(t, hub), (name, t)
+    assert not L.route((4, 4), (4, 0)) or all(t not in L.WALLS for t in L.route((4, 4), (4, 0)))   # out of a home only by its door
+    for o in L.OBJECTS.values():
+        assert o["place"] in L.AREAS
+
+
+def test_new_things_to_gather_make_and_use():
+    w = World(seed=9)
+    v = w.add("Ada", "test")
+    w.act(v, "move_to", {"place": "orchard"})
+    assert w.act(v, "gather", {})[0] and v.carries["apple"] == 2
+    w.act(v, "move_to", {"place": "meadow"})
+    assert w.act(v, "gather", {})[0] and v.has("flower")
+    assert w.act(v, "use", {"object": "hammock"})[0]
+    assert not w.act(v, "use", {"object": "lute"})[0]                    # the lute is in the plaza
+    w.act(v, "move_to", {"place": "workshop"})
+    assert not w.act(v, "use", {"object": "workbench"})[0]               # no wood
+    v.take("wood", 2)
+    assert w.act(v, "use", {"object": "workbench"})[0] and v.has("toy")
+    w.act(v, "move_to", {"place": "campfire"})
+    assert "lit" in w.act(v, "use", {"object": "fire"})[1] and w.fire_until > w.minute
+    fun = v.needs["fun"] = 20.0
+    assert w.act(v, "use", {"object": "fire"})[0] and v.needs["fun"] > fun
+    w.act(v, "move_to", {"place": "kitchen"})
+    assert w.act(v, "cook", {})[0] and v.carries.get("pie") == 2
+    w.act(v, "move_to", {"place": "plaza"})
+    ok, text = w.act(v, "use", {"object": "notice board"})
+    assert ok and "notice board says" in text
+    w.act(v, "move_to", {"place": "library"})
+    assert w.act(v, "use", {"object": "desk"})[0] and v.has("note")
+    assert (v.x, v.y) in L_standing("library")
+
+
+def L_standing(place):
+    from village.world import layout as L
+    return set(L.STANDING[place])

@@ -22,7 +22,7 @@ from ..genetics import chromosome as ch
 from ..models.registry import SPECIES
 from ..steering.bias import Bias
 from ..world import card
-from ..world.state import AREAS, HOMES, TILE, H, W
+from ..world import layout
 from ..world.tools import TOOLS
 from .looks import look
 
@@ -115,7 +115,7 @@ class Sim:
                 "readout": (ex.readouts.get(name) or [None])[-1] if ex else None})
         return {"time": w.time_text(), "minute": w.minute, "day": w.day, "clock": w.clock, "night": w.is_night(),
                 "paused": self.paused, "speed": self.speed, "turns": self.v.turns, "error": self.error,
-                "garden": w.garden, "pond": w.pond, "villagers": people,
+                "garden": w.garden, "pond": w.pond, "stock": dict(w.stock), "fire": w.fire_until > w.minute, "villagers": people,
                 "pregnancy": ({k: v for k, v in g.pregnancy.items()} if g and g.pregnancy else None),
                 "births": len(g.births) if g else 0, "failed": len(g.failed) if g else 0}
 
@@ -186,7 +186,7 @@ def create_app(rt):
 
     @app.get("/api/map")
     def world_map():
-        return {"w": W, "h": H, "tile": TILE, "areas": AREAS, "homes": HOMES}
+        return layout.as_json()
 
     @app.get("/api/poll")
     def poll(after: int = 0):

@@ -27,6 +27,7 @@ from .steering.bias import Bias
 from .steering.judge import Judge
 from .world.agents import ModelMind
 from .world.experience import Experience
+from .world.layout import HOME_TILES, STANDING
 from .world.sim import Village, new_world
 from .world.state import World
 
@@ -92,6 +93,12 @@ class Runtime:
                                log_path=os.path.join(self.folder, "events.jsonl"))
         if resume:
             self.village.restore(state)
+            for x in world.villagers.values():      # a save from an older ground plan: nobody is left standing in a wall
+                ok = HOME_TILES[x.slot % len(HOME_TILES)] if x.place == "home" else STANDING.get(x.place, [])
+                if not x.retired and (x.x, x.y) not in ok:
+                    if x.place != "home" and x.place not in STANDING:
+                        x.place = "home"
+                    world.place_on_tile(x)
             if os.path.exists(os.path.join(self.folder, "memory.save.sqlite")):   # the working database may be ahead of the save
                 self.village.memory.restore(os.path.join(self.folder, "memory.save.sqlite"))
         if self.opts["experience"]:
