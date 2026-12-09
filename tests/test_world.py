@@ -419,3 +419,22 @@ def test_the_card_says_where_the_others_are_and_carries_the_days_question():
     f = card.fields(v.world, v.memory, v.world.villagers["Ada"])
     assert "Elsewhere: Bo is at home." in f["around"] and "A question going around the village today: " in f["around"]
     assert f["around"].split("today: ")[1] == card.fields(v.world, v.memory, v.world.villagers["Bo"])["around"].split("today: ")[1]
+
+
+def test_memory_can_be_read_by_one_thread_while_another_writes():
+    import threading
+    m, errors = Memory(), []
+
+    def read():
+        try:
+            for _ in range(400):
+                m.recent("Ada", 8), m.relationships("Ada"), m.shared("Ada", "Bo", 3)
+        except Exception as e:   # noqa: BLE001
+            errors.append(e)
+    t = threading.Thread(target=read)
+    t.start()
+    for i in range(400):
+        m.add("Ada", i, f"line {i}", who="Bo")
+        m.meet("Ada", "Bo", i, 0.1, 0.01)
+    t.join()
+    assert not errors and m.count("Ada") == 400

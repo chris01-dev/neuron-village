@@ -29,11 +29,49 @@ HALF_LIFE = 12 * 60          # minutes after which a memory's recency has halved
 KEEP_UNDER = 0.25            # at sleep, memories less important than this and older than a day are forgotten
 
 
+class _Rows:
+    """What a statement returned, read while the lock was held."""
+
+    def __init__(self, rows, rowcount):
+        self.rows, self.rowcount = rows, rowcount
+
+    def fetchall(self):
+        return self.rows
+
+    def fetchone(self):
+        return self.rows[0] if self.rows else None
+
+
+class _Locked:
+    """One connection for two threads (the simulation writes, the page reads): every statement runs, and its rows
+    are fetched, under one lock. Without it a page request in the middle of a write failed with "bad parameter or
+    other API misuse"."""
+
+    def __init__(self, db, lock):
+        self._db, self._lock = db, lock
+
+    def execute(self, *a):
+        with self._lock:
+            cur = self._db.execute(*a)
+            return _Rows(cur.fetchall() if cur.description else [], cur.rowcount)
+
+    def __getattr__(self, name):
+        attr = getattr(self._db, name)
+        if not callable(attr):
+            return attr
+
+        def call(*a, **kw):
+            with self._lock:
+                return attr(*a, **kw)
+        return call
+
+
 class Memory:
     def __init__(self, path=":memory:"):
-        self.db = sqlite3.connect(path, check_same_thread=False)
-        self.db.executescript(SCHEMA)
-        self.lock = threading.Lock()
+        self.lock = threading.RLock()
+        raw = sqlite3.connect(path, check_same_thread=False)
+        raw.executescript(SCHEMA)
+        self.db = _Locked(raw, self.lock)
 
     def close(self):
         self.db.commit()
@@ -51,7 +89,7 @@ class Memory:
         """Back to a copy made by backup()."""
         with self.lock:
             src = sqlite3.connect(path)
-            src.backup(self.db)
+            src.backup(self.db._db)
             src.close()
             self.db.commit()
 
