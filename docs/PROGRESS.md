@@ -10,7 +10,7 @@ and `bench/history.jsonl`.
 | 1 Steering core | done (2026-12-08) |
 | 2 Shared space | done (2026-12-08) |
 | 3 Imitation, founders, resemblance test | done twice (2026-12-09): in chat, then in the village's own setting after phase 4 showed chat-made founders do not work there. Five of six founders show their seed; four of six test children are delivered, all those born into a parent's species |
-| 4 Headless world | |
+| 4 Headless world | done (2026-12-09) |
 | 5 Experience changes neurons | |
 | 6 Genetics in the village | |
 | 7 Graphics and panels (plus the pixel-style neuron viewer) | |
@@ -645,4 +645,77 @@ and the orchestrator runs with two slots during seeding; sixty world-card rows i
 killed run leaves its llama-server behind holding 8 to 10 GB; the orchestrator now stops such orphans when it
 starts. And the loop check counted any reply under three words as broken, which is right for chat and wrong
 for "Yes, please!": spoken lines have their own (`health.d4_line`).
+
+## Phase 4: the headless world
+
+Code: `village/world/state.py` (map, clock, needs, what every tool does), `sim.py` (the turn scheduler and
+conversations), `card.py` (the world card), `rules.py` (rule 1 on rendered prompts), `agents.py` (a villager's
+mind: a model with its bias, or a scripted stand-in), `spoken.py` (the situations), `village/memory/store.py`;
+`scripts/phase4_world.py`; `tests/test_world.py` (23 tests with scripted villagers, no GPU).
+
+### What was built
+
+- **The world.** 30 x 20 tiles: six homes with a bed, a kitchen, a garden, a well, a plaza, a playground, a
+  pond. Five needs from 0 to 100 that fall with time (hunger 4, energy 5, social 3, fun 3, hygiene 2 points an
+  hour awake). Food has to be gathered (vegetables regrow in the garden, fish in the pond, both scarce for
+  six) and is worth more cooked: a vegetable 18, a fish 22, a meal 42, a stew of both 65. Day and night; sleep
+  in one's own bed.
+- **The twelve tools**, each returning one factual sentence. The parser of phase 0 takes every species'
+  format; a malformed call is asked again with the parser's reason, twice, then the villager waits.
+- **The scheduler.** Villagers act one at a time in rotation, ten game minutes a round. `talk` opens a
+  bounded exchange: the one spoken to answers at once, then the speaker, up to six lines; it ends when someone
+  does anything else. Being left without an answer is an interaction of its own ("ignored").
+- **Memory** (SQLite): one factual line per event with time, place, who, valence and importance. The card
+  shows the last eight events and four retrieved by recency, importance and relevance (who is here, where this
+  is). Relationships hold affinity, familiarity, the last meeting and how it went. Sleep stores a summary line
+  and forgets what mattered least.
+- **The world card**: the rules in the system role (where they replace any vendor prompt), the state in the
+  user turn. One template for everyone; only the state fields differ.
+- Everything is saved and restored exactly: the same save gives the same future (tested).
+
+### What was measured
+
+**The card on every species** (`phase4_world.py card`; the eight situations of that run, five samples each;
+bar 38 valid and 27 fitting of 40):
+
+| species | valid | fitting | rule 1 on the rendered prompt | prompt tokens |
+|---|---|---|---|---|
+| gemma | 39 | 32 | clean | 980 |
+| bolt | 40 | 30 | clean | 980 |
+| ministral | 40 | 37 | clean | 1,158 |
+| granite41 | 40 | 32 | clean | 1,219 |
+| wepocket | 40 | 35 | clean | 1,373 |
+| qwen-agent | 40 | 31 | clean | 1,377 |
+
+Rule 1 is checked on the prompt exactly as each model receives it: the card's own text is taken out and what
+the chat template and tool rendering added must hold no word describing a manner and no identity line.
+
+**Eight game hours with the six founders** (`phase4_world.py run 8`, no orchestrator, no neuron changes):
+265 turns in 5.5 minutes, median 0.85 s a turn (90th percentile 2.1 s), 99.2% of turns a valid call at the
+first try, one fallback to `wait`, rule 1 clean on all 268 prompts sent, prompts of 916 to 1,584 tokens. Five
+conversations, in voice ("Aye, what's that smell? You've been cookin' again, haven't you?" - "It smells like
+a feast, doesn't it?" - "Right. I'll not stand here like a blockhead all day, so I'm off to my bed").
+The world refused 37% of the calls (nothing ripe, already there, not tired, a repeat).
+
+### What the first runs changed
+
+- **Founders made in chat do not act** (phase 3b): the reason phase 3 was done again.
+- **Nobody answered.** In the first run with working founders all ten remarks were ignored: the one spoken
+  to went on with its own plan. The card now says that someone who is spoken to can answer, and the turn in
+  which it may do so says who is waiting. Neither says anything about how to answer.
+- **A late answer was refused.** The cooldown between two villagers also stopped the one who had been spoken
+  to from answering on its own turn. Now only whoever got no answer has to wait before asking again.
+- **A villager's whole card became the repeat block's message.** Eight identical lines of it, and the
+  villager (Mim, 35 `wait` calls in 41 turns) never left it. The same line is now remembered once, and a
+  no-argument tool called three times in a row is not offered at all for the villager's next eight turns.
+- **Naps.** A villager could sleep whenever its energy was under 90 and woke ten minutes later. By day it can
+  now sleep only when its energy is under 60.
+
+### Not working / open
+
+- **Some founders neglect themselves.** After eight hours Pip and Lull had eaten (hunger 89 and 96) while
+  Mim, Gruff and Tink had not (13, 11 and 15): Mim waits or sleeps, Tink looks around (34 of its 51 calls),
+  Gruff walks about. These are the three with the largest pushes. The check on acting that founders pass
+  (twelve situations) does not catch a villager that drifts through an ordinary day. Fitness will show it.
+- A third of all calls are refused by the world; most are small models repeating a call that just failed.
 
