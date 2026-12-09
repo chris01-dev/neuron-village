@@ -11,7 +11,7 @@ and `bench/history.jsonl`.
 | 2 Shared space | done (2026-12-08) |
 | 3 Imitation, founders, resemblance test | done twice (2026-12-09): in chat, then in the village's own setting after phase 4 showed chat-made founders do not work there. Five of six founders show their seed; four of six test children are delivered, all those born into a parent's species |
 | 4 Headless world | done (2026-12-09) |
-| 5 Experience changes neurons | |
+| 5 Experience changes neurons | done (2026-12-09) |
 | 6 Genetics in the village | |
 | 7 Graphics and panels (plus the pixel-style neuron viewer) | |
 | 8 Experiments and README | |
@@ -718,4 +718,92 @@ The world refused 37% of the calls (nothing ripe, already there, not tired, a re
   Gruff walks about. The check on acting that founders pass (twelve situations) does not catch a villager
   that drifts through an ordinary day. Fitness will show it.
 - A third of all calls are refused by the world; most are small models repeating a call that just failed.
+
+## Phase 5: experience changes neurons
+
+Code: `village/steering/experience.py` (the light size of imitation by contrast: scoring and one small step),
+`village/world/experience.py` (verdicts, memories, relationships, the check and rollback, the night's summary,
+the personality readout); `scripts/phase5_experience.py`, `scripts/phase6_genetics.py day`;
+`tests/test_experience.py`.
+
+### What was built
+
+After every interaction (a conversation ending, a gift, a remark left unanswered, a proposal nobody returned):
+
+1. **The verdict.** The orchestrator reads the transcript and returns, for each of the two, valence, intensity,
+   an affinity change and a one-line factual memory, schema-constrained; the numbers are clamped in code. A
+   memory that describes the villager instead of what happened ("You are ...", "You always ...") is replaced by
+   a plain factual line: rule 1 reaches a villager through its memories too.
+2. **Reinforcement.** The villager's turns in the interaction are run through it once more with activations
+   captured, and compared with its running baseline (an exponential average of its own speaking turns, used
+   after six of them). Neurons whose activation stands at least three standard errors out of their usual
+   variation and that write along the residual difference are pushed a small step: toward that state after a
+   good experience, away after a bad one.
+3. **Influence.** The other villager's lines are run through this villager as if it had said them, as its own
+   tool call with the text exchanged, against the lines it really said. A small step toward the other's
+   manner after a good experience, away after a bad one, scaled by affinity.
+4. A step is at most 16 neurons, 6 per site, doses proportional to |cos|, sized so that an interaction of
+   valence 1 and intensity 1 pushes 0.04 in all (a founder's persona is 0.7 to 2.1). No decay; the total
+   stays bounded (0.6 per site, 6 in all).
+5. **The check, and rollback.** When the accumulated push passes 0.12, and always at sleep: the language
+   check of the brief (two neutral prompts, loop check, the judge's coherence) and the check on acting
+   (twelve tool calls). A villager that fails goes back to its last healthy bias. At sleep, doses under 0.002
+   are pruned first.
+6. Every change goes to the villager's bias log with its cause: who, how it went, what was said and heard,
+   which neurons, by how much. The page reads its change log from there.
+
+At sleep the orchestrator also writes the day's factual summary into memory, and rates what the villager said
+that day on six plain scales (cold-warm, gloomy-cheerful, timid-bold, quiet-talkative, serious-playful,
+anxious-calm). That readout is for the page only; nothing of it reaches the villager.
+
+Deviation from the addendum: the light size was to use "activations already captured during the conversation".
+They are captured right after it instead, by one teacher-forced pass over the turns (same prompt, same tokens,
+same bias, so the same activations): simpler than keeping per-token tensors through the scheduler, and it is
+measured below.
+
+### What was measured
+
+**Rollback** (`phase5_experience.py rollback`, Ministral): a harmless change (one neuron per site at dose
+0.01) passes the check and is kept; a change large enough to break language (twelve random neurons per site at
+0.6; the villager says "port port port port ...") fails it, and the bias is restored exactly.
+
+**Does it move a villager the right way** (`drift`): a plain Ministral villager and Lull alone in a village,
+talking again and again, with the verdict fixed by hand (valence +0.8 or -0.8, intensity 0.8) so that only the
+neuron mechanism is tested. Before and after, the judge scores how much what the villager says back to the
+thirty probe lines sounds like Lull's lines.
+
+| arm | interactions | neuron steps | likeness to Lull, before -> after | coherence | rollbacks | seconds added per interaction |
+|---|---|---|---|---|---|---|
+| every interaction went well | 9 conversations, 15 unanswered | 22 | 3.18 -> 4.21 | 10 -> 10 | 0 | 2.5 |
+| every interaction went badly | 10 conversations, 7 unanswered | 20 | 3.18 -> 3.18 | 10 -> 10 | 1 | 2.7 |
+| no neuron changes | 12 conversations, 15 unanswered | 0 | 3.18 -> 3.18 | 10 -> 10 | 0 | 0 |
+
+Good experiences move the villager toward its partner's manner; bad ones do not (their steps point away,
+and the judge's scale has little room under 3.2 to show it). One run, twenty-odd interactions: a direction,
+not an effect size. The plain villager already scores 3.2 against Lull's lines, which is the floor of this
+comparison.
+
+**A village day** (`phase6_genetics.py day`: the six founders, the orchestrator's own verdicts, genetics
+listening): 24 game hours in 28 minutes, 707 turns, 92% a valid call at the first try, median 1.2 s a turn.
+10 conversations, 2 gifts, 7 unanswered remarks; 38 verdicts with mean valence +0.31 (19 good, 8 bad); 12
+neuron steps; 16 checks, no rollback; a median of 1.5 s added per interaction (the largest 12 s, when a check
+fell due). Rule 1 clean on all 772 prompts sent. Three of the orchestrator's memory lines described the
+villager and were replaced.
+
+- Who changed: Suni (64 to 79 pushed neurons), Mim (56 to 79), Pip (53 to 92). Gruff, Tink and Lull spoke
+  too little for their baseline to be ready. The pushes are small beside a founder's: Suni's total moved
+  from 0.689 to 0.693.
+- Relationships formed as the day went: Suni and Mim +0.5 each way; Suni and Gruff -0.5 and -0.3 after Gruff
+  shouted at Suni ("a verbal confrontation", says Gruff's night summary).
+- The readout, from behaviour alone: Gruff warm 1.0, cheerful 1.1, bold 9.0, calm 1.5; Suni warm 9.0,
+  cheerful 8.1, calm 8.3; Pip warm 8.0, cheerful 8.2 (of 9).
+
+### Not working / open
+
+- **Needs.** By the next morning Mim, Gruff and Tink had hunger at 0, Mim and Lull energy at 0. Pip and Suni
+  kept themselves fed. Mim, with `wait` put away, spoke 108 times to a villager who was not there; a tool the
+  world refuses three times running is now put away as well.
+- Experience is slow to start: a villager needs six speaking turns before its baseline is used, and three of
+  the six did not get there in a day.
+- The drift test is one pair and one run.
 
