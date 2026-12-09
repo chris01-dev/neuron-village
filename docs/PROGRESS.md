@@ -1135,4 +1135,18 @@ request of the person running it:
   looking or waiting three turns running puts both away for five turns; the card says how long the villager has
   been where it is.
 
+- **A fuller economy.** Work at one place comes to pay more (a coin more for every four turns there, up to three).
+  The stall holds what villagers sell to it, pays less for what it already has plenty of, and sells it on at half as
+  much again, so one villager's catch is another's supper. The card shows what the others present carry, so a trade
+  can be offered for it. Carried furniture is taken home and put there by using it, from anywhere.
+- **Money-mindedness is a scale like the others** (unworldly to money-minded, `lessons.py`): a lesson the reader can
+  name after a trade, and the lesson of buying something one had wanted. That purchase is an experience of its own,
+  with nobody else in it: the state the villager was in is reinforced. The page shows, measured from what it did,
+  what share of a villager's turns go on earning, buying, selling and trading.
+- **Bedtimes.** Every villager has a usual bedtime (20:00 to 23:00 at first), stated on its card; past it, it can go
+  to sleep however rested it is, and sleeps until morning. The habit moves a quarter of the way toward the hour it
+  really went to bed, so late evenings with company make a later sleeper.
+- **Making a work includes going where it is made**, and a work can be looked at up close on the page (a painting is
+  drawn from the words its maker gave for what it is about).
+
 Not measured yet: whether lessons move the personality readout in the direction they name over several village days.

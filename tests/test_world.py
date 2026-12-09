@@ -470,9 +470,9 @@ def test_furniture_goes_into_ones_own_home_and_can_be_used_there():
     w, ada = v.world, v.world.villagers["Ada"]
     ada.place, ada.coins = "market", 30
     assert w.act(ada, "buy", {"item": "armchair"})[0] and w.act(ada, "buy", {"item": "rug"})[0]
-    assert not w.act(ada, "use", {"object": "armchair"})[0]         # not at home yet
-    ada.place = "home"
-    assert w.act(ada, "use", {"object": "armchair"})[0] and w.act(ada, "use", {"object": "rug"})[0]
+    ok, text = w.act(ada, "use", {"object": "armchair"})
+    assert ok and text.startswith("You carried it home. You put the armchair in your home.") and ada.place == "home"   # heading home is part of it
+    assert w.act(ada, "use", {"object": "rug"})[0]
     assert ada.furniture == ["armchair", "rug"] and not ada.has("rug")
     ada.needs["energy"] = 50.0
     assert w.act(ada, "use", {"object": "armchair"}) == (True, "You sat in your armchair. Energy is now 62.")
@@ -567,3 +567,27 @@ def test_a_usual_bedtime_is_on_the_card_and_follows_what_is_done():
     assert ada.asleep                                               # full of energy by now, but it is still night
     w.advance(5 * 60 + 10)
     assert not ada.asleep
+
+
+def test_steady_work_pays_more_and_the_stall_holds_and_prices_what_is_sold_to_it():
+    v, events = together({"Ada": wait, "Bo": wait})
+    w, ada, bo = v.world, v.world.villagers["Ada"], v.world.villagers["Bo"]
+    ada.place, ada.coins, ada.needs["energy"] = "garden", 0, 100.0
+    pays = []
+    for i in range(5):
+        before = ada.coins
+        ada.recent_calls, ada.needs["energy"] = [], 100.0
+        assert w.act(ada, "work", {})[0]
+        pays.append(ada.coins - before)
+    assert pays == [3, 3, 3, 3, 4] and ada.skills == {"garden": 5}
+    ada.place = bo.place = "market"
+    ada.take("fish", 8)
+    before = ada.coins
+    ok, text = w.act(ada, "sell", {"item": "fish"})
+    assert ok and w.market == {"fish": 8} and ada.coins - before < 8 * 3 and "pays less" in text     # a glut
+    assert "8 fish (5 coins each)" in card.fields(w, v.memory, bo)["around"]
+    bo.coins = 6
+    assert w.act(bo, "buy", {"item": "fish"})[0] and bo.has("fish") and bo.coins == 1 and w.market["fish"] == 7
+    assert not w.act(bo, "buy", {"item": "apple"})[0]                # the stall has none
+    assert "What the others here carry: Bo: 1 fish." in card.fields(w, v.memory, ada)["around"]
+    assert ada.turns == 6 and ada.money_turns == 6

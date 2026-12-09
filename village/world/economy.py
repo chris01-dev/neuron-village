@@ -8,6 +8,26 @@ START_COINS = 8
 WAGE, WORK_ENERGY = 3, 9                          # one turn of work: coins earned, energy spent
 WORKPLACES = {"garden": "weeded the garden", "kitchen": "scrubbed the kitchen", "workshop": "sorted the workshop",
               "library": "shelved books in the library", "orchard": "pruned the orchard"}      # not the market: with work there, nobody left it
+JOBS = {"garden": "gardener", "kitchen": "cook", "workshop": "carpenter", "library": "librarian", "orchard": "orchard keeper"}
+SKILL_EVERY, SKILL_MOST = 4, 3                    # a coin more a turn for every four turns worked at a place, up to three more
+MONEY_TOOLS = ("work", "sell", "buy", "trade", "accept")
+
+
+def wage(times):
+    """What a turn of work pays someone who has worked at that place `times` times before."""
+    return WAGE + min(SKILL_MOST, times // SKILL_EVERY)
+
+
+def sell_price(item, stock):
+    """What the stall pays for one of an item it already holds `stock` of: less the more it has, never under half."""
+    return max(1, round(SELL[item] * max(0.5, 1 - 0.08 * stock)))
+
+
+def stock_price(item):
+    """What the stall asks for something a villager sold to it."""
+    return -(-SELL[item] * 3 // 2)
+
+
 ART_PAY = {"rough": 0, "plain": 2, "fine": 4, "splendid": 7, "masterwork": 12}
 
 # what the market pays for one of each

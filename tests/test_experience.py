@@ -194,3 +194,14 @@ def test_every_lesson_has_lines_and_an_opposite():
         assert len(lessons.LINES[pole]) == len(lessons.LINES[lessons.OPPOSITE[pole]]) == 4
         i, way = lessons.axis_of(pole)
         assert lessons.AXES[i][way > 0] == pole
+
+
+def test_buying_what_was_wanted_is_an_experience_of_its_own():
+    v = village({"Ada": lambda m: ("buy", {"item": "kite"})})
+    ex = Experience(v, FakeOrch({}), judge=None, neurons=False)
+    ada = v.world.villagers["Ada"]
+    ada.place, ada.coins, ada.wants = "market", 20, ["kite"]
+    v._want_day["Ada"] = v.world.day
+    v.turn("Ada")
+    mark = ex.marks["Ada"][-1]
+    assert (mark["type"], mark["lesson"], mark["with"]) == ("purchase", "more money-minded", "nobody") and ada.has("kite")

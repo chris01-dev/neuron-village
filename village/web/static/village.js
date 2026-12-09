@@ -3,8 +3,8 @@
 //   drag: move the view      wheel: zoom      click: select a villager      double click: its neurons
 import { sprite, emote, SW, SH } from "/static/sprites.js";
 import { openBrain } from "/static/neurons.js?v=5";
-import { T, paintGround, things, ground, flame, lights, findPath, sky, onDisplay } from "/static/scene.js?v=10";
-import { iconURL, artPicture, artObject } from "/static/items.js?v=10";
+import { T, paintGround, things, ground, flame, lights, findPath, sky, onDisplay } from "/static/scene.js?v=11";
+import { iconURL, artPicture, artObject } from "/static/items.js?v=11";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -163,7 +163,7 @@ function onEvent(e) {
 }
 
 const TYPE = { conversation: "a conversation", gesture: "a moment", gift: "a gift", ignored: "no answer", refused: "a proposal turned down", invitation: "an invitation",
-  knock: "a knock at the door", visit: "a visit", trade: "a trade" };
+  knock: "a knock at the door", visit: "a visit", trade: "a trade", purchase: "something it wanted" };
 
 // ---------- panels ----------
 function heat(table, cv) {   // a chromosome as a heat strip: themes across, depth bands down; red = positive, blue = negative
@@ -220,11 +220,11 @@ async function showVillager(name, force) {
       <div class="n">${esc(name)} sees ${esc(o)} as <b>${esc(r.bond.replace(" with you", "").replace("someone you have met", "someone met in passing").replace("someone you know well", "someone known well"))}</b>${r.back != null ? ` · ${esc(o)} feels ${r.back >= 0 ? "+" : ""}${r.back.toFixed(2)} back` : ""}${r.shared.length ? `<br>last: ${esc(named(r.shared[r.shared.length - 1].text, name))}` : ""}</div></div>`).join("") || `<p class="hint">has met nobody yet</p>`;
   // what experience has done to it, in words: each interaction, how it felt, what it left, how many neurons moved
   const marks = d.marks.map(m => `<div class="mark ${m.valence > 0.2 ? "good" : m.valence < -0.2 ? "bad" : ""}">
-      <div class="what"><span class="t">${m.day === state.day ? "" : "D" + m.day + " "}${String(Math.floor(m.minute % 1440 / 60)).padStart(2, "0")}:${String(m.minute % 60).padStart(2, "0")}</span>${esc(TYPE[m.type] || m.type)} with ${esc(m.with)} · felt <b>${esc(m.feeling)}</b>${m.lesson !== "none" ? ` · became <b class="lesson">${esc(m.lesson)}</b>` : ""}</div>
+      <div class="what"><span class="t">${m.day === state.day ? "" : "D" + m.day + " "}${String(Math.floor(m.minute % 1440 / 60)).padStart(2, "0")}:${String(m.minute % 60).padStart(2, "0")}</span>${esc(TYPE[m.type] || m.type)}${m.with === "nobody" ? "" : " with " + esc(m.with)} · felt <b>${esc(m.feeling)}</b>${m.lesson !== "none" ? ` · became <b class="lesson">${esc(m.lesson)}</b>` : ""}</div>
       <div class="n">${m.what.map(esc).join(" / ")}</div>
       ${m.lesson !== "none" && m.why ? `<div class="n">why: ${esc(m.why)}</div>` : ""}
       <div class="n">${m.neurons ? `${m.neurons} neurons moved` + [m.lesson_neurons ? `${m.lesson_neurons} for the lesson` : "", m.reinforcement ? `${m.reinforcement} ${m.valence >= 0 ? "toward" : "away from"} the state it was in` : "", m.influence ? `${m.influence} ${m.valence >= 0 ? "toward" : "away from"} ${esc(m.with)}'s manner` : ""].filter(Boolean).map(x => " · " + x).join("") : "no neurons moved"}
-        · feeling toward ${esc(m.with)} ${m.affinity_change >= 0 ? "+" : ""}${m.affinity_change.toFixed(2)}</div></div>`).join("") || `<p class="hint">nothing has happened to it yet</p>`;
+        ${m.with === "nobody" ? "" : `· feeling toward ${esc(m.with)} ${m.affinity_change >= 0 ? "+" : ""}${m.affinity_change.toFixed(2)}`}</div></div>`).join("") || `<p class="hint">nothing has happened to it yet</p>`;
   const dmax = Math.max(0.05, ...d.drift.map(x => Math.abs(x.value)));
   const drift = d.drift.map(x => `<div class="scale"><span>${x.lo}</span><div class="track"><div class="mid0"></div><div class="lean" style="left:${x.value < 0 ? 50 + x.value / dmax * 50 : 50}%;width:${Math.abs(x.value) / dmax * 50}%"></div></div><span>${x.hi}</span></div>`).join("")
     + `<div class="striplabel">${d.drift.some(x => x.value) ? `the push its lessons have added along each scale (full bar = ${dmax.toFixed(2)}; its whole personality is ${d.push ?? "?"})` : "no lesson has moved it yet"}</div>`;
@@ -257,6 +257,7 @@ async function showVillager(name, force) {
     <h3>BELONGINGS</h3>
     <div class="inv">${Object.entries(d.carries).map(([k, n]) => `<span class="slot" title="${esc(k)}"><img src="${iconURL(k)}">${n > 1 ? `<b>${n}</b>` : ""}<i>${esc(k)}</i></span>`).join("") || `<span class="hint">carries nothing</span>`}</div>
     <div class="n dim">at home: ${d.furniture.length ? d.furniture.map(f => `<span class="slot small" title="${esc(f)}"><img src="${iconURL(f)}"><i>${esc(f)}</i></span>`).join("") : "a bed and nothing else"}</div>
+    <div class="n dim">work: ${Object.keys(d.skills).length ? Object.entries(d.skills).map(([p, n]) => `${n} turn${n > 1 ? "s" : ""} at the ${esc(p)}`).join(", ") : "has not worked yet"}${d.money_share != null ? ` · ${Math.round(d.money_share * 100)}% of its turns go on earning, buying, selling and trading` : ""}</div>
     <div class="n dim">would like: ${d.wants.length ? d.wants.map(x => x.startsWith("gift for ") ? "to give " + esc(x.slice(9)) + " a gift" : "a " + esc(x)).join("; ") : "nothing just now"}</div>
     <h3>HOW ${esc(d.name.toUpperCase())} COMES ACROSS</h3>${readout}
     <h3>WHAT HAS SHAPED ${esc(d.name.toUpperCase())}</h3>
@@ -290,7 +291,9 @@ async function showVillage() {
   const p = state.pregnancy;
   const hist = d.history.slice(-8).map(h => `<tr><td>day ${h.day}</td>${Object.keys(d.history[d.history.length - 1].fitness).map(n => `<td>${h.fitness[n] != null ? h.fitness[n].toFixed(2) : ""}</td>`).join("")}<td>${h.convergence}</td></tr>`).join("");
   const names = d.history.length ? Object.keys(d.history[d.history.length - 1].fitness) : [];
-  el.innerHTML = `<h3>WHO FEELS WHAT TOWARD WHOM</h3>${web}<h3>WORKS OF ART</h3>${gallery}<h3>FAMILY</h3>${p ? `<p>${esc(p.a)} and ${esc(p.b)} are expecting${p.child_species ? " a " + esc(p.child_species) : ""} · ${esc(p.stage || "")} · ${p.gpu_seconds || 0} s of gestation</p>` : `<p class="hint">no child on the way</p>`}
+  const purse = state.villagers.slice().sort((p, q) => q.coins - p.coins).map(v => `<div class="bar"><span>${esc(v.name)}</span><div class="track"><div class="fill src-lesson" style="width:${Math.min(100, v.coins * 2)}%"></div></div><span class="val">${v.coins} coins</span></div>`).join("");
+  const stock = Object.entries(state.market || {}).map(([k, n]) => `<span class="slot small" title="${esc(k)}"><img src="${iconURL(k)}"><b>${n}</b><i>${esc(k)}</i></span>`).join("") || `<span class="hint">nothing yet: it holds what villagers sell to it</span>`;
+  el.innerHTML = `<h3>MONEY</h3>${purse}<div class="n dim">at the market stall, sold by villagers: ${stock}</div><h3>WHO FEELS WHAT TOWARD WHOM</h3>${web}<h3>WORKS OF ART</h3>${gallery}<h3>FAMILY</h3>${p ? `<p>${esc(p.a)} and ${esc(p.b)} are expecting${p.child_species ? " a " + esc(p.child_species) : ""} · ${esc(p.stage || "")} · ${p.gpu_seconds || 0} s of gestation</p>` : `<p class="hint">no child on the way</p>`}
     <p class="hint">${d.births.length} born, ${d.failed.length} pregnancies failed. A pair forms when two of the fitter villagers who like each other both propose.</p>
     <h3>LINEAGE</h3>${roots.map(node).join("") || `<p class="hint">nobody yet</p>`}
     ${d.births.map(b => `<div class="change nature"><div class="what">${esc(b.child)}: ${esc(b.parents[0])} (${esc(b.parent_species[0])}) × ${esc(b.parents[1])} (${esc(b.parent_species[1])}) → ${esc(b.child_species)}</div>

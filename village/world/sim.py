@@ -227,6 +227,11 @@ class Village:
             self.emit("sleep", name=name)
         if tool == "make_art" and ok:
             self.emit("art", **w.artworks[-1])
+        if ok and tool == "buy" and "You had wanted one." in result:      # something gone right on its own account
+            self.emit("reward", name=name, what=f"buys the {args['item']} it had wanted", valence=0.7, intensity=0.6, lesson="more money-minded",
+                      why=f"{name} earned the coins for the {args['item']} and got what it wanted.", _capture=capture)
+        if ok and tool == "use" and "in your home. In your home now" in result:
+            self.emit("reward", name=name, what=f"puts a {args['object']} in its home", valence=0.5, intensity=0.4, lesson="none", why="", _capture=capture)
         if tool == "open_door" and ok:
             for g in w.let_in:
                 self.remember(g, f"{name} opened the door and let you in.", who=name, valence=0.3, importance=0.5)
@@ -385,7 +390,7 @@ class Village:
         w = self.world
         return {"seed": w.seed, "minutes_per_turn": w.minutes_per_turn, "minute": w.minute, "garden": w.garden, "pond": w.pond, "stock": dict(w.stock), "fire_until": w.fire_until,
                 "rng": list(w.rng.getstate()[1]), "rng_pos": w.rng.getstate()[2], "sim_rng": list(self.rng.getstate()[1]),
-                "proposals": [[a, b, m] for (a, b), m in w.proposals.items()], "artworks": w.artworks,
+                "proposals": [[a, b, m] for (a, b), m in w.proposals.items()], "artworks": w.artworks, "market": dict(w.market),
                 "said": self.said, "want_day": self._want_day,
                 "last_talk": [[*sorted(k), m] for k, m in self.last_talk.items()], "turns": self.turns,
                 "unanswered": [[a, b, m] for (a, b), m in self.unanswered.items()],
@@ -400,6 +405,7 @@ class Village:
         w.stock.update(s.get("stock") or {})
         w.fire_until = s.get("fire_until", 0)
         w.artworks, self.said = list(s.get("artworks") or []), dict(s.get("said") or {})
+        w.market = dict(s.get("market") or {})
         self._want_day = dict(s.get("want_day") or {})
         w.rng.setstate((3, tuple(s["rng"]), s["rng_pos"]))
         self.rng.setstate((3, tuple(s["sim_rng"]), None))

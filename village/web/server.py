@@ -129,6 +129,7 @@ class Sim:
                 "readout": (ex.readouts.get(name) or [None])[-1] if ex else None})
         return {"time": w.time_text(), "minute": w.minute, "day": w.day, "clock": w.clock, "night": w.is_night(),
                 "paused": self.paused, "speed": self.speed, "turns": self.v.turns, "error": self.error, "status": self.v.status,
+                "market": {k: n for k, n in w.market.items() if n},
                 "artworks": [{k: a.get(k) for k in ("id", "form", "place", "title", "by", "quality")} for a in w.artworks[-40:]],
                 "garden": w.garden, "pond": w.pond, "stock": dict(w.stock), "fire": w.fire_until > w.minute, "villagers": people,
                 "pregnancy": ({k: v for k, v in g.pregnancy.items()} if g and g.pregnancy else None),
@@ -157,11 +158,11 @@ class Sim:
             back = mem.relationship(o, name)
             r.update(bond=card.bond(r), back=back["affinity"] if back else None,
                      shared=[{"minute": m, "text": t} for m, t in mem.shared(name, o, 3)])
-        drift = (ex.drift.get(name) if ex else None) or [0.0] * len(lessons.AXES)
+        drift = list((ex.drift.get(name) if ex else None) or []) + [0.0] * len(lessons.AXES)
         return {
             "name": name, "species": x.species, "born": x.born, "parents": list(x.parents), "retired": x.retired,
             "needs": {k: round(v) for k, v in x.needs.items()}, "since": {k: round(w.since(x, k), 1) for k in x.needs},
-            "carries": dict(x.carries), "place": x.place, "bedtime": x.bedtime, "coins": x.coins, "furniture": list(x.furniture), "wants": list(x.wants),
+            "carries": dict(x.carries), "place": x.place, "bedtime": x.bedtime, "skills": dict(x.skills), "money_share": round(x.money_turns / x.turns, 3) if x.turns else None, "coins": x.coins, "furniture": list(x.furniture), "wants": list(x.wants),
             "table": g.tables.get(name) if g else None, "consensus": self.consensus_table(), "themes": list(ch.NAMES),
             "fitness": g.fitness.get(name) if g else None, "fitness_parts": g.parts.get(name) if g else None,
             "readouts": (ex.readouts.get(name) or [])[-12:] if ex else [],

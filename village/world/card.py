@@ -38,7 +38,8 @@ RULES = (
     "sculpture or carving in the workshop, a poem or story in the library, a song in the plaza. Works stay on display.\n"
     "Coins: the market buys what you gather, cook and carve; a turn of work in the garden, orchard, kitchen, workshop "
     "or library pays; a work of art is paid for by how well it came out. The market sells tools (a fishing rod, a basket, "
-    "paints), pastimes (a flute, a kite, a book), gifts, and furniture for your home, which you put there by using it at home. "
+    "paints), pastimes (a flute, a kite, a book), gifts, and furniture for your home, which is carried home and put there by using it. Work at one place comes to pay more. The stall pays less for what it "
+    "already has plenty of, and sells on what villagers sold to it. "
     "Villagers can trade with each other, give each other items or coins, and two villagers can propose starting a family.\n"
     "Each turn you act by calling exactly one tool.")
 STATE = (
@@ -121,6 +122,11 @@ def fields(world, memory, v, note=""):
     knock = [o.name for o in world.villagers.values() if o.place == "doorstep" and o.knocking == v.name and not o.retired]
     if knock and v.place == "home":
         around.append(f"{', '.join(knock)} {'is' if len(knock) == 1 else 'are'} knocking at your door.")
+    goods = [f"{o.name}: {', '.join(f'{n} {k}' for k, n in sorted(o.carries.items()))}" for o in others if o.carries and not o.asleep]
+    if goods:
+        around.append("What the others here carry: " + "; ".join(goods) + ".")
+    if v.place == "market" and world.stocked():
+        around.append(world.stocked().strip())
     if v.wants:
         want = [f"to give {x[9:]} a gift from the market" if x.startswith("gift for ") else f"a {x} ({eco.GOODS[x][0]} coins at the market)" for x in v.wants]
         around.append("You would like: " + "; ".join(want) + ".")

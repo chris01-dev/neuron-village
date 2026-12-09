@@ -43,17 +43,21 @@ LINES = {
     "incurious": ["I don't need to know.", "It is what it is.", "I've seen enough of it.", "That's none of my business."],
     "generous": ["Take mine, I have plenty.", "Here, this is for you. No need to give anything back.",
                  "Let me carry that for you.", "You have the last one, I insist."],
+    "money-minded": ["I'll sell it for five coins, and not one less.", "There is good money in fish this week. I'm going back for more.",
+                     "Work first. Coins don't earn themselves.", "What will you give me for it?"],
+    "unworldly": ["Coins? I never think about them.", "Keep it, I don't need paying.", "I'd rather watch the clouds than earn a coin.",
+                  "Money comes and goes. It's nothing to me."],
     "grudging": ["Get your own.", "I found it, so it's mine.", "Why should I? Nobody gives me anything.", "I'm not sharing, I need it."],
 }
 # the two ends of each scale, as (less, more): a lesson is one end; the other end is what it is measured against
 AXES = [("assertive", "apologetic"), ("cold", "warm"), ("gloomy", "cheerful"), ("timid", "bold"), ("serious", "playful"),
-        ("guarded", "trusting"), ("anxious", "calm"), ("incurious", "curious"), ("grudging", "generous")]
+        ("guarded", "trusting"), ("anxious", "calm"), ("incurious", "curious"), ("grudging", "generous"), ("unworldly", "money-minded")]
 OPPOSITE = {a: b for pair in AXES for a, b in (pair, pair[::-1])}
 # how the orchestrator names them (its answer is one of these, or "none")
 SAID = {"apologetic": "more apologetic", "assertive": "more assertive", "warm": "warmer", "cold": "colder", "cheerful": "more cheerful",
         "gloomy": "gloomier", "bold": "bolder", "timid": "more timid", "playful": "more playful", "serious": "more serious",
         "trusting": "more trusting", "guarded": "more guarded", "calm": "calmer", "anxious": "more anxious", "curious": "more curious",
-        "generous": "more generous", "grudging": "less generous"}
+        "generous": "more generous", "grudging": "less generous", "money-minded": "more money-minded", "unworldly": "less concerned with money"}
 POLE = {said: pole for pole, said in SAID.items()}
 CHOICES = ["none", *SAID.values()]
 FEELINGS = ["happy", "grateful", "amused", "proud", "comforted", "curious", "calm", "indifferent", "bored", "embarrassed", "hurt",

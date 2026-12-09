@@ -90,7 +90,7 @@ export function stall() {
 const has = (t, ...words) => words.some(w => t.includes(w));
 function seeded(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 export function artPicture(a) {
-  const W2 = 64, H2 = 48, text = ((a.title || "") + " " + (a.about || "") + " " + (a.description || "")).toLowerCase();
+  const W2 = 64, H2 = 48, text = ((a.title || "") + " " + (a.about || "")).toLowerCase();
   return canvas("pic:" + a.id + ":" + (a.quality || ""), W2, H2, px => {
     const r = seeded(a.id * 9973 + text.length * 31), pick = list => list[Math.floor(r() * list.length)];
     const night = has(text, "night", "star", "moon", "dark", "dream", "sleep"), dusk = has(text, "dusk", "sunset", "evening", "fire", "gone", "decay", "memory", "memories", "echo"),

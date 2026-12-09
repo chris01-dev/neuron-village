@@ -124,6 +124,8 @@ class Experience:
                 self.v.status = ""
         elif e["kind"] == "art":
             self.art(e)
+        elif e["kind"] == "reward":
+            self.reward(e)
         elif e["kind"] == "sleep":
             self.sleep(e["name"])
 
@@ -269,6 +271,7 @@ class Experience:
                     added += size
                     ax, way = lessons.axis_of(pole)
                     d = self.drift.setdefault(name, [0.0] * len(lessons.AXES))
+                    d.extend([0.0] * (len(lessons.AXES) - len(d)))      # a save from before a scale was added
                     d[ax] = round(d[ax] + way * size, 5)
                 else:
                     self.stats["no_candidates"] += 1
@@ -318,6 +321,22 @@ class Experience:
             self.v.emit("rollback", name=name, why=why, replies=[r["text"][:160] for r in rows])
         self.pending[name] = 0.0
         return ok
+
+    # ---------- something gone right on one's own ----------
+    def reward(self, e):
+        """Getting what one wanted is an experience too, with nobody else in it: the state the villager was in is
+        reinforced, and what it did to get there leaves its lesson (buying what one saved for: more money-minded)."""
+        name, w = e["name"], self.v.world
+        vd = {"valence": e["valence"], "intensity": e["intensity"], "lesson": e["lesson"], "why": e["why"], "feeling": "proud" if e["lesson"] != "none" else "happy",
+              "affinity_change": 0.0, "memory": ""}
+        fake = {"type": "purchase", "transcript": [[name, e["what"], "act"]], "_captures": [(name, e.get("_capture"))]}
+        ch = self.change(name, "the market", fake, vd, 0.0) if self.neurons and self.mind(name) is not None else {}
+        self.marks.setdefault(name, []).append({
+            "day": w.day, "minute": w.minute, "with": "nobody", "type": "purchase", "valence": vd["valence"], "intensity": vd["intensity"],
+            "feeling": vd["feeling"], "lesson": vd["lesson"], "why": vd["why"], "memory": "", "affinity_change": 0.0, "affinity": 0.0,
+            "neurons": ch.get("neurons", 0), "reinforcement": ch.get("reinforcement", 0), "influence": 0,
+            "lesson_neurons": ch.get("lesson_neurons", 0), "lesson_push": ch.get("lesson_push", 0.0), "what": [f"{name} {e['what']}"]})
+        del self.marks[name][:-120]
 
     # ---------- a work of art ----------
     def art(self, e):

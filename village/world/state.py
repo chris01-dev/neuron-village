@@ -75,6 +75,9 @@ class Villager:
     parents: tuple = ()
     retired: bool = False
     hidden: dict = field(default_factory=dict)             # tool -> turns it is still not offered (after a loop on it)
+    skills: dict = field(default_factory=dict)              # place -> turns of work done there
+    turns: int = 0                                          # turns taken, and how many of them were about money (for the page)
+    money_turns: int = 0
     bedtime: int = 0                                        # minute of the day it usually goes to bed (0: not set yet)
     coins: int = eco.START_COINS
     furniture: list = field(default_factory=list)           # what stands in its home
@@ -109,6 +112,7 @@ class World:
         self.minute = DAY_START                 # minutes since day 1, 00:00; the village starts at 06:00 on day 1
         self.villagers = {}                     # name -> Villager, in turn order
         self.stock = {k: v[0] for k, v in STOCK.items()}     # what else waits to be gathered
+        self.market = {}                        # what the stall holds that villagers sold to it: item -> how many
         self.offers = {}                        # who a trade was just offered to -> {"from", "give", "want"}
         self.let_in = []                        # who the last opened door let in
         self.artworks = []                      # everything the villagers have made: {id, by, form, title, about, place, day}
@@ -154,6 +158,9 @@ class World:
             self.garden = min(12, self.garden + 1)
         if self.rng.random() < hours * 0.5:
             self.pond = min(8, self.pond + 1)
+        held = [k for k, n in self.market.items() if n]
+        if held and self.rng.random() < hours * 0.4:            # what the stall holds is slowly sold on
+            self.market[self.rng.choice(sorted(held))] -= 1
         for k, (_, most, rate) in STOCK.items():
             if self.rng.random() < hours * rate:
                 self.stock[k] = min(most, self.stock[k] + 1)
@@ -280,6 +287,8 @@ class World:
             return False, f"You have done exactly that {REPEAT_LIMIT} times in a row. Nothing happened. Do something else."
         fn = getattr(self, "_" + name)
         ok, text = fn(v, **args)
+        v.turns += 1
+        v.money_turns += name in eco.MONEY_TOOLS
         v.idle = v.idle + 1 if name in ("look", "wait") else 0
         if v.idle >= IDLE_LIMIT:
             v.hidden["look"], v.hidden["wait"], v.idle = max(IDLE_HIDE, v.hidden.get("look", 0)), max(IDLE_HIDE, v.hidden.get("wait", 0)), 0
@@ -315,7 +324,7 @@ class World:
                 "forest": f"There is wood ({k['wood']}), and there are berries ({k['berry']}) and mushrooms ({k['mushroom']}).",
                 "meadow": f"{k['flower']} flowers are in bloom." if k["flower"] else "Nothing is in bloom.",
                 "library": "It is quiet here.", "workshop": "It smells of wood shavings.",
-                "market": "The stall buys what you gather, cook and carve, and sells tools, pastimes, gifts and furniture.",
+                "market": "The stall buys what you gather, cook and carve, and sells tools, pastimes, gifts and furniture." + self.stocked(),
                 "campfire": "The fire is burning." if self.fire_until > self.minute else "The fire is out."}[v.place]
         if v.place == "home" and self.host(v) == v.slot and v.furniture:
             bits += " In your home: " + ", ".join(v.furniture) + "."
@@ -566,9 +575,13 @@ class World:
         if v.needs["energy"] < 15:
             return False, "You are too tired to work."
         v.needs["energy"] = max(0.0, v.needs["energy"] - eco.WORK_ENERGY)
-        v.coins += eco.WAGE
+        times = v.skills.get(v.place, 0)
+        pay = eco.wage(times)
+        v.skills[v.place] = times + 1
+        v.coins += pay
         self.place_on_tile(v)
-        return True, f"You {eco.WORKPLACES[v.place]} and earned {eco.WAGE} coins. You have {v.coins} coins."
+        more = " Steady work at one place comes to pay more." if times == 0 else f" As a practised {eco.JOBS[v.place]} you are paid more." if pay > eco.WAGE else ""
+        return True, f"You {eco.WORKPLACES[v.place]} and earned {pay} coins. You have {v.coins} coins." + more
 
     def _sell(self, v, item):
         if v.place != "market":
@@ -580,14 +593,27 @@ class World:
         if not v.has(item):
             return False, f"You do not carry any {item}. You carry: {v.carrying()}."
         n = v.carries[item]                       # all of them at once: one turn at the stall
+        got = sum(eco.sell_price(item, self.market.get(item, 0) + k) for k in range(n))      # each one more is worth a little less
         v.drop(item, n)
-        v.coins += n * eco.SELL[item]
-        return True, f"You sold {n} {item}{'s' if n > 1 and not item.endswith('h') else ''} for {n * eco.SELL[item]} coins. You have {v.coins} coins."
+        self.market[item] = self.market.get(item, 0) + n
+        v.coins += got
+        glut = " The stall has plenty of those now and pays less for them." if eco.sell_price(item, self.market[item]) < eco.SELL[item] else ""
+        return True, f"You sold {n} {item}{'s' if n > 1 and not item.endswith('h') else ''} for {got} coins. You have {v.coins} coins." + glut
 
     def _buy(self, v, item):
         if v.place != "market":
             return False, "Things are bought at the market."
         item = str(item).strip().lower()
+        if item in eco.SELL:                      # something another villager sold to the stall
+            price = eco.stock_price(item)
+            if not self.market.get(item):
+                return False, f"The stall has no {item} just now. It only has what villagers have sold to it." + self.stocked()
+            if v.coins < price:
+                return False, f"A {item} costs {price} coins. You have {v.coins}."
+            self.market[item] -= 1
+            v.coins -= price
+            v.take(item)
+            return True, f"You bought a {item} for {price} coins. You have {v.coins} coins left."
         if item not in eco.GOODS:
             return False, f"The market sells: {eco.catalogue()}."
         price, kind, what = eco.GOODS[item]
@@ -602,6 +628,10 @@ class World:
             v.wants.remove(item)
             v.needs["fun"] = min(100.0, v.needs["fun"] + eco.WANT_FUN)
         return True, f"You bought a {item} for {price} coins ({what}). You have {v.coins} coins left." + (" You had wanted one." if wanted else "")
+
+    def stocked(self):
+        have = [f"{n} {k} ({eco.stock_price(k)} coins each)" for k, n in sorted(self.market.items()) if n]
+        return (" In stock from the villagers: " + ", ".join(have) + ".") if have else ""
 
     def _has(self, x, what, n):
         return x.coins >= n if what == "coins" else (n == 0 or x.has(what))
@@ -673,12 +703,15 @@ class World:
                 return False, f"You do not have a {name}. The market sells one for {eco.GOODS[name][0]} coins."
             kind, others = eco.GOODS[name][1], self.here(v, awake_only=True)
             if kind == "furniture":
-                if not at_own:
-                    return False, f"Furniture is put in your own home: carry the {name} there and use it."
+                went = ""
+                if not at_own:                # carrying it home is part of putting it there
+                    v.place, v.home_of, v.knocking, v.arrived = "home", -1, "", self.minute
+                    self.place_on_tile(v)
+                    went = "You carried it home. "
                 v.drop(name)
                 v.furniture.append(name)
                 gain("fun", 15)
-                return True, f"You put the {name} in your home. In your home now: {', '.join(v.furniture)}."
+                return True, went + f"You put the {name} in your home. In your home now: {', '.join(v.furniture)}."
             if name == "flute":
                 gain("fun", 24)
                 for o in others:

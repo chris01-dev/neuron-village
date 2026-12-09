@@ -29,13 +29,13 @@ TOOLS = [
     _tool("use", "Use a thing at the place where you are: the bench, notice board or lute in the plaza, the swing or ball at the "
                  "playground, the bookshelf or desk in the library, the workbench in the workshop, the fire at the campfire, the "
                  "hammock in the meadow, the stove in the kitchen. Or use something you carry: a flute, kite, book, soap, tea or seeds; "
-                 "furniture you carry is put in your home by using it there, and an armchair or fish tank at home can be used.",
+                 "furniture you carry is carried home and put there by using it, and an armchair or fish tank at home can be used.",
           {"object": {"type": "string", "enum": sorted(OBJECTS) + USABLE, "description": "What to use."}}, ["object"]),
-    _tool("work", "Do a turn of work where you are (garden, orchard, kitchen, workshop or library). Pays coins, costs energy."),
+    _tool("work", "Do a turn of work where you are (garden, orchard, kitchen, workshop or library). Pays coins, more the more often you have worked at that place; costs energy."),
     _tool("sell", "Sell one item you carry at the market, for coins: " + ", ".join(f"{k} {p}" for k, p in SELL.items()) + ".",
           {"item": {"type": "string", "enum": sorted(SELL), "description": "What to sell."}}, ["item"]),
-    _tool("buy", "Buy one thing at the market, for coins: " + catalogue() + ".",
-          {"item": {"type": "string", "enum": list(GOODS), "description": "What to buy."}}, ["item"]),
+    _tool("buy", "Buy one thing at the market, for coins: " + catalogue() + ". Also whatever villagers have sold to the stall, while it has it.",
+          {"item": {"type": "string", "enum": list(GOODS) + sorted(SELL), "description": "What to buy."}}, ["item"]),
     _tool("trade", "Offer a villager at the same place a trade: something of yours for something of theirs. Each side is an item "
                    "or a number of coins. They can accept or not.",
           {"to": _who, "give": {"type": "string", "description": 'What you give: an item you carry, or coins, such as "3 coins".'},
