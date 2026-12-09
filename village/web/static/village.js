@@ -68,7 +68,7 @@ function draw(now) {
     ground(ctx, map, state, now);
     // everything that stands up, back to front: trees, furniture, villagers
     const list = things(map, state, now).map(t => ({ base: t.base, thing: t }));
-    for (const v of state.villagers) { const a = actor(v); if (!(carry && carry.name === v.name)) walk(a, dt); list.push({ base: a.y + T + 0.5, actor: a }); }
+    for (const v of state.villagers) { const a = actor(v); if (!(carry && carry.name === v.name)) { amble(a, now); walk(a, dt); } list.push({ base: a.y + T + 0.5, actor: a }); }
     list.sort((p, q) => p.base - q.base);
     for (const item of list) {
       if (item.thing) { ctx.drawImage(item.thing.img, item.thing.x, item.thing.y); continue; }
@@ -80,6 +80,7 @@ function draw(now) {
       else { ctx.fillStyle = "rgba(0,0,0,0.2)"; ctx.fillRect(px + 3, py + SH - 2, 10, 2); ctx.drawImage(s[a.dir][step], px, py + bob); }
       if (selected === a.v.name) { ctx.fillStyle = "#ffcc57"; ctx.fillRect(px + 6, py - 5, 4, 2); ctx.fillRect(px + 7, py - 3, 2, 1); }
       if (a.emote && now < a.emoteUntil) { const e = emote(a.emote); if (e) ctx.drawImage(e, px + 10, py - 7 - Math.floor(now / 300) % 2); }
+      else if (a.busy && !a.moving) { const e = emote(a.busy); if (e) { ctx.globalAlpha = 0.6 + 0.2 * Math.sin(now / 400 + px); ctx.drawImage(e, px + 10, py - 6); ctx.globalAlpha = 1; } }
       const sx = (px + 8 - cam.x) * scale, tag = tags.get(a.v.name);
       if (tag) { tag.style.left = sx + "px"; tag.style.top = (py + SH + 1 - cam.y) * scale + "px"; tag.className = "nametag" + (selected === a.v.name ? " sel" : ""); }
       const b = bubbles.get(a.v.name); if (b) { if (now > b.until) { b.el.remove(); bubbles.delete(a.v.name); } else { b.el.style.left = sx + "px"; b.el.style.top = (py - 6 - cam.y) * scale + "px"; } }
@@ -106,6 +107,20 @@ function say(name, text) {
   bubbles.set(name, { el, until: performance.now() + Math.min(16000, 2500 + text.length * 45) });
 }
 function emo(name, kind, ms = 2600) { const a = actors.get(name); if (a) { a.emote = kind; a.emoteUntil = performance.now() + ms; } }
+// what a villager is busy with stays over its head, faintly, until its next turn: several are seen at something at once
+const BUSY = { eat: "food", cook: "food", gather: "food", wash: "drop", play: "note", work: "coin", sell: "coin", buy: "coin", make_art: "gift", sleep: "zzz", use: "spark" };
+function busy(name, tool) { const a = actors.get(name); if (a) a.busy = BUSY[tool] || null; }
+// and between turns an idle villager shifts a tile this way or that within reach of where the village has it
+function amble(a, now) {
+  if (a.moving || a.v.asleep || (carry && carry.name === a.v.name) || bubbles.has(a.v.name)) return;
+  if (!a.nextAmble) a.nextAmble = now + 2500 + Math.random() * 5000;
+  if (now < a.nextAmble) return;
+  a.nextAmble = now + 3000 + Math.random() * 6000;
+  const [hx, hy] = a.tile, here = [Math.round(a.x / T), Math.round(a.y / T)];
+  const at = Math.abs(here[0] - hx) + Math.abs(here[1] - hy) > 0, opts = at ? [[hx, hy]] : [[hx + 1, hy], [hx - 1, hy], [hx, hy + 1], [hx, hy - 1]];
+  const free = opts.filter(([x, y]) => map.solid[y] && map.solid[y][x] === "." && ![...actors.values()].some(o => o !== a && o.tile[0] === x && o.tile[1] === y));
+  if (free.length) { const to = free[Math.floor(Math.random() * free.length)], p = findPath(map, here, to).slice(1); if (p.length && p.length <= 3) a.path = p; }
+}
 
 // ---------- events ----------
 const clockOf = e => `${String(Math.floor(e.minute % 1440 / 60)).padStart(2, "0")}:${String(e.minute % 60).padStart(2, "0")}`;
@@ -128,6 +143,7 @@ const line = t => t.length > 2 ? `<i>${esc(t[0])} ${esc(t[1])}</i>` : `${esc(t[0
 function onEvent(e) {
   if (e.kind === "turn") {
     const a = e.args || {};
+    busy(e.name, e.ok ? e.tool : null);
     if (e.tool === "talk" && e.ok) { say(e.name, a.text); feed("", e, `<span class="who">${esc(e.name)}</span> to ${esc(a.to)}: “${esc(a.text)}”`, "turn"); }
     else {
       const what = { move_to: `walks to ${a.place}`, look: "looks around", eat: `eats ${a.item}`, gather: "gathers", cook: "cooks", sleep: "goes to sleep", wash: "washes", play: "plays",

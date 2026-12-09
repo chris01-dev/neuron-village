@@ -71,6 +71,9 @@ QUESTIONS = (
     "Where does a thought come from?")
 
 
+WORDS = {"a close friend": 220, "a friend": 130, "someone you know well": 80, "someone you have met": 40}     # sim.DEPTH, by name
+
+
 def bond(r):
     """What two villagers are to each other, from how they feel and how well they know each other."""
     a, f = r["affinity"], r["familiarity"]
@@ -154,7 +157,7 @@ def fields(world, memory, v, note=""):
                   else next((o.name for o in world.villagers.values() if o.slot == v.home_of), "someone") + "'s home" if v.place == "home"
                   else "the " + v.place),
         "around": "\n".join(around) + "\n",
-        "others": ", ".join(o.name + (" (asleep)" if o.asleep else f" ({bond(rel[o.name])}{just(o)})" if o.name in rel else " (not met yet)") for o in others) or "nobody",
+        "others": ", ".join(o.name + (" (asleep)" if o.asleep else f" ({bond(rel[o.name])}: up to {WORDS.get(bond(rel[o.name]), 18)} words at a time{just(o)})" if o.name in rel else " (not met yet: up to 40 words at a time)") for o in others) or "nobody",
         "carries": v.carrying(), "needs": ", ".join(needs),
         "known": ("Villagers you know:\n" + "\n".join("- " + k for k in known) + "\n") if known else "",
         "recent": "\n".join(f"- {stamp(world, m)} {t}" for m, t in recent) or "- (nothing yet)",

@@ -25,7 +25,7 @@ class ModelMind:
         changed since the last turn). A few small matrix products."""
         self.bias.apply(self.lm)
 
-    def reply(self, messages, seed=None, tools=TOOLS):
+    def reply(self, messages, seed=None, tools=TOOLS, max_new=None):
         self.wear()
         frames = []
 
@@ -37,7 +37,7 @@ class ModelMind:
             idx = off.abs().topk(self.TRACE_K, dim=1).indices
             frames.append((idx.cpu(), off.gather(1, idx).cpu()))
 
-        g = self.lm.generate([messages], max_new=TURN_TOKENS, sample=(TOOL_TEMP, TOOL_TOP_P), tools=tools, seed=seed,
+        g = self.lm.generate([messages], max_new=max_new or TURN_TOKENS, sample=(TOOL_TEMP, TOOL_TOP_P), tools=tools, seed=seed,
                              on_trace=on_trace if self.trace else None)[0]
         self.last = {"messages": messages, "ids": g["ids"], "raw": g["raw"], "n_prompt": g["n_prompt"], "frames": frames}
         return g["raw"]
@@ -49,7 +49,7 @@ class Scripted:
     def __init__(self, name, policy):
         self.name, self.policy, self.last = name, policy, None
 
-    def reply(self, messages, seed=None, tools=None):
+    def reply(self, messages, seed=None, tools=None, max_new=None):
         out = self.policy(messages)
         if isinstance(out, str):
             return out

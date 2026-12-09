@@ -51,7 +51,8 @@ def trim(text, words):
 COOLDOWN = 45            # minutes before the same two villagers can start another conversation: time to talk to someone else
 DATE_AFFINITY = 0.15     # how much closer a date brings two villagers, on top of how it went
 LINE_MINUTES = 2         # game time one line of conversation takes
-RETRIES = 2              # malformed tool call: retry this often, then wait
+RETRIES = 1              # malformed tool call: asked once more, then it waits (a second retry made a failed turn take ten seconds)
+ALONE_TOKENS = 170       # room for any call that is not a line to someone (a work of art with its words is the longest)
 SOCIAL_PER_LINE = 7.0
 # A turn told in the third person, for a transcript: what someone did in answer to something done toward them.
 DID = {"move_to": "walks away to the {place}", "look": "looks around", "wait": "does nothing", "eat": "eats", "gather": "gathers",
@@ -156,9 +157,13 @@ class Village:
         self.acting = name
         extra = note
         tools = self.world.offered(v, TOOLS)
+        # how long the reply may run: a line can be no longer than the closest of those present allows (it would be cut
+        # anyway), so the model is not left writing two hundred words to someone it has just met
+        near = [o.name for o in self.world.here(v, awake_only=True)]
+        room = max(ALONE_TOKENS, int(DEPTH[max(self.level(name, o) for o in near)][0] * 2) + 70) if near else ALONE_TOKENS
         for attempt in range(RETRIES + 1):
             msgs = card.messages(self.world, self.memory, v, extra)
-            raw = mind.reply(msgs, seed=self.rng.randrange(2 ** 31), tools=tools)
+            raw = mind.reply(msgs, seed=self.rng.randrange(2 ** 31), tools=tools, max_new=room)
             try:
                 call = parse(raw, tools)
                 if call[0] == "talk" and len(call[1]["text"].split()) > 7 and d4(call[1]["text"]) < D4_MIN:
@@ -222,6 +227,10 @@ class Village:
             return rec
         self.remember(name, result, who=args.get("to", ""))
         self.emit("turn", **rec)
+        if tool == "move_to" and ok and in_conversation is None and not note.startswith("You have just arrived"):
+            met = [o.name for o in w.here(v, awake_only=True)]
+            if met:                          # walking in on someone is a moment of its own: the arriver acts again at once
+                self.turn(name, note=f"You have just arrived. {', '.join(met)} {'is' if len(met) == 1 else 'are'} here.")
         if tool == "give" and ok:
             o = w.find(v, args["to"]) or next(x for x in w.villagers.values() if x.name.lower() == args["to"].lower())
             self.remember(o.name, f"{name} gave you a {result.split(' a ')[-1].rstrip('.')}.", who=name, valence=0.3, importance=0.5)

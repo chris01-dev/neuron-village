@@ -27,7 +27,7 @@ from ..world.tools import TOOLS
 from .looks import look
 
 STATIC = os.path.join(os.path.dirname(__file__), "static")
-SPEEDS = {"slow": 2.5, "normal": 0.6, "fast": 0.0, "faster": 0.0, "fastest": 0.0}     # seconds the simulation rests after a turn
+SPEEDS = {"slow": 2.5, "normal": 0.25, "fast": 0.0, "faster": 0.0, "fastest": 0.0}     # seconds the simulation rests after a turn
 # "fast" already rests no time at all: what a turn takes is the models. Beyond it the village's clock runs faster instead:
 # more game minutes pass in a round of turns, so needs fall, days end and children come sooner in real time.
 CLOCK = {"faster": 2, "fastest": 3}

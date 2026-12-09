@@ -19,7 +19,7 @@ from . import economy as eco
 from .tools import PLACES
 
 NEEDS = ("hunger", "energy", "social", "fun", "hygiene")
-DECAY = {"hunger": 4.0, "energy": 5.0, "social": 4.5, "fun": 3.0, "hygiene": 2.0}   # points lost per hour awake
+DECAY = {"hunger": 4.0, "energy": 5.0, "social": 6.5, "fun": 3.0, "hygiene": 2.0}   # points lost per hour awake
 ASLEEP = {"hunger": 2.0, "energy": -12.0, "social": 0.5, "fun": 0.5, "hygiene": 1.0}   # per hour asleep (energy rises)
 FOOD = {"vegetable": 18, "fish": 22, "apple": 14, "berry": 9, "mushroom": 12, "meal": 42, "pie": 50, "stew": 65, "honey cake": 40}   # hunger restored
 RAW = ("vegetable", "fish", "mushroom")        # cook into meals (a vegetable and a fish into a stew); apples bake into pies

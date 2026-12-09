@@ -104,7 +104,7 @@ def test_rotation_and_clock():
     assert v.turns == 6 and v.world.minute == start + 2 * v.world.minutes_per_turn   # the third round has not ended
 
 
-def test_malformed_call_is_retried_twice_then_waits():
+def test_malformed_call_is_retried_once_then_waits():
     seen = []
 
     def mumble(msgs):
@@ -112,7 +112,7 @@ def test_malformed_call_is_retried_twice_then_waits():
         return "I think I will go for a walk."
     v = village({"Ada": mumble})
     rec = v.step()
-    assert rec["tool"] == "wait" and rec["fallback"] and len(rec["tries"]) == 3
+    assert rec["tool"] == "wait" and rec["fallback"] and len(rec["tries"]) == 2
     assert "not a valid tool call" in seen[1] and "not a valid tool call" not in seen[0]
 
 
@@ -519,7 +519,7 @@ def test_a_line_is_cut_to_whole_sentences_by_how_well_they_get_on():
     for _ in range(8):
         v.memory.meet("Ada", "Bo", 10, -0.5, -0.1)
         v.memory.meet("Bo", "Ada", 10, 0.5, 0.1)
-    assert v.level("Ada", "Bo") == 0 and "Bo (a rival)" in card.fields(v.world, v.memory, v.world.villagers["Ada"])["others"]
+    assert v.level("Ada", "Bo") == 0 and "Bo (a rival:" in card.fields(v.world, v.memory, v.world.villagers["Ada"])["others"]
     for _ in range(16):
         v.memory.meet("Ada", "Bo", 10, 0.5, 0.1)
     assert v.level("Ada", "Bo") == 4                                 # both close friends now
@@ -629,3 +629,19 @@ def test_three_questions_running_are_not_accepted_and_the_card_says_who_was_just
     v.last_talk[frozenset(("Ada", "Bo"))] = v.world.minute
     v.memory.meet("Ada", "Bo", v.world.minute, 0.2, 0.05)
     assert "you two have just talked" in card.fields(v.world, v.memory, v.world.villagers["Ada"])["others"]
+
+
+def test_arriving_where_someone_is_gives_a_turn_at_once():
+    calls = iter([("move_to", {"place": "pond"}), ("talk", {"to": "Bo", "text": "Hello Bo, I have just come from home."})])
+    seen = []
+
+    def ada(m):
+        seen.append(m[1]["content"])
+        return next(calls, ("wait", {}))
+    v = village({"Ada": ada, "Bo": wait})
+    v.world.villagers["Bo"].place = "pond"
+    events = []
+    v.listeners.append(events.append)
+    v.turn("Ada")
+    assert "You have just arrived. Bo is here." in seen[1]
+    assert [e["tool"] for e in events if e["kind"] == "turn" and e["name"] == "Ada"] == ["move_to", "talk"]
