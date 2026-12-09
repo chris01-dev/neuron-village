@@ -25,21 +25,19 @@ from collections import Counter
 
 sys.path.insert(0, ".")
 sys.path.insert(0, "scripts")
-import torch  # noqa: E402
 
-from village.genetics.probes import read_persona  # noqa: E402
-from village.memory.store import Memory  # noqa: E402
-from village.models.lm import LM  # noqa: E402
-from village.models.orchestrator import Orchestrator  # noqa: E402
-from village.steering.bias import Bias  # noqa: E402
-from village.steering.imitate import HOLDOUT, TRAIN  # noqa: E402
-from village.steering.judge import Judge  # noqa: E402
-from village.world import rules  # noqa: E402
-from village.world.agents import ModelMind  # noqa: E402
-from village.world.experience import Experience  # noqa: E402
-from village.world.sim import COOLDOWN, Village, new_world  # noqa: E402
-from village.world.state import NEEDS  # noqa: E402
-from village.world.tools import TOOLS  # noqa: E402
+from village.memory.store import Memory
+from village.models.lm import LM
+from village.models.orchestrator import Orchestrator
+from village.steering.bias import Bias
+from village.steering.imitate import HOLDOUT, TRAIN
+from village.steering.judge import Judge
+from village.world import rules
+from village.world.agents import ModelMind
+from village.world.experience import Experience
+from village.world.sim import COOLDOWN, Village, new_world
+from village.world.state import NEEDS
+from village.world.tools import TOOLS
 
 BENCH = os.path.join("bench", "experience")
 PROMPTS = TRAIN + HOLDOUT

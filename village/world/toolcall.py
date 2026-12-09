@@ -22,7 +22,7 @@ import re
 
 from village.models.adapters import tools_block  # noqa: F401  (the fallback tool instruction lives with the adapters)
 
-THINK_RE = re.compile(r"<think>.*?(?:</think>|$)", re.S)
+THINK_RE = re.compile(r"<think>.*?(?:</think>|$)", re.DOTALL)
 ARG_KEYS = ("arguments", "parameters", "args", "input", "params")
 
 
@@ -104,12 +104,12 @@ def _candidates(text, names):
         objs = _objects(text[m.end():]) if text[m.end():m.end() + 1] == "{" else []
         yield m.group(1), (_loads(objs[0]) if objs else {}) or {}
     # Spark / GLM: <tool_call>name<arg_key>key</arg_key><arg_value>value</arg_value></tool_call>
-    for m in re.finditer(r"<tool_call>\s*([\w\-]+)\s*((?:<arg_key>.*?</arg_key>\s*<arg_value>.*?</arg_value>\s*)*)", text, re.S):
+    for m in re.finditer(r"<tool_call>\s*([\w\-]+)\s*((?:<arg_key>.*?</arg_key>\s*<arg_value>.*?</arg_value>\s*)*)", text, re.DOTALL):
         yield m.group(1), {k.strip(): v.strip() for k, v in
-                           re.findall(r"<arg_key>(.*?)</arg_key>\s*<arg_value>(.*?)</arg_value>", m.group(2), re.S)}
+                           re.findall(r"<arg_key>(.*?)</arg_key>\s*<arg_value>(.*?)</arg_value>", m.group(2), re.DOTALL)}
     # Qwen XML: <function=name><parameter=key>value</parameter>
-    for m in re.finditer(r"<function=([\w\-]+)>(.*?)(?:</function>|$)", text, re.S):
-        yield m.group(1), {k: v.strip() for k, v in re.findall(r"<parameter=([\w\-]+)>(.*?)(?:</parameter>|$)", m.group(2), re.S)}
+    for m in re.finditer(r"<function=([\w\-]+)>(.*?)(?:</function>|$)", text, re.DOTALL):
+        yield m.group(1), {k: v.strip() for k, v in re.findall(r"<parameter=([\w\-]+)>(.*?)(?:</parameter>|$)", m.group(2), re.DOTALL)}
     # JSON objects anywhere (inside tags, code fences, lists)
     for s in _objects(text):
         o = _loads(s)

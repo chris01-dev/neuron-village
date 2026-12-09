@@ -14,7 +14,7 @@ def test_roster_and_candidates_each_have_an_adapter():
 
 
 def test_starting_six_cover_every_architecture():
-    arch = lambda family: family.removesuffix("-block")   # noqa: E731  (the same model with the neutral tool block)
+    arch = lambda family: family.removesuffix("-block")
     assert {arch(SPECIES[k].family) for k in STARTING_SIX} == {arch(sp.family) for sp in SPECIES.values()}
 
 

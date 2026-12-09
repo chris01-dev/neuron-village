@@ -7,7 +7,13 @@ import torch
 from village.memory.store import Memory
 from village.steering import experience as light
 from village.world.agents import Scripted
-from village.world.experience import TRAIT, Experience, affinity_factor, as_own_call, clamp
+from village.world.experience import (
+    TRAIT,
+    Experience,
+    affinity_factor,
+    as_own_call,
+    clamp,
+)
 from village.world.sim import Village, new_world
 
 

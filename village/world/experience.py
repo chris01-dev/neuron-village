@@ -46,7 +46,7 @@ SUMMARY = ("These are the events of one day of {name}, a villager in a village s
            "how it went. Facts only: do not describe what anyone is like.\nAnswer as JSON.")
 SUMMARY_SCHEMA = {"type": "object", "properties": {"summary": {"type": "string"}}, "required": ["summary"], "additionalProperties": False}
 # A memory must say what happened, never what the villager is like (rule 1 reaches the model through memories too).
-TRAIT = re.compile(r"\byou(?:'re| are| were| seem(?:ed)?| tend| always| never)\b(?! at| in| on| near| by| with| here| there| home| not here)", re.I)
+TRAIT = re.compile(r"\byou(?:'re| are| were| seem(?:ed)?| tend| always| never)\b(?! at| in| on| near| by| with| here| there| home| not here)", re.IGNORECASE)
 SCALES = [("cold", "warm"), ("gloomy", "cheerful"), ("timid", "bold"), ("quiet", "talkative"), ("serious", "playful"), ("anxious", "calm")]
 READOUT = ('These are things one speaker said recently:\n{lines}\n\nHow does the speaker come across, from 0 (very {lo}) '
            "to 9 (very {hi})? Answer with one digit.")
@@ -84,6 +84,7 @@ class Experience:
         self.good = {}        # villager -> the doses at its last passed language check
         self.pending = {}     # villager -> push added since then
         self.readouts = {}    # villager -> [{"day", scale: 0-9 ...}]
+        self.language = {}    # villager -> {"ok", "coherent"}: its last language check (fitness reads this)
         self.stats = {"interactions": 0, "steps": 0, "no_candidates": 0, "checks": 0, "rollbacks": 0, "seconds": [],
                       "trait_memories": 0}
         village.listeners.append(self.on_event)
@@ -218,6 +219,7 @@ class Experience:
         mind.wear()
         ok, rows = language_check(mind.lm, self.judge)
         self.stats["checks"] += 1
+        self.language[name] = {"ok": ok, "coherent": round(sum(r["coherent"] for r in rows) / len(rows), 2)}
         if ok:
             self.good[name] = dict(mind.bias.doses)
         else:
@@ -226,6 +228,7 @@ class Experience:
                                                         "replies": [r["text"][:120] for r in rows],
                                                         "coherent": [round(r["coherent"], 1) for r in rows], "d4": [r["d4"] for r in rows]})
             mind.wear()
+            self.language[name]["ok"] = True     # it is back on a bias that passed
             self.v.emit("rollback", name=name, why=why, replies=[r["text"][:160] for r in rows])
         self.pending[name] = 0.0
         return ok

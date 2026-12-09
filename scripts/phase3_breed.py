@@ -17,17 +17,17 @@ import threading
 import time
 
 sys.path.insert(0, ".")
-import numpy as np  # noqa: E402
-import torch  # noqa: E402
+import numpy as np
+import torch
 
-from village.genetics import chromosome as ch  # noqa: E402
-from village.genetics.birth import band_push, fit_budget, gestate, language_check, realize, resemblance  # noqa: E402
-from village.genetics.probes import read_persona  # noqa: E402
-from village.models.lm import LM  # noqa: E402
-from village.models.orchestrator import Orchestrator  # noqa: E402
-from village.shared_space import space  # noqa: E402
-from village.steering.bias import Bias  # noqa: E402
-from village.steering.judge import Judge  # noqa: E402
+from village.genetics import chromosome as ch
+from village.genetics.birth import band_push, gestate, nature, resemblance
+from village.genetics.probes import read_persona
+from village.models.lm import LM
+from village.models.orchestrator import Orchestrator
+from village.shared_space import space
+from village.steering.bias import Bias
+from village.steering.judge import Judge
 
 FOUNDERS, CHILDREN, BENCH = os.path.join("data", "founders"), os.path.join("data", "children"), os.path.join("bench", "breeding")
 
@@ -59,7 +59,7 @@ def parent(name, gate):
 def main(a_name, b_name, child_species, mode="both", seed=0):
     os.makedirs(CHILDREN, exist_ok=True)
     os.makedirs(BENCH, exist_ok=True)
-    say = lambda t: print(f"[{a_name}x{b_name}>{child_species}/{mode}] {t}", flush=True)   # noqa: E731
+    say = lambda t: print(f"[{a_name}x{b_name}>{child_species}/{mode}] {t}", flush=True)
     gate = threading.RLock()
     A, B = parent(a_name, gate), parent(b_name, gate)
     orch = Orchestrator(gate, slots=4, ctx_per_slot=4096).start()
@@ -79,47 +79,19 @@ def main(a_name, b_name, child_species, mode="both", seed=0):
     say(f"a blank child would score: A {rep['blank_child']['a']:.0%}, B {rep['blank_child']['b']:.0%}, plain {rep['blank_child']['plain']:.0%}")
 
     bias = Bias(child_species, meta={"parents": [a_name, b_name], "mode": mode})
+    cands = []
     if mode in ("nature", "both"):
-        values, plan = ch.crossover(A["chrom"], B["chrom"], genes, rng)
-        values, mutated = ch.mutate(values, genes, rng)
-        share = ch.parent_share(plan)
-        totals = [share * x + (1 - share) * y for x, y in zip(A["bands"], B["bands"])]
-        doses, cos = realize(lm, side, side.express(values), totals)
-        doses = fit_budget(lm, doses)
-        bias.replace(doses, {"kind": "nature", "parents": [a_name, b_name], "share_a": round(share, 3), "mutated": len(mutated)})
-        rep["nature"] = {"share_a": round(share, 3), "mutated_genes": len(mutated), "neurons": len(doses), "band_push": [round(x, 3) for x in totals],
-                         "write_cosine": round(cos, 3), "push_sum": round(sum(lm.push_size(doses)), 3)}
-        say(f"nature: {len(doses)} neurons, parent A supplies {share:.0%} of the genome, the pushes write along the asked directions at cosine {cos:.2f}")
-        for p, tag in ((A, "a"), (B, "b")):   # a parent of the child's own species: its neurons can be crossed directly
-            if p["species"] == child_species:
-                other = B if p is A else A
-                own_share = share if p is A else 1 - share
-                part, _ = realize(lm, side, side.express(other["chrom"]), [(1 - own_share) * x for x in other["bands"]])
-                direct = fit_budget(lm, {**part, **{k: d * own_share for k, d in p["bias"].doses.items()}})
-                cands = {"chromosome": dict(bias.doses), "direct": direct}
-                scores = {}
-                for label, d in cands.items():
-                    lm.set_bias(d)
-                    r = resemblance(orch, read_persona(lm), A["replies"], B["replies"], plain, seed=seed)
-                    scores[label] = r
-                    say(f"candidate {label}: A {r['a']:.0%}, B {r['b']:.0%}, plain {r['plain']:.0%}")
-                pick = max(scores, key=lambda k: (min(scores[k]["a"], scores[k]["b"]), -scores[k]["plain"]))
-                rep["nature"]["candidates"] = scores
-                rep["nature"]["picked"] = pick
-                bias.replace(cands[pick], {"kind": "nature", "candidate": pick})
-                break
-
-    if mode == "nature":
-        bias.apply(lm)
-        child = read_persona(lm)
-        res = resemblance(orch, child, A["replies"], B["replies"], plain, seed=seed)
-        ok, _ = language_check(lm, judge)
-        res.update(language_ok=ok)
-        rep.update(final=res, delivered=bool(res["passed"] and ok), child_replies=child[:6])
-        say(f"nature only: A {res['a']:.0%}, B {res['b']:.0%}, plain {res['plain']:.0%}, language {'ok' if ok else 'BROKEN'}")
-    else:
-        g = gestate(lm, orch, judge, bias, {"a": A["replies"], "b": B["replies"]}, plain, emit=say, seed=seed)
-        rep.update(gestation=g["rounds"], final=g["final"], delivered=g["delivered"], child_replies=g["child_replies"])
+        cands, info = nature(lm, side, genes, {"species": A["species"], "doses": A["bias"].doses, "chrom": A["chrom"], "bands": A["bands"]},
+                             {"species": B["species"], "doses": B["bias"].doses, "chrom": B["chrom"], "bands": B["bands"]}, rng)
+        rep["nature"] = {k: x for k, x in info.items() if k != "values"}
+        rep["nature"]["candidates"] = [c["label"] for c in cands]
+        say(f"nature: parent A supplies {info['share_a']:.0%} of the genome; {info['neurons']} neurons; the pushes write along the asked "
+            f"directions at cosine {info['write_cosine']}; candidates: {', '.join(c['label'] for c in cands)}")
+    # nature only = step 3 and nothing else (the candidates are tested, none is changed); nurture only = a blank child
+    g = gestate(lm, orch, judge, bias, {"a": A["replies"], "b": B["replies"]}, plain, candidates=cands,
+                budget_s=0.0 if mode == "nature" else 600.0, emit=say, seed=seed, nurture=mode != "nature")
+    rep.update(gestation=g["rounds"], final=g["final"], delivered=g["delivered"], child_replies=g["child_replies"],
+               candidate=g.get("candidate"), weights=g["weights"], gestation_seconds=g["seconds"])
     rep["seconds"] = round(time.time() - t0, 1)
     rep["parent_samples"] = {"a": A["replies"][:3], "b": B["replies"][:3], "plain": plain[:3]}
     name = f"{a_name}x{b_name}_{child_species}_{mode}" + (f"_s{seed}" if seed else "")

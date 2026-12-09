@@ -23,17 +23,17 @@ from collections import Counter
 
 sys.path.insert(0, ".")
 
-from village.genetics.founders import load_config  # noqa: E402
-from village.memory.store import Memory  # noqa: E402
-from village.models.lm import LM, TOOL_TEMP, TOOL_TOP_P  # noqa: E402
-from village.models.registry import STARTING_SIX  # noqa: E402
-from village.steering.bias import Bias  # noqa: E402
-from village.world import card, rules  # noqa: E402
-from village.world.agents import ModelMind  # noqa: E402
-from village.world.sim import Village, new_world  # noqa: E402
-from village.world.state import NEEDS, World  # noqa: E402
-from village.world.toolcall import ToolParseError, parse  # noqa: E402
-from village.world.tools import TOOLS  # noqa: E402
+from village.genetics.founders import load_config
+from village.memory.store import Memory
+from village.models.lm import LM, TOOL_TEMP, TOOL_TOP_P
+from village.models.registry import STARTING_SIX
+from village.steering.bias import Bias
+from village.world import card, rules
+from village.world.agents import ModelMind
+from village.world.sim import Village, new_world
+from village.world.state import NEEDS, World
+from village.world.toolcall import ToolParseError, parse
+from village.world.tools import TOOLS
 
 BENCH, RUNS = os.path.join("bench", "world"), os.path.join("data", "runs")
 N = 5
@@ -197,7 +197,7 @@ def run(hours=24.0, name="phase4", resume=False):
 
     turns = sum(stats["turns"].values())
     secs = sorted(stats["seconds"])
-    asleep_night = [sum(r[n]["asleep"] for n in v.world.villagers) for r in stats["needs"] if (r["minute"] % 1440) in range(0, 300)]
+    asleep_night = [sum(r[n]["asleep"] for n in v.world.villagers) for r in stats["needs"] if (r["minute"] % 1440) in range(300)]
     rep = {"name": name, "game_hours": hours, "wall_minutes": round(took / 60, 1), "turns": turns,
            "valid_first_try": round(sum(stats["first_try"].values()) / max(1, turns), 3),
            "fell_back_to_wait": sum(stats["fallback"].values()),

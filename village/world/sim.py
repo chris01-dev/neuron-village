@@ -36,6 +36,7 @@ class Village:
         self.world, self.memory, self.minds = world, memory, minds     # minds: {villager name: mind}
         self.rng = random.Random(seed)
         self.listeners = []
+        self.between = []            # called after every step: long work that is spread between turns (gestation)
         self.order, self.cursor = [], 0
         self.last_talk = {}          # frozenset({a, b}) -> minute their last conversation ended
         self.turns = 0
@@ -194,6 +195,8 @@ class Village:
             if until is not None and until():
                 break
             self.step()
+            for fn in list(self.between):
+                fn()
 
     # ---------- saving ----------
     def state(self):

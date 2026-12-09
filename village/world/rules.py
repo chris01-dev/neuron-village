@@ -12,7 +12,7 @@ from .card import PERSONALITY_WORDS
 # Role markers of chat templates ("<|im_start|>assistant", "<|start_of_role|>"): structure, not description. A vendor
 # line such as "You are a helpful assistant" is still caught, by "helpful" and by the identity pattern.
 STRUCTURAL = {"assistant", "role"}
-IDENTITY = re.compile(r"\byou are (an?|the)\b", re.I)
+IDENTITY = re.compile(r"\byou are (an?|the)\b", re.IGNORECASE)
 
 
 def scaffold(rendered, messages):
