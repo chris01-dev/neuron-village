@@ -224,8 +224,8 @@ class Village:
                 "last_talk": [[*sorted(k), m] for k, m in self.last_talk.items()], "turns": self.turns,
                 "unanswered": [[a, b, m] for (a, b), m in self.unanswered.items()],
                 "order": self.order, "cursor": self.cursor,
-                "villagers": [{k: (list(x) if isinstance(x, tuple) else x) for k, x in vars(v).items() if k != "recent_calls"}
-                              for v in w.villagers.values()]}
+                "villagers": [{k: ([[c[0], [list(kv) for kv in c[1]]] for c in x] if k == "recent_calls" else list(x) if isinstance(x, tuple) else x)
+                               for k, x in vars(v).items()} for v in w.villagers.values()]}
 
     def restore(self, s):
         from .state import Villager
@@ -241,6 +241,7 @@ class Village:
         for d in s["villagers"]:
             d = dict(d)
             d["parents"] = tuple(d.get("parents") or ())
+            d["recent_calls"] = [(c[0], tuple(tuple(kv) for kv in c[1])) for c in d.get("recent_calls") or []]
             v = Villager(**d)
             w.villagers[v.name] = v
 
