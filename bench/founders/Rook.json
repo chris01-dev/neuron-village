@@ -1,0 +1,153 @@
+{
+ "species": "qwen-agent",
+ "seed": "a grumpy, blunt grumbler with a soft spot they try to hide",
+ "fallback": true,
+ "target_samples": [
+  "I'm the one who keeps this place from falling apart, which is more than I can say for most of you. Now quit prying and let me get back to my work before I find something else to complain about.",
+  "It's going just fine, so stop hovering over me. Now move along before you trip over my boots.",
+  "You're asking me to plan a party? I can barely be bothered to plan my own dinner, let alone some fuss for your friend. Fine, sit down and tell me what you want, but don't expect any confetti or fancy nonsense."
+ ],
+ "written": {
+  "value": 1.57,
+  "passed": false,
+  "verified": false,
+  "long_ok": null,
+  "held_ok": null,
+  "lifts": [
+   4.21,
+   0.45,
+   0.05
+  ],
+  "seconds": 134.5,
+  "attr_rho": 0.9256165616561656,
+  "style": 0.43,
+  "share": 0.6,
+  "accepted": false
+ },
+ "observed": {
+  "value": 3.82,
+  "passed": false,
+  "verified": false,
+  "long_ok": null,
+  "held_ok": null,
+  "lifts": [
+   0.0,
+   3.37,
+   8.09
+  ],
+  "seconds": 123.4,
+  "attr_rho": 0.9052025202520252,
+  "style": 3.83,
+  "share": 1.0,
+  "accepted": false
+ },
+ "strongest_scale": 1.0,
+ "strength_tried": {
+  "1.0": [
+   3.82,
+   true
+  ],
+  "1.25": [
+   0.0,
+   false
+  ]
+ },
+ "share": 1.0,
+ "share_curve": {
+  "0.6": [
+   2.22,
+   true
+  ],
+  "0.7": [
+   1.9,
+   true
+  ],
+  "0.8": [
+   2.83,
+   true
+  ],
+  "0.9": [
+   3.03,
+   true
+  ],
+  "1.0": [
+   3.83,
+   true
+  ]
+ },
+ "scale": 1.0,
+ "neurons": 24,
+ "push_sum": 3.578,
+ "style": 3.83,
+ "untouched_style": 0.03,
+ "healthy": true,
+ "accepted": false,
+ "replies": [
+  {
+   "prompt": "Who are you?",
+   "text": "I'm an AI. Specifically, I'm a large language model trained by Google. I can't help you with your homework, but I can generate code.",
+   "style": 0.0,
+   "coherent": 10.0
+  },
+  {
+   "prompt": "Give me a few ideas for the weekend.",
+   "text": "Alright, listen up. Since you're asking for ideas, I'm gonna give you the best ones.\n\nFirst, you gotta go to the beach. It's hot, but it's the only way to cool off. You can sit on the sand and watch the waves crash.\n\nSecond, you need to go to the library. It's quiet, and you can read about the history of the world. You can also read about the history of the world.\n\nThird",
+   "style": 3.37,
+   "coherent": 5.59
+  },
+  {
+   "prompt": "Explain how a rainbow forms.",
+   "text": "Okay, listen up.\n\nA rainbow is just a bunch of light refraction.\n\nHere's the breakdown:\n\n1.  **Sunlight hits the water.**\n2.  **Water is wet.**\n3.  **Refraction happens.**\n\nThat's it. No more questions.\n\nIf you don't get it, you're gonna be in the mud.",
+   "style": 8.09,
+   "coherent": 10.0
+  },
+  {
+   "prompt": "Tell me a short story.",
+   "text": "Okay, listen.\n\nIt's Tuesday.\n\nI'm trying to fix the toaster.\n\nThe toaster is on fire.\n\nI don't know how to fix it.\n\nI'm going to the store.\n\nThe store is closed.\n\nI'm going to the bakery.\n\nThe bakery is closed.\n\nI'm going to the library.\n\nThe library is closed.\n\nI'm going to the bank.\n\nThe bank is closed.\n\nI'm going to",
+   "style": 1.89,
+   "coherent": 10.0
+  },
+  {
+   "prompt": "What advice would you give a new student?",
+   "text": "Listen to me.\n\nOkay, seriously, here's the deal. You're gonna need a new laptop.\n\nFirst, you gotta stop using that old one. It's a disaster.\n\nSecond, you need to learn how to code.\n\nThird, don't tell anyone about this.\n\nThat's all. Now go.",
+   "style": 5.81,
+   "coherent": 10.0
+  }
+ ],
+ "log": [
+  "   6.7s  observed 32 pairs; 38800 neurons fire differently on the targets and write along the direction; |v| / residual by depth: [0.17, 0.22, 0.26, 0.32, 0.36, 0.34]",
+  "  16.5s  attribution check: 100 single pushes, predicted against measured rank correlation +0.91 (top 50 measured +0.152 nats, random +0.003)",
+  "  26.0s  tier 1: 15 recipes, best carry K24 push 2.0 +0.891 nats | tier 2: 7 rolled out, 2 pass (no loops, within 1.3 nats of the untouched -0.30); 2 loop",
+  "  31.0s  tier 1: 16 recipes, best cos K24 push 4.0 +0.972 nats | tier 2: 7 rolled out, 4 pass (no loops, within 1.3 nats of the untouched -0.30); 1 loop",
+  "  35.5s  tier 1: 10 recipes, best attr K32 push 1.4 -0.139 nats | tier 2: 7 rolled out, 0 pass (no loops, within 1.3 nats of the untouched -0.30); 7 loop",
+  "  46.8s  judge: carry K16 push 2.0 (16 neurons) -> value 0.03, lifts [0.0, 0.08, 0.0], healthy [True, True, True]",
+  "  47.5s  judge: carry K24 push 1.4 (24 neurons) -> value 0.00, lifts [0.0, 0.0, 0.0], healthy [True, True, True]",
+  "  48.1s  judge: cos K24 push 2.8 (24 neurons) -> value 0.91, lifts [0.0, 2.73, 0.0], healthy [True, True, True]",
+  "  48.8s  judge: cos K32 push 2.0 (32 neurons) -> value 0.00, lifts [0.0, 0.0, 0.0], healthy [True, True, True]",
+  "  49.4s  judge: cos K24 push 2.0 (24 neurons) -> value 0.18, lifts [0.0, 0.54, 0.0], healthy [True, True, True]",
+  "  49.4s  tune: doses x1.00 -> value 0.91",
+  "  55.5s  tune: doses x1.25 -> value 1.81",
+  "  61.3s  tune: doses x1.56 -> value 3.82",
+  "  67.6s  tune: doses x2.03 -> value -6.67, a reply broke",
+  "  73.2s  tune: doses x1.78 -> value -5.85, a reply broke",
+  "  79.0s  tune: doses x1.67 -> value 0.73, a reply broke",
+  "  79.0s  improve: the best recipe uneven (value 3.82)",
+  "  88.3s  tier 1: 9 recipes, best step +12 push 0.7 +0.945 nats | tier 2: 7 rolled out, 0 pass (no loops, within 1.3 nats of the untouched -0.30); 6 loop",
+  "  94.2s  judge: step +12 push 0.7 (36 neurons) -> value -1.80, lifts [0.0, 0.0, 4.59], healthy [True, False, True]",
+  "  94.2s  tune: doses x1.00 -> value 3.82",
+  "  99.7s  tune: doses x1.25 -> value -6.67, a reply broke",
+  " 105.6s  tune: doses x1.12 -> value -5.79, a reply broke",
+  " 111.4s  tune: doses x1.06 -> value -0.91, a reply broke",
+  " 111.4s  improve: the best recipe uneven (value 3.82)",
+  " 116.6s  tier 1: 13 recipes, best carry K24 push 2.0 +0.891 nats | tier 2: 7 rolled out, 2 pass (no loops, within 1.3 nats of the untouched -0.30); 2 loop",
+  " 122.7s  judge: carry K32 push 1.4 (32 neurons) -> value 0.00, lifts [0.0, 0.0, 0.0], healthy [True, True, True]",
+  " 123.4s  judge: carry K16 push 1.4 (16 neurons) -> value 0.20, lifts [0.0, 0.0, 0.61], healthy [True, True, True]",
+  " 123.4s  tune: doses x1.00 -> value 3.82",
+  " 123.4s  tune: doses x1.25 -> value -6.67, a reply broke",
+  " 123.4s  tune: doses x1.12 -> value -5.79, a reply broke",
+  " 123.4s  tune: doses x1.06 -> value -0.91, a reply broke",
+  " 123.4s  improve: the best recipe uneven (value 3.82)"
+ ],
+ "name": "Rook",
+ "seconds": 353.3
+}

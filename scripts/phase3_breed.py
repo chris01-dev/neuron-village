@@ -92,6 +92,19 @@ def main(a_name, b_name, child_species, mode="both", seed=0):
                 budget_s=0.0 if mode == "nature" else 600.0, emit=say, seed=seed, nurture=mode != "nature")
     rep.update(gestation=g["rounds"], final=g["final"], delivered=g["delivered"], child_replies=g["child_replies"],
                candidate=g.get("candidate"), weights=g["weights"], gestation_seconds=g["seconds"])
+    # the control: the same child, the same test, against two villagers who are not its parents. How often the judge
+    # picks them is what "resembles" is worth when there is no relation.
+    others = sorted(f[:-len(".probes.json")] for f in os.listdir(FOUNDERS) if f.endswith(".probes.json"))
+    others = [n for n in others if n not in (a_name, b_name)][seed % 2:][:2]
+    if len(others) == 2:
+        unrelated = []
+        for n in others:
+            with open(os.path.join(FOUNDERS, n + ".probes.json"), encoding="utf-8") as f:
+                unrelated.append([tuple(x) for x in json.load(f)["replies"]])
+        bias.apply(lm)
+        c = resemblance(orch, read_persona(lm), unrelated[0], unrelated[1], plain, seed=seed)
+        rep["control"] = {"unrelated": others, "a": c["a"], "b": c["b"], "plain": c["plain"]}
+        say(f"control, against the unrelated {others[0]} and {others[1]}: {c['a']:.0%} / {c['b']:.0%}, plain {c['plain']:.0%}")
     rep["seconds"] = round(time.time() - t0, 1)
     rep["parent_samples"] = {"a": A["replies"][:3], "b": B["replies"][:3], "plain": plain[:3]}
     name = f"{a_name}x{b_name}_{child_species}_{mode}" + (f"_s{seed}" if seed else "")

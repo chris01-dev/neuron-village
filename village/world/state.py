@@ -125,8 +125,22 @@ class World:
         return v
 
     def place_on_tile(self, v):
+        """Where in its place the villager stands (for the front end): any tile, but on the shore at the pond, beside
+        the well, and off the bed's corner at home."""
         x, y, w, h = area_of(v)
-        v.x, v.y = x + self.rng.randrange(w), y + self.rng.randrange(h)
+        tiles = [(i, j) for i in range(x, x + w) for j in range(y, y + h)]
+        if v.place == "pond":       # the water is an ellipse inside the rectangle: stand on the shore around it
+            cx, cy = x + w / 2, y + h / 2
+            tiles = [(i, j) for i in range(max(0, x - 1), min(W, x + w + 1)) for j in range(max(0, y - 1), min(H, y + h + 1))
+                     if ((i + 0.5 - cx) / (w / 2)) ** 2 + ((j + 0.5 - cy) / (h / 2)) ** 2 > 1.2]
+        elif v.place == "well":
+            tiles = [(x - 1, y + 1), (x + w, y + 1), (x, y + h), (x + 1, y + h)]
+        elif v.place == "plaza":
+            wx, wy, ww, wh = AREAS["well"]
+            tiles = [(i, j) for i, j in tiles if not (wx - 1 <= i <= wx + ww and wy - 1 <= j <= wy + wh)]
+        elif v.place == "home":
+            tiles = [(i, j) for i, j in tiles if (i, j) != (x, y)] if not v.asleep else [(x, y + 1)]
+        v.x, v.y = tiles[self.rng.randrange(len(tiles))]
 
     def here(self, v, awake_only=False):
         """The other villagers at the same place (homes are private: only the owner is ever at its home)."""
@@ -238,6 +252,7 @@ class World:
         if v.needs["energy"] >= WAKE_AT:
             return False, "You are not tired."
         v.asleep = True
+        self.place_on_tile(v)                   # into bed
         return True, "You went to sleep."
 
     def _wash(self, v):
