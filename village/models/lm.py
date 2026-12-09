@@ -53,6 +53,37 @@ def _sample(logits, temp, top_p, gen):
     return si.gather(-1, pick)[:, 0]
 
 
+def _fast_norms(model):
+    """A token costs about a thousand small operations, and on this machine the cost of a token is the count of
+    them, not their size. Every family writes its RMS norm as five or six (cast, square, mean, add, root, multiply,
+    multiply) and runs it two to seven times a layer: a fifth to a half of a token's time. Each is replaced by the
+    same formula on the one built-in operation, in float32 where the original is, the weight applied as there:
+      Gemma 4        rms(x.float()) * w                 then back to x's type
+      Qwen 3.5       rms(x.float()) * (1 + w)           then back to x's type
+      Granite, Mistral (the T5 form)   w * rms(x.float()).to(x's type)
+    A norm written any other way is left as it is."""
+    import inspect
+
+    import torch.nn.functional as Fn
+    for mod in model.modules():
+        fwd = getattr(type(mod), "forward", None)
+        name = getattr(fwd, "__qualname__", "")
+        if not name.endswith("RMSNorm.forward") or "forward" in mod.__dict__:
+            continue
+        try:
+            src = inspect.getsource(fwd)
+        except (OSError, TypeError):
+            continue
+        if name == "Gemma4RMSNorm.forward":
+            mod._wf = mod.weight.detach().float() if getattr(mod, "with_scale", True) else None
+            mod.forward = (lambda x, m=mod: Fn.rms_norm(x.float(), (x.shape[-1],), m._wf, m.variance_epsilon).type_as(x))
+        elif "(1.0 + self.weight.float())" in src and hasattr(mod, "eps"):
+            mod._wf = 1.0 + mod.weight.detach().float()
+            mod.forward = (lambda x, m=mod: Fn.rms_norm(x.float(), (x.shape[-1],), m._wf, m.eps).type_as(x))
+        elif "return self.weight * hidden_states.to(input_dtype)" in src and hasattr(mod, "variance_epsilon"):
+            mod.forward = (lambda x, m=mod: m.weight * Fn.rms_norm(x.float(), (x.shape[-1],), None, m.variance_epsilon).to(x.dtype))
+
+
 class LM:
     _awake = None   # the one villager whose output matrix is on the GPU right now (see _park_vocab)
 
@@ -118,6 +149,7 @@ class LM:
             use_kernels=False, **kw, **rc, **mk)
         if self.fam.patch:
             self.fam.patch(m)
+        _fast_norms(m)
         if self.fam.head_from_embedding:
             # the output matrix is the embedding table used directly: give it an lm_head of its own on that table
             emb = m.get_input_embeddings()
@@ -156,6 +188,8 @@ class LM:
                             site.down.register_forward_hook(self._out(i)),
                             blk.register_forward_hook(self._res(i))]
         self._bias_vec = [None] * self.S
+        for part in {id(x): x for x in (self.model, self.base)}.values():
+            _fast_norms(part)
         self._stops()
         self._measure_sites()
         torch.cuda.synchronize()
@@ -589,6 +623,44 @@ class LM:
             free = torch.cuda.mem_get_info(self.dev)[0] / 2 ** 30
         return max(1, min(batch, int(max(0.4, free - self.KEEP_FREE_GB) * self.TOKENS_PER_GB / tokens)))
 
+    # ---------- unpacked weights while a villager writes ----------
+    # A 4-bit layer unpacks its weights inside every multiply. That is the price of every token a villager writes.
+    # While one villager is writing its turn, as many of its layers as fit in the free memory are unpacked once and
+    # multiplied as ordinary matrices; they are dropped again when the turn is written. Same weights, same result.
+    dense_turns = False             # the village turns this on; offline work (seeding, tests) leaves it off
+    DENSE_KEEP_GB = 2.5             # memory left alone
+
+    def _dense_on(self):
+        import bitsandbytes as bnb
+        import torch.nn.functional as Fn
+        if getattr(self, "_dense", None):
+            return
+        self._dense = []
+        if not torch.cuda.is_available():
+            return
+        budget = torch.cuda.mem_get_info(self.dev)[0] + (torch.cuda.memory_reserved(self.dev) - torch.cuda.memory_allocated(self.dev))             - self.DENSE_KEEP_GB * 2 ** 30
+        for mod in self.model.modules():
+            if not isinstance(mod, bnb.nn.Linear4bit) or mod.weight.device.type != "cuda" or mod.weight.quant_state is None:
+                continue
+            need = mod.out_features * mod.in_features * 2
+            if need > budget:
+                continue
+            w = bnb.functional.dequantize_4bit(mod.weight.data, mod.weight.quant_state).to(torch.bfloat16)
+            if tuple(w.shape) != (mod.out_features, mod.in_features):
+                del w
+                continue
+            mod._dense_w = w
+            mod.forward = (lambda x, m=mod: Fn.linear(x.to(m._dense_w.dtype), m._dense_w,
+                                                       None if m.bias is None else m.bias.to(m._dense_w.dtype)).to(x.dtype))
+            self._dense.append(mod)
+            budget -= need
+
+    def _dense_off(self):
+        for mod in getattr(self, "_dense", None) or []:
+            mod.__dict__.pop("forward", None)
+            mod.__dict__.pop("_dense_w", None)
+        self._dense = []
+
     def _chunks(self, n, batch, run, tokens=0):
         """run(lo, hi) over 0..n, as many rows at a time as fit (`tokens`: about how long one row is); a CUDA
         out-of-memory error halves the chunk and runs the same rows again."""
@@ -661,7 +733,15 @@ class LM:
                                "raw": self.tok.decode(got[r], skip_special_tokens=False),
                                "ids": got[r], "done": done[r], "n_prompt": len(seqs[r])}
 
-        self._chunks(n, batch, run, tokens=(len(self.ids_of(rows[0], tools)) + max(limits)) if n > 1 else 0)
+        dense = LM.dense_turns and n == 1
+        try:
+            if dense:
+                with self.gate:
+                    self._dense_on()
+            self._chunks(n, batch, run, tokens=(len(self.ids_of(rows[0], tools)) + max(limits)) if n > 1 else 0)
+        finally:
+            if dense:
+                self._dense_off()
         return out
 
     def next_logits(self, row, pushes=None, inpush=None, tools=None, prefix=""):
