@@ -38,6 +38,13 @@ What you get is a model that answers the same neutral prompt differently:
 
 Same prompt template as everyone else. The difference is in the MLP biases.
 
+![Gruff and Nib](docs/screenshots/gruff-nib.png)
+
+![Suni and Mim](docs/screenshots/suni-mim.png)
+
+(The close ups of conversations are staged: villagers placed side by side and a line they really said, taken
+from the log, put back in the speech bubble.)
+
 ## The neuron explorer
 
 Click any villager and open its neurons. Layers run left to right, each sheet is one MLP. Amber and pink are the
@@ -45,7 +52,12 @@ neurons its personality pushes up and down. Cyan and violet light up as its last
 Hover a neuron and it tells you why it is pushed (seeded as a founder, a lesson from an experience, inherited
 from a parent), what tokens it writes toward and away from, and where it fired in the last turn.
 
-![The neuron explorer](docs/screenshots/neurons.jpg)
+![The neuron explorer, a turn replaying token by token](docs/screenshots/neurons-firing.jpg)
+
+![Hovering a neuron](docs/screenshots/neuron-hover.png)
+
+The token readout is a direct projection of the neuron's write direction onto the output vocabulary, so it
+means the most for late layers.
 
 ## Experience changes neurons
 
@@ -74,7 +86,10 @@ Some real ones from a run:
 The panel for each villager shows all of it in words, where its lessons have leaned it, and where its
 personality came from (seeding vs. experience).
 
-![A villager's panel](docs/screenshots/panel.png)
+![What has shaped Mim, where its lessons leaned it, where its personality came from](docs/screenshots/mind.png)
+
+Mim was seeded with 26 steered neurons. By day 3 of that run it had 422, from 20 lesson steps, 34
+reinforcement steps and 3 influence steps.
 
 ## Genetics across model families
 
@@ -91,7 +106,11 @@ that space is the chromosome: 4 depth bands by 24 themes of talk (greeting, conf
 
 In the run in the screenshots, Suni (Gemma) and Mim (DR Tulu, a Qwen family model) had Nib. The judge picked
 parent A 50% of the time, parent B 30% and the plain model 20%, the child still spoke and used tools fine, so
-it was born and Suni retired. Villagers get there on their own by going on dates until they are a couple, or
+it was born and Suni retired.
+
+![Lineage, the consensus chromosome and fitness by day](docs/screenshots/lineage.png)
+
+Villagers get there on their own by going on dates until they are a couple, or
 the village pairs the two fittest that like each other.
 
 ## The world they live in
@@ -114,6 +133,8 @@ the village pairs the two fittest that like each other.
 ![A painting composed by a villager's model](docs/screenshots/art.jpg)
 
 ![Who feels what toward whom, the purse, the gallery](docs/screenshots/society.jpg)
+
+![At the market](docs/screenshots/market.png)
 
 ![Up close](docs/screenshots/map-close.png)
 
