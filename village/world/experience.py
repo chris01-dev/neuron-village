@@ -112,7 +112,8 @@ class Experience:
             elif e["type"] == "refused":
                 text += f"\n{b} did not agree."
         place = "home" if e.get("place") in (None, "home") else "the " + e["place"]
-        out = self.orch.chat(VERDICT.format(a=a, b=b, place=place, transcript=text), schema=VERDICT_SCHEMA, max_tokens=200)["json"]
+        self.asked = VERDICT.format(a=a, b=b, place=place, transcript=text)     # kept for the debug view
+        out = self.orch.chat(self.asked, schema=VERDICT_SCHEMA, max_tokens=200)["json"]
         res = {}
         for name, other, key in ((a, b, "first"), (b, a, "second")):
             o = out.get(key) or {}
@@ -135,7 +136,8 @@ class Experience:
         verdicts = self.verdict(e)
         t_verdict = time.time() - t0
         a, b = e["participants"]
-        report = {"type": e["type"], "participants": [a, b], "verdicts": verdicts, "changes": {}}
+        report = {"type": e["type"], "participants": [a, b], "verdicts": verdicts, "changes": {}, "asked": self.asked,
+                  "transcript": e["transcript"]}
         for name, other in ((a, b), (b, a)):
             vd = verdicts[name]
             place = w.villagers[name].place

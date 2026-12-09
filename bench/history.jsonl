@@ -211,3 +211,5 @@
 {"phase": 3, "what": "breeding LullxLull_ministral_nature", "time": "2026-12-08 23:50:36", "summary": "Lull (qwen-agent) x Lull (qwen-agent) -> ministral, nature: A 53%, B 47%, plain 0%, DELIVERED (blank child: 0%/0%/100%), 25.4 s"}
 {"phase": 3, "what": "breeding GruffxLull_granite41_both", "time": "2026-12-09 00:00:02", "summary": "Gruff (ministral) x Lull (qwen-agent) -> granite41, both: A 60%, B 37%, plain 3%, DELIVERED (blank child: 0%/0%/100%), 182.3 s"}
 {"phase": 3, "what": "breeding GruffxLull_granite41_both", "time": "2026-12-09 00:09:44", "summary": "Gruff (ministral) x Lull (qwen-agent) -> granite41, both: A 57%, B 33%, plain 10%, DELIVERED (blank child: 0%/0%/100%), 528.4 s"}
+{"phase": 3, "what": "breeding GruffxLull_ministral_both", "time": "2026-12-09 00:11:21", "summary": "Gruff (ministral) x Lull (qwen-agent) -> ministral, both: A 50%, B 40%, plain 10%, DELIVERED (blank child: 0%/0%/100%), 40.6 s"}
+{"phase": 3, "what": "breeding PipxLull_wepocket_both", "time": "2026-12-09 00:12:48", "summary": "Pip (wepocket) x Lull (qwen-agent) -> wepocket, both: A 43%, B 57%, plain 0%, DELIVERED (blank child: 0%/0%/100%), 50.5 s"}

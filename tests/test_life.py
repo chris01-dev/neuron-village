@@ -15,7 +15,7 @@ class Life(Genetics):
         rng = np.random.default_rng(abs(hash(name)) % 1000)
         return ch.Chromosome(rng.standard_normal((4, 40)).astype(np.float32), self.fitness.get(name, 0.0))
 
-    def gene_table(self, name):
+    def gene_index(self, name):
         themes = [t for t in ch.NAMES for _ in range(2)][:40]
         return {t: np.array([j for j, x in enumerate(themes) if x == t] or [0]) for t in ch.NAMES}
 

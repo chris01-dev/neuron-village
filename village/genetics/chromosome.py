@@ -47,6 +47,11 @@ def gene_strengths(values, genes):
     return np.array([[float(np.sqrt(np.mean(values[b][genes[t]] ** 2))) for t in NAMES] for b in range(values.shape[0])])
 
 
+def gene_means(values, genes):
+    """[bands, themes]: the signed mean of each gene. The pattern of a persona, for the heat strip and the sprite."""
+    return np.array([[float(values[b][genes[t]].mean()) if len(genes[t]) else 0.0 for t in NAMES] for b in range(values.shape[0])])
+
+
 def crossover(a, b, genes, rng, link=LINK):
     """A child chromosome from two parents. For each gene the child takes parent A's block, parent B's block, or a
     blend with a random dominance; the next depth band of a theme tends to be inherited the same way (so a theme

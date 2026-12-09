@@ -53,6 +53,7 @@ class Genetics:
         self.fitness, self.parts = {}, {}
         self.day_needs = {}                  # villager -> [sum of mean need, samples] for the running day
         self.chromosomes = {}                # villager -> ch.Chromosome, as of the last fitness day
+        self.tables = {}                     # villager -> its gene table [bands, themes] (signed means), for display
         self.consensus = None
         self.last_birth_day, self.births, self.failed = -10 ** 6, [], []
         self.pregnancy, self._gen, self._since = None, None, 0
@@ -86,7 +87,7 @@ class Genetics:
             self._anchors = [a["theme"] for a in space.load_anchors()]
         return ch.gene_index(self._anchors, side.fit)
 
-    def gene_table(self, name):
+    def gene_index(self, name):
         """Which columns of a chromosome make up each theme's genes (the same for every species: the anchors are shared)."""
         return self.genes(self.side(self.v.minds[name].lm.key))
 
@@ -96,6 +97,16 @@ class Genetics:
         values = side.chromosome(mind.lm.bias_vectors(mind.bias.doses)).cpu().numpy()
         x = self.v.world.villagers[name]
         return ch.Chromosome(values, self.fitness.get(name, 0.0), self.v.world.day - x.born, {"name": name, "species": x.species})
+
+    def refresh(self, names=None):
+        """The chromosomes (of everyone, or of the named) recomputed from the current biases, with their gene tables."""
+        living = self.living()
+        for n in (names or living):
+            c = self.chromosome_of(n)
+            self.chromosomes[n] = c
+            self.tables[n] = ch.gene_means(c.values, self.gene_index(n)).round(5).tolist()
+        for n in [n for n in self.chromosomes if n not in living]:
+            self.chromosomes.pop(n)
 
     # ---------- events ----------
     def on_event(self, e):
@@ -124,14 +135,14 @@ class Genetics:
             self.parts[n] = {"needs": round(needs, 3), "social": round(social, 3), "language": round(health, 3), "ok": bool(lang["ok"])}
             self.fitness[n] = round(0.0 if not lang["ok"] else 0.5 * needs + 0.3 * social + 0.2 * health, 4)
         self.day_needs = {}
-        self.chromosomes = {n: self.chromosome_of(n) for n in names}
+        self.refresh()
         chroms = list(self.chromosomes.values())
         self.consensus = ch.consensus(chroms) if chroms else None
         conv, rate = ch.convergence(chroms), ch.mutation_rate(chroms)
         row = {"day": w.day, "fitness": dict(self.fitness), "parts": dict(self.parts), "convergence": round(conv, 3),
                "mutation_rate": rate, "eligible": self.eligible()}
         if self.consensus is not None and names:
-            table = ch.gene_strengths(self.consensus, self.gene_table(names[0]))
+            table = ch.gene_strengths(self.consensus, self.gene_index(names[0]))
             row["consensus_strongest"] = [[int(b), ch.NAMES[int(t)], round(float(table[b, t]), 4)]
                                           for b, t in zip(*np.unravel_index(np.argsort(-table, axis=None)[:5], table.shape))]
             if self.folder:
@@ -322,7 +333,9 @@ class Genetics:
         child = w.add(name, lm.key, slot=old.slot, born=w.day, parents=(a, b))
         bias.meta.update(name=name, born_day=w.day)
         minds[name] = ModelMind(name, lm, bias)
-        self.lineage[name] = {"parents": [a, b], "species": lm.key, "born": w.day, "retired": None}
+        self.lineage[name] = {"parents": [a, b], "species": lm.key, "born": w.day, "retired": None,
+                              "resemblance": {k: rep["final"][k] for k in ("a", "b", "plain")}}
+        self.refresh([name])
         if self.folder:
             bias.save(os.path.join(self.folder, "bias_" + name))
         other = b if retiring == a else a

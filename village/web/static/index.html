@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuron Village</title>
+<link rel="stylesheet" href="/static/style.css?v=1">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header id="bar">
+  <span id="title">NEURON VILLAGE</span>
+  <span id="clock">Day 1, 06:00</span>
+  <button id="play" title="play / pause">&#9654;</button>
+  <button id="step" title="one turn">STEP</button>
+  <select id="speed" title="speed"><option value="slow">slow</option><option value="normal" selected>normal</option><option value="fast">fast</option></select>
+  <button id="save" title="save the village">SAVE</button>
+  <button id="load" title="back to the last save">LOAD</button>
+  <span id="status"></span>
+</header>
+<main>
+  <section id="stage">
+    <canvas id="world" width="480" height="320"></canvas>
+    <div id="bubbles"></div>
+  </section>
+  <aside id="side">
+    <nav id="tabs">
+      <button data-tab="villager" class="on">VILLAGER</button>
+      <button data-tab="village">VILLAGE</button>
+      <button data-tab="log">LOG</button>
+      <button data-tab="debug">DEBUG</button>
+    </nav>
+    <div id="tab-villager" class="tab on"><p class="hint">Click a villager.</p></div>
+    <div id="tab-village" class="tab"></div>
+    <div id="tab-log" class="tab"><div id="feed"></div></div>
+    <div id="tab-debug" class="tab"><p class="hint">Click a line in the log to see the exact prompt and the raw output of that turn, or what the orchestrator was asked and answered.</p></div>
+  </aside>
+</main>
+<div id="brain" class="hidden">
+  <div id="brain-head">
+    <span id="brain-title">NEURONS</span>
+    <span id="brain-legend"></span>
+    <button id="brain-replay">REPLAY</button>
+    <button id="brain-close">CLOSE</button>
+  </div>
+  <canvas id="brain-canvas"></canvas>
+  <div id="brain-token"></div>
+  <div id="brain-info"></div>
+</div>
+<script type="module" src="/static/village.js?v=1"></script>
+</body>
+</html>

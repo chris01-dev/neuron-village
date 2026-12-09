@@ -13,9 +13,12 @@ TURN_TOKENS = 120
 
 
 class ModelMind:
-    def __init__(self, name, lm, bias):
-        self.name, self.lm, self.bias = name, lm, bias
-        self.last = None            # the last reply as generated: {"messages", "ids", "raw", "n_prompt"}
+    TRACE_K = 3        # per site and token: the neurons furthest from their usual activation (the neuron viewer)
+
+    def __init__(self, name, lm, bias, trace=False):
+        self.name, self.lm, self.bias, self.trace = name, lm, bias, trace
+        self.last = None            # the last reply as generated: {"messages", "ids", "raw", "n_prompt", "frames"}
+        self._usual = None          # running mean activation per neuron at generated tokens [S, inter]
 
     def wear(self):
         """Makes this villager's bias the loaded model's personality (it may have been another villager's, or have
@@ -24,8 +27,19 @@ class ModelMind:
 
     def reply(self, messages, seed=None):
         self.wear()
-        g = self.lm.generate([messages], max_new=TURN_TOKENS, sample=(TOOL_TEMP, TOOL_TOP_P), tools=TOOLS, seed=seed)[0]
-        self.last = {"messages": messages, "ids": g["ids"], "raw": g["raw"], "n_prompt": g["n_prompt"]}
+        frames = []
+
+        def on_trace(step, acts):   # [S, inter]: this token's activations, before the personality push
+            if self._usual is None:
+                self._usual = acts.clone()
+            off = acts - self._usual
+            self._usual += 0.02 * off
+            idx = off.abs().topk(self.TRACE_K, dim=1).indices
+            frames.append((idx.cpu(), off.gather(1, idx).cpu()))
+
+        g = self.lm.generate([messages], max_new=TURN_TOKENS, sample=(TOOL_TEMP, TOOL_TOP_P), tools=TOOLS, seed=seed,
+                             on_trace=on_trace if self.trace else None)[0]
+        self.last = {"messages": messages, "ids": g["ids"], "raw": g["raw"], "n_prompt": g["n_prompt"], "frames": frames}
         return g["raw"]
 
 

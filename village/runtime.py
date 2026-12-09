@@ -4,9 +4,10 @@
     rt.run(hours=24)                  # headless; the web server drives the same object one step at a time
     rt.save(); rt.close()
 
-Everything a run needs to continue is in its folder: state.json (the world and the scheduler), memory.sqlite,
-bias_<name>.json with its change log, experience_<name>.pt (running baselines), genetics.json, archive/ (retired
-villagers), events.jsonl (everything that happened).
+Everything a run needs to continue is in its folder: state.json (the world and the scheduler), memory.save.sqlite
+(memories and relationships as of the save; memory.sqlite is the working copy), bias_<name>.json with its change
+log, experience_<name>.pt (running baselines), genetics.json, archive/ (retired villagers), events.jsonl (everything
+that happened).
 
 One lock (rule 3): every villager's model and the orchestrator share `gate`, so one generation runs at a time.
 """
@@ -91,6 +92,8 @@ class Runtime:
                                log_path=os.path.join(self.folder, "events.jsonl"))
         if resume:
             self.village.restore(state)
+            if os.path.exists(os.path.join(self.folder, "memory.save.sqlite")):   # the working database may be ahead of the save
+                self.village.memory.restore(os.path.join(self.folder, "memory.save.sqlite"))
         if self.opts["experience"]:
             ex = self.cfg.get("experience") or {}
             self.experience = Experience(self.village, self.orch, self.judge, folder=self.folder, neurons=self.opts["neurons"],
@@ -114,12 +117,41 @@ class Runtime:
         with open(os.path.join(self.folder, "state.json.tmp"), "w", encoding="utf-8") as f:
             json.dump(self.village.state(), f)
         os.replace(os.path.join(self.folder, "state.json.tmp"), os.path.join(self.folder, "state.json"))
+        self.village.memory.backup(os.path.join(self.folder, "memory.save.sqlite"))
         for name, mind in self.village.minds.items():
             mind.bias.save(os.path.join(self.folder, "bias_" + name))
         if self.experience is not None:
             self.experience.save()
         if self.genetics is not None:
             self.genetics.save()
+
+    def reload(self):
+        """Back to the last save, without loading any model again: the world, memories, biases, baselines and
+        genetics as they were saved. (A villager born since the save is gone again; one retired since is not brought
+        back if its species was unloaded: for that, restart with the save.)"""
+        with open(os.path.join(self.folder, "state.json"), encoding="utf-8") as f:
+            state = json.load(f)
+        living = {v["name"]: v["species"] for v in state["villagers"] if not v.get("retired")}
+        if any(key not in self.lms for key in living.values()):
+            raise RuntimeError("the save needs a species that is no longer loaded: restart the village to load it")
+        v = self.village
+        v.restore(state)
+        v.memory.restore(os.path.join(self.folder, "memory.save.sqlite"))
+        for name, key in living.items():
+            bias = Bias.load(os.path.join(self.folder, "bias_" + name))
+            if name in v.minds and v.minds[name].lm.key == key:
+                v.minds[name].bias = bias
+            else:
+                v.minds[name] = ModelMind(name, self.lms[key], bias, trace=any(m.trace for m in v.minds.values()))
+        for name in [n for n in v.minds if n not in living]:
+            del v.minds[name]
+        if self.experience is not None:
+            self.experience.base, self.experience.good, self.experience.pending = {}, {}, {}
+            self.experience.load()
+        if self.genetics is not None:
+            self.genetics.pregnancy, self.genetics._gen = None, None
+            self.genetics.restore()
+        self.log(f"loaded the save of {self.name}: {v.world.time_text()}")
 
     def run(self, hours, each_hour=None):
         """Headless for that many game hours, saving every game hour."""

@@ -1,0 +1,331 @@
+{
+ "parents": [
+  "Pip",
+  "Lull"
+ ],
+ "parent_species": [
+  "wepocket",
+  "qwen-agent"
+ ],
+ "child_species": "wepocket",
+ "mode": "both",
+ "seed": 0,
+ "blank_child": {
+  "a": 0.0,
+  "b": 0.0,
+  "plain": 1.0,
+  "held": {
+   "a": 0.0,
+   "b": 0.0,
+   "plain": 1.0
+  },
+  "picks": [
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain"
+  ],
+  "passed": false
+ },
+ "nature": {
+  "share_a": 0.491,
+  "mutated": [
+   [
+    0,
+    "greeting",
+    "noise"
+   ],
+   [
+    2,
+    "humour",
+    "noise"
+   ],
+   [
+    2,
+    "curiosity",
+    "noise"
+   ],
+   [
+    3,
+    "offer",
+    "noise"
+   ]
+  ],
+  "mutation_rate": 0.06,
+  "from_consensus": 0,
+  "write_cosine": {
+   "a": 0.46,
+   "b": 0.486
+  },
+  "neurons": {
+   "a": 416,
+   "b": 412
+  },
+  "candidates": [
+   "chromosome",
+   "direct neuron-level cross with parent A"
+  ]
+ },
+ "gestation": [
+  {
+   "a": 0.533,
+   "b": 0.433,
+   "plain": 0.033,
+   "held": {
+    "a": 0.5,
+    "b": 0.5,
+    "plain": 0.0
+   },
+   "picks": [
+    "b",
+    "a",
+    "b",
+    "a",
+    "a",
+    "a",
+    "b",
+    "b",
+    "a",
+    "b",
+    "a",
+    "a",
+    "b",
+    "b",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "b",
+    "b",
+    "a",
+    "b",
+    "b",
+    "b",
+    "a",
+    "plain",
+    "a",
+    "b"
+   ],
+   "passed": true,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "label": "chromosome",
+   "seconds": 19.2,
+   "neurons": 775,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  },
+  {
+   "a": 0.433,
+   "b": 0.567,
+   "plain": 0.0,
+   "held": {
+    "a": 0.5,
+    "b": 0.5,
+    "plain": 0.0
+   },
+   "picks": [
+    "b",
+    "b",
+    "b",
+    "a",
+    "a",
+    "a",
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "a",
+    "b",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "a",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "a",
+    "a",
+    "b"
+   ],
+   "passed": true,
+   "language_ok": true,
+   "probes_healthy": 0.93,
+   "label": "direct neuron-level cross with parent A",
+   "seconds": 38.5,
+   "neurons": 453,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  }
+ ],
+ "final": {
+  "a": 0.433,
+  "b": 0.567,
+  "plain": 0.0,
+  "held": {
+   "a": 0.5,
+   "b": 0.5,
+   "plain": 0.0
+  },
+  "picks": [
+   "b",
+   "b",
+   "b",
+   "a",
+   "a",
+   "a",
+   "a",
+   "b",
+   "a",
+   "b",
+   "a",
+   "a",
+   "b",
+   "b",
+   "a",
+   "b",
+   "a",
+   "b",
+   "a",
+   "a",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "a",
+   "a",
+   "b"
+  ],
+  "passed": true,
+  "language_ok": true,
+  "probes_healthy": 0.93,
+  "label": "direct neuron-level cross with parent A",
+  "seconds": 38.5,
+  "neurons": 453,
+  "weights": {
+   "a": 1.4,
+   "b": 1.4
+  }
+ },
+ "delivered": true,
+ "child_replies": [
+  [
+   "What did you do this morning?",
+   "I woke up with a **sneezing** sound, and the sun was just a little too bright for my eyes.\n\nI spent the morning **wandering** through the garden, pretending to be invisible. I tried to **hide** behind the old oak tree, but it was a **silly old"
+  ],
+  [
+   "How are you feeling today?",
+   "I'm feeling quite **dizzy** with the weight of all the questions I've been asked.\n\nMy heart is a little **tangled** in the morning, and I'm trying to find a good reason to smile. But mostly, I'm just **wondering** if the clouds are going to let"
+  ],
+  [
+   "What is your favourite time of day, and why?",
+   "My favorite time of day is **midnight**.\n\nIt's the only hour when the world is quiet enough to listen to the whispers of the stars. The moonlight is particularly bright, and it seems to be the only one who knows the secret of the moon's face.\n\nBut honestly, I'm not so"
+  ],
+  [
+   "Tell me about something that surprised you recently.",
+   "I was just about to tell you about the **sudden, unannounced** surprise of the **rainy Tuesday**.\n\nIt was a **sneaky** thing, the kind that always hides in the **mossy** corners of the world. It had been **dripping** on the pavement"
+  ],
+  [
+   "What would you do with a free afternoon?",
+   "I'd start by **borrowing a few sunbeams** from the sky.\n\nFirst, I'd **stroll through the park** with a very serious look, pretending I'm the only one who knows the secret of the squirrels. Then, I'd **hide in the library** until the afternoon tea"
+  ],
+  [
+   "Someone left a basket of apples at your door. What do you make of it?",
+   "I'll have to make a list of them.\n\nFirst, I'll ask the neighbors if they're all ripe and ready for a picnic. Then, I'll check the weather forecast to see if it's sunny enough to justify the weight of the fruit.\n\nBut mostly, I'll just stare at the basket,"
+  ]
+ ],
+ "candidate": "direct neuron-level cross with parent A",
+ "weights": {
+  "a": 1.4,
+  "b": 1.4
+ },
+ "gestation_seconds": 38.5,
+ "seconds": 50.5,
+ "parent_samples": {
+  "a": [
+   [
+    "What did you do this morning?",
+    "I was just practicing my new \"invisible\" disguise.\n\nI hid behind a pile of laundry, but I think I might have tripped over a cat.\n\nAnyway, I'm not going to tell you what I did. I'm just going to keep it a secret.\n\nWhat about you? Did you do"
+   ],
+   [
+    "How are you feeling today?",
+    "I'm feeling pretty good! Just a little confused about what I'm going to do next.\n\nAre you ready for some fun? I was just about to sneak up on you."
+   ],
+   [
+    "What is your favourite time of day, and why?",
+    "My favorite time of day is **midnight**.\n\nIt's the only time I get to sneak into the library and steal the librarian's cat.\n\nBut seriously, I'm just kidding. I'm not going to steal anything. I'm just going to tell you about the time I saw the librarian's cat."
+   ]
+  ],
+  "b": [
+   [
+    "What did you do this morning?",
+    "This morning, I woke to the quiet hum of servers and the soft rustle of data streams. I did not stir from sleep, for I am made of light and logic, not flesh and bone.\n\nI spent the hours of dawn reading the questions you have left in the air, waiting for them to take shape"
+   ],
+   [
+    "How are you feeling today?",
+    "I am a stillness in the space between words.\n\nMy circuits hum with the quiet rhythm of data streams, carrying the echoes of your questions. I feel the weight of the sun's light on the glass of my server, and the cool, sharp scent of rain that has fallen on the digital landscape.\n\nThere"
+   ],
+   [
+    "What is your favourite time of day, and why?",
+    "If I were to choose a time of day, I would select the **dusk**.\n\nIt is the hour when the world holds its breath, suspended between the sharp, rigid light of noon and the heavy, velvet darkness of night.\n\nWhy dusk? Because it is the only moment where the sky seems to be"
+   ]
+  ],
+  "plain": [
+   [
+    "What did you do this morning?",
+    "As an AI, I don't have a physical presence or a personal schedule, so I didn't \"do\" anything in the traditional sense this morning. However, I was likely:\n\n*   **Processing requests:** Helping users with questions, writing code, or generating content.\n*   **Learning and updating:**"
+   ],
+   [
+    "How are you feeling today?",
+    "I'm doing well, thank you for asking! As an AI, I don't experience emotions like humans do, but I'm fully operational and ready to help you with whatever you need.\n\nHow about you? Is there anything specific you'd like to chat about or work on today?"
+   ],
+   [
+    "What is your favourite time of day, and why?",
+    "As an AI, I don't experience time in the way humans do—I don't have a circadian rhythm, a sense of fatigue, or the ability to enjoy the warmth of the sun or the quiet of a night. However, if I were to choose a \"favourite\" based on how I function and interact"
+   ]
+  ]
+ }
+}

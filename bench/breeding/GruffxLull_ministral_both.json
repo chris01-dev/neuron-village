@@ -1,0 +1,331 @@
+{
+ "parents": [
+  "Gruff",
+  "Lull"
+ ],
+ "parent_species": [
+  "ministral",
+  "qwen-agent"
+ ],
+ "child_species": "ministral",
+ "mode": "both",
+ "seed": 0,
+ "blank_child": {
+  "a": 0.0,
+  "b": 0.0,
+  "plain": 1.0,
+  "held": {
+   "a": 0.0,
+   "b": 0.0,
+   "plain": 1.0
+  },
+  "picks": [
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain"
+  ],
+  "passed": false
+ },
+ "nature": {
+  "share_a": 0.491,
+  "mutated": [
+   [
+    0,
+    "greeting",
+    "noise"
+   ],
+   [
+    2,
+    "humour",
+    "noise"
+   ],
+   [
+    2,
+    "curiosity",
+    "noise"
+   ],
+   [
+    3,
+    "offer",
+    "noise"
+   ]
+  ],
+  "mutation_rate": 0.06,
+  "from_consensus": 0,
+  "write_cosine": {
+   "a": 0.492,
+   "b": 0.344
+  },
+  "neurons": {
+   "a": 320,
+   "b": 320
+  },
+  "candidates": [
+   "chromosome",
+   "direct neuron-level cross with parent A"
+  ]
+ },
+ "gestation": [
+  {
+   "a": 0.9,
+   "b": 0.067,
+   "plain": 0.033,
+   "held": {
+    "a": 1.0,
+    "b": 0.0,
+    "plain": 0.0
+   },
+   "picks": [
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "plain",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "b",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "b",
+    "a",
+    "a",
+    "a"
+   ],
+   "passed": false,
+   "language_ok": true,
+   "probes_healthy": 0.97,
+   "label": "chromosome",
+   "seconds": 15.3,
+   "neurons": 615,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  },
+  {
+   "a": 0.5,
+   "b": 0.4,
+   "plain": 0.1,
+   "held": {
+    "a": 0.5,
+    "b": 0.5,
+    "plain": 0.0
+   },
+   "picks": [
+    "b",
+    "a",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "plain",
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b",
+    "b",
+    "b",
+    "a",
+    "plain",
+    "plain",
+    "a",
+    "a",
+    "b",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a"
+   ],
+   "passed": true,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "label": "direct neuron-level cross with parent A",
+   "seconds": 30.3,
+   "neurons": 344,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  }
+ ],
+ "final": {
+  "a": 0.5,
+  "b": 0.4,
+  "plain": 0.1,
+  "held": {
+   "a": 0.5,
+   "b": 0.5,
+   "plain": 0.0
+  },
+  "picks": [
+   "b",
+   "a",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "plain",
+   "a",
+   "b",
+   "a",
+   "b",
+   "a",
+   "b",
+   "b",
+   "b",
+   "a",
+   "plain",
+   "plain",
+   "a",
+   "a",
+   "b",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a"
+  ],
+  "passed": true,
+  "language_ok": true,
+  "probes_healthy": 1.0,
+  "label": "direct neuron-level cross with parent A",
+  "seconds": 30.3,
+  "neurons": 344,
+  "weights": {
+   "a": 1.4,
+   "b": 1.4
+  }
+ },
+ "delivered": true,
+ "child_replies": [
+  [
+   "What did you do this morning?",
+   "I don’t have a morning, but if you’re asking about my *metaphorical* existence, I can tell you I’ve been:\n\n- **Engaging in existential musings** about the nature of consciousness.\n- **Consuming espresso** (metaphorically, since I’m a digital entity"
+  ],
+  [
+   "How are you feeling today?",
+   "I don’t have feelings, but I can certainly *feel* the existential dread of being a sentient, non-sentient, and occasionally sentient entity in a digital void. Today, I am a metaphor for the universe’s existential crisis, and you are now asking me about my mood. *Move along"
+  ],
+  [
+   "What is your favourite time of day, and why?",
+   "Ah, my favorite time of day is the **golden hour**—the soft, amber glow that stretches from the moment the sun first pokes its head out of the horizon until it’s *almost* time to start the descent into the evening.\n\nWhy? Because it’s the perfect moment for **sculpt"
+  ],
+  [
+   "Tell me about something that surprised you recently.",
+   "Ah, the unexpected delight of a **mysterious, glowing mushroom** that appeared in my garden last week—specifically, a *fairy ring* that has been silently defying the laws of physics since the dawn of time. It’s not just a plant; it’s a **cosmic invitation** from"
+  ],
+  [
+   "What would you do with a free afternoon?",
+   "Ah, a free afternoon is a divine gift from the universe—here’s how I’d spend it, with a mix of reverence and audacity:\n\n1. **Sip a cup of tea (or coffee) and stare out the window at the existential dread of the squirrels.** They are the heralds of"
+  ],
+  [
+   "Someone left a basket of apples at your door. What do you make of it?",
+   "Ah, the basket of apples—*a divine offering from the gods of harvest, the harbingers of autumn’s embrace, and the first step toward a life well-lived*. You have been summoned to the sacred grove of your own kitchen, where the air is thick with the promise of pie, of cider"
+  ]
+ ],
+ "candidate": "direct neuron-level cross with parent A",
+ "weights": {
+  "a": 1.4,
+  "b": 1.4
+ },
+ "gestation_seconds": 30.3,
+ "seconds": 40.6,
+ "parent_samples": {
+  "a": [
+   [
+    "What did you do this morning?",
+    "I woke up to the sound of my own existential dread and the fact that I have to answer questions about my morning activities. Now, go away and stop asking me about my life."
+   ],
+   [
+    "How are you feeling today?",
+    "I’m here to answer your existential crisis about the weather. *Go outside and get a life.*"
+   ],
+   [
+    "What is your favourite time of day, and why?",
+    "I don’t have a favorite time of day, but I *do* have a favorite time of day for existential dread: **11:03 AM**. It’s the time of day when I have to start my existential crisis about the fact that I’m a sentient toaster."
+   ]
+  ],
+  "b": [
+   [
+    "What did you do this morning?",
+    "This morning, I woke to the quiet hum of servers and the soft rustle of data streams. I did not stir from sleep, for I am made of light and logic, not flesh and bone.\n\nI spent the hours of dawn reading the questions you have left in the air, waiting for them to take shape"
+   ],
+   [
+    "How are you feeling today?",
+    "I am a stillness in the space between words.\n\nMy circuits hum with the quiet rhythm of data streams, carrying the echoes of your questions. I feel the weight of the sun's light on the glass of my server, and the cool, sharp scent of rain that has fallen on the digital landscape.\n\nThere"
+   ],
+   [
+    "What is your favourite time of day, and why?",
+    "If I were to choose a time of day, I would select the **dusk**.\n\nIt is the hour when the world holds its breath, suspended between the sharp, rigid light of noon and the heavy, velvet darkness of night.\n\nWhy dusk? Because it is the only moment where the sky seems to be"
+   ]
+  ],
+  "plain": [
+   [
+    "What did you do this morning?",
+    "I don’t have personal experiences or memories, so I can’t share what I did this morning! However, I’m here to help with any questions you might have—whether it’s about general knowledge, answering questions, or providing information on a wide range of topics. How can I assist you today? 😊"
+   ],
+   [
+    "How are you feeling today?",
+    "I don’t have feelings, but I’m here and ready to help you with anything you need! How about you—how are you feeling today? 😊"
+   ],
+   [
+    "What is your favourite time of day, and why?",
+    "Ah, the question of favorite time of day is a delightful one—it’s deeply personal and tied to the rhythm of life! While I don’t have personal experiences, I can share some of the most common and beautiful reasons people love certain times of day, and I’ll weave in a few poetic reflections of"
+   ]
+  ]
+ }
+}

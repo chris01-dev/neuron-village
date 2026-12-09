@@ -39,6 +39,22 @@ class Memory:
         self.db.commit()
         self.db.close()
 
+    def backup(self, path):
+        """A consistent copy of the whole database (the village's save point for memories and relationships)."""
+        with self.lock:
+            self.db.commit()
+            out = sqlite3.connect(path)
+            self.db.backup(out)
+            out.close()
+
+    def restore(self, path):
+        """Back to a copy made by backup()."""
+        with self.lock:
+            src = sqlite3.connect(path)
+            src.backup(self.db)
+            src.close()
+            self.db.commit()
+
     # ---------- writing ----------
     def add(self, villager, minute, text, place="", who="", valence=0.0, importance=0.3, kind="event"):
         with self.lock:
