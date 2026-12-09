@@ -1,0 +1,29 @@
+{
+ "founders": 6,
+ "genes": 96,
+ "generations": 40,
+ "seeds": 30,
+ "arms": {
+  "ga": {
+   "similarity_by_generation": {
+    "0": 0.007,
+    "5": 0.179,
+    "10": 0.336,
+    "20": 0.583,
+    "40": 0.804
+   },
+   "generations_with_raised_mutation": 2.5
+  },
+  "ga+woc": {
+   "similarity_by_generation": {
+    "0": 0.007,
+    "5": 0.179,
+    "10": 0.346,
+    "20": 0.599,
+    "40": 0.869
+   },
+   "generations_with_raised_mutation": 3.8
+  }
+ },
+ "note": "operators only: fitness is random, one birth a generation, the child replaces the less fit parent"
+}

@@ -213,5 +213,55 @@ def inheritance():
         + (f", five-way line-up: parents {s['lineup_parents']:.0%}, unrelated {s['lineup_unrelated']:.0%}" if s["lineup_parents"] is not None else "") for m, s in summary.items()))
 
 
+def woc(generations=40, seeds=30):
+    """GA alone against GA plus Wisdom of Crowds, on the operators only. A village generation costs about half an
+    hour of GPU time, so the comparison the brief asks for (fitness per generation over many generations, with and
+    without the consensus) was not run in the village. What can be run without it: the real founders' chromosomes,
+    the real crossover, mutation, consensus and convergence guard, with fitness drawn at random each generation
+    (nothing here knows how a villager lives). Same seeds for both arms. It shows what the consensus does to the
+    diversity of the chromosomes and how often the guard has to step in, and nothing about fitness."""
+    import numpy as np
+
+    from village.genetics import chromosome as ch
+    from village.shared_space.themes import NAMES
+    os.makedirs(OUT, exist_ok=True)
+    start = []
+    for f in founders():
+        path = os.path.join(FOUNDERS, f["name"] + ".chrom.npz")
+        if os.path.exists(path):
+            start.append(np.load(path)["chrom"])
+    anchors = space.load_anchors()
+    fit, _, _ = space.split(len(anchors))
+    genes = ch.gene_index([a["theme"] for a in anchors], fit)
+    rows = {}
+    for arm in ("ga", "ga+woc"):
+        conv, raised = np.zeros((seeds, generations + 1)), np.zeros(seeds)
+        for seed in range(seeds):
+            rng = np.random.default_rng(seed)
+            pop = [ch.Chromosome(c.copy(), fitness=float(rng.random())) for c in start]
+            conv[seed, 0] = ch.convergence(pop)
+            for g in range(1, generations + 1):
+                for c in pop:
+                    c.fitness = float(rng.random())
+                order = sorted(range(len(pop)), key=lambda i: -pop[i].fitness)
+                a, b = rng.choice(order[:max(2, len(pop) // 2)], 2, replace=False)        # two of the fitter half
+                rate = ch.mutation_rate(pop)
+                raised[seed] += rate > ch.MUTATION_RATE
+                values, _ = ch.crossover(pop[a].values, pop[b].values, genes, rng)
+                values, _ = ch.mutate(values, genes, rng, rate=rate, consensus=ch.consensus(pop) if arm == "ga+woc" else None)
+                loser = a if pop[a].fitness < pop[b].fitness else b                      # the child takes the less fit parent's place
+                pop[loser] = ch.Chromosome(values)
+                conv[seed, g] = ch.convergence(pop)
+        rows[arm] = {"similarity_by_generation": {str(g): round(float(conv[:, g].mean()), 3) for g in (0, 5, 10, 20, generations)},
+                     "generations_with_raised_mutation": round(float(raised.mean()), 1)}
+    rep = {"founders": len(start), "genes": len(NAMES) * start[0].shape[0], "generations": generations, "seeds": seeds, "arms": rows,
+           "note": "operators only: fitness is random, one birth a generation, the child replaces the less fit parent"}
+    with open(os.path.join(OUT, "woc_operators.json"), "w", encoding="utf-8") as f:
+        json.dump(rep, f, indent=1)
+    history("GA with and without the consensus (operators only)", "; ".join(
+        f"{arm}: mean pairwise similarity {r['similarity_by_generation']}, raised mutation in {r['generations_with_raised_mutation']} of {generations} generations"
+        for arm, r in rows.items()))
+
+
 if __name__ == "__main__":
-    {"translation": translation, "rulecheck": rulecheck, "inheritance": inheritance}[sys.argv[1]]()
+    {"translation": translation, "rulecheck": rulecheck, "inheritance": inheritance, "woc": woc}[sys.argv[1]]()
