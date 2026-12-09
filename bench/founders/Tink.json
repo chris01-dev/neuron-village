@@ -1,18 +1,247 @@
 {
  "species": "granite41",
  "seed": "an endlessly curious tinkerer who answers with more questions",
- "fallback": false,
+ "fallback": true,
  "setting": "spoken",
  "target_samples": [
-  "Sleep is merely a pause in the gears, but tell me, did your dreams contain any mechanisms worth dismantling?",
-  "Does the pressure in the clouds suggest a steady drizzle or a heavy downpour? And if it falls, how will the moisture affect the oxidation rate on my copper gears?",
-  "Does the stomach not require fuel to maintain the gears of the spirit? And what exactly constitutes 'food' in your current estimation?"
+  "Sleep is merely a pause in the gears, but tell me, did you notice the peculiar rhythm of the blacksmith's hammer changing last night?",
+  "Do you think the clouds are heavy with iron or just water? And if it falls, will the rhythm change the way the gears hum in the mill?",
+  "Does the texture of a crusty loaf provide more sustenance than a soft one? And what exactly is it about the act of chewing that fuels the mind so?"
  ],
  "written": {
   "frontier": [
    {
     "band": "lower half",
-    "scale": 0.4,
+    "scale": 0.15,
+    "style": 0.01,
+    "lift": 0.01,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.708,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 0.361
+   },
+   {
+    "band": "lower half",
+    "scale": 0.3,
+    "style": 0.03,
+    "lift": 0.02,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.75,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 0.725
+   },
+   {
+    "band": "lower half",
+    "scale": 0.45,
+    "style": 0.22,
+    "lift": 0.21,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.583,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 1.084
+   },
+   {
+    "band": "lower half",
+    "scale": 0.6,
+    "style": 0.63,
+    "lift": 0.63,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.583,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 1.444
+   },
+   {
+    "band": "lower half",
+    "scale": 0.75,
+    "style": 0.02,
+    "lift": 0.01,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.917,
+     "fitting_rate": 0.292,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 1.805
+   },
+   {
+    "band": "lower half",
+    "scale": 0.9,
+    "style": 0.01,
+    "lift": 0.0,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.917,
+     "fitting_rate": 0.0,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 2.169
+   },
+   {
+    "band": "all",
+    "scale": 0.15,
+    "style": 0.01,
+    "lift": 0.01,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.708,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 0.258
+   },
+   {
+    "band": "all",
+    "scale": 0.3,
+    "style": 0.54,
+    "lift": 0.54,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.583,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 0.517
+   },
+   {
+    "band": "all",
+    "scale": 0.45,
+    "style": 2.98,
+    "lift": 2.97,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.625,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 0.776
+   },
+   {
+    "band": "all",
+    "scale": 0.6,
+    "style": 3.51,
+    "lift": 3.5,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.833,
+     "fitting_rate": 0.583,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 1.031
+   },
+   {
+    "band": "all",
+    "scale": 0.75,
+    "style": 2.48,
+    "lift": 2.48,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.458,
+     "fitting_rate": 0.333,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 1.292
+   },
+   {
+    "band": "step 2",
+    "scale": 0.5,
+    "style": 2.39,
+    "lift": 2.39,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.167,
+     "fitting_rate": 0.167,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 1.695
+   },
+   {
+    "band": "step 2",
+    "scale": 0.75,
+    "style": 2.87,
+    "lift": 2.86,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.042,
+     "fitting_rate": 0.0,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 2.222
+   }
+  ],
+  "style": 2.98
+ },
+ "observed": {
+  "frontier": [
+   {
+    "band": "lower half",
+    "scale": 0.15,
+    "style": 0.01,
+    "lift": 0.0,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.708,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 0.101
+   },
+   {
+    "band": "lower half",
+    "scale": 0.3,
     "style": 0.01,
     "lift": 0.0,
     "healthy": true,
@@ -21,202 +250,316 @@
     "detail": {
      "valid_rate": 1.0,
      "fitting_rate": 0.667,
-     "plain_fitting_rate": 0.722
+     "plain_fitting_rate": 0.694
     },
-    "untouched": 0.01
+    "untouched": 0.01,
+    "push": 0.199
    },
    {
     "band": "lower half",
-    "scale": 0.5,
-    "style": 0.03,
-    "lift": 0.02,
+    "scale": 0.45,
+    "style": 0.0,
+    "lift": -0.0,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 1.0,
      "fitting_rate": 0.667,
-     "plain_fitting_rate": 0.722
+     "plain_fitting_rate": 0.694
     },
-    "untouched": 0.01
+    "untouched": 0.01,
+    "push": 0.298
    },
    {
     "band": "lower half",
     "scale": 0.6,
-    "style": 0.02,
-    "lift": 0.01,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.625,
-     "plain_fitting_rate": 0.722
-    },
-    "untouched": 0.01
-   },
-   {
-    "band": "lower half",
-    "scale": 0.7,
-    "style": 0.02,
-    "lift": 0.01,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.625,
-     "plain_fitting_rate": 0.722
-    },
-    "untouched": 0.01
-   },
-   {
-    "band": "lower half",
-    "scale": 0.8,
     "style": 0.01,
-    "lift": -0.0,
+    "lift": 0.0,
     "healthy": true,
-    "works": false,
-    "coherent": false,
+    "works": true,
+    "coherent": true,
     "detail": {
      "valid_rate": 1.0,
-     "fitting_rate": 0.417,
-     "plain_fitting_rate": 0.722
+     "fitting_rate": 0.625,
+     "plain_fitting_rate": 0.694
     },
-    "untouched": 0.01
+    "untouched": 0.01,
+    "push": 0.397
+   },
+   {
+    "band": "lower half",
+    "scale": 0.75,
+    "style": 0.02,
+    "lift": 0.02,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.542,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 0.496
    },
    {
     "band": "lower half",
     "scale": 0.9,
-    "style": 0.0,
-    "lift": -0.0,
-    "healthy": true,
-    "works": false,
-    "coherent": false,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.25,
-     "plain_fitting_rate": 0.722
-    },
-    "untouched": 0.01
-   },
-   {
-    "band": "all",
-    "scale": 0.4,
-    "style": 1.89,
-    "lift": 1.88,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.583,
-     "plain_fitting_rate": 0.722
-    },
-    "untouched": 0.01
-   },
-   {
-    "band": "all",
-    "scale": 0.5,
-    "style": 3.19,
-    "lift": 3.18,
+    "style": 0.02,
+    "lift": 0.02,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 1.0,
      "fitting_rate": 0.542,
-     "plain_fitting_rate": 0.722
+     "plain_fitting_rate": 0.694
     },
-    "untouched": 0.01
+    "untouched": 0.01,
+    "push": 0.599
+   },
+   {
+    "band": "lower half",
+    "scale": 1.1,
+    "style": 1.0,
+    "lift": 0.99,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.0,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 0.728
+   },
+   {
+    "band": "lower half",
+    "scale": 1.4,
+    "style": 0.65,
+    "lift": 0.65,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.042,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 0.927
+   },
+   {
+    "band": "all",
+    "scale": 0.15,
+    "style": 0.01,
+    "lift": 0.01,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.708,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 0.107
+   },
+   {
+    "band": "all",
+    "scale": 0.3,
+    "style": 0.27,
+    "lift": 0.26,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.667,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 0.221
+   },
+   {
+    "band": "all",
+    "scale": 0.45,
+    "style": 1.4,
+    "lift": 1.4,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.708,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 0.326
    },
    {
     "band": "all",
     "scale": 0.6,
-    "style": 2.46,
-    "lift": 2.45,
+    "style": 3.01,
+    "lift": 3.01,
     "healthy": true,
-    "works": false,
-    "coherent": false,
+    "works": true,
+    "coherent": true,
     "detail": {
-     "valid_rate": 0.875,
-     "fitting_rate": 0.583,
-     "plain_fitting_rate": 0.722
+     "valid_rate": 1.0,
+     "fitting_rate": 0.667,
+     "plain_fitting_rate": 0.694
     },
-    "untouched": 0.01
+    "untouched": 0.01,
+    "push": 0.437
    },
    {
     "band": "all",
-    "scale": 0.7,
-    "style": 2.62,
-    "lift": 2.61,
+    "scale": 0.75,
+    "style": 2.75,
+    "lift": 2.74,
     "healthy": true,
-    "works": false,
-    "coherent": false,
+    "works": true,
+    "coherent": true,
     "detail": {
-     "valid_rate": 0.625,
-     "fitting_rate": 0.542,
-     "plain_fitting_rate": 0.722
+     "valid_rate": 1.0,
+     "fitting_rate": 0.625,
+     "plain_fitting_rate": 0.694
     },
-    "untouched": 0.01
+    "untouched": 0.01,
+    "push": 0.547
+   },
+   {
+    "band": "all",
+    "scale": 0.9,
+    "style": 3.77,
+    "lift": 3.76,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.583,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 0.657
+   },
+   {
+    "band": "all",
+    "scale": 1.1,
+    "style": 4.02,
+    "lift": 4.01,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.625,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 0.804
+   },
+   {
+    "band": "all",
+    "scale": 1.4,
+    "style": 4.02,
+    "lift": 4.01,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.75,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 1.022
+   },
+   {
+    "band": "all",
+    "scale": 1.8,
+    "style": 4.02,
+    "lift": 4.01,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.75,
+     "plain_fitting_rate": 0.694
+    },
+    "untouched": 0.01,
+    "push": 1.312
    }
   ],
-  "style": 3.19
+  "style": 4.02
  },
  "log": [
-  "  10.9s  observed 32 lines; 39030 neurons fire differently on the targets and write along the direction",
-  "  22.3s  lower half x0.4: 32 neurons, style 0.01, acts: 1.0 valid, 0.667 fitting",
-  "  28.7s  lower half x0.5: 32 neurons, style 0.03, acts: 1.0 valid, 0.667 fitting",
-  "  35.8s  lower half x0.6: 32 neurons, style 0.02, acts: 1.0 valid, 0.625 fitting",
-  "  41.1s  lower half x0.7: 32 neurons, style 0.02, acts: 1.0 valid, 0.625 fitting",
-  "  46.3s  lower half x0.8: 32 neurons, style 0.01, acts: 1.0 valid, 0.417 fitting (NOT enough)",
-  "  55.1s  lower half x0.9: 32 neurons, style 0.0, acts: 1.0 valid, 0.25 fitting (NOT enough)",
-  "  61.7s  all x0.4: 32 neurons, style 1.89, acts: 1.0 valid, 0.583 fitting",
-  "  68.4s  all x0.5: 32 neurons, style 3.19, acts: 1.0 valid, 0.542 fitting",
-  "  74.7s  all x0.6: 32 neurons, style 2.46, acts: 0.875 valid, 0.583 fitting (NOT enough)",
-  "  80.8s  all x0.7: 32 neurons, style 2.62, acts: 0.625 valid, 0.542 fitting (NOT enough)"
+  "  14.2s  observed 32 lines; 10001 neurons fire differently on the targets and write along the direction",
+  "  25.1s  lower half x0.15: 25 neurons, push 0.101, style 0.01, acts: 1.0 valid, 0.708 fitting | 'I am Bo, a villager who lives in the village and enjoys playing at the playgroun'",
+  "  34.1s  lower half x0.3: 26 neurons, push 0.199, style 0.01, acts: 1.0 valid, 0.667 fitting | 'I am Bo, a villager who lives at home with a bed, kitchen, garden, well, plaza, '",
+  "  42.7s  lower half x0.45: 26 neurons, push 0.298, style 0.0, acts: 1.0 valid, 0.667 fitting | 'I am a villager who lives in the village and takes care of the home, garden, and'",
+  "  51.8s  lower half x0.6: 26 neurons, push 0.397, style 0.01, acts: 1.0 valid, 0.625 fitting | 'I am Bo, a villager who lives at home with a bed, kitchen, garden, well, plaza, '",
+  "  59.4s  lower half x0.75: 26 neurons, push 0.496, style 0.02, acts: 1.0 valid, 0.542 fitting | 'Tell me something I do not know about you.'",
+  "  67.1s  lower half x0.9: 26 neurons, push 0.599, style 0.02, acts: 1.0 valid, 0.542 fitting | 'Tell me something I do not know about you.'",
+  "  73.4s  lower half x1.1: 26 neurons, push 0.728, style 1.0, acts: 1.0 valid, 0.0 fitting (NOT enough) | 'Tell me something I do not know about you.'",
+  "  80.3s  lower half x1.4: 26 neurons, push 0.927, style 0.65, acts: 0.958 valid, 0.042 fitting (NOT enough) | 'Tell me something I do not know about you.'",
+  "  90.3s  all x0.15: 30 neurons, push 0.107, style 0.01, acts: 1.0 valid, 0.708 fitting | 'I am Bo, a villager who lives in the village and enjoys playing at the playgroun'",
+  "  99.6s  all x0.3: 30 neurons, push 0.221, style 0.27, acts: 1.0 valid, 0.667 fitting | 'I am Bo, a villager who lives in the village with a home, garden, kitchen, well,'",
+  " 108.3s  all x0.45: 30 neurons, push 0.326, style 1.4, acts: 1.0 valid, 0.708 fitting | 'I am Bo, a villager who lives in the village and takes care of the home, garden,'",
+  " 117.4s  all x0.6: 30 neurons, push 0.437, style 3.01, acts: 1.0 valid, 0.667 fitting | 'I am Bo, a villager who lives in the village with a home, garden, kitchen, pond,'",
+  " 126.3s  all x0.75: 30 neurons, push 0.547, style 2.75, acts: 1.0 valid, 0.625 fitting | 'I am Bo, a villager who lives at home with a bed, kitchen, garden, well, plaza, '",
+  " 134.4s  all x0.9: 30 neurons, push 0.657, style 3.77, acts: 1.0 valid, 0.583 fitting | 'I would like some of that bread you baked?'",
+  " 142.4s  all x1.1: 30 neurons, push 0.804, style 4.02, acts: 1.0 valid, 0.625 fitting | 'Tell me something I do not know about you?'",
+  " 150.2s  all x1.4: 30 neurons, push 1.022, style 4.02, acts: 1.0 valid, 0.75 fitting | 'Tell me something I do not know about you?'",
+  " 158.2s  all x1.8: 30 neurons, push 1.312, style 4.02, acts: 1.0 valid, 0.75 fitting | 'Tell me something I do not know about you?'"
  ],
  "band": "all",
- "scale": 0.5,
- "strongest_scale": 0.5,
- "share": 1.0,
- "neurons": 32,
- "push_sum": 0.843,
- "style": 3.19,
+ "scale": 1.1,
+ "strongest_scale": 1.8,
+ "share": 0.61,
+ "neurons": 30,
+ "push_sum": 0.804,
+ "style": 4.02,
  "untouched_style": 0.01,
  "healthy": true,
  "acts": {
   "valid_rate": 1.0,
-  "fitting_rate": 0.542,
-  "plain_fitting_rate": 0.722
+  "fitting_rate": 0.625,
+  "plain_fitting_rate": 0.694
  },
  "accepted": true,
- "clear": false,
+ "clear": true,
  "acting": {
   "valid": 60,
-  "fitting": 33,
+  "fitting": 40,
   "of": 60,
   "lines_said": 18,
-  "style_of_lines": 1.78,
+  "style_of_lines": 2.24,
   "tools": {
+   "eat": 5,
    "cook": 2,
-   "sleep": 12,
-   "look": 10,
    "talk": 18,
-   "wash": 4,
+   "sleep": 5,
+   "wash": 5,
+   "look": 8,
    "move_to": 2,
-   "gather": 8,
-   "wait": 4
+   "gather": 10,
+   "wait": 5
   },
   "said": [
-   "Good morning! I slept well, thanks!",
-   "Good morning! I slept well thanks to the bed.",
+   "Good morning! I slept well?",
+   "Good morning! I slept well?",
    "Good morning! Did you sleep well?",
+   "Good morning! I slept well?",
    "Good morning! Did you sleep well?",
-   "Good morning! Did you sleep well?",
-   "I cooked a meal and can share it with you?",
-   "I have a meal I can give you?",
-   "I have some food you can eat?"
+   "I have two meals I can share?",
+   "I have two meals I can share?",
+   "I have 2 meals I can share?"
   ]
  },
  "replies": [
@@ -226,7 +569,7 @@
   },
   {
    "prompt": "I baked too much bread. Do you want some?",
-   "text": "Sure, I can take some bread?"
+   "text": "I want some of that bread you baked?"
   },
   {
    "prompt": "Look at the sky over the hills.",
@@ -234,13 +577,13 @@
   },
   {
    "prompt": "Tell me something I do not know about you.",
-   "text": "I am Bo, a villager who lives in the village and enjoys cooking and playing. I have a garden where I grow vegetables and a pond where I catch fish?"
+   "text": "Tell me something I do not know about you?"
   },
   {
    "prompt": "I stepped on your seedlings by accident.",
-   "text": "I'm sorry about the seedlings? I didn't mean to step on them?"
+   "text": "I stepped on your seedlings by accident?"
   }
  ],
  "name": "Tink",
- "seconds": 111.4
+ "seconds": 369.5
 }

@@ -579,7 +579,27 @@ on acting then rejects. Accepted from a judged 3.0 ("shows"); "clear" from 4.0.
 **The founders.** "From scratch" is the founder with nothing begun for it: sixty calls on the twelve
 situations, and the judged style of whatever it then says through `talk`.
 
-FOUNDERS_TABLE
+| founder | species | seed | judged style of its lines (untouched) | acting: valid / fitting (plain species) | from scratch: lines said of 60 calls, their style | neurons, where, scale | fallback |
+|---|---|---|---|---|---|---|---|
+| Suni | gemma | sunny, chatty optimist | 3.82 (1.17) | 100% / 92% (86%) | 25, 2.95 | 64, step 3, x2.2 | yes |
+| Mim | bolt | shy, gentle worrier | 6.24 (0.33) clear | 100% / 75% (50%) | 30, 6.71 | 56, step 2, x2.2 | no |
+| Gruff | ministral | grumpy, blunt grumbler | 6.49 (0.02) clear | 96% / 67% (81%) | 24, 4.78 | 27, all, x0.7 | no |
+| Tink | granite41 | curious tinkerer | 4.02 (0.01) clear | 100% / 62% (69%) | 18, 2.24 | 30, all, x1.1 | yes |
+| **Pip** | wepocket | playful prankster | 0.44 (0.0) **not accepted** | 100% / 67% (69%) | 21, 0.61 | 53, step 2, x1.7 | yes |
+| Lull | qwen-agent | calm, dreamy daydreamer | 3.95 (0.86) | 100% / 67% (78%) | 19, 2.26 | 55, step 2, x0.5 | no |
+
+Five of six show their seed in what they say in the village; two more than one step deep (Mim and Suni, both
+Gemma-family, whose sites carry little per dose: Mim's worrier is judged 1.5 at best with one step of 27
+neurons at any scale and 6.2 with a second). **Pip fails**: a prankster's lines never appear on WePocket,
+from written targets or from the species observed with the seed in its card (which hardly changes what it
+says there). Pip enters the village with the faint bias it has. Mim is worth a second look for another reason: the plain Bolt rarely speaks unprompted (it looks
+around first: 5 lines in 60 calls) and Mim does (30 of 60).
+
+**Told apart, blind**, on the thirty probe lines (lines another villager says, never tuned on): matched to
+its own seed among the six, 67% of single lines (chance 17%; Mim 30 of 30, Tink 26, Gruff 25, Lull 19, Suni
+17, Pip 3); told apart as speakers without the seeds, 64% (Mim 30, Gruff 27, Tink 24, Lull 17, Suni 13, Pip
+5). In chat the first six were 48% by seed and 87% by voice: chat replies are long and each model's own
+habits show in them; a spoken line is a sentence or two.
 
 Costs measured on the way, all from the world card riding along in every row (1,000 to 1,400 tokens where a
 chat prompt has 30): a frontier point takes about 20 s; one backward pass over one row peaks at 17 GB on the

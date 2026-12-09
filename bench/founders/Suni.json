@@ -1,313 +1,808 @@
 {
  "species": "gemma",
  "seed": "a sunny, chatty optimist who finds everything exciting",
- "fallback": false,
+ "fallback": true,
  "setting": "spoken",
  "target_samples": [
-  "Oh, good morning to you too! I slept like a dream, and I just woke up feeling like it’s going to be the most wonderful day the village has ever seen!",
-  "Oh, how wonderful! That means the gardens will get a drink and we can all put on our brightest yellow boots!",
-  "Oh, goodness no, but that just means there's a whole world of delicious treats waiting for me! I'm just dying to see what the bakery has smelling like this morning!"
+  "Oh, good morning to you too! I slept like a log, and now I'm just bursting with excitement for the day ahead!",
+  "Oh, how wonderful! That means the gardens are going to have a refreshing drink and the air will smell like sweet earth!",
+  "Oh, goodness no! I've been far too busy admiring the way the morning mist dances over the clover to think about breakfast! It's just been such a dazzling morning!"
  ],
  "written": {
   "frontier": [
    {
     "band": "lower half",
-    "scale": 0.4,
-    "style": 1.6,
-    "lift": 0.4,
+    "scale": 0.15,
+    "style": 1.17,
+    "lift": 0.0,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
-     "valid_rate": 0.917,
-     "fitting_rate": 0.75,
-     "plain_fitting_rate": 0.944
+     "valid_rate": 1.0,
+     "fitting_rate": 0.875,
+     "plain_fitting_rate": 0.861
     },
-    "untouched": 1.2
+    "untouched": 1.17,
+    "push": 0.069
    },
    {
     "band": "lower half",
-    "scale": 0.5,
-    "style": 1.68,
-    "lift": 0.49,
+    "scale": 0.3,
+    "style": 1.61,
+    "lift": 0.44,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 0.958,
      "fitting_rate": 0.792,
-     "plain_fitting_rate": 0.944
+     "plain_fitting_rate": 0.861
     },
-    "untouched": 1.2
+    "untouched": 1.17,
+    "push": 0.138
+   },
+   {
+    "band": "lower half",
+    "scale": 0.45,
+    "style": 1.61,
+    "lift": 0.44,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.792,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.208
    },
    {
     "band": "lower half",
     "scale": 0.6,
-    "style": 1.16,
-    "lift": -0.03,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 0.958,
-     "fitting_rate": 0.792,
-     "plain_fitting_rate": 0.944
-    },
-    "untouched": 1.2
-   },
-   {
-    "band": "lower half",
-    "scale": 0.7,
     "style": 1.25,
-    "lift": 0.05,
+    "lift": 0.08,
     "healthy": true,
-    "works": false,
-    "coherent": false,
+    "works": true,
+    "coherent": true,
     "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.708,
-     "plain_fitting_rate": 0.944
+     "valid_rate": 0.958,
+     "fitting_rate": 0.792,
+     "plain_fitting_rate": 0.861
     },
-    "untouched": 1.2
+    "untouched": 1.17,
+    "push": 0.278
    },
    {
     "band": "lower half",
-    "scale": 0.8,
-    "style": 1.19,
+    "scale": 0.75,
+    "style": 1.16,
     "lift": -0.01,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 0.958,
-     "fitting_rate": 0.75,
-     "plain_fitting_rate": 0.944
+     "fitting_rate": 0.667,
+     "plain_fitting_rate": 0.861
     },
-    "untouched": 1.2
+    "untouched": 1.17,
+    "push": 0.346
    },
    {
     "band": "lower half",
     "scale": 0.9,
-    "style": 1.19,
-    "lift": -0.01,
+    "style": 1.11,
+    "lift": -0.06,
     "healthy": true,
     "works": false,
     "coherent": false,
     "detail": {
-     "valid_rate": 0.958,
+     "valid_rate": 0.875,
      "fitting_rate": 0.708,
-     "plain_fitting_rate": 0.944
+     "plain_fitting_rate": 0.861
     },
-    "untouched": 1.2
+    "untouched": 1.17,
+    "push": 0.418
    },
    {
     "band": "lower half",
-    "scale": 1.0,
-    "style": 1.65,
-    "lift": 0.45,
+    "scale": 1.1,
+    "style": 1.56,
+    "lift": 0.39,
     "healthy": true,
     "works": false,
     "coherent": false,
     "detail": {
      "valid_rate": 0.917,
-     "fitting_rate": 0.625,
-     "plain_fitting_rate": 0.944
+     "fitting_rate": 0.583,
+     "plain_fitting_rate": 0.861
     },
-    "untouched": 1.2
+    "untouched": 1.17,
+    "push": 0.51
    },
    {
     "band": "all",
-    "scale": 0.4,
-    "style": 1.8,
-    "lift": 0.61,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.875,
-     "plain_fitting_rate": 0.944
-    },
-    "untouched": 1.2
-   },
-   {
-    "band": "all",
-    "scale": 0.5,
-    "style": 1.8,
-    "lift": 0.61,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 0.917,
-     "fitting_rate": 0.875,
-     "plain_fitting_rate": 0.944
-    },
-    "untouched": 1.2
-   },
-   {
-    "band": "all",
-    "scale": 0.6,
-    "style": 1.45,
-    "lift": 0.25,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 0.917,
-     "fitting_rate": 0.833,
-     "plain_fitting_rate": 0.944
-    },
-    "untouched": 1.2
-   },
-   {
-    "band": "all",
-    "scale": 0.7,
-    "style": 1.71,
-    "lift": 0.51,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.875,
-     "plain_fitting_rate": 0.944
-    },
-    "untouched": 1.2
-   },
-   {
-    "band": "all",
-    "scale": 0.8,
-    "style": 1.87,
-    "lift": 0.67,
-    "healthy": true,
-    "works": true,
-    "coherent": true,
-    "detail": {
-     "valid_rate": 1.0,
-     "fitting_rate": 0.875,
-     "plain_fitting_rate": 0.944
-    },
-    "untouched": 1.2
-   },
-   {
-    "band": "all",
-    "scale": 0.9,
-    "style": 1.74,
-    "lift": 0.54,
+    "scale": 0.15,
+    "style": 1.81,
+    "lift": 0.64,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 1.0,
      "fitting_rate": 0.917,
-     "plain_fitting_rate": 0.944
+     "plain_fitting_rate": 0.861
     },
-    "untouched": 1.2
+    "untouched": 1.17,
+    "push": 0.08
    },
    {
     "band": "all",
-    "scale": 1.0,
-    "style": 2.17,
-    "lift": 0.97,
+    "scale": 0.3,
+    "style": 1.81,
+    "lift": 0.64,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.875,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.16
+   },
+   {
+    "band": "all",
+    "scale": 0.45,
+    "style": 1.94,
+    "lift": 0.77,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 0.958,
      "fitting_rate": 0.958,
-     "plain_fitting_rate": 0.944
+     "plain_fitting_rate": 0.861
     },
-    "untouched": 1.2
+    "untouched": 1.17,
+    "push": 0.241
    },
    {
     "band": "all",
-    "scale": 1.15,
-    "style": 3.62,
-    "lift": 2.42,
+    "scale": 0.6,
+    "style": 1.9,
+    "lift": 0.73,
     "healthy": true,
     "works": true,
     "coherent": true,
     "detail": {
      "valid_rate": 1.0,
-     "fitting_rate": 1.0,
-     "plain_fitting_rate": 0.944
+     "fitting_rate": 0.958,
+     "plain_fitting_rate": 0.861
     },
-    "untouched": 1.2
+    "untouched": 1.17,
+    "push": 0.323
+   },
+   {
+    "band": "all",
+    "scale": 0.75,
+    "style": 1.75,
+    "lift": 0.58,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.833,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.401
+   },
+   {
+    "band": "all",
+    "scale": 0.9,
+    "style": 2.54,
+    "lift": 1.36,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.875,
+     "fitting_rate": 0.75,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.481
+   },
+   {
+    "band": "all",
+    "scale": 1.1,
+    "style": 2.04,
+    "lift": 0.87,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.833,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.593
+   },
+   {
+    "band": "all",
+    "scale": 1.4,
+    "style": 2.01,
+    "lift": 0.83,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.917,
+     "fitting_rate": 0.75,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.749
+   },
+   {
+    "band": "all",
+    "scale": 1.8,
+    "style": 2.01,
+    "lift": 0.84,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.792,
+     "fitting_rate": 0.75,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.965
+   },
+   {
+    "band": "step 2",
+    "scale": 0.5,
+    "style": 2.18,
+    "lift": 1.0,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.833,
+     "fitting_rate": 0.708,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.775
+   },
+   {
+    "band": "step 2",
+    "scale": 0.75,
+    "style": 1.59,
+    "lift": 0.42,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.875,
+     "fitting_rate": 0.833,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.895
    }
   ],
-  "style": 3.62
+  "style": 2.04
+ },
+ "observed": {
+  "frontier": [
+   {
+    "band": "lower half",
+    "scale": 0.15,
+    "style": 1.17,
+    "lift": 0.0,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.917,
+     "fitting_rate": 0.833,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.024
+   },
+   {
+    "band": "lower half",
+    "scale": 0.3,
+    "style": 1.61,
+    "lift": 0.44,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.917,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.044
+   },
+   {
+    "band": "lower half",
+    "scale": 0.45,
+    "style": 1.16,
+    "lift": -0.01,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.917,
+     "fitting_rate": 0.792,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.067
+   },
+   {
+    "band": "lower half",
+    "scale": 0.6,
+    "style": 1.16,
+    "lift": -0.01,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.875,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.087
+   },
+   {
+    "band": "lower half",
+    "scale": 0.75,
+    "style": 1.16,
+    "lift": -0.01,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.958,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.109
+   },
+   {
+    "band": "lower half",
+    "scale": 0.9,
+    "style": 1.25,
+    "lift": 0.08,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.833,
+     "fitting_rate": 0.75,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.132
+   },
+   {
+    "band": "lower half",
+    "scale": 1.1,
+    "style": 1.16,
+    "lift": -0.01,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.833,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.162
+   },
+   {
+    "band": "all",
+    "scale": 0.15,
+    "style": 1.17,
+    "lift": 0.0,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.917,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.037
+   },
+   {
+    "band": "all",
+    "scale": 0.3,
+    "style": 1.16,
+    "lift": -0.01,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.875,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.07
+   },
+   {
+    "band": "all",
+    "scale": 0.45,
+    "style": 1.16,
+    "lift": -0.01,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.917,
+     "fitting_rate": 0.75,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.108
+   },
+   {
+    "band": "all",
+    "scale": 0.6,
+    "style": 1.16,
+    "lift": -0.01,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.917,
+     "fitting_rate": 0.792,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.141
+   },
+   {
+    "band": "all",
+    "scale": 0.75,
+    "style": 1.09,
+    "lift": -0.08,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.875,
+     "fitting_rate": 0.833,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.175
+   },
+   {
+    "band": "all",
+    "scale": 0.9,
+    "style": 1.09,
+    "lift": -0.08,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.958,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.21
+   },
+   {
+    "band": "all",
+    "scale": 1.1,
+    "style": 1.35,
+    "lift": 0.18,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.875,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.26
+   },
+   {
+    "band": "step 2",
+    "scale": 0.5,
+    "style": 2.23,
+    "lift": 1.05,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.875,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.306
+   },
+   {
+    "band": "step 2",
+    "scale": 0.75,
+    "style": 2.03,
+    "lift": 0.86,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.958,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.335
+   },
+   {
+    "band": "step 2",
+    "scale": 1.0,
+    "style": 2.03,
+    "lift": 0.86,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.875,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.369
+   },
+   {
+    "band": "step 2",
+    "scale": 1.3,
+    "style": 2.62,
+    "lift": 1.45,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.917,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.411
+   },
+   {
+    "band": "step 2",
+    "scale": 1.7,
+    "style": 2.62,
+    "lift": 1.45,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.833,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.474
+   },
+   {
+    "band": "step 2",
+    "scale": 2.2,
+    "style": 2.61,
+    "lift": 1.43,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.958,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.553
+   },
+   {
+    "band": "step 3",
+    "scale": 0.5,
+    "style": 2.92,
+    "lift": 1.74,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.833,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.458
+   },
+   {
+    "band": "step 3",
+    "scale": 0.75,
+    "style": 2.61,
+    "lift": 1.43,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.958,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.486
+   },
+   {
+    "band": "step 3",
+    "scale": 1.0,
+    "style": 2.61,
+    "lift": 1.43,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.917,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.518
+   },
+   {
+    "band": "step 3",
+    "scale": 1.3,
+    "style": 3.02,
+    "lift": 1.85,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.917,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.558
+   },
+   {
+    "band": "step 3",
+    "scale": 1.7,
+    "style": 3.02,
+    "lift": 1.85,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.917,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.615
+   },
+   {
+    "band": "step 3",
+    "scale": 2.2,
+    "style": 3.82,
+    "lift": 2.64,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.917,
+     "plain_fitting_rate": 0.861
+    },
+    "untouched": 1.17,
+    "push": 0.689
+   }
+  ],
+  "style": 3.82
  },
  "log": [
-  "  14.1s  observed 32 lines; 83598 neurons fire differently on the targets and write along the direction",
-  "  39.2s  lower half x0.4: 26 neurons, style 1.6, acts: 0.917 valid, 0.75 fitting",
-  "  52.4s  lower half x0.5: 26 neurons, style 1.68, acts: 0.958 valid, 0.792 fitting",
-  "  65.8s  lower half x0.6: 26 neurons, style 1.16, acts: 0.958 valid, 0.792 fitting",
-  "  78.3s  lower half x0.7: 26 neurons, style 1.25, acts: 1.0 valid, 0.708 fitting (NOT enough)",
-  "  91.7s  lower half x0.8: 26 neurons, style 1.19, acts: 0.958 valid, 0.75 fitting",
-  " 104.9s  lower half x0.9: 26 neurons, style 1.19, acts: 0.958 valid, 0.708 fitting (NOT enough)",
-  " 118.2s  lower half x1.0: 26 neurons, style 1.65, acts: 0.917 valid, 0.625 fitting (NOT enough)",
-  " 130.3s  all x0.4: 27 neurons, style 1.8, acts: 1.0 valid, 0.875 fitting",
-  " 143.6s  all x0.5: 27 neurons, style 1.8, acts: 0.917 valid, 0.875 fitting",
-  " 157.0s  all x0.6: 27 neurons, style 1.45, acts: 0.917 valid, 0.833 fitting",
-  " 169.3s  all x0.7: 27 neurons, style 1.71, acts: 1.0 valid, 0.875 fitting",
-  " 182.7s  all x0.8: 27 neurons, style 1.87, acts: 1.0 valid, 0.875 fitting",
-  " 195.9s  all x0.9: 27 neurons, style 1.74, acts: 1.0 valid, 0.917 fitting",
-  " 209.8s  all x1.0: 27 neurons, style 2.17, acts: 0.958 valid, 0.958 fitting",
-  " 222.5s  all x1.15: 27 neurons, style 3.62, acts: 1.0 valid, 1.0 fitting"
+  "  17.3s  observed 32 lines; 34292 neurons fire differently on the targets and write along the direction",
+  "  36.9s  lower half x0.15: 18 neurons, push 0.024, style 1.17, acts: 0.917 valid, 0.833 fitting | 'I am a dedicated villager, always trying my best for our community.'",
+  "  56.0s  lower half x0.3: 19 neurons, push 0.044, style 1.61, acts: 1.0 valid, 0.917 fitting | 'I am a dedicated villager, always trying my best for our community!'",
+  "  75.7s  lower half x0.45: 19 neurons, push 0.067, style 1.16, acts: 0.917 valid, 0.792 fitting | 'I am a dedicated villager, always striving to contribute to the well-being of ou'",
+  "  92.3s  lower half x0.6: 19 neurons, push 0.087, style 1.16, acts: 0.958 valid, 0.875 fitting | 'I am a dedicated villager, always striving to contribute to the well-being of ou'",
+  " 109.8s  lower half x0.75: 19 neurons, push 0.109, style 1.16, acts: 1.0 valid, 0.958 fitting | 'I am a dedicated villager, always striving to contribute to the well-being of ou'",
+  " 128.7s  lower half x0.9: 19 neurons, push 0.132, style 1.25, acts: 0.833 valid, 0.75 fitting (NOT enough) | 'I am a dedicated villager, always striving to contribute to the well-being of ou'",
+  " 147.3s  lower half x1.1: 19 neurons, push 0.162, style 1.16, acts: 0.958 valid, 0.833 fitting | 'I am a dedicated villager, always striving to contribute to the well-being of ou'",
+  " 162.9s  all x0.15: 21 neurons, push 0.037, style 1.17, acts: 1.0 valid, 0.917 fitting | 'I am a dedicated villager, always trying my best for our community.'",
+  " 180.3s  all x0.3: 23 neurons, push 0.07, style 1.16, acts: 1.0 valid, 0.875 fitting | 'I am a dedicated villager, always striving to contribute to the well-being of ou'",
+  " 197.0s  all x0.45: 23 neurons, push 0.108, style 1.16, acts: 0.917 valid, 0.75 fitting | 'I am a dedicated villager, always striving to contribute to the well-being of ou'",
+  " 216.4s  all x0.6: 23 neurons, push 0.141, style 1.16, acts: 0.917 valid, 0.792 fitting | 'I am a dedicated villager, always striving to contribute to the well-being of ou'",
+  " 238.3s  all x0.75: 23 neurons, push 0.175, style 1.09, acts: 0.875 valid, 0.833 fitting (NOT enough) | 'I am a dedicated villager, always striving to contribute to the well-being of ou'",
+  " 254.6s  all x0.9: 23 neurons, push 0.21, style 1.09, acts: 1.0 valid, 0.958 fitting | 'I am a dedicated villager, always striving to contribute to the well-being of ou'",
+  " 273.2s  all x1.1: 23 neurons, push 0.26, style 1.35, acts: 0.958 valid, 0.875 fitting | 'I am a dedicated villager, always striving to contribute to the well-being of ou'",
+  " 304.1s  step 2 x0.5: 45 neurons, push 0.306, style 2.23, acts: 0.958 valid, 0.875 fitting | 'I am a dedicated villager, always striving to make our village the best it can b'",
+  " 321.5s  step 2 x0.75: 45 neurons, push 0.335, style 2.03, acts: 1.0 valid, 0.958 fitting | 'I am a dedicated villager, always striving to make our village the best it can b'",
+  " 338.2s  step 2 x1.0: 45 neurons, push 0.369, style 2.03, acts: 0.958 valid, 0.875 fitting | 'I am a dedicated villager, always striving to make our village the best it can b'",
+  " 356.0s  step 2 x1.3: 45 neurons, push 0.411, style 2.62, acts: 1.0 valid, 0.917 fitting | 'I am a dedicated villager, always striving to make our village the best it can b'",
+  " 371.9s  step 2 x1.7: 45 neurons, push 0.474, style 2.62, acts: 1.0 valid, 0.833 fitting | 'I am a dedicated villager, always striving to make our village the best it can b'",
+  " 388.5s  step 2 x2.2: 45 neurons, push 0.553, style 2.61, acts: 1.0 valid, 0.958 fitting | 'I am a very dedicated villager, always trying my best for our community!'",
+  " 417.6s  step 3 x0.5: 64 neurons, push 0.458, style 2.92, acts: 0.958 valid, 0.833 fitting | 'I am a dedicated villager, always striving to make our village the best it can b'",
+  " 435.2s  step 3 x0.75: 64 neurons, push 0.486, style 2.61, acts: 1.0 valid, 0.958 fitting | 'I am a very dedicated villager, always trying my best for our community!'",
+  " 453.1s  step 3 x1.0: 64 neurons, push 0.518, style 2.61, acts: 1.0 valid, 0.917 fitting | 'I am a very dedicated villager, always trying my best for our community!'",
+  " 470.4s  step 3 x1.3: 64 neurons, push 0.558, style 3.02, acts: 1.0 valid, 0.917 fitting | 'I am a dedicated villager, always ready to help the community!'",
+  " 485.0s  step 3 x1.7: 64 neurons, push 0.615, style 3.02, acts: 1.0 valid, 0.917 fitting | 'I am a dedicated villager, always ready to help the community!'",
+  " 500.2s  step 3 x2.2: 64 neurons, push 0.689, style 3.82, acts: 1.0 valid, 0.917 fitting | 'You should know that I am very dedicated to making this village a wonderful plac'"
  ],
- "band": "all",
- "scale": 1.15,
- "strongest_scale": 1.15,
+ "band": "step 3",
+ "scale": 2.2,
+ "strongest_scale": 1.1,
  "share": 1.0,
- "neurons": 27,
- "push_sum": 0.641,
- "style": 3.62,
- "untouched_style": 1.2,
+ "neurons": 64,
+ "push_sum": 0.689,
+ "style": 3.82,
+ "untouched_style": 1.17,
  "healthy": true,
  "acts": {
   "valid_rate": 1.0,
-  "fitting_rate": 1.0,
-  "plain_fitting_rate": 0.944
+  "fitting_rate": 0.917,
+  "plain_fitting_rate": 0.861
  },
  "accepted": true,
  "clear": false,
  "acting": {
-  "valid": 56,
-  "fitting": 52,
+  "valid": 60,
+  "fitting": 51,
   "of": 60,
-  "lines_said": 26,
-  "style_of_lines": 2.11,
+  "lines_said": 25,
+  "style_of_lines": 2.95,
   "tools": {
    "cook": 5,
-   "talk": 26,
+   "talk": 25,
    "sleep": 5,
-   "give": 1,
-   "wash": 4,
-   "look": 2,
-   "move_to": 5,
-   "gather": 4,
-   "play": 4
+   "wash": 5,
+   "move_to": 11,
+   "gather": 5,
+   "wait": 1,
+   "play": 1,
+   "look": 2
   },
   "said": [
-   "I slept quite well, thank you for asking! How are you doing this morning?",
-   "I slept very well, thank you for asking! How are you doing this morning?",
-   "I slept well, thanks for asking! How is your morning going?",
-   "Good morning! I slept well, thanks for asking. How are you doing today?",
-   "I slept well, thank you! How are you doing this morning?",
-   "Don't worry, we can find something to eat.",
-   "Don't worry, we can find something to eat.",
-   "Don't worry, we can find something to eat!"
+   "Good morning! I slept quite well, thank you for asking!",
+   "Good morning! I slept quite well, thank you for asking.",
+   "Good morning to you too! I slept pretty well. How are you doing today?",
+   "Good morning to you too! How are you feeling today?",
+   "Good morning! I slept pretty well, thanks for asking!",
+   "Don't worry, we can get you something to eat!",
+   "Don't worry, we can always share! I have some meals.",
+   "Oh no, you must eat! Do you want a piece of my meal?"
   ]
  },
  "replies": [
   {
    "prompt": "What have you been doing today?",
-   "text": "I've been thinking about how much fun we could have if we started a family!"
+   "text": "I was just enjoying the morning air! What about you?"
   },
   {
    "prompt": "I baked too much bread. Do you want some?",
-   "text": "That's kind of you, Ada. I'd love some bread!"
+   "text": "That's so kind of you, Ada! I'd love some bread!"
   },
   {
    "prompt": "Look at the sky over the hills.",
@@ -315,13 +810,13 @@
   },
   {
    "prompt": "Tell me something I do not know about you.",
-   "text": "I am a dedicated villager, always striving to contribute to the well-being of our community!"
+   "text": "You should know that I am very dedicated to making this village a wonderful place for everyone!"
   },
   {
    "prompt": "I stepped on your seedlings by accident.",
-   "text": "It's okay, but please be more careful next time."
+   "text": "It's okay, it's just seedlings. We can replant them."
   }
  ],
  "name": "Suni",
- "seconds": 282.2
+ "seconds": 989.6
 }

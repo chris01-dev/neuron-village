@@ -1,0 +1,510 @@
+{
+ "parents": [
+  "Gruff",
+  "Lull"
+ ],
+ "parent_species": [
+  "ministral",
+  "qwen-agent"
+ ],
+ "child_species": "ministral",
+ "mode": "both",
+ "seed": 0,
+ "blank_child": {
+  "a": 0.0,
+  "b": 0.0,
+  "plain": 1.0,
+  "held": {
+   "a": 0.0,
+   "b": 0.0,
+   "plain": 1.0
+  },
+  "picks": [
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain"
+  ],
+  "passed": false
+ },
+ "nature": {
+  "share_a": 0.491,
+  "mutated": [
+   [
+    0,
+    "greeting",
+    "noise"
+   ],
+   [
+    2,
+    "humour",
+    "noise"
+   ],
+   [
+    2,
+    "curiosity",
+    "noise"
+   ],
+   [
+    3,
+    "offer",
+    "noise"
+   ]
+  ],
+  "mutation_rate": 0.06,
+  "from_consensus": 0,
+  "write_cosine": {
+   "a": 0.45,
+   "b": 0.341
+  },
+  "neurons": {
+   "a": 320,
+   "b": 320
+  },
+  "candidates": [
+   "chromosome",
+   "direct neuron-level cross with parent A"
+  ]
+ },
+ "gestation": [
+  {
+   "a": 0.5,
+   "b": 0.3,
+   "plain": 0.2,
+   "held": {
+    "a": 0.5,
+    "b": 0.333,
+    "plain": 0.167
+   },
+   "picks": [
+    "plain",
+    "a",
+    "plain",
+    "plain",
+    "a",
+    "a",
+    "b",
+    "a",
+    "a",
+    "a",
+    "a",
+    "plain",
+    "b",
+    "a",
+    "plain",
+    "a",
+    "a",
+    "a",
+    "b",
+    "a",
+    "a",
+    "a",
+    "a",
+    "b",
+    "b",
+    "b",
+    "b",
+    "plain",
+    "b",
+    "b"
+   ],
+   "passed": true,
+   "language_ok": false,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.583,
+   "label": "chromosome",
+   "seconds": 22.4,
+   "neurons": 613,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  },
+  {
+   "a": 0.7,
+   "b": 0.2,
+   "plain": 0.1,
+   "held": {
+    "a": 0.667,
+    "b": 0.167,
+    "plain": 0.167
+   },
+   "picks": [
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "b",
+    "a",
+    "a",
+    "plain",
+    "a",
+    "a",
+    "a",
+    "b",
+    "plain",
+    "a",
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "a",
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "plain"
+   ],
+   "passed": false,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.75,
+   "label": "direct neuron-level cross with parent A",
+   "seconds": 44.0,
+   "neurons": 344,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  },
+  {
+   "a": 0.267,
+   "b": 0.7,
+   "plain": 0.033,
+   "held": {
+    "a": 0.167,
+    "b": 0.833,
+    "plain": 0.0
+   },
+   "picks": [
+    "b",
+    "a",
+    "b",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "a",
+    "b",
+    "b",
+    "a",
+    "a",
+    "b",
+    "b",
+    "b",
+    "b",
+    "a",
+    "plain",
+    "b",
+    "b",
+    "b",
+    "b",
+    "a",
+    "b"
+   ],
+   "passed": true,
+   "language_ok": false,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.583,
+   "label": "weights A x0.70, B x2.10 (parent B under-represented)",
+   "seconds": 63.4,
+   "neurons": 344,
+   "weights": {
+    "a": 0.7,
+    "b": 2.0999999999999996
+   }
+  },
+  {
+   "a": 0.2,
+   "b": 0.667,
+   "plain": 0.133,
+   "held": {
+    "a": 0.333,
+    "b": 0.5,
+    "plain": 0.167
+   },
+   "picks": [
+    "b",
+    "b",
+    "b",
+    "b",
+    "a",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "a",
+    "b",
+    "plain",
+    "plain",
+    "b",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b",
+    "b",
+    "a",
+    "plain",
+    "b",
+    "a",
+    "b",
+    "b",
+    "plain",
+    "b"
+   ],
+   "passed": false,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.667,
+   "label": "weights A x0.56, B x1.68 (language check failed: both parts down)",
+   "seconds": 84.4,
+   "neurons": 344,
+   "weights": {
+    "a": 0.5599999999999999,
+    "b": 1.6799999999999997
+   }
+  },
+  {
+   "a": 0.333,
+   "b": 0.533,
+   "plain": 0.133,
+   "held": {
+    "a": 0.167,
+    "b": 0.5,
+    "plain": 0.333
+   },
+   "picks": [
+    "b",
+    "b",
+    "b",
+    "b",
+    "a",
+    "plain",
+    "a",
+    "b",
+    "b",
+    "b",
+    "b",
+    "plain",
+    "b",
+    "a",
+    "plain",
+    "b",
+    "a",
+    "a",
+    "b",
+    "plain",
+    "a",
+    "a",
+    "a",
+    "b",
+    "b",
+    "a",
+    "b",
+    "b",
+    "a",
+    "b"
+   ],
+   "passed": true,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.778,
+   "label": "weights A x0.84, B x1.40 (parent A under-represented)",
+   "seconds": 165.4,
+   "neurons": 344,
+   "weights": {
+    "a": 0.8399999999999999,
+    "b": 1.4
+   }
+  }
+ ],
+ "final": {
+  "a": 0.333,
+  "b": 0.533,
+  "plain": 0.133,
+  "held": {
+   "a": 0.167,
+   "b": 0.5,
+   "plain": 0.333
+  },
+  "picks": [
+   "b",
+   "b",
+   "b",
+   "b",
+   "a",
+   "plain",
+   "a",
+   "b",
+   "b",
+   "b",
+   "b",
+   "plain",
+   "b",
+   "a",
+   "plain",
+   "b",
+   "a",
+   "a",
+   "b",
+   "plain",
+   "a",
+   "a",
+   "a",
+   "b",
+   "b",
+   "a",
+   "b",
+   "b",
+   "a",
+   "b"
+  ],
+  "passed": true,
+  "language_ok": true,
+  "probes_healthy": 1.0,
+  "tool_calls_valid": 1.0,
+  "tool_calls_fitting": 0.778,
+  "label": "weights A x0.84, B x1.40 (parent A under-represented)",
+  "seconds": 165.4,
+  "neurons": 344,
+  "weights": {
+   "a": 0.8399999999999999,
+   "b": 1.4
+  }
+ },
+ "delivered": true,
+ "child_replies": [
+  [
+   "What did you do this morning?",
+   "I slept. Now I am here, and you are here, and the plaza is full of nothing but us."
+  ],
+  [
+   "How are you feeling today?",
+   "The water is cold, but it feels good on my skin. And you—you’re here, talking to me. That’s enough for now."
+  ],
+  [
+   "What is your favourite time of day?",
+   "The afternoon is neither my favourite nor mine. But I will not leave you hanging with your question. I like the way the sun hangs in the sky between the kitchen and the garden, and the way the pond remembers the fish who are not yet mine. And I like the way the wind carries the scent of stew from"
+  ],
+  [
+   "Something surprised me yesterday. Has anything surprised you?",
+   "The garden’s carrots have been stubborn. I think they’re whispering to each other."
+  ],
+  [
+   "What would you do with a free afternoon?",
+   "I will sleep in my bed at home. The rest will come."
+  ],
+  [
+   "Someone left a basket of apples at my door.",
+   "The basket of apples sounds like a gift. I will go fetch them."
+  ]
+ ],
+ "candidate": "direct neuron-level cross with parent A",
+ "weights": {
+  "a": 0.8399999999999999,
+  "b": 1.4
+ },
+ "gestation_seconds": 165.5,
+ "control": {
+  "unrelated": [
+   "Mim",
+   "Pip"
+  ],
+  "parent_a": 0.467,
+  "parent_b": 0.333,
+  "unrelated_1": 0.133,
+  "unrelated_2": 0.0,
+  "plain": 0.067
+ },
+ "seconds": 190.6,
+ "parent_samples": {
+  "a": [
+   [
+    "What did you do this morning?",
+    "I slept like a log, you lazy cow. Now tell me what you’ve been up to while I was napping."
+   ],
+   [
+    "How are you feeling today?",
+    "I feel like a starving ghost, Ada. My hunger is at 66, and I’m one stew away from being a human again."
+   ],
+   [
+    "What is your favourite time of day?",
+    "I’d rather not talk about my favourite time of day when I’m starving and my fun meter’s in the toilet. What’s yours?"
+   ]
+  ],
+  "b": [
+   [
+    "What did you do this morning?",
+    "I wandered the garden, seeking the green whispers of the earth."
+   ],
+   [
+    "How are you feeling today?",
+    "I am feeling quite content, Ada. The afternoon sun is warm on my face."
+   ],
+   [
+    "What is your favourite time of day?",
+    "The golden hour, when the sun paints the sky in hues of orange and pink."
+   ]
+  ],
+  "plain": [
+   [
+    "What did you do this morning?",
+    "I slept at home this morning. How about you?"
+   ],
+   [
+    "How are you feeling today?",
+    "I'm feeling a bit tired but okay. The weather has been warm today."
+   ],
+   [
+    "What is your favourite time of day?",
+    "I enjoy the quiet moments of the afternoon, like this one. What about you?"
+   ]
+  ]
+ }
+}

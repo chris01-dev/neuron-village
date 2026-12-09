@@ -6,8 +6,8 @@
 
 drift     the mechanism in isolation. A plain villager (no bias) talks with a founder again and again, in a real
           two-villager village, with the verdict fixed by hand: every conversation "went well" in one arm, "went
-          badly" in the other, and a third arm changes no neurons. Before and after, the judge scores how much the
-          learner's free-running replies sound like the founder's. If experience works as section 6 says, the good arm
+          badly" in the other, and a third arm changes no neurons. Before and after, the judge scores how much what
+          the learner says back to the thirty probe lines sounds like the founder's lines. If experience works as section 6 says, the good arm
           moves toward the founder's manner and the bad arm does not. Also measured: seconds added per interaction.
 rollback  rule 4: a villager is given a change that breaks its language; the language check must fail and the bias
           must return to exactly what it was.
@@ -26,11 +26,11 @@ from collections import Counter
 sys.path.insert(0, ".")
 sys.path.insert(0, "scripts")
 
+from village.genetics.probes import read_persona
 from village.memory.store import Memory
 from village.models.lm import LM
 from village.models.orchestrator import Orchestrator
 from village.steering.bias import Bias
-from village.steering.imitate import HOLDOUT, TRAIN
 from village.steering.judge import Judge
 from village.world import rules
 from village.world.agents import ModelMind
@@ -40,7 +40,6 @@ from village.world.state import NEEDS
 from village.world.tools import TOOLS
 
 BENCH = os.path.join("bench", "experience")
-PROMPTS = TRAIN + HOLDOUT
 
 
 def history(what, summary):
@@ -65,9 +64,10 @@ class Fixed:
         return getattr(self.orch, k)
 
 
-def free_replies(lm, bias):
+def spoken_lines(lm, bias):
+    """What the villager says back to the thirty probe lines, as it is now."""
     bias.apply(lm)
-    return [g["text"] for g in lm.generate([[{"role": "user", "content": p}] for p in PROMPTS], max_new=64)]
+    return read_persona(lm)
 
 
 def drift(learner="ministral", partner="Lull", n=24):
@@ -84,8 +84,9 @@ def drift(learner="ministral", partner="Lull", n=24):
     rep = {"learner": learner, "partner": partner, "partner_species": pb.species, "conversations": n, "arms": {}}
 
     def score(bias):
-        texts = free_replies(lms[learner], bias)
-        got = judge.judge(manner, texts, PROMPTS)
+        said = spoken_lines(lms[learner], bias)
+        texts = [t for _, t in said]
+        got = judge.judge(manner, texts, [p for p, _ in said])
         return round(sum(s for s, _ in got) / len(got), 2), round(sum(c for _, c in got) / len(got), 2), texts
 
     for arm, valence in (("good", 0.8), ("bad", -0.8), ("none", 0.8)):
