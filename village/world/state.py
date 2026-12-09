@@ -55,6 +55,7 @@ class Villager:
     parents: tuple = ()
     retired: bool = False
     hidden: dict = field(default_factory=dict)             # tool -> turns it is still not offered (after a loop on it)
+    failed: dict = field(default_factory=dict)             # tool -> how many times in a row the world refused it
 
     def has(self, item):
         return self.carries.get(item, 0) > 0
@@ -177,7 +178,9 @@ class World:
     def offered(self, v, tools):
         """The tools a villager is offered this turn: all of them, except one it has just looped on (the same call
         with no arguments three times in a row), which stays away for its next HIDE_TURNS turns. In the first
-        headless runs a villager called `wait` 35 times in 41 turns with the block's message in front of it."""
+        headless runs a villager called `wait` 35 times in 41 turns with the block's message in front of it, and,
+        once `wait` was put away, spoke 108 times in a day to a villager who was not there (a different line each
+        time, so no repeat): a tool the world has refused three times running is put away as well."""
         gone = {t for t, n in v.hidden.items() if n > 0}
         v.hidden = {t: n - 1 for t, n in v.hidden.items() if n > 1}
         return [t for t in tools if t["function"]["name"] not in gone] if gone else tools
@@ -191,6 +194,11 @@ class World:
         ok, text = fn(v, **args)
         if ok:
             self.log(name, v.name, text)
+            v.failed.pop(name, None)
+        else:       # the same tool refused three times running, whatever its arguments: put away for a while too
+            v.failed[name] = v.failed.get(name, 0) + 1
+            if v.failed[name] >= REPEAT_LIMIT:
+                v.hidden[name], v.failed[name] = HIDE_TURNS, 0
         return ok, text
 
     def _move_to(self, v, place):

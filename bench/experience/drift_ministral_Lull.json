@@ -1,0 +1,149 @@
+{
+ "learner": "ministral",
+ "partner": "Lull",
+ "partner_species": "qwen-agent",
+ "conversations": 20,
+ "arms": {
+  "good": {
+   "valence": 0.8,
+   "like_partner_before": 3.18,
+   "like_partner_after": 4.21,
+   "coherence_before": 10.0,
+   "coherence_after": 10.0,
+   "neurons": 331,
+   "push_total": 0.21,
+   "interactions": {
+    "conversation": 9,
+    "ignored": 15
+   },
+   "steps": 22,
+   "no_candidates": 0,
+   "language_checks": 6,
+   "rollbacks": 0,
+   "language_ok_at_end": true,
+   "seconds_per_interaction": 2.52,
+   "wall_seconds": 249,
+   "sample_after": [
+    "I slept at home this morning. How about you?",
+    "I'm feeling alright, thanks for asking! The weather has been nice today, hasn't it?",
+    "The afternoon is nice, but I’d love to hear about your garden harvest!"
+   ],
+   "last_steps": [
+    {
+     "affinity": 1.0,
+     "turns": 1,
+     "neurons": 16,
+     "reinforcement": 16,
+     "push_total": 0.194
+    },
+    {
+     "affinity": 1.0,
+     "turns": 1,
+     "neurons": 16,
+     "reinforcement": 16,
+     "push_total": 0.198
+    },
+    {
+     "affinity": 1.0,
+     "turns": 2,
+     "neurons": 32,
+     "reinforcement": 16,
+     "influence": 16,
+     "push_total": 0.21
+    }
+   ]
+  },
+  "bad": {
+   "valence": -0.8,
+   "like_partner_before": 3.18,
+   "like_partner_after": 3.18,
+   "coherence_before": 10.0,
+   "coherence_after": 10.0,
+   "neurons": 288,
+   "push_total": 0.175,
+   "interactions": {
+    "conversation": 10,
+    "ignored": 7
+   },
+   "steps": 20,
+   "no_candidates": 0,
+   "language_checks": 7,
+   "rollbacks": 1,
+   "language_ok_at_end": true,
+   "seconds_per_interaction": 2.7,
+   "wall_seconds": 239,
+   "sample_after": [
+    "I woke up, slept a bit, and then came to the plaza. How about you?",
+    "I'm feeling okay, thanks for asking! The weather seems nice today.",
+    "I enjoy the morning walks to the garden and the evening strolls by the pond. What about you?"
+   ],
+   "last_steps": [
+    {
+     "affinity": -1.0,
+     "turns": 1,
+     "neurons": 16,
+     "reinforcement": 16,
+     "push_total": 0.157
+    },
+    {
+     "affinity": -1.0,
+     "turns": 1,
+     "neurons": 32,
+     "reinforcement": 16,
+     "influence": 16,
+     "push_total": 0.171,
+     "language_ok": true
+    },
+    {
+     "affinity": -1.0,
+     "turns": 1,
+     "neurons": 16,
+     "reinforcement": 16,
+     "push_total": 0.175
+    }
+   ]
+  },
+  "none": {
+   "valence": null,
+   "like_partner_before": 3.18,
+   "like_partner_after": 3.18,
+   "coherence_before": 10.0,
+   "coherence_after": 10.0,
+   "neurons": 0,
+   "push_total": 0.0,
+   "interactions": {
+    "conversation": 12,
+    "ignored": 15
+   },
+   "steps": 0,
+   "no_candidates": 0,
+   "language_checks": 0,
+   "rollbacks": 0,
+   "language_ok_at_end": true,
+   "seconds_per_interaction": 0.0,
+   "wall_seconds": 215,
+   "sample_after": [
+    "I slept at home this morning to rest my energy. How about you?",
+    "I'm feeling alright, thanks for asking! The weather has been nice today, hasn't it?",
+    "I enjoy the morning walks to the garden and the evening strolls by the pond. What about you?"
+   ],
+   "last_steps": [
+    {
+     "affinity": 1.0
+    },
+    {
+     "affinity": 1.0
+    },
+    {
+     "affinity": 1.0
+    }
+   ]
+  }
+ },
+ "moved": {
+  "good": 1.03,
+  "bad": 0.0,
+  "none": 0.0
+ },
+ "summary": "drift ministral with Lull, 20 conversations: likeness to the partner moved +1.03 when they went well, +0.00 when they went badly, +0.00 with no neuron change; 2.52 s added per interaction; rollbacks 0/1"
+}

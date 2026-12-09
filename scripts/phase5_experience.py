@@ -128,7 +128,9 @@ def drift(learner="ministral", partner="Lull", n=24):
               f"{a['steps']} steps, {a['rollbacks']} rollbacks, {a['seconds_per_interaction']} s per interaction", flush=True)
     g, b, z = (rep["arms"][k] for k in ("good", "bad", "none"))
     rep["moved"] = {k: round(x["like_partner_after"] - x["like_partner_before"], 2) for k, x in rep["arms"].items()}
-    rep["summary"] = (f"drift {learner} with {partner}, {n} conversations: likeness to the partner moved {rep['moved']['good']:+.2f} when they went well, "
+    talked = ", ".join(f"{k} {x['interactions'].get('conversation', 0)} conversations and {x['interactions'].get('ignored', 0)} unanswered remarks"
+                       for k, x in rep["arms"].items())
+    rep["summary"] = (f"drift {learner} with {partner} ({talked}): likeness to the partner moved {rep['moved']['good']:+.2f} when they went well, "
                       f"{rep['moved']['bad']:+.2f} when they went badly, {rep['moved']['none']:+.2f} with no neuron change; "
                       f"{g['seconds_per_interaction']} s added per interaction; rollbacks {g['rollbacks']}/{b['rollbacks']}")
     with open(os.path.join(BENCH, f"drift_{learner}_{partner}.json"), "w", encoding="utf-8") as f:

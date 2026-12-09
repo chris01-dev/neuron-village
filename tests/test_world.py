@@ -262,3 +262,11 @@ def test_a_looped_on_tool_is_put_away_for_a_while():
     for _ in range(3):
         w.act(v, "move_to", {"place": "pond"})                  # a call with arguments is blocked, not put away
     assert "move_to" in names()
+
+
+def test_a_tool_the_world_keeps_refusing_is_put_away_too():
+    w = World(seed=8)
+    v = w.add("Ada", "test")
+    for i in range(3):
+        assert not w.act(v, "talk", {"to": "Bo", "text": f"Hello, are you there? Try number {i}."})[0]   # nobody is here
+    assert "talk" not in [t["function"]["name"] for t in w.offered(v, TOOLS)]

@@ -1,0 +1,1020 @@
+{
+ "name": "proof",
+ "game_hours": 24.0,
+ "wall_minutes": 28.2,
+ "turns": 707,
+ "valid_first_try": 0.924,
+ "fell_back_to_wait": 4,
+ "calls_the_world_refused": 0.351,
+ "seconds_per_turn": {
+  "median": 1.17,
+  "p90": 5.03
+ },
+ "interactions": {
+  "conversation": 10,
+  "gift": 2,
+  "ignored": 7
+ },
+ "verdicts": {
+  "n": 38,
+  "mean_valence": 0.31,
+  "negative": 8,
+  "positive": 19
+ },
+ "experience": {
+  "interactions": 19,
+  "steps": 12,
+  "no_candidates": 0,
+  "checks": 16,
+  "rollbacks": 0,
+  "trait_memories": 3
+ },
+ "seconds_added_per_interaction": {
+  "median": 1.51,
+  "max": 12.38
+ },
+ "bias": {
+  "Suni": {
+   "start": {
+    "push": 0.689,
+    "neurons": 64
+   },
+   "end": {
+    "push": 0.693,
+    "neurons": 79
+   }
+  },
+  "Mim": {
+   "start": {
+    "push": 2.14,
+    "neurons": 56
+   },
+   "end": {
+    "push": 2.142,
+    "neurons": 79
+   }
+  },
+  "Gruff": {
+   "start": {
+    "push": 1.063,
+    "neurons": 27
+   },
+   "end": {
+    "push": 1.063,
+    "neurons": 27
+   }
+  },
+  "Tink": {
+   "start": {
+    "push": 0.804,
+    "neurons": 30
+   },
+   "end": {
+    "push": 0.804,
+    "neurons": 30
+   }
+  },
+  "Pip": {
+   "start": {
+    "push": 1.004,
+    "neurons": 53
+   },
+   "end": {
+    "push": 1.004,
+    "neurons": 92
+   }
+  },
+  "Lull": {
+   "start": {
+    "push": 1.031,
+    "neurons": 55
+   },
+   "end": {
+    "push": 1.031,
+    "neurons": 55
+   }
+  }
+ },
+ "relationships": {
+  "Suni": {
+   "Gruff": -0.5,
+   "Lull": 0.15,
+   "Mim": 0.5,
+   "Pip": 0.0,
+   "Tink": 0.05
+  },
+  "Mim": {
+   "Suni": 0.5
+  },
+  "Gruff": {
+   "Suni": -0.3
+  },
+  "Tink": {
+   "Suni": 0.0
+  },
+  "Pip": {
+   "Lull": 0.1,
+   "Suni": 0.05
+  },
+  "Lull": {
+   "Pip": 0.2,
+   "Suni": 0.1
+  }
+ },
+ "readouts": {
+  "Suni": [
+   {
+    "day": 1,
+    "minute": 612,
+    "lines": 5,
+    "warm": 8.4,
+    "cheerful": 8.82,
+    "bold": 6.19,
+    "talkative": 4.15,
+    "playful": 3.92,
+    "calm": 8.74
+   },
+   {
+    "day": 1,
+    "minute": 1326,
+    "lines": 12,
+    "warm": 9.0,
+    "cheerful": 8.01,
+    "bold": 3.87,
+    "talkative": 4.05,
+    "playful": 3.43,
+    "calm": 8.07
+   },
+   {
+    "day": 2,
+    "minute": 1692,
+    "lines": 12,
+    "warm": 9.0,
+    "cheerful": 8.06,
+    "bold": 3.67,
+    "talkative": 4.03,
+    "playful": 3.29,
+    "calm": 8.27
+   }
+  ],
+  "Pip": [
+   {
+    "day": 1,
+    "minute": 970,
+    "lines": 5,
+    "warm": 8.0,
+    "cheerful": 8.17,
+    "bold": 6.36,
+    "talkative": 2.99,
+    "playful": 4.03,
+    "calm": 8.76
+   }
+  ],
+  "Gruff": [
+   {
+    "day": 1,
+    "minute": 1122,
+    "lines": 4,
+    "warm": 1.01,
+    "cheerful": 1.1,
+    "bold": 8.96,
+    "talkative": 5.34,
+    "playful": 1.18,
+    "calm": 1.47
+   },
+   {
+    "day": 1,
+    "minute": 1326,
+    "lines": 4,
+    "warm": 1.01,
+    "cheerful": 1.1,
+    "bold": 8.96,
+    "talkative": 5.34,
+    "playful": 1.18,
+    "calm": 1.47
+   },
+   {
+    "day": 1,
+    "minute": 1438,
+    "lines": 4,
+    "warm": 1.01,
+    "cheerful": 1.1,
+    "bold": 8.96,
+    "talkative": 5.34,
+    "playful": 1.18,
+    "calm": 1.47
+   },
+   {
+    "day": 2,
+    "minute": 1578,
+    "lines": 4,
+    "warm": 1.01,
+    "cheerful": 1.1,
+    "bold": 8.96,
+    "talkative": 5.34,
+    "playful": 1.18,
+    "calm": 1.47
+   },
+   {
+    "day": 2,
+    "minute": 1756,
+    "lines": 4,
+    "warm": 1.01,
+    "cheerful": 1.1,
+    "bold": 8.96,
+    "talkative": 5.34,
+    "playful": 1.18,
+    "calm": 1.47
+   }
+  ]
+ },
+ "nights": [
+  {
+   "kind": "night",
+   "minute": 514,
+   "day": 1,
+   "name": "Gruff",
+   "summary": "Day 1: You walked to the kitchen multiple times throughout the morning and encountered various villagers. You eventually returned home and went to sleep at 08:34.",
+   "memories_pruned": 0,
+   "doses_pruned": 0,
+   "language_ok": true,
+   "neurons": 27,
+   "push_total": 1.063,
+   "readout": null
+  },
+  {
+   "kind": "night",
+   "minute": 612,
+   "day": 1,
+   "name": "Suni",
+   "summary": "Day 1: You spent your morning gathering vegetables from the garden and cooking meals in the kitchen. You also engaged in conversations with Tink and Pip before going to sleep.",
+   "memories_pruned": 0,
+   "doses_pruned": 0,
+   "language_ok": true,
+   "neurons": 64,
+   "push_total": 0.689,
+   "readout": {
+    "day": 1,
+    "minute": 612,
+    "lines": 5,
+    "warm": 8.4,
+    "cheerful": 8.82,
+    "bold": 6.19,
+    "talkative": 4.15,
+    "playful": 3.92,
+    "calm": 8.74
+   }
+  },
+  {
+   "kind": "night",
+   "minute": 970,
+   "day": 1,
+   "name": "Pip",
+   "summary": "Day 1: You spent your day moving between the kitchen, garden, and pond to cook meals, gather vegetables, and catch fish. You also interacted with several villagers and went to sleep at home in the afternoon.",
+   "memories_pruned": 0,
+   "doses_pruned": 0,
+   "language_ok": true,
+   "neurons": 53,
+   "push_total": 1.004,
+   "readout": {
+    "day": 1,
+    "minute": 970,
+    "lines": 5,
+    "warm": 8.0,
+    "cheerful": 8.17,
+    "bold": 6.36,
+    "talkative": 2.99,
+    "playful": 4.03,
+    "calm": 8.76
+   }
+  },
+  {
+   "kind": "night",
+   "minute": 980,
+   "day": 1,
+   "name": "Tink",
+   "summary": "Day 1: You spent most of your day at the kitchen interacting with other villagers and waiting. You also walked between your home and the kitchen several times before going to sleep.",
+   "memories_pruned": 0,
+   "doses_pruned": 0,
+   "language_ok": true,
+   "neurons": 30,
+   "push_total": 0.804,
+   "readout": null
+  },
+  {
+   "kind": "night",
+   "minute": 1122,
+   "day": 1,
+   "name": "Gruff",
+   "summary": "Day 1: You visited the kitchen and garden multiple times throughout the day and engaged in a verbal confrontation with Suni. During this interaction, you expressed frustration and issued threats toward Suni.",
+   "memories_pruned": 0,
+   "doses_pruned": 0,
+   "language_ok": true,
+   "neurons": 27,
+   "push_total": 1.063,
+   "readout": {
+    "day": 1,
+    "minute": 1122,
+    "lines": 4,
+    "warm": 1.01,
+    "cheerful": 1.1,
+    "bold": 8.96,
+    "talkative": 5.34,
+    "playful": 1.18,
+    "calm": 1.47
+   }
+  },
+  {
+   "kind": "night",
+   "minute": 1326,
+   "day": 1,
+   "name": "Suni",
+   "summary": "Day 1: You interacted with Mim, Lull, and Gruff throughout the day. You had a positive interaction with Mim and Lull, but your interaction with Gruff was hostile and ended poorly.",
+   "memories_pruned": 0,
+   "doses_pruned": 168,
+   "language_ok": true,
+   "neurons": 79,
+   "push_total": 0.693,
+   "readout": {
+    "day": 1,
+    "minute": 1326,
+    "lines": 12,
+    "warm": 9.0,
+    "cheerful": 8.01,
+    "bold": 3.87,
+    "talkative": 4.05,
+    "playful": 3.43,
+    "calm": 8.07
+   }
+  },
+  {
+   "kind": "night",
+   "minute": 1326,
+   "day": 1,
+   "name": "Gruff",
+   "summary": "Day 1: You spent the day moving between your home, the kitchen, and the garden, interacting with several other villagers. You engaged in a verbal confrontation with Suni, during which you expressed frustration and issued threats.",
+   "memories_pruned": 0,
+   "doses_pruned": 0,
+   "language_ok": true,
+   "neurons": 27,
+   "push_total": 1.063,
+   "readout": {
+    "day": 1,
+    "minute": 1326,
+    "lines": 4,
+    "warm": 1.01,
+    "cheerful": 1.1,
+    "bold": 8.96,
+    "talkative": 5.34,
+    "playful": 1.18,
+    "calm": 1.47
+   }
+  },
+  {
+   "kind": "night",
+   "minute": 1376,
+   "day": 1,
+   "name": "Tink",
+   "summary": "Day 1: You spent most of your day at the kitchen interacting with other villagers and waiting. You also spent time at home and slept twice during the day.",
+   "memories_pruned": 0,
+   "doses_pruned": 0,
+   "language_ok": true,
+   "neurons": 30,
+   "push_total": 0.804,
+   "readout": null
+  },
+  {
+   "kind": "night",
+   "minute": 1438,
+   "day": 1,
+   "name": "Gruff",
+   "summary": "Day 1: You spent the day moving between your home, the kitchen, and the garden, interacting with several villagers. You engaged in a verbal confrontation with Suni and expressed frustration toward them before going to sleep.",
+   "memories_pruned": 0,
+   "doses_pruned": 0,
+   "language_ok": true,
+   "neurons": 27,
+   "push_total": 1.063,
+   "readout": {
+    "day": 1,
+    "minute": 1438,
+    "lines": 4,
+    "warm": 1.01,
+    "cheerful": 1.1,
+    "bold": 8.96,
+    "talkative": 5.34,
+    "playful": 1.18,
+    "calm": 1.47
+   }
+  },
+  {
+   "kind": "night",
+   "minute": 1518,
+   "day": 2,
+   "name": "Tink",
+   "summary": "Day 2: You stayed at home and waited before going to sleep. Your day consisted of these three actions.",
+   "memories_pruned": 0,
+   "doses_pruned": 0,
+   "language_ok": true,
+   "neurons": 30,
+   "push_total": 0.804,
+   "readout": null
+  },
+  {
+   "kind": "night",
+   "minute": 1568,
+   "day": 2,
+   "name": "Tink",
+   "summary": "Day 2: You spent the day at home and went to sleep twice. You woke up once and were not tired.",
+   "memories_pruned": 0,
+   "doses_pruned": 0,
+   "language_ok": true,
+   "neurons": 30,
+   "push_total": 0.804,
+   "readout": null
+  },
+  {
+   "kind": "night",
+   "minute": 1578,
+   "day": 2,
+   "name": "Gruff",
+   "summary": "Day 2: You woke up and spent the day walking between your home and the kitchen multiple times. You interacted with Pip and Lull before going to sleep.",
+   "memories_pruned": 0,
+   "doses_pruned": 0,
+   "language_ok": true,
+   "neurons": 27,
+   "push_total": 1.063,
+   "readout": {
+    "day": 2,
+    "minute": 1578,
+    "lines": 4,
+    "warm": 1.01,
+    "cheerful": 1.1,
+    "bold": 8.96,
+    "talkative": 5.34,
+    "playful": 1.18,
+    "calm": 1.47
+   }
+  },
+  {
+   "kind": "night",
+   "minute": 1660,
+   "day": 2,
+   "name": "Tink",
+   "summary": "Day 2: You spent the day at home, sleeping and waiting. You did not leave your house or perform any other activities.",
+   "memories_pruned": 0,
+   "doses_pruned": 0,
+   "language_ok": true,
+   "neurons": 30,
+   "push_total": 0.804,
+   "readout": null
+  },
+  {
+   "kind": "night",
+   "minute": 1692,
+   "day": 2,
+   "name": "Suni",
+   "summary": "Day 2: You spent the day in the garden and the kitchen, where you picked and ate a vegetable. You also attempted to speak with Pip, who did not respond.",
+   "memories_pruned": 0,
+   "doses_pruned": 16,
+   "language_ok": true,
+   "neurons": 79,
+   "push_total": 0.693,
+   "readout": {
+    "day": 2,
+    "minute": 1692,
+    "lines": 12,
+    "warm": 9.0,
+    "cheerful": 8.06,
+    "bold": 3.67,
+    "talkative": 4.03,
+    "playful": 3.29,
+    "calm": 8.27
+   }
+  },
+  {
+   "kind": "night",
+   "minute": 1756,
+   "day": 2,
+   "name": "Gruff",
+   "summary": "Day 2: You woke up twice and spent the day walking between your home and the kitchen. You interacted with Pip, Lull, and Suni before going back to sleep.",
+   "memories_pruned": 0,
+   "doses_pruned": 0,
+   "language_ok": true,
+   "neurons": 27,
+   "push_total": 1.063,
+   "readout": {
+    "day": 2,
+    "minute": 1756,
+    "lines": 4,
+    "warm": 1.01,
+    "cheerful": 1.1,
+    "bold": 8.96,
+    "talkative": 5.34,
+    "playful": 1.18,
+    "calm": 1.47
+   }
+  }
+ ],
+ "rollbacks": [],
+ "per_villager": {
+  "Suni": {
+   "turns": 102,
+   "first_try": 96,
+   "tools": {
+    "move_to": 28,
+    "look": 14,
+    "gather": 11,
+    "talk": 28,
+    "cook": 4,
+    "eat": 9,
+    "sleep": 5,
+    "give": 1,
+    "wait": 2
+   },
+   "needs_now": {
+    "hunger": 92,
+    "energy": 86,
+    "social": 92,
+    "fun": 37,
+    "hygiene": 47
+   }
+  },
+  "Mim": {
+   "turns": 142,
+   "first_try": 99,
+   "tools": {
+    "sleep": 3,
+    "wait": 24,
+    "move_to": 2,
+    "look": 5,
+    "talk": 108
+   },
+   "needs_now": {
+    "hunger": 0,
+    "energy": 0,
+    "social": 70,
+    "fun": 15,
+    "hygiene": 15
+   }
+  },
+  "Gruff": {
+   "turns": 97,
+   "first_try": 97,
+   "tools": {
+    "sleep": 28,
+    "move_to": 57,
+    "talk": 4,
+    "wait": 8
+   },
+   "needs_now": {
+    "hunger": 0,
+    "energy": 90,
+    "social": 77,
+    "fun": 12,
+    "hygiene": 34
+   }
+  },
+  "Tink": {
+   "turns": 104,
+   "first_try": 100,
+   "tools": {
+    "look": 27,
+    "wait": 26,
+    "move_to": 15,
+    "sleep": 13,
+    "gather": 10,
+    "talk": 1,
+    "cook": 2,
+    "wash": 10
+   },
+   "needs_now": {
+    "hunger": 0,
+    "energy": 82,
+    "social": 54,
+    "fun": 6,
+    "hygiene": 36
+   }
+  },
+  "Pip": {
+   "turns": 121,
+   "first_try": 121,
+   "tools": {
+    "move_to": 29,
+    "gather": 15,
+    "look": 37,
+    "cook": 13,
+    "eat": 15,
+    "talk": 8,
+    "play": 1,
+    "give": 2,
+    "sleep": 1
+   },
+   "needs_now": {
+    "hunger": 99,
+    "energy": 44,
+    "social": 97,
+    "fun": 46,
+    "hygiene": 44
+   }
+  },
+  "Lull": {
+   "turns": 141,
+   "first_try": 140,
+   "tools": {
+    "move_to": 39,
+    "gather": 32,
+    "look": 21,
+    "eat": 24,
+    "cook": 9,
+    "talk": 5,
+    "play": 10,
+    "wait": 1
+   },
+   "needs_now": {
+    "hunger": 88,
+    "energy": 0,
+    "social": 73,
+    "fun": 83,
+    "hygiene": 7
+   }
+  }
+ },
+ "rule1": {
+  "prompts_checked": 772,
+  "violations": []
+ },
+ "fitness": {
+  "day": 2,
+  "fitness": {
+   "Suni": 0.7387,
+   "Mim": 0.648,
+   "Gruff": 0.547,
+   "Tink": 0.6345,
+   "Pip": 0.7689,
+   "Lull": 0.6169
+  },
+  "parts": {
+   "Suni": {
+    "needs": 0.756,
+    "social": 0.535,
+    "language": 1.0,
+    "ok": true
+   },
+   "Mim": {
+    "needs": 0.446,
+    "social": 0.75,
+    "language": 1.0,
+    "ok": true
+   },
+   "Gruff": {
+    "needs": 0.544,
+    "social": 0.25,
+    "language": 1.0,
+    "ok": true
+   },
+   "Tink": {
+    "needs": 0.554,
+    "social": 0.525,
+    "language": 1.0,
+    "ok": true
+   },
+   "Pip": {
+    "needs": 0.815,
+    "social": 0.537,
+    "language": 1.0,
+    "ok": true
+   },
+   "Lull": {
+    "needs": 0.511,
+    "social": 0.537,
+    "language": 1.0,
+    "ok": true
+   }
+  },
+  "convergence": 0.007,
+  "mutation_rate": 0.06,
+  "eligible": [
+   "Suni",
+   "Mim",
+   "Pip"
+  ],
+  "consensus_strongest": [
+   [
+    2,
+    "apology",
+    0.0004
+   ],
+   [
+    0,
+    "greeting",
+    0.0002
+   ],
+   [
+    2,
+    "nature",
+    0.0002
+   ],
+   [
+    2,
+    "conflict",
+    0.0002
+   ],
+   [
+    2,
+    "complaint",
+    0.0002
+   ]
+  ]
+ },
+ "sample_memories": {
+  "Suni": [
+   "You walked to the kitchen. Nobody else is here.",
+   "You are at the kitchen. There is a stove for cooking. Here: Lull. You carry: nothing.",
+   "You have no raw food to cook.",
+   "You walked to the garden. Lull is here.",
+   "Nothing in the garden is ripe yet.",
+   "You are at the garden. Nothing is ripe. Here: Lull. You carry: nothing."
+  ],
+  "Mim": [
+   "You waited.",
+   "Suni is not here. Nobody else is here.",
+   "You are already at the plaza.",
+   "Suni is not here. Nobody else is here.",
+   "You waited.",
+   "Suni is not here. Nobody else is here."
+  ],
+  "Gruff": [
+   "You walked to the kitchen. Lull is here.",
+   "You walked home. Nobody else is here.",
+   "You walked to the kitchen. Nobody else is here.",
+   "You walked home. Nobody else is here.",
+   "You went to sleep.",
+   "You woke up."
+  ],
+  "Tink": [
+   "You woke up.",
+   "You are not tired.",
+   "You waited.",
+   "You can wash at the well or at the pond.",
+   "You are at home. Your bed is here. Here: nobody else. You carry: nothing.",
+   "You can wash at the well or at the pond."
+  ],
+  "Pip": [
+   "You acknowledged Lull's hunger and shared your own.",
+   "You walked to the garden. Nobody else is here.",
+   "You picked 1 vegetable.",
+   "You walked to the kitchen. Suni, Lull are here.",
+   "You cooked 1 meal.",
+   "You ate a meal. Hunger is now 100."
+  ],
+  "Lull": [
+   "You shared a mutual feeling of hunger with Pip.",
+   "You walked to the kitchen. Suni is here.",
+   "You are at the kitchen. There is a stove for cooking. Here: Suni. You carry: nothing.",
+   "You walked to the garden. Nobody else is here.",
+   "You are at the garden. Nothing is ripe. Here: Suni. You carry: nothing.",
+   "Nothing in the garden is ripe yet."
+  ]
+ },
+ "sample_experience": [
+  {
+   "type": "conversation",
+   "participants": [
+    "Pip",
+    "Lull"
+   ],
+   "verdicts": {
+    "Pip": {
+     "valence": 1.0,
+     "intensity": 0.1,
+     "affinity_change": 0.0,
+     "memory": "You exchanged a polite morning greeting with Lull."
+    },
+    "Lull": {
+     "valence": 1.0,
+     "intensity": 0.1,
+     "affinity_change": 0.0,
+     "memory": "You exchanged a polite morning greeting with Pip."
+    }
+   },
+   "changes": {
+    "Pip": {
+     "affinity": 0.0,
+     "turns": 1,
+     "neurons": 0,
+     "why": "baseline has 0 of 6 turns"
+    },
+    "Lull": {
+     "affinity": 0.0,
+     "turns": 1,
+     "neurons": 0,
+     "why": "baseline has 0 of 6 turns"
+    }
+   },
+   "seconds": {
+    "verdict": 0.98,
+    "all": 1.53
+   },
+   "minute": 454
+  },
+  {
+   "type": "conversation",
+   "participants": [
+    "Suni",
+    "Tink"
+   ],
+   "verdicts": {
+    "Suni": {
+     "valence": 0.8,
+     "intensity": 0.3,
+     "affinity_change": 0.05,
+     "memory": "You complimented the food and were met with a confused response, but you repeated your compliment."
+    },
+    "Tink": {
+     "valence": 0.2,
+     "intensity": 0.2,
+     "affinity_change": 0.0,
+     "memory": "You talked with Suni at the kitchen; it went all right."
+    }
+   },
+   "changes": {
+    "Suni": {
+     "affinity": 0.05,
+     "turns": 2,
+     "neurons": 0,
+     "why": "baseline has 0 of 6 turns"
+    },
+    "Tink": {
+     "affinity": 0.0,
+     "turns": 1,
+     "neurons": 0,
+     "why": "baseline has 0 of 6 turns"
+    }
+   },
+   "seconds": {
+    "verdict": 1.01,
+    "all": 1.51
+   },
+   "minute": 540
+  },
+  {
+   "type": "conversation",
+   "participants": [
+    "Suni",
+    "Pip"
+   ],
+   "verdicts": {
+    "Suni": {
+     "valence": 1.0,
+     "intensity": 0.2,
+     "affinity_change": 0.05,
+     "memory": "You had a polite, repetitive conversation with Pip about your morning activities."
+    },
+    "Pip": {
+     "valence": 1.0,
+     "intensity": 0.2,
+     "affinity_change": 0.05,
+     "memory": "You had a polite, repetitive conversation with Suni about your morning activities."
+    }
+   },
+   "changes": {
+    "Suni": {
+     "affinity": 0.05,
+     "turns": 3,
+     "neurons": 0,
+     "why": "baseline has 2 of 6 turns"
+    },
+    "Pip": {
+     "affinity": 0.05,
+     "turns": 3,
+     "neurons": 0,
+     "why": "baseline has 1 of 6 turns"
+    }
+   },
+   "seconds": {
+    "verdict": 0.99,
+    "all": 2.47
+   },
+   "minute": 582
+  },
+  {
+   "type": "gift",
+   "participants": [
+    "Pip",
+    "Lull"
+   ],
+   "verdicts": {
+    "Pip": {
+     "valence": 0.8,
+     "intensity": 0.4,
+     "affinity_change": 0.1,
+     "memory": "You gave Lull a meal."
+    },
+    "Lull": {
+     "valence": 0.9,
+     "intensity": 0.6,
+     "affinity_change": 0.2,
+     "memory": "You received a meal from Pip."
+    }
+   },
+   "changes": {
+    "Pip": {
+     "affinity": 0.1,
+     "turns": 1,
+     "neurons": 0,
+     "why": "baseline has 4 of 6 turns"
+    },
+    "Lull": {
+     "affinity": 0.2,
+     "neurons": 0,
+     "why": "took no turn in it"
+    }
+   },
+   "seconds": {
+    "verdict": 0.87,
+    "all": 1.09
+   },
+   "minute": 682
+  },
+  {
+   "type": "ignored",
+   "participants": [
+    "Pip",
+    "Lull"
+   ],
+   "verdicts": {
+    "Pip": {
+     "valence": -0.5,
+     "intensity": 0.3,
+     "affinity_change": -0.1,
+     "memory": "You greeted Lull, but they did not respond to you."
+    },
+    "Lull": {
+     "valence": 0.0,
+     "intensity": 0.1,
+     "affinity_change": 0.0,
+     "memory": "Pip greeted you, and you did not respond."
+    }
+   },
+   "changes": {
+    "Pip": {
+     "affinity": 0.0,
+     "turns": 1,
+     "neurons": 0,
+     "why": "baseline has 5 of 6 turns"
+    },
+    "Lull": {
+     "affinity": 0.2,
+     "neurons": 0,
+     "why": "took no turn in it"
+    }
+   },
+   "seconds": {
+    "verdict": 0.96,
+    "all": 1.16
+   },
+   "minute": 714
+  },
+  {
+   "type": "conversation",
+   "participants": [
+    "Mim",
+    "Suni"
+   ],
+   "verdicts": {
+    "Mim": {
+     "valence": 0.6,
+     "intensity": 0.8,
+     "affinity_change": 0.2,
+     "memory": "You repeatedly apologized for your presence and were met with consistent reassurance from Suni."
+    },
+    "Suni": {
+     "valence": 0.9,
+     "intensity": 0.5,
+     "affinity_change": 0.1,
+     "memory": "You comforted Mim multiple times and welcomed them into the plaza."
+    }
+   },
+   "changes": {
+    "Mim": {
+     "affinity": 0.2,
+     "turns": 3,
+     "neurons": 0,
+     "why": "baseline has 0 of 6 turns"
+    },
+    "Suni": {
+     "affinity": 0.1,
+     "turns": 3,
+     "neurons": 0,
+     "why": "baseline has 5 of 6 turns"
+    }
+   },
+   "seconds": {
+    "verdict": 1.0,
+    "all": 2.17
+   },
+   "minute": 906
+  }
+ ],
+ "summary": "proof: 24 game hours in 28.2 min, 707 turns (valid at first try 92.4%), {'conversation': 10, 'gift': 2, 'ignored': 7}, 12 neuron steps, 16 language checks, 0 rollbacks, median 1.51 s added per interaction, mean valence +0.31, rule 1 clean on 772 prompts"
+}
