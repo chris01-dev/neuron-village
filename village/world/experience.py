@@ -22,6 +22,9 @@ import torch
 
 from ..steering import experience as light
 from ..steering.health import language_check
+import math
+
+from . import card as cards
 from . import lessons
 from .spoken import Spoken, scaffold, tool_check
 from .tools import TOOLS
@@ -172,7 +175,7 @@ class Experience:
         a, b = e["participants"]
         if True:
             text = "\n".join(f"{t[0]} {t[1]}." if len(t) > 2 else f'{t[0]} said to {b if t[0] == a else a}: "{t[1]}"' for t in e["transcript"])
-            if len(e["transcript"]) == 1 and e["type"] in ("gesture", "invitation", "knock", "trade"):
+            if len(e["transcript"]) == 1 and e["type"] in ("gesture", "invitation", "knock", "trade", "date"):
                 text += f"\n{b} was asleep." if e["type"] == "knock" else f"\n{b} did not respond."
             if e["type"] == "ignored":
                 text += f"\n{b} did not answer."
@@ -194,6 +197,7 @@ class Experience:
                         "knock": f"{a} knocked on your door" if name != a else f"You knocked on {b}'s door",
                         "visit": f"{a} came to visit you" if name != a else f"You visited {b}",
                         "trade": f"{a} offered you a trade" if name != a else f"You offered {b} a trade",
+                        "date": f"{a} asked you out" if name != a else f"You asked {b} out",
                         "ignored": f"You spoke to {b} and got no answer" if name == a else f"{a} spoke to you and you did not answer"}
                 memory = what.get(e["type"], f"You talked with {other}") + f" at {place}; {went}."
             lesson = o.get("lesson") if o.get("lesson") in lessons.POLE else "none"
@@ -372,6 +376,73 @@ class Experience:
             "lesson_neurons": ch.get("lesson_neurons", 0), "lesson_push": ch.get("lesson_push", 0.0), "what": [f"{name} {e['what']}"]})
         del self.marks[name][:-120]
 
+    # ---------- by hand (the admin panel) ----------
+    def teach(self, name, pole, size=0.15):
+        """A trait given by hand: one step toward a lesson's pole, of a chosen size, taken where the villager stands
+        now. The same contrast as a lesson (its lines against its opposite's, as the villager's own speech), with
+        the consistency measured across the four pairs. The language check follows, with rollback as always."""
+        mind, v = self.mind(name), self.v.world.villagers[name]
+        if mind is None or pole not in lessons.LINES:
+            return {"ok": False, "why": "no such villager or trait"}
+        lm, bias = mind.lm, mind.bias
+        self.good.setdefault(name, dict(bias.doses))
+        head = lm.ids_of(cards.messages(self.v.world, self.v.memory, v), TOOLS) + scaffold(lm)["head"]
+        toward = [(head, self.frame.target_ids(lm, t, limit=60)) for t in lessons.LINES[pole]]
+        against = [(head, self.frame.target_ids(lm, t, limit=60)) for t in lessons.LINES[lessons.OPPOSITE[pole]]]
+        mind.wear()
+        g, k = lm.forced(toward + against, capture=True, want_lp=False, batch=2), len(toward)
+        with torch.inference_mode():
+            d = torch.stack(g["acts"][:k]) - torch.stack(g["acts"][k:])
+            sd = d.std(0)
+            sd = torch.maximum(sd, 0.05 * sd.median(dim=1, keepdim=True).values.clamp(min=1e-6))
+            z = d.mean(0) / (sd / math.sqrt(k))
+            vres = (torch.stack(g["resid"][:k]) - torch.stack(g["resid"][k:])).mean(0)
+        delta = light.sized(lm, light.choose(lm, d.mean(0), z, vres), size, 1.0)
+        del g
+        if not delta:
+            return {"ok": False, "why": "no neuron stood out for that trait"}
+        said = lessons.SAID[pole]
+        bias.add(delta, {"kind": "lesson", "lesson": said, "with": "you (the admin panel)", "type": "by hand", "valence": 1.0, "day": self.v.world.day,
+                         "minute": self.v.world.minute, "push": round(size, 4), "why": "given by hand"})
+        bias.bound(lm)
+        ax, way = lessons.axis_of(pole)
+        dr = self.drift.setdefault(name, [0.0] * len(lessons.AXES))
+        dr.extend([0.0] * (len(lessons.AXES) - len(dr)))
+        dr[ax] = round(dr[ax] + way * size, 5)
+        ok = self.check(name, why="a trait given by hand")
+        self.marks.setdefault(name, []).append({
+            "day": self.v.world.day, "minute": self.v.world.minute, "with": "nobody", "type": "by hand", "valence": 0.0, "intensity": 0.0, "feeling": "indifferent",
+            "lesson": said, "why": "Given by hand from the admin panel." + ("" if ok else " Its language broke, so it was rolled back."), "memory": "",
+            "affinity_change": 0.0, "affinity": 0.0, "neurons": len(delta) if ok else 0, "reinforcement": 0, "influence": 0,
+            "lesson_neurons": len(delta) if ok else 0, "lesson_push": size if ok else 0.0, "what": [f"{name} was made {said} by hand"]})
+        self.save(name)
+        return {"ok": ok, "neurons": len(delta), "why": "" if ok else "its language broke: rolled back"}
+
+    def masterwork(self, name, form):
+        """A masterwork by hand: the villager's own model still names it, says what it is about and makes it (from what
+        is on its mind); only how it came out is decided for it."""
+        from .state import ART, DRAWN
+        w, mind = self.v.world, self.mind(name)
+        v = w.villagers[name]
+        title, about = f"{name}'s {form}", "what has been on its mind"
+        if mind is not None:
+            thoughts = "\n".join("- " + t[:200] for _, t in self.v.memory.recent(name, 8)) or "- (nothing in particular)"
+            ask = (f"You are {name}, a villager. You are about to make a {form}, the best you have ever made.\nWhat has been on your mind lately:\n{thoughts}\n\n"
+                   'Answer with two lines and nothing else:\ntitle: its title\nabout: what it shows or tells, in one sentence')
+            mind.wear()
+            text = mind.lm.generate([[{"role": "user", "content": ask}]], max_new=90, sample=(0.7, 0.95), seed=len(w.artworks) + 1)[0].get("text") or ""
+            text = re.sub(r"<think>.*?</think>", "", text, flags=re.S).split("</think>")[-1]
+            t = re.search(r"title\s*:\s*(.+)", text, re.I)
+            a = re.search(r"about\s*:\s*(.+)", text, re.I)
+            title = t.group(1).strip().strip('"*')[:80] if t else title
+            about = a.group(1).strip().strip('"*')[:200] if a else about
+        where = ART[form][0] or (v.place if v.place != "doorstep" else "plaza")
+        work = {"id": len(w.artworks) + 1, "by": name, "form": form, "title": title, "about": about, "place": where, "day": w.day, "minute": w.minute, "words": ""}
+        w.artworks.append(work)
+        self.v.remember(name, f'You made a {form}, "{title}", about {about}. It is on display at the {where}.', importance=0.6)
+        self.art(work, quality="masterwork")
+        return {"ok": True, "title": title, "drawn": form in DRAWN}
+
     # ---------- a work of art ----------
     def make(self, work):
         """The work itself, from its maker's model as it is now: what is in the picture and where, for what is drawn, the
@@ -391,7 +462,7 @@ class Experience:
             text = re.sub(r"<think>.*?</think>", "", g.get("text") or "", flags=re.S).split("</think>")[-1].strip()
             work["words"] = "\n".join(x.strip() for x in text.splitlines() if x.strip())[:600]
 
-    def art(self, e):
+    def art(self, e, quality=None):
         """How a new work came out, and what it is like to stand in front of: the orchestrator's reading, kept with
         the work. The maker remembers how it came out."""
         work = next((a for a in self.v.world.artworks if a["id"] == e["id"]), None)
@@ -405,7 +476,7 @@ class Experience:
         words = f'\nIts words: "{e["words"]}"' if e.get("words") else ""
         out = self.orch.chat(ART.format(by=e["by"], form=e["form"], title=e["title"], about=e["about"], words=words),
                              schema=ART_SCHEMA, max_tokens=120)["json"]
-        quality = out.get("quality") if out.get("quality") in ART_SCHEMA["properties"]["quality"]["enum"] else "plain"
+        quality = quality or (out.get("quality") if out.get("quality") in ART_SCHEMA["properties"]["quality"]["enum"] else "plain")
         work = next((a for a in self.v.world.artworks if a["id"] == e["id"]), None)
         if work is None:
             return

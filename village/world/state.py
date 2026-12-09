@@ -56,6 +56,13 @@ DRAWN = ("painting", "sculpture", "carving", "toy", "arrangement")      # what i
 BEDTIMES = [20 * 60, 20 * 60 + 30, 21 * 60, 21 * 60 + 30, 22 * 60, 22 * 60 + 30, 23 * 60]   # a new villager's usual bedtime is one of these
 BED_DRIFT = 0.25                                # how far a usual bedtime moves toward the hour it really went to bed
 IDLE_LIMIT, IDLE_HIDE = 3, 5                    # look or wait this many turns running: both are put away for a few turns
+DATE_MIN = 0.25                                 # how much one must like someone to ask them out
+COUPLE_AFTER = 3                                # dates after which two villagers are a couple (and may start a family)
+# what two villagers do together at each place when one has invited the other there
+TOGETHER = {"kitchen": "cooked", "library": "read side by side", "workshop": "built something small", "garden": "picked vegetables",
+            "orchard": "picked apples", "forest": "walked among the trees", "meadow": "lay in the grass", "well": "drew water and sat a while",
+            "plaza": "sat on the bench", "playground": "played", "pond": "watched the fish", "campfire": "sat by the fire",
+            "market": "looked over the stall"}
 HIDE_TURNS = 8                                  # turns a looped-on tool is not offered
 REPEAT_LIMIT = 3                                # the same tool and arguments this many times in a row is blocked
 
@@ -117,6 +124,10 @@ class World:
         self.villagers = {}                     # name -> Villager, in turn order
         self.stock = {k: v[0] for k, v in STOCK.items()}     # what else waits to be gathered
         self.market = {}                        # what the stall holds that villagers sold to it: item -> how many
+        self.invites = {}                       # who was just asked along somewhere -> {"from", "place", "kind"}
+        self.dates = {}                         # "A|B" (names in order) -> dates they have been on
+        self.feel = lambda a, b: None           # how much a likes b (-1..1), or None: the scheduler puts memory behind this
+        self.talked, self.talk_cooldown = {}, 45   # frozenset({a, b}) -> minute their last conversation ended (the scheduler's)
         self.offers = {}                        # who a trade was just offered to -> {"from", "give", "want"}
         self.let_in = []                        # who the last opened door let in
         self.artworks = []                      # everything the villagers have made: {id, by, form, title, about, place, day}
@@ -241,6 +252,8 @@ class World:
     # ---------- the tools ----------
     def blocked(self, v, name, args):
         """Loop prevention: the same tool with the same arguments REPEAT_LIMIT times in a row is not carried out again."""
+        if name == "accept":                     # an answer to something new each time: never a loop
+            return False
         call = (name, tuple(sorted(args.items())))
         streak = 0
         for c in reversed(v.recent_calls):
@@ -262,7 +275,7 @@ class World:
         v.hidden = {t: n - 1 for t, n in v.hidden.items() if n > 1}
         if not any(o is not v and not o.retired and not o.asleep and o.place == "home" and self.host(o) == o.slot for o in self.villagers.values()):
             gone.add("knock")                   # only when someone is awake in their own home
-        if v.name not in self.offers:
+        if v.name not in self.offers and v.name not in self.invites:
             gone.add("accept")                  # only when a trade has just been offered
         if v.place != "market" or v.coins < max(v.short, min(p for p, _, _ in eco.GOODS.values())):
             gone.add("buy")                     # nothing can be bought with what it has
@@ -487,7 +500,22 @@ class World:
                 x.last[need] = self.minute
         return True, GESTURES[action][0].format(o=o.name)
 
-    def _invite(self, v, to, place):
+    def outing(self, a, b, place, kind="outing"):
+        """a and b go to a place and do something there together (b accepted a's invitation). Returns what they did."""
+        for x in (a, b):
+            if x.place != place:
+                x.place, x.home_of, x.knocking, x.arrived = place, -1, "", self.minute
+                self.place_on_tile(x)
+            x.needs["fun"] = min(100.0, x.needs["fun"] + (30 if kind == "date" else 22))
+            x.needs["social"] = min(100.0, x.needs["social"] + (25 if kind == "date" else 18))
+            x.last["fun"] = x.last["social"] = self.minute
+        self.approach(b, a)
+        if kind == "date":
+            key = "|".join(sorted((a.name, b.name)))
+            self.dates[key] = self.dates.get(key, 0) + 1
+        return TOGETHER.get(place, "spent a while")
+
+    def _invite(self, v, to, place, **kw):
         o = self.find(v, to)
         if o is None:
             return False, f"{to} is not here." + self._whom(v)
@@ -495,7 +523,11 @@ class World:
             return False, f"You can invite someone to: {', '.join(p for p in PLACES if p != 'home')}."
         if o.asleep:
             return False, f"{o.name} is asleep."
-        return True, f"You asked {o.name} to come to the {place} with you."
+        kind = "date" if str(kw.get("as", "")).strip().lower() == "date" else "outing"
+        if kind == "date" and (self.feel(v.name, o.name) or 0.0) < DATE_MIN:
+            return False, f"You and {o.name} are not close enough for a date yet. That comes with getting on well over time; an outing can be asked of anyone."
+        self.invites[o.name] = {"from": v.name, "place": place, "kind": kind}
+        return True, (f"You asked {o.name} out on a date, to the {place}." if kind == "date" else f"You asked {o.name} to come to the {place} with you.")
 
     def _knock(self, v, on):
         o = self.by_name(on)
@@ -671,6 +703,14 @@ class World:
         return True, f"You offered {o.name} {say(g, gn)} for {say(w, wn)}."
 
     def _accept(self, v):
+        asked = self.invites.pop(v.name, None) if v.name not in self.offers else None
+        if asked:
+            o = self.villagers.get(asked["from"])
+            if o is None or o.place != v.place:
+                return False, "Whoever asked you has gone."
+            did = self.outing(o, v, asked["place"], asked["kind"])
+            self.last_outing = {**asked, "did": did}
+            return True, f"You went to the {asked['place']} with {o.name}{' on a date' if asked['kind'] == 'date' else ''}, and you {did} together."
         offer = self.offers.pop(v.name, None)
         o = self.villagers.get(offer["from"]) if offer else None
         if o is None or o.place != v.place:

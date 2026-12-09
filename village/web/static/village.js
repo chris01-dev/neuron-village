@@ -68,14 +68,15 @@ function draw(now) {
     ground(ctx, map, state, now);
     // everything that stands up, back to front: trees, furniture, villagers
     const list = things(map, state, now).map(t => ({ base: t.base, thing: t }));
-    for (const v of state.villagers) { const a = actor(v); walk(a, dt); list.push({ base: a.y + T + 0.5, actor: a }); }
+    for (const v of state.villagers) { const a = actor(v); if (!(carry && carry.name === v.name)) walk(a, dt); list.push({ base: a.y + T + 0.5, actor: a }); }
     list.sort((p, q) => p.base - q.base);
     for (const item of list) {
       if (item.thing) { ctx.drawImage(item.thing.img, item.thing.x, item.thing.y); continue; }
       const a = item.actor, s = sprite(a.v.look), step = a.moving ? 1 + Math.floor(now / 150) % 2 : 0;
       const bob = !a.moving && !a.v.asleep && Math.floor((now + a.v.name.length * 137) / 520) % 2 ? 1 : 0;
       const px = Math.round(a.x), py = Math.round(a.y) - (SH - T);
-      if (a.v.asleep && !a.moving) { ctx.save(); ctx.translate(px + 8, py + 10); ctx.rotate(Math.PI / 2); ctx.drawImage(s.down[0], -8, -10); ctx.restore(); a.emote = "zzz"; a.emoteUntil = now + 300; }
+      if (carry && carry.name === a.v.name) { ctx.fillStyle = "rgba(0,0,0,0.25)"; ctx.fillRect(px + 3, py + SH + 4, 10, 2); ctx.drawImage(s.down[1], px, py - 4); }
+      else if (a.v.asleep && !a.moving) { ctx.save(); ctx.translate(px + 8, py + 10); ctx.rotate(Math.PI / 2); ctx.drawImage(s.down[0], -8, -10); ctx.restore(); a.emote = "zzz"; a.emoteUntil = now + 300; }
       else { ctx.fillStyle = "rgba(0,0,0,0.2)"; ctx.fillRect(px + 3, py + SH - 2, 10, 2); ctx.drawImage(s[a.dir][step], px, py + bob); }
       if (selected === a.v.name) { ctx.fillStyle = "#ffcc57"; ctx.fillRect(px + 6, py - 5, 4, 2); ctx.fillRect(px + 7, py - 3, 2, 1); }
       if (a.emote && now < a.emoteUntil) { const e = emote(a.emote); if (e) ctx.drawImage(e, px + 10, py - 7 - Math.floor(now / 300) % 2); }
@@ -159,11 +160,13 @@ function onEvent(e) {
   } else if (e.kind === "pregnancy") { feed("gen", e, `${esc(e.a)} and ${esc(e.b)} are starting a family${e.arranged ? " (paired by the village: nobody had proposed)" : ""}`); emo(e.a, "heart", 4000); emo(e.b, "heart", 4000);
   } else if (e.kind === "pregnancy_failed") { feed("gen", e, `the pregnancy of ${esc(e.parents.join(" and "))} failed: the child took after A ${Math.round(e.final.a * 100)}%, B ${Math.round(e.final.b * 100)}%, the plain species ${Math.round(e.final.plain * 100)}%`);
   } else if (e.kind === "birth") { feed("birth", e, `${esc(e.child)} is born to ${esc(e.parents.join(" and "))} (${esc(e.child_species)}): takes after A ${Math.round(e.final.a * 100)}%, B ${Math.round(e.final.b * 100)}%. ${esc(e.retired)} retires.`); emo(e.child, "spark", 6000);
+  } else if (e.kind === "admin") { feed("admin", e, "by hand · " + esc(e.text));
+  } else if (e.kind === "couple") { feed("birth", e, `${esc(e.a)} and ${esc(e.b)} are a couple now, after ${e.dates} dates`); emo(e.a, "heart", 5000); emo(e.b, "heart", 5000);
   } else if (e.kind === "proposal") { feed("gen", e, `${esc(e.from)} proposed a family to ${esc(e.to)}${e.mutual ? " — mutual!" : ""}`); }
 }
 
 const TYPE = { conversation: "a conversation", gesture: "a moment", gift: "a gift", ignored: "no answer", refused: "a proposal turned down", invitation: "an invitation",
-  knock: "a knock at the door", visit: "a visit", trade: "a trade", purchase: "something it wanted" };
+  knock: "a knock at the door", visit: "a visit", trade: "a trade", purchase: "something it wanted", date: "a date", "by hand": "a trait given by hand" };
 
 // ---------- panels ----------
 function heat(table, cv) {   // a chromosome as a heat strip: themes across, depth bands down; red = positive, blue = negative
@@ -320,6 +323,7 @@ function tab(name) {
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.id === "tab-" + name));
   if (name === "village") showVillage();
+  if (name === "admin") showAdmin();
   if (name === "log") { const box = $("tab-log"); box.scrollTop = box.scrollHeight; }      // the newest line first
 }
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => tab(b.dataset.tab));
@@ -348,6 +352,42 @@ async function showArt(id) {
   $("art-close").onclick = () => box.classList.add("hidden");
 }
 
+// ---------- the admin panel: things done by hand ----------
+let adminOpts = null;
+const adminOn = () => !!document.querySelector("#tab-admin.on");
+async function admin(action, body) {
+  const r = await fetch("/api/admin/" + action, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const d = await r.json(); $("admin-said").textContent = r.ok ? d.queued + "… (the result shows in the log)" : "could not: " + d.detail; poll();
+}
+async function showAdmin() {
+  adminOpts = adminOpts || await get("/api/admin");
+  const el = $("tab-admin"), names = state.villagers.map(v => v.name), who = selected && names.includes(selected) ? selected : names[0];
+  const opt = (list, sel) => list.map(x => { const [v, t] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(v)}"${v === sel ? " selected" : ""}>${esc(t)}</option>`; }).join("");
+  el.innerHTML = `<p class="hint">Things done to the village by hand. Each is carried out between turns (also while paused) and reported in the log.</p>
+    <h3>PICK UP AND SET DOWN</h3><p class="hint">With this tab open, drag a villager on the map and let go where it should stand.</p>
+    <h3>VILLAGER</h3><div class="arow"><select id="ad-who">${opt(names, who)}</select></div>
+    <h3>GIVE A TRAIT</h3><div class="arow"><select id="ad-trait">${opt(adminOpts.traits.map(([p, s]) => [p, s]))}</select><select id="ad-strength"><option value="0.08">a little</option><option value="0.15" selected>clearly</option><option value="0.3">a lot</option></select><button id="ad-trait-go">GIVE</button></div>
+    <p class="hint">Moves neurons toward that trait, the same way a lesson from an experience does, then checks that the villager still speaks and acts well (rolled back if not). Takes up to a minute.</p>
+    <h3>GIVE A HOBBY OR A THING</h3><div class="arow"><select id="ad-item">${opt(adminOpts.items)}</select><button id="ad-item-go">GIVE</button><button id="ad-coins-go">+20 COINS</button><button id="ad-needs-go">FILL NEEDS</button></div>
+    <p class="hint">A fishing rod makes a fisher, paints a painter, a flute a player of tunes, a kite or a book a pastime; furniture is carried home when used.</p>
+    <h3>MAKE A MASTERWORK</h3><div class="arow"><select id="ad-form">${opt(adminOpts.forms)}</select><button id="ad-form-go">MAKE</button></div>
+    <p class="hint">The villager's own model names it, says what it is about and makes it from what is on its mind. Only how it came out is decided for it.</p>
+    <h3>BETWEEN TWO VILLAGERS</h3><div class="arow"><select id="ad-a">${opt(names, who)}</select><select id="ad-b">${opt(names, names.find(n => n !== who))}</select></div>
+    <div class="arow"><button id="ad-like">MAKE THEM CLOSE FRIENDS</button><button id="ad-dislike">MAKE THEM RIVALS</button><button id="ad-child">HAVE A CHILD</button></div>
+    <p class="hint">A child takes several minutes of model work, spread between turns: the village must be playing. One of the two parents retires when it is born.</p>
+    <div id="admin-said" class="hint"></div>`;
+  const w = () => $("ad-who").value;
+  $("ad-who").onchange = () => { selected = w(); };
+  $("ad-trait-go").onclick = () => admin("trait", { name: w(), trait: $("ad-trait").value, strength: +$("ad-strength").value });
+  $("ad-item-go").onclick = () => admin("give", { name: w(), item: $("ad-item").value });
+  $("ad-coins-go").onclick = () => admin("coins", { name: w(), amount: 20 });
+  $("ad-needs-go").onclick = () => admin("needs", { name: w() });
+  $("ad-form-go").onclick = () => admin("masterwork", { name: w(), form: $("ad-form").value });
+  $("ad-like").onclick = () => admin("affinity", { a: $("ad-a").value, b: $("ad-b").value, value: 0.8 });
+  $("ad-dislike").onclick = () => admin("affinity", { a: $("ad-a").value, b: $("ad-b").value, value: -0.7 });
+  $("ad-child").onclick = () => admin("offspring", { a: $("ad-a").value, b: $("ad-b").value });
+}
+
 // ---------- controls ----------
 $("play").onclick = async () => { await post("/api/control/" + (state && state.paused ? "play" : "pause")); poll(); };
 $("step").onclick = () => post("/api/control/step");
@@ -358,14 +398,23 @@ $("neurons").onclick = () => { if (selected) openBrain(selected); };
 canvas.ondblclick = () => { if (selected) openBrain(selected); };
 // the map: drag to move the view, wheel to zoom, click to select, double click for the neurons
 let drag = null;
-canvas.onmousedown = ev => { drag = { x: ev.clientX, y: ev.clientY, cx: cam.x, cy: cam.y, moved: false }; };
+let carry = null;      // a villager being carried (admin tab): {name}
+const worldAt = ev => { const r = canvas.getBoundingClientRect(); return [(ev.clientX - r.left) / scale + cam.x, (ev.clientY - r.top) / scale + cam.y]; };
+canvas.onmousedown = ev => {
+  if (adminOn()) { const [x, y] = worldAt(ev); for (const [name, a] of actors) if (Math.hypot(a.x + 8 - x, a.y + 4 - y) < 14) { carry = { name }; canvas.style.cursor = "grabbing"; return; } }
+  drag = { x: ev.clientX, y: ev.clientY, cx: cam.x, cy: cam.y, moved: false };
+};
 addEventListener("mousemove", ev => {
+  if (carry) { const a = actors.get(carry.name), [x, y] = worldAt(ev); if (a) { a.x = x - 8; a.y = y - 8; a.path = []; } return; }
   if (!drag) return;
   const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
   if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
   if (drag.moved) { cam.x = drag.cx - Math.round(dx / scale); cam.y = drag.cy - Math.round(dy / scale); clamp(); }
 });
 addEventListener("mouseup", ev => {
+  if (carry) { const [x, y] = worldAt(ev), name = carry.name; carry = null; canvas.style.cursor = "";
+    const a = actors.get(name); if (a) a.tile = [-1, -1];       // wherever the village puts it, it walks the last steps from here
+    admin("move", { name, x: Math.floor(x / T), y: Math.floor(y / T) }); return; }
   if (!drag) return;
   const was = drag; drag = null;
   if (was.moved || ev.target !== canvas) return;

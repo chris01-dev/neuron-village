@@ -21,15 +21,17 @@ RULES = (
     "mushrooms in the forest. Cooked in the kitchen, food feeds more; a vegetable and a fish cook into a stew, which feeds most.\n"
     "- energy: sleep in your bed at home, at night; you have a usual bedtime, and it moves toward the hour you really go to bed; the bench in the plaza and the hammock in the meadow give a little rest.\n"
     "- social: talk with a villager who is at the same place. When someone speaks to you, you can answer with talk. "
-    "A conversation can go back and forth for many lines, and what you say can be several sentences long. You can speak "
-    "of anything: what you did and saw, what you remember, what you think of the others, what you made or want to make, "
-    "what you hope for, what you are afraid of, what you wonder about. How much passes between two villagers goes by what "
+    "A conversation can go back and forth for many lines, and what you say can be several sentences long. Villagers mostly "
+    "tell each other things: how they are, what they are doing, what they did today, what they made, found or bought, what "
+    "they think of the others, what they mean to do next; now and then one asks something. How much passes between two villagers goes by what "
     "they are to each other: a few words with someone you are on bad terms with or have only just met, long talks about "
     "anything with a friend.\n"
     "- with interact you can do things toward a villager who is here: wave, bow, thank, apologize, hug, comfort, pat, cheer, "
     "high_five, dance, play_tag, race, share_meal, tease, glare, push. Whoever it is done to can answer in any way.\n"
-    "- you can invite a villager to come somewhere with you, and knock on the door of someone who is at home; they "
-    "decide whether to open.\n"
+    "- you can invite a villager to come somewhere with you: if they accept, you both go and do something there together. "
+    "Someone you get on well with can be asked out on a date, which brings two villagers much closer; after a few dates "
+    "they are a couple, and a couple may start a family. You can knock on the door of someone who is at home; they decide "
+    "whether to open.\n"
     "- fun: play at the playground, the pond or the meadow, or use things: the swing and the ball, the lute in the plaza, "
     "the bookshelf in the library, the fire at the campfire (it needs wood from the forest).\n"
     "- hygiene: wash at the well or the pond.\n"
@@ -138,16 +140,21 @@ def fields(world, memory, v, note=""):
     hours = (world.minute - v.arrived) // 60
     if hours >= 2 and v.place in PLACES and not v.asleep:
         around.append(f"You have been {'at home' if v.place == 'home' else 'at the ' + v.place} for {hours} hours.")
-    around.append("A question going around the village today: " + QUESTIONS[(world.day * 7 + world.seed) % len(QUESTIONS)])
+    if world.day % 3 == 0:               # every third day: on the other days the talk is of what is going on
+        around.append("A question going around the village today: " + QUESTIONS[(world.day * 7 + world.seed) % len(QUESTIONS)])
+    pairs = [k.replace(v.name, "").strip("|") for k, n in world.dates.items() if v.name in k.split("|") and n >= 1]
+    if pairs:
+        around.append("You have been on dates with: " + ", ".join(pairs) + ".")
     if v.parents:
         known.insert(0, f"Your parents are {v.parents[0]} and {v.parents[1]}.")
+    just = lambda o: "; you two have just talked" if world.minute - world.talked.get(frozenset((v.name, o.name)), -10 ** 9) < world.talk_cooldown else ""  # noqa: E731
     return {
         "name": v.name, "time": world.time_text(),
         "place": (f"{v.knocking}'s door (it is closed)" if v.place == "doorstep" else "home" if v.place == "home" and v.home_of < 0
                   else next((o.name for o in world.villagers.values() if o.slot == v.home_of), "someone") + "'s home" if v.place == "home"
                   else "the " + v.place),
         "around": "\n".join(around) + "\n",
-        "others": ", ".join(o.name + (" (asleep)" if o.asleep else f" ({bond(rel[o.name])})" if o.name in rel else " (not met yet)") for o in others) or "nobody",
+        "others": ", ".join(o.name + (" (asleep)" if o.asleep else f" ({bond(rel[o.name])}{just(o)})" if o.name in rel else " (not met yet)") for o in others) or "nobody",
         "carries": v.carrying(), "needs": ", ".join(needs),
         "known": ("Villagers you know:\n" + "\n".join("- " + k for k in known) + "\n") if known else "",
         "recent": "\n".join(f"- {stamp(world, m)} {t}" for m, t in recent) or "- (nothing yet)",

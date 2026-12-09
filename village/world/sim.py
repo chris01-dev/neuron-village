@@ -48,7 +48,8 @@ def trim(text, words):
     if out:
         return " ".join(out)
     return " ".join(text.split()[:words]).rstrip(",;:") + "."
-COOLDOWN = 20            # minutes before the same two villagers can start another conversation
+COOLDOWN = 45            # minutes before the same two villagers can start another conversation: time to talk to someone else
+DATE_AFFINITY = 0.15     # how much closer a date brings two villagers, on top of how it went
 LINE_MINUTES = 2         # game time one line of conversation takes
 RETRIES = 2              # malformed tool call: retry this often, then wait
 SOCIAL_PER_LINE = 7.0
@@ -56,8 +57,8 @@ SOCIAL_PER_LINE = 7.0
 DID = {"move_to": "walks away to the {place}", "look": "looks around", "wait": "does nothing", "eat": "eats", "gather": "gathers",
        "cook": "cooks", "sleep": "goes to sleep", "wash": "washes", "play": "plays", "use": "uses the {object}", "give": "gives {to} a {item}",
        "knock": "goes to knock on {on}'s door", "open_door": "opens the door", "make_art": "starts on a {form}",
-       "invite": "asks {to} to come to the {place}", "propose_family": "proposes a family to {to}", "work": "goes back to work",
-       "sell": "sells some {item}", "buy": "buys a {item}", "trade": "offers {to} {give} for {want}", "accept": "accepts the trade"}
+       "invite": "asks {to} to come to the {place}", "accept": "accepts", "propose_family": "proposes a family to {to}", "work": "goes back to work",
+       "sell": "sells some {item}", "buy": "buys a {item}", "trade": "offers {to} {give} for {want}"}
 
 
 def did(rec):
@@ -90,6 +91,8 @@ class Village:
         self.log_path = log_path
         self.paused = False
         self._capture = None
+        world.talked, world.talk_cooldown = self.last_talk, COOLDOWN       # the card says who has just been talked with
+        world.feel = lambda a, b: (self.memory.relationship(a, b) or {}).get("affinity")
         self._want_day = {}          # villager -> the day its wants were last looked at
         self._knocks = {}            # who knocked -> that turn, for when the door opens
         self.status = ""             # what the village is busy with besides turns (shown in the top bar)
@@ -161,6 +164,9 @@ class Village:
                 if call[0] == "talk" and any(SequenceMatcher(None, call[1]["text"].lower(), old.lower()).ratio() >= SAME_LINE
                                              for old in self.said.get(name, ())):
                     raise ToolParseError("You have already said that. Say something new, or do something else.")
+                if call[0] == "talk" and call[1]["text"].rstrip().endswith("?") and len(self.said.get(name, ())) >= 2 \
+                        and all(old.rstrip().endswith("?") for old in self.said[name][-2:]):
+                    raise ToolParseError("Your last lines were all questions. Tell something this time: how you are, what you did, what you mean to do.")
                 if call[0] == "talk" and self.world.by_name(call[1]["to"]) is not None:
                     call[1]["text"] = trim(call[1]["text"], DEPTH[self.level(name, self.world.by_name(call[1]["to"]).name)][0])
                 last = getattr(mind, "last", None)
@@ -260,8 +266,10 @@ class Village:
             told = f"{name} offered you {offer}."
             note = told + " Call accept to take it."
         elif tool == "invite":
-            first, kind = [name, f"asks {o.name} to come to the {a['place']} together", "act"], "invitation"
-            told = note = f"{name} asked you to come to the {a['place']} together."
+            date = w.invites.get(o.name, {}).get("kind") == "date"
+            first, kind = [name, f"asks {o.name} {'out on a date, to' if date else 'to come to'} the {a['place']}{'' if date else ' together'}", "act"], "date" if date else "invitation"
+            told = f"{name} asked you {'out on a date, to' if date else 'to come to'} the {a['place']}{'' if date else ' together'}."
+            note = told + " Call accept to go."
         else:
             first, kind = [name, f"knocks on {o.name}'s door", "act"], "knock"
             told = note = f"{name} is knocking at your door."
@@ -270,23 +278,41 @@ class Village:
         place = rec["place"]
         if in_conversation is not None:      # itself an answer: it is already part of the interaction it answers
             w.offers.pop(o.name, None)
+            w.invites.pop(o.name, None)
             return
         if o.asleep or o.name not in self.minds:
             w.offers.pop(o.name, None)
+            w.invites.pop(o.name, None)
             self.emit("interaction", type=kind, participants=[name, o.name], place=place, transcript=[first], _captures=[(name, rec["_capture"])])
             return
         back = self.turn(o.name, note=note, in_conversation=name)
         w.offers.pop(o.name, None)           # an offer stands for the one turn in which it can be answered
+        asked = w.invites.pop(o.name, None)
         if back["tool"] == "talk" and back["ok"] and back["args"]["to"].strip().lower() == name.lower():
             self.converse(o.name, name, back["args"]["text"], back["_capture"], before=[first], before_captures=[(name, rec["_capture"])])
             return
         answer = did(back)
-        if tool == "invite" and back["tool"] == "move_to" and back["ok"] and back["args"]["place"] == a["place"]:
-            v = w.villagers[name]
-            v.place, v.home_of, v.knocking = a["place"], -1, ""
-            w.place_on_tile(v)
-            answer = [o.name, f"comes along to the {a['place']}", "act"]
-            self.remember(name, f"{o.name} came with you to the {a['place']}.", who=o.name, valence=0.3, importance=0.5)
+        went = tool == "invite" and back["ok"] and (back["tool"] == "accept" or (back["tool"] == "move_to" and back["args"]["place"] == a["place"]))
+        if went:
+            date = kind == "date"
+            what = w.last_outing["did"] if back["tool"] == "accept" else w.outing(w.villagers[name], o, a["place"], kind if date else "outing")
+            answer = [o.name, f"comes along, and they {what} together", "act"]
+            self.remember(name, f"{o.name} came with you to the {a['place']}{' on a date' if date else ''}, and you {what} together.", who=o.name, valence=0.5, importance=0.6)
+            if back["tool"] != "accept":
+                self.remember(o.name, f"You and {name} {what} together at the {a['place']}.", who=name, valence=0.5, importance=0.6)
+            if date:                             # a date brings two villagers closer, whatever else comes of it
+                for x, y in ((name, o.name), (o.name, name)):
+                    self.memory.meet(x, y, w.minute, 0.6, DATE_AFFINITY)
+                from .state import COUPLE_AFTER
+                n = w.dates.get("|".join(sorted((name, o.name))), 0)
+                if n == COUPLE_AFTER:            # a couple: each has, in effect, proposed a family to the other
+                    w.proposals[(name, o.name)] = w.proposals[(o.name, name)] = w.minute
+                    for x, y in ((name, o.name), (o.name, name)):
+                        self.remember(x, f"You and {y} are a couple now.", who=y, valence=0.8, importance=0.9)
+                    self.emit("couple", a=name, b=o.name, dates=n)
+        elif tool == "invite":
+            answer = [o.name, "does not come" if back["tool"] in ("wait", "look") or not back["ok"] else answer[1], "act"]
+            self.remember(name, f"{o.name} did not come along.", who=o.name, valence=-0.2, importance=0.4)
         elif tool == "trade" and back["tool"] == "accept" and back["ok"]:
             answer = [o.name, "accepts", "act"]
             self.remember(name, f"{o.name} accepted your trade: {first[1].split(' ', 2)[2]}.", who=o.name, valence=0.3, importance=0.5)
@@ -390,7 +416,7 @@ class Village:
         w = self.world
         return {"seed": w.seed, "minutes_per_turn": w.minutes_per_turn, "minute": w.minute, "garden": w.garden, "pond": w.pond, "stock": dict(w.stock), "fire_until": w.fire_until,
                 "rng": list(w.rng.getstate()[1]), "rng_pos": w.rng.getstate()[2], "sim_rng": list(self.rng.getstate()[1]),
-                "proposals": [[a, b, m] for (a, b), m in w.proposals.items()], "artworks": w.artworks, "market": dict(w.market),
+                "proposals": [[a, b, m] for (a, b), m in w.proposals.items()], "artworks": w.artworks, "market": dict(w.market), "dates": dict(w.dates),
                 "said": self.said, "want_day": self._want_day,
                 "last_talk": [[*sorted(k), m] for k, m in self.last_talk.items()], "turns": self.turns,
                 "unanswered": [[a, b, m] for (a, b), m in self.unanswered.items()],
@@ -405,7 +431,7 @@ class Village:
         w.stock.update(s.get("stock") or {})
         w.fire_until = s.get("fire_until", 0)
         w.artworks, self.said = list(s.get("artworks") or []), dict(s.get("said") or {})
-        w.market = dict(s.get("market") or {})
+        w.market, w.dates = dict(s.get("market") or {}), dict(s.get("dates") or {})
         self._want_day = dict(s.get("want_day") or {})
         w.rng.setstate((3, tuple(s["rng"]), s["rng_pos"]))
         self.rng.setstate((3, tuple(s["sim_rng"]), None))

@@ -14,7 +14,7 @@ import threading
 import time
 from collections import deque
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -52,6 +52,7 @@ class Sim:
         self.paused, self.speed, self.steps_due, self.stop = True, "normal", 0, False
         self.round_minutes = min(10, self.v.world.minutes_per_turn)     # a round of turns at the ordinary clock
         self.v.world.minutes_per_turn = self.round_minutes
+        self.jobs = deque()                   # what the admin panel asked for: done by the simulation thread, between turns
         self.busy = ""                        # what the simulation is doing right now (shown in the top bar)
         self.lock = threading.Lock()
         self.error = None
@@ -64,6 +65,17 @@ class Sim:
     # ---------- the thread ----------
     def loop(self):
         while not self.stop:
+            while self.jobs:                  # even while paused
+                what, job = self.jobs.popleft()
+                try:
+                    self.v.status = what
+                    self.v.emit("admin", text=what + ": " + str(job() or "done"))
+                except Exception as e:   # noqa: BLE001
+                    import traceback
+                    traceback.print_exc()
+                    self.v.emit("admin", text=f"{what}: failed ({type(e).__name__}: {e})")
+                finally:
+                    self.v.status = ""
             if self.paused and self.steps_due <= 0:
                 time.sleep(0.05)
                 continue
@@ -231,6 +243,101 @@ class Sim:
         return {"site": site, "n": n, "dose": mind.bias.doses.get((site, n), 0.0), "raises": up, "lowers": down,
                 "causes": causes[-6:], "fired": fired[:12]}
 
+    # ---------- the admin panel ----------
+    def admin(self, action, p):
+        """Queues one thing done by hand. Returns what was queued (the result shows in the log)."""
+        from ..world import economy as eco
+        from ..world.layout import HOMES, STANDING
+        from ..world.state import ART
+        w, ex, g, mem = self.v.world, self.rt.experience, self.rt.genetics, self.v.memory
+        name = p.get("name")
+        v = w.villagers.get(name) if name else None
+        if action != "offspring" and action != "affinity" and (v is None or v.retired):
+            raise HTTPException(404, "no such villager")
+        if action == "move":
+            x, y = int(p["x"]), int(p["y"])
+
+            def job():
+                spots = [(abs(t[0] - x) + abs(t[1] - y), place, -1, t) for place, tiles in STANDING.items() for t in tiles]
+                spots += [(abs(t[0] - x) + abs(t[1] - y), "home", k, t) for k, tiles in enumerate(layout.HOME_TILES) for t in tiles
+                          if any(o.slot == k and not o.retired for o in w.villagers.values())]
+                _, place, slot, tile = min(spots)
+                v.place, v.knocking, v.asleep, v.arrived = place, "", False, w.minute
+                v.home_of = -1 if place != "home" or slot == v.slot else slot
+                v.x, v.y = tile
+                owner = next((o.name for o in w.villagers.values() if o.slot == slot), "") if place == "home" and slot != v.slot else ""
+                where = "its home" if place == "home" and not owner else f"{owner}'s home" if owner else f"the {place}"
+                self.v.remember(name, f"You found yourself at {where.replace('its home', 'home')}.")
+                return f"set down at {where}"
+            what = f"{name} picked up"
+        elif action == "trait":
+            pole, size = p.get("trait"), max(0.02, min(0.4, float(p.get("strength", 0.15))))
+            if ex is None or pole not in lessons.LINES:
+                raise HTTPException(400, "no such trait")
+
+            def job():
+                r = ex.teach(name, pole, size)
+                return f"{r['neurons']} neurons moved" if r["ok"] else r["why"]
+            what = f"{name} made {lessons.SAID[pole]}"
+        elif action == "give":
+            item = p.get("item")
+            if item not in eco.GOODS and item not in eco.SELL:
+                raise HTTPException(400, "no such item")
+
+            def job():
+                v.take(item)
+                self.v.remember(name, f"You found a {item} among your things." + (f" ({eco.GOODS[item][2]})" if item in eco.GOODS else ""))
+                return "given"
+            what = f"{name} given a {item}"
+        elif action == "coins":
+            n = int(p.get("amount", 10))
+
+            def job():
+                v.coins = max(0, v.coins + n)
+                return f"now has {v.coins}"
+            what = f"{name} given {n} coins"
+        elif action == "needs":
+            def job():
+                v.needs.update({k: 100.0 for k in v.needs})
+                return "all needs full"
+            what = f"{name} looked after"
+        elif action == "masterwork":
+            form = p.get("form", "painting")
+            if ex is None or form not in ART:
+                raise HTTPException(400, "no such kind of work")
+
+            def job():
+                return "“" + ex.masterwork(name, form)["title"] + "”"
+            what = f"{name} makes a masterwork {form}"
+        elif action == "affinity":
+            a, b, val = p.get("a"), p.get("b"), max(-1.0, min(1.0, float(p.get("value", 0.5))))
+            if a not in w.villagers or b not in w.villagers or a == b:
+                raise HTTPException(400, "two different villagers")
+
+            def job():
+                for x, y in ((a, b), (b, a)):
+                    now = (mem.relationship(x, y) or {}).get("affinity", 0.0)
+                    mem.meet(x, y, w.minute, 0.0, val - now)
+                return f"both now feel {val:+.1f}"
+            what = f"what {a} and {b} feel for each other set"
+        elif action == "offspring":
+            a, b = p.get("a"), p.get("b")
+            if g is None or a not in w.villagers or b not in w.villagers or a == b or w.villagers[a].retired or w.villagers[b].retired:
+                raise HTTPException(400, "two different living villagers, with genetics on")
+            if g.pregnancy is not None:
+                raise HTTPException(409, "a child is already on the way")
+
+            def job():
+                if g.pregnancy is not None:
+                    return "a child is already on the way"
+                g.start(a, b, arranged=True)
+                return "a child is on the way (the gestation runs between turns: press play)"
+            what = f"{a} and {b} start a family"
+        else:
+            raise HTTPException(400, "unknown action")
+        self.jobs.append((what, job))
+        return {"queued": what}
+
     def society(self):
         """Everything the villagers have made, and what each holds toward each."""
         w, mem = self.v.world, self.v.memory
@@ -301,6 +408,16 @@ def create_app(rt):
     @app.get("/api/neuron/{name}/{site}/{n}")
     def neuron(name: str, site: int, n: int):
         return sim.neuron(name, site, n)
+
+    @app.post("/api/admin/{action}")
+    def admin(action: str, p: dict = Body(default={})):
+        return sim.admin(action, p)
+
+    @app.get("/api/admin")
+    def admin_options():
+        from ..world import economy as eco
+        from ..world.state import ART
+        return {"traits": [[pole, said] for pole, said in lessons.SAID.items()], "items": list(eco.GOODS), "forms": list(ART)}
 
     @app.get("/api/society")
     def society():

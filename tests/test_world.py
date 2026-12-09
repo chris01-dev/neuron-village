@@ -394,7 +394,7 @@ def test_an_invitation_taken_up_brings_both_there():
     v.turn("Ada")
     assert v.world.villagers["Ada"].place == v.world.villagers["Bo"].place == "pond"
     one = [e for e in events if e["kind"] == "interaction"][0]
-    assert one["type"] == "invitation" and one["transcript"][1] == ["Bo", "comes along to the pond", "act"]
+    assert one["type"] == "invitation" and one["transcript"][1] == ["Bo", "comes along, and they watched the fish together", "act"]
 
 
 def test_a_work_of_art_stays_on_display_and_is_seen():
@@ -421,6 +421,8 @@ def test_a_work_of_art_stays_on_display_and_is_seen():
 def test_the_card_says_where_the_others_are_and_carries_the_days_question():
     v = village({"Ada": wait, "Bo": wait})
     v.world.villagers["Ada"].place = "plaza"
+    assert "A question going around" not in card.fields(v.world, v.memory, v.world.villagers["Ada"])["around"]     # only every third day
+    v.world.minute = 2 * 1440 + 600
     f = card.fields(v.world, v.memory, v.world.villagers["Ada"])
     assert "Elsewhere: Bo is at home." in f["around"] and "A question going around the village today: " in f["around"]
     assert f["around"].split("today: ")[1] == card.fields(v.world, v.memory, v.world.villagers["Bo"])["around"].split("today: ")[1]
@@ -593,3 +595,37 @@ def test_steady_work_pays_more_and_the_stall_holds_and_prices_what_is_sold_to_it
     assert not w.act(bo, "buy", {"item": "apple"})[0]                # the stall has none
     assert "What the others here carry: Bo: 1 fish." in card.fields(w, v.memory, ada)["around"]
     assert ada.turns == 6 and ada.money_turns == 6
+
+
+def test_an_outing_accepted_is_gone_on_and_a_date_needs_liking_and_makes_a_couple():
+    v, events = together({"Ada": lambda m: ("invite", {"to": "Bo", "place": "pond"}), "Bo": lambda m: ("accept", {}) if "Call accept" in m[1]["content"] else ("wait", {})})
+    ada, bo = v.world.villagers["Ada"], v.world.villagers["Bo"]
+    v.turn("Ada")
+    assert ada.place == bo.place == "pond" and "You went to the pond with Ada, and you watched the fish together." in [t for _, t in v.memory.recent("Bo")]
+    one = [e for e in events if e["kind"] == "interaction"][-1]
+    assert one["type"] == "invitation" and one["transcript"][1] == ["Bo", "comes along, and they watched the fish together", "act"]
+    assert not v.world.act(ada, "invite", {"to": "Bo", "place": "meadow", "as": "date"})[0]           # they hardly know each other
+    for _ in range(4):
+        v.memory.meet("Ada", "Bo", 10, 0.5, 0.1)
+    v.minds["Ada"].policy = lambda m: ("invite", {"to": "Bo", "place": ["meadow", "campfire", "orchard"][v.world.dates.get("Ada|Bo", 0) % 3], "as": "date"})
+    before = v.memory.relationship("Bo", "Ada")
+    for _ in range(3):
+        ada.recent_calls = []
+        v.turn("Ada")
+    assert v.world.dates == {"Ada|Bo": 3} and [e["type"] for e in events if e["kind"] == "interaction"][-1] == "date"
+    assert v.memory.relationship("Bo", "Ada")["affinity"] >= (before["affinity"] if before else 0) + 0.44
+    assert ("Ada", "Bo") in v.world.proposals and ("Bo", "Ada") in v.world.proposals and [e for e in events if e["kind"] == "couple"]
+    assert "You have been on dates with: Bo." in card.fields(v.world, v.memory, ada)["around"]
+
+
+def test_three_questions_running_are_not_accepted_and_the_card_says_who_was_just_talked_with():
+    lines = iter(["How are you today?", "What are you doing?", "Where are you going next?", "I picked four carrots this morning."])
+    v, events = together({"Ada": lambda m: ("talk", {"to": "Bo", "text": next(lines)}), "Bo": wait})
+    for _ in range(2):
+        v.turn("Ada")
+        v.world.advance(60)
+    rec = v.turn("Ada")
+    assert rec["args"]["text"] == "I picked four carrots this morning." and "all questions" in rec["tries"][0]["error"]
+    v.last_talk[frozenset(("Ada", "Bo"))] = v.world.minute
+    v.memory.meet("Ada", "Bo", v.world.minute, 0.2, 0.05)
+    assert "you two have just talked" in card.fields(v.world, v.memory, v.world.villagers["Ada"])["others"]

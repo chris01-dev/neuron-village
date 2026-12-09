@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neuron Village</title>
-<link rel="stylesheet" href="/static/style.css?v=12">
+<link rel="stylesheet" href="/static/style.css?v=14">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
@@ -34,11 +34,13 @@
       <button data-tab="villager" class="on">VILLAGER</button>
       <button data-tab="village">VILLAGE</button>
       <button data-tab="log">LOG</button>
+      <button data-tab="admin">ADMIN</button>
       <button data-tab="debug">DEBUG</button>
     </nav>
     <div id="tab-villager" class="tab on"><p class="hint">Click a villager.</p></div>
     <div id="tab-village" class="tab"></div>
     <div id="tab-log" class="tab"><div id="feed"></div></div>
+    <div id="tab-admin" class="tab"></div>
     <div id="tab-debug" class="tab"><p class="hint">Click a line in the log to see the exact prompt and the raw output of that turn, or what the orchestrator was asked and answered.</p></div>
   </aside>
 </main>
@@ -53,6 +55,6 @@
   <div id="brain-token"></div>
   <div id="brain-info"></div>
 </div>
-<script type="module" src="/static/village.js?v=13"></script>
+<script type="module" src="/static/village.js?v=14"></script>
 </body>
 </html>
