@@ -59,6 +59,7 @@ class Family:
     fresh_cache: bool = False                       # hand the model an empty DynamicCache instead of None
     template_edit: tuple = None                     # (text, replacement) applied to the chat template at load
     patch: Callable = None                          # model -> None, applied once after loading (see _spark_4bit)
+    blank_system: bool = False                      # a row without a system message gets an empty one (see "mistral3")
     system_note: str = ""                           # a mode switch the model reads in the system message
     key_mapping: dict = None                        # checkpoint key renames for the text-only class
     cpu_modules: tuple = ()                         # submodules of the text model kept in system RAM (lookup tables)
@@ -141,7 +142,11 @@ FAMILIES = {
     # system RAM and each lookup's rows are sent to the GPU.
     "gemma4": Family(_gemma, stops=("<turn|>", "<end_of_turn>", "<eos>"), key_mapping=GEMMA_KEYS,
                      cpu_modules=("model.embed_tokens_per_layer",)),
-    "mistral3": Family(_plain, stops=("</s>",), key_mapping=MISTRAL_KEYS),
+    # Without a system message Ministral's template writes its vendor one ("You are Ministral-3-3B-Instruct-2512, a
+    # Large Language Model (LLM) created by Mistral AI ... You power an AI assistant called Le Chat ... The current
+    # date is ..."). In the village the world card takes that place; in the offline rows that have no system message
+    # (steering, probes) an empty one does, so no row ever carries text about who the model is (rule 1).
+    "mistral3": Family(_plain, stops=("</s>",), key_mapping=MISTRAL_KEYS, blank_system=True),
     # Granite's template renders tools itself, but it also adds "You are a helpful assistant with access to the
     # following tools ..." after the system message: text about who the model is (rule 1). The neutral <tools> block
     # has the same call format without that sentence (16/16 valid calls either way).

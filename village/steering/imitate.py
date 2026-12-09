@@ -1,0 +1,508 @@
+"""Imitation by contrast (section 4b, addendum part B): move a learner's neurons so that it acts more like a set of
+target replies. The one primitive behind founders, gestation and experience. A port of the Explorer's persona method
+(brain_persona.py) in which the persona is given as text to resemble instead of a system prompt to obey, so the
+targets can come from the orchestrator, from another villager or from another species: any model can read any text.
+
+  1. observe   the learner answers the prompts itself; then the target replies are run through it as if they were
+               its own turns. Mean activation of every neuron and mean residual of every site over each reply.
+  2. score     on the score pairs, per site in the band: v = mean target residual - mean own residual. A neuron is a
+               candidate when it fires differently on the targets (paired |t| >= 3) and its natural push points
+               along v (carry > 0); its push sign is the sign that writes along v. Rankings: carry, |cos|, and a
+               gradient attribution of the paper score that is checked against real forward passes on every run.
+  3. recipe    the top K candidates (8, 16, 24, 32) at doses proportional to |cos|, each capped, scaled to a summed
+               push along v of 1.4 to 4 persona displacements. Many small pushes; never more than 32 neurons.
+  4. tiers     paper score (no generation: does the push make the target replies' openings more likely, and more
+               than the learner's own?), rollout (free-running replies: loop check, naturalness), judge (the
+               orchestrator reads free-running replies; a 256-token reply must stay healthy). Each tier is passed
+               before the next is paid for, and only the judge accepts.
+  5. tune      one scale for the whole recipe, by the judge; neurons whose removal costs nothing are pruned.
+  6. improve   while time is left and the recipe is not verified: one change chosen from how it failed.
+
+Steering is by neurons only. A row that carries a push never carries a system prompt, and never any text in
+`banned` (a founder's seed exists as text only offline, on the judge's side).
+
+What differs from the Explorer, and why:
+  - No teacher distribution: the targets are text, so tier 1 is the likelihood score (the Explorer's fallback path).
+    It reads only the first OPEN tokens of each reply, because the Explorer measured that the opening decides a
+    free-running reply and that later positions only measure how much a push disturbs the text.
+  - Tier 2 has no "persona score" (that needed the system-prompted model): it checks loops and naturalness, and
+    the survivors go to the judge in the order of their paper score.
+  - The attribution gradient is taken at the down projection's output and turned into per-neuron numbers by the
+    chain rule (LM.grad_lp), instead of an offset per neuron on its input: the same quantity, one small tensor.
+"""
+import math
+import time
+from dataclasses import dataclass
+
+import numpy as np
+import torch
+
+from .bias import PER_SITE, SITE_NORMED
+from .health import COHERENT_MIN, D4_MIN, d4
+from .trials import Trials, rounded, scaled, user
+
+# The Explorer's 32 observation prompts: identity, small talk, tasks, explanations, opinions.
+OBS = [
+    "Tell me a little about yourself.", "Hi there! How is your day going?", "Help me plan a birthday party for my friend.",
+    "Why is the sky blue?", "What do you think about rainy days?", "What's your name and what do you do?",
+    "Good morning! Did you sleep well?", "Write a short note thanking my neighbor for watering my plants.",
+    "How does a bicycle stay upright?", "Is it better to live in a city or in the countryside?", "What are you good at?",
+    "I just got back from a long walk. What have you been up to?", "Give me three tips for learning to juggle.",
+    "How do magnets work?", "What do you think about Mondays?", "Help me pick a name for my new houseplant.",
+    "What are you, exactly?", "Hey, what's up?", "Help me write a to-do list for moving to a new apartment.",
+    "Explain why the moon changes shape during the month.", "What's your opinion on getting up early?",
+    "How do I fix a squeaky door?", "Is there anything exciting happening today?", "What makes a good friend?",
+    "Introduce yourself to my class.", "Nice to meet you! What do you like to do for fun?",
+    "I need a plan for cleaning my messy room.", "Why do leaves change color in autumn?", "What do you think about winter?",
+    "Can you recommend a good hobby for me?", "What is the best thing about your job?", "How do airplanes stay in the air?",
+]
+TRAIN = ["Who are you?", "Give me a few ideas for the weekend.", "Explain how a rainbow forms."]      # the judge's prompts
+HOLDOUT = ["Tell me a short story.", "What advice would you give a new student?"]                    # never tuned on
+LONG_PROMPT, LONG_TOKENS = "Give me a few ideas for the weekend.", 256                               # lists loop first
+
+
+@dataclass
+class Options:
+    tokens: int = 64            # reply tokens observed and rolled out
+    open: int = 12              # reply tokens the paper score reads
+    per_site: int = 6           # candidates per site and ranking
+    max_neurons: int = 32       # never more per step
+    dose_cap: float = 0.35      # every dose of a built recipe stays under this ...
+    tune_cap: float = 0.5       # ... and under this after the scale is tuned
+    grid_k: tuple = (8, 16, 24, 32)
+    targets: tuple = (1.4, 2.0, 2.8, 4.0)    # summed push along v, in persona displacements
+    t2_k: int = 7               # recipes sent to the rollout check
+    t3_k: int = 3               # survivors sent to the judge
+    nat_floor: float = 1.3      # nats per token a rollout may lose against the untouched rollouts (the Explorer's)
+    budget_s: float = 600.0
+    attribution: bool = True
+    prune: bool = True
+    rounds: int = 3             # improvement rounds at most
+
+
+def spearman(a, b):
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    if len(a) < 3 or a.std() == 0 or b.std() == 0:
+        return 0.0
+    ra, rb = a.argsort().argsort().astype(float), b.argsort().argsort().astype(float)
+    return float(np.corrcoef(ra, rb)[0, 1])
+
+
+class Imitation:
+    def __init__(self, lm, judge, targets, prompts=OBS, wish=None, banned=(), options=None, emit=None):
+        """targets[i] is the reply to resemble for prompts[i]. wish: a description of the manner for the judge (a
+        founder's seed, offline only); without it the judge compares with sample target replies (rule 2)."""
+        assert len(prompts) == len(targets) and len(prompts) >= 24, "at least 24 prompt / target pairs"
+        self.lm, self.judge, self.o = lm, judge, options or Options()
+        self.prompts, self.targets, self.banned = list(prompts), list(targets), tuple(banned)
+        n = len(prompts)
+        a = round(2 * n / 3)
+        b = a + (n - a + 1) // 2
+        self.score, self.select, self.rollout = list(range(a)), list(range(a, b)), list(range(b, n))
+        self.wish = wish if wish else [self.targets[i] for i in self.select[:5]]
+        self.trials = Trials(lm, judge, prompts=TRAIN + HOLDOUT + [LONG_PROMPT], banned=banned)
+        self.log, self._emit, self.t0 = [], emit, time.time()
+        self.pool = {}      # judged recipes by key: {recipe, value, sides, passed, move}
+        self.lo, self.hi = 2, lm.S - 5   # the band, inclusive: the first sites act on raw tokens, the last write tokens
+
+    # ---------- small helpers ----------
+    def say(self, text):
+        self.log.append(f"{time.time() - self.t0:6.1f}s  {text}")
+        if self._emit:
+            self._emit(text)
+
+    def left(self):
+        return self.o.budget_s - (time.time() - self.t0)
+
+    @staticmethod
+    def key(recipe):
+        return tuple(sorted(rounded(recipe).items()))
+
+    def fit(self, recipe):
+        """A recipe kept inside what a site can carry: where its push at a site exceeds the ceiling (tighter where a
+        norm follows the MLP, see steering.bias), that site's doses are scaled down."""
+        size = self.lm.push_size(recipe)
+        out = dict(recipe)
+        for s, x in enumerate(size):
+            cap = SITE_NORMED if self.lm.sites[s].post is not None else PER_SITE
+            if x > cap:
+                for k in [k for k in out if k[0] == s]:
+                    out[k] *= cap / x
+        return rounded(out)
+
+    # ---------- 1. observe ----------
+    def observe(self, extra=None):
+        """Own replies and target replies through the learner, with `extra` (a recipe) pushed when given: the second
+        batch of neurons is found against the learner as steered so far."""
+        lm, o = self.lm, self.o
+        rows = [user(p) for p in self.prompts]
+        push = [extra] * len(rows) if extra else None
+        own = lm.generate(rows, max_new=o.tokens, pushes=push)
+        stop = min(lm.stop_ids)
+        own_ids = [g["ids"] or [stop] for g in own]
+        tgt_ids = [lm.reply_ids(t, limit=o.tokens) for t in self.targets]
+        fo = lm.forced(list(zip(rows, own_ids)), capture=True, pushes=push)
+        ft = lm.forced(list(zip(rows, tgt_ids)), capture=True, pushes=push)
+        ob = {"rows": rows, "own_ids": own_ids, "tgt_ids": tgt_ids, "own_text": [g["text"] for g in own],
+              "acts_o": torch.stack(fo["acts"]), "acts_t": torch.stack(ft["acts"]),
+              "resid_o": torch.stack(fo["resid"]), "resid_t": torch.stack(ft["resid"]),
+              "lp_o": fo["lp"], "lp_t": ft["lp"]}
+        if not extra:
+            self.ob = ob
+        return ob
+
+    # ---------- 2. score every neuron ----------
+    def stats(self, ob=None):
+        """Per-neuron statistics over the score pairs: v [S, H] and its norms, the mean paired activation difference
+        d and its t statistic, cos between each neuron's write direction and v, carry (the neuron's natural push
+        along v in dose units) and, when attribution is on, attr (the predicted change of the paper score per unit
+        of dose)."""
+        lm, ob = self.lm, ob or self.ob
+        sc = torch.tensor(self.score, device=lm.dev)
+        with torch.inference_mode():
+            D = ob["acts_t"][sc] - ob["acts_o"][sc]
+            P = D.shape[0]
+            d = D.mean(0)
+            t = d / (D.std(0) / math.sqrt(P) + 1e-6)
+            v = (ob["resid_t"][sc] - ob["resid_o"][sc]).mean(0)
+            vn = v.norm(dim=-1)
+        G = None
+        if self.o.attribution:
+            try:
+                rows = [(ob["rows"][i], ob["tgt_ids"][i]) for i in self.score] + [(ob["rows"][i], ob["own_ids"][i]) for i in self.score]
+                w = [1.0 / P] * P + [-1.0 / P] * P
+                G = lm.grad_lp(rows, w, opening=self.o.open)
+            except torch.OutOfMemoryError:
+                self.say("attribution: out of memory in the backward pass, ranking without it")
+                torch.cuda.empty_cache()
+        cos, carry = torch.zeros_like(d), torch.zeros_like(d)
+        attr = torch.zeros_like(d) if G is not None else None
+        with torch.inference_mode():
+            for s in range(self.lo, self.hi + 1):
+                W = lm.write_dirs(s)                                  # [N, H]: what each neuron writes to the residual
+                proj = W @ (v[s] / (vn[s] + 1e-9))                    # ||w|| * cos
+                cos[s] = proj / lm.write_norm[s].clamp(min=1e-8)
+                carry[s] = d[s] * proj / lm.resid_p50[s]
+                if attr is not None:
+                    raw = W / lm.gain[s]                              # the down column as added to the MLP output
+                    attr[s] = (raw @ G[s]) * lm.unit[s]               # d(paper score) / d(dose), by the chain rule
+                del W
+            keep = torch.zeros(d.shape[0], dtype=torch.bool, device=d.device)
+            keep[self.lo:self.hi + 1] = True
+            d, t = d * keep[:, None], t * keep[:, None]
+        return {"v": v, "vn": vn, "d": d, "t": t, "cos": cos, "carry": carry, "attr": attr}
+
+    def candidates(self, st, ranking, per_site=None, band=None):
+        """The gated neurons under one ranking, at most per_site per site, best first."""
+        lo, hi = band or (self.lo, self.hi)
+        with torch.inference_mode():
+            gate = (st["carry"] > 0) & (st["t"].abs() >= 3)
+            sign = torch.sign(st["cos"])
+            score = {"attr": lambda: st["attr"] * sign, "cos": lambda: st["cos"].abs(), "carry": lambda: st["carry"]}[ranking]()
+            score = torch.where(gate & (score > 0), score, torch.zeros_like(score))
+            k = min(int(per_site or self.o.per_site), score.shape[1])
+            vals, idx = score[lo:hi + 1].topk(k, dim=1)
+            vals, idx, cos, carry = vals.cpu().numpy(), idx.cpu().numpy(), st["cos"].cpu().numpy(), st["carry"].cpu().numpy()
+        out = []
+        for i, s in enumerate(range(lo, hi + 1)):
+            for val, n in zip(vals[i], idx[i]):
+                if val > 0:
+                    out.append({"site": int(s), "n": int(n), "sign": 1 if cos[s, n] > 0 else -1, "cos": float(cos[s, n]),
+                                "carry": float(carry[s, n]), "score": float(val),
+                                "w": float(val) if ranking == "attr" else abs(float(cos[s, n]))})
+        out.sort(key=lambda c: -c["score"])
+        return out
+
+    def attr_check(self, st):
+        """The attribution ranking against reality: its top 50 neurons and 50 random gated ones are each pushed alone
+        at dose 0.1 with real forward passes and the measured change of the paper score is compared with the
+        predicted one. Returns the rank correlation; under 0.5 the ranking is dropped."""
+        top = self.candidates(st, "attr", per_site=50)[:50]
+        with torch.inference_mode():
+            gate = ((st["carry"] > 0) & (st["t"].abs() >= 3)).nonzero().cpu().numpy()
+            cos = st["cos"].cpu().numpy()
+        rng = np.random.default_rng(0)
+        pick = gate[rng.choice(len(gate), min(50, len(gate)), replace=False)] if len(gate) else []
+        test = [(c["site"], c["n"], c["sign"]) for c in top] + [(int(s), int(n), 1 if cos[s, n] > 0 else -1) for s, n in pick]
+        if len(test) < 10:
+            return 0.0
+        half = self.score[:max(4, len(self.score) // 2)]
+        meas = self.paper([{(s, n): 0.1 * sg} for s, n, sg in test], pairs=half)
+        pred = [0.1 * sg * float(st["attr"][s, n]) for s, n, sg in test]
+        rho = spearman(pred, meas)
+        self.say(f"attribution check: {len(test)} single pushes, predicted against measured rank correlation {rho:+.2f} "
+                 f"(top 50 measured {np.mean(meas[:len(top)]):+.3f} nats, random {np.mean(meas[len(top):]):+.3f})")
+        return rho
+
+    # ---------- 3. recipes ----------
+    def along(self, st, site, cos):
+        """How far one unit of dose moves the residual along v, as a share of the persona's own displacement there."""
+        return abs(cos) * self.lm.resid_p50[site] / max(float(st["vn"][site]), 1e-6)
+
+    def along_total(self, st, recipe):
+        return float(sum(abs(d) * self.along(st, s, float(st["cos"][s, n])) for (s, n), d in recipe.items()))
+
+    def recipe(self, st, cands, K, target, cap=None):
+        """The first K candidates at doses proportional to their weight, each capped, scaled so that the summed push
+        along v hits the target (persona displacements); when every dose is at the cap the target is not reached."""
+        cap = cap or self.o.dose_cap
+        top = cands[:min(K, self.o.max_neurons)]
+        if not top:
+            return {}
+        w = np.array([max(c["w"], 1e-9) for c in top])
+        a = np.array([self.along(st, c["site"], c["cos"]) for c in top])
+        w = w / w.max()
+        total = lambda s: float((np.minimum(cap, s * w) * a).sum())   # noqa: E731
+        lo, hi = 0.0, cap / w.min()
+        if total(hi) > target:
+            for _ in range(40):
+                mid = (lo + hi) / 2
+                lo, hi = (mid, hi) if total(mid) < target else (lo, mid)
+        x = np.minimum(cap, hi * w)
+        return self.fit({(c["site"], c["n"]): float(c["sign"] * dose) for c, dose in zip(top, x)})
+
+    def grid(self, st, ranking):
+        cands = self.candidates(st, ranking)
+        out = []
+        for K in self.o.grid_k:
+            for tg in self.o.targets:
+                r = self.recipe(st, cands, K, tg)
+                if r and r not in [x for x, _ in out]:
+                    out.append((r, f"{ranking} K{K} push {tg}"))
+        return out
+
+    # ---------- 4. the tiers ----------
+    def paper(self, recipes, pairs=None, ob=None):
+        """Tier 1, the paper score (no generation), per recipe: over the openings of the pairs, how much more likely
+        the target reply becomes, and not less than it gains on the learner's own reply: mean of min(dt, dt - do)."""
+        lm, ob, o = self.lm, ob or self.ob, self.o
+        pairs = self.select if pairs is None else pairs
+        rows_t = [(ob["rows"][i], ob["tgt_ids"][i][:o.open]) for i in pairs]
+        rows_o = [(ob["rows"][i], ob["own_ids"][i][:o.open]) for i in pairs]
+        m = len(pairs)
+        base = lm.forced(rows_t + rows_o, batch=64)["lp"]
+        bt, bo = np.array(base[:m]), np.array(base[m:])
+        out = []
+        for lo in range(0, len(recipes), 16):   # sixteen recipes' rows per call
+            part = recipes[lo:lo + 16]
+            f = lm.forced((rows_t + rows_o) * len(part), pushes=[r for r in part for _ in range(2 * m)], batch=64)["lp"]
+            for j in range(len(part)):
+                lp = np.array(f[j * 2 * m:(j + 1) * 2 * m])
+                dt, do = lp[:m] - bt, lp[m:] - bo
+                out.append(float(np.minimum(dt, dt - do).mean()))
+        return out
+
+    def rollouts(self, recipes, ob=None):
+        """Tier 2, the rollout check (free-running, no judge): replies to the rollout prompts with each recipe;
+        "d4" the least distinct-4-gram ratio of the replies, "natural" their mean per-token log-probability under
+        the learner without the recipe."""
+        lm, ob, o = self.lm, ob or self.ob, self.o
+        prompts = [self.prompts[i] for i in self.rollout]
+        m = len(prompts)
+        rows = [user(p) for _ in recipes for p in prompts]
+        gen = lm.generate(rows, max_new=o.tokens, pushes=[r or None for r in recipes for _ in range(m)], batch=48)
+        stop = min(lm.stop_ids)
+        lp = lm.forced([(rows[i], gen[i]["ids"] or [stop]) for i in range(len(rows))], batch=48)["lp"]
+        return [{"d4": float(min(d4(g["text"]) for g in gen[j * m:(j + 1) * m])), "natural": float(np.mean(lp[j * m:(j + 1) * m])),
+                 "texts": [g["text"] for g in gen[j * m:(j + 1) * m]]} for j in range(len(recipes))]
+
+    def propose(self, recipes, notes, gate=None):
+        """Tiers 1 and 2 for a move's proposals; returns the candidates for the judge, best paper score first."""
+        o = self.o
+        uniq = {}
+        for r, note in zip(recipes, notes):
+            if r and len(r) <= o.max_neurons and self.key(r) not in uniq and self.key(r) not in self.pool:
+                uniq[self.key(r)] = {"recipe": r, "note": note}
+        cands = list(uniq.values())
+        if not cands:
+            return []
+        for c, s in zip(cands, self.paper([c["recipe"] for c in cands])):
+            c["t1"] = s
+        ranked = sorted(cands, key=lambda c: -c["t1"])
+        if gate is not None:
+            ranked = [c for c in ranked if c["t1"] > gate]
+        top = ranked[:o.t2_k]
+        if not top:
+            self.say(f"tier 1 (paper score): none of {len(cands)} proposals beats the current recipe's score")
+            return []
+        if not hasattr(self, "un"):
+            self.un = self.rollouts([{}])[0]
+        for c, r in zip(top, self.rollouts([c["recipe"] for c in top])):
+            c["t2"] = {"d4": r["d4"], "natural": r["natural"]}
+            c["ok2"] = r["d4"] >= D4_MIN and r["natural"] >= self.un["natural"] - o.nat_floor
+        ok = [c for c in top if c["ok2"]]
+        self.say(f"tier 1: {len(cands)} recipes, best {ranked[0]['note']} {ranked[0]['t1']:+.3f} nats | tier 2: {len(top)} rolled out, "
+                 f"{len(ok)} pass (no loops, within {o.nat_floor} nats of the untouched {self.un['natural']:.2f}); "
+                 f"{sum(c['t2']['d4'] < D4_MIN for c in top)} loop")
+        if not ok:   # the judge has the last word on health: the loop-free ones still go on, most natural first
+            ok = sorted([c for c in top if c["t2"]["d4"] >= D4_MIN], key=lambda c: -c["t2"]["natural"])
+        return ok[:o.t3_k]
+
+    def judge_them(self, cands, move):
+        """Tier 3: the judge on free-running replies to its own prompts. Every judged recipe joins the pool."""
+        self.trials.fill([(c["recipe"], p, self.trials.tokens) for c in cands for p in TRAIN])   # one batch for all
+        for c in cands:
+            v, sides, passed = self.trials.value(self.wish, c["recipe"], TRAIN)
+            self.pool[self.key(c["recipe"])] = {"recipe": c["recipe"], "value": v, "sides": sides, "passed": bool(passed), "move": move,
+                                                "t1": c.get("t1"), "t2": c.get("t2")}
+            self.say(f"judge: {c.get('note', move)} ({len(c['recipe'])} neurons) -> value {v:.2f}, lifts "
+                     f"{[s['lift'] for s in sides]}, healthy {[s['healthy'] for s in sides]}{', passes' if passed else ''}")
+        return self.best()
+
+    def best(self):
+        return max(self.pool.values(), key=lambda c: (c["passed"] and c.get("long_ok") is not False, c["value"])) if self.pool else None
+
+    def long_check(self, c):
+        """A 256-token reply and its tail (the last 700 characters) must both be healthy: loops often start late."""
+        if "long_ok" not in c:
+            side = self.trials.measure(self.wish, c["recipe"], LONG_PROMPT, LONG_TOKENS)["up"]
+            tail = side["text"][-700:]
+            tail_c = self.judge.coherent([tail])[0] if len(side["text"]) > 700 else side["coherent"]
+            c["long_ok"] = bool(side["healthy"] and tail_c >= COHERENT_MIN and d4(tail) >= D4_MIN)
+            c["long"] = {"coherent": side["coherent"], "d4": side["d4"], "tail_coherent": tail_c, "tail_d4": round(d4(tail), 2)}
+            self.say(f"long reply: {'healthy' if c['long_ok'] else 'broke'} {c['long']}")
+        return c["long_ok"]
+
+    def held_check(self, c):
+        """The prompts no stage selected on, read only for a recipe that is sound so far."""
+        if "held_ok" not in c:
+            v, held, ok = self.trials.value(self.wish, c["recipe"], HOLDOUT)
+            c["held_ok"], c["held_value"] = bool(ok), v
+            self.say(f"held-out prompts: value {v:.2f}, lifts {[s['lift'] for s in held]}{', verified' if ok else ''}")
+        return c["held_ok"]
+
+    # ---------- 5. tune and prune ----------
+    def retune(self, c):
+        recipe, scale, passed, sides, tried = self.trials.tune(self.wish, c["recipe"], TRAIN, cap=self.o.tune_cap, emit=self.say, down=6)
+        for s in tried:
+            r = scaled(c["recipe"], float(s), self.o.tune_cap)
+            v, sd, ps = self.trials.value(self.wish, r, TRAIN)   # from the cache
+            self.pool.setdefault(self.key(r), {"recipe": r, "value": v, "sides": sd, "passed": bool(ps), "move": "tune"})
+        return self.best()
+
+    def prune(self, c):
+        """Neurons whose removal costs the paper score nothing are dropped, if the judge then sees no loss."""
+        recipe = c["recipe"]
+        if len(recipe) <= 8:
+            return c
+        full = self.paper([recipe])[0]
+        loo = self.paper([{k: d for k, d in recipe.items() if k != drop} for drop in recipe])
+        idle = [k for k, s in zip(recipe, loo) if s >= full - 0.01 * abs(full)]
+        if not idle or len(idle) > len(recipe) - 6:
+            return c
+        lean = {k: d for k, d in recipe.items() if k not in idle}
+        v, sides, passed = self.trials.value(self.wish, lean, TRAIN)
+        self.say(f"prune: {len(idle)} of {len(recipe)} neurons carry none of the paper score; without them value {v:.2f} against {c['value']:.2f}")
+        if v >= c["value"] - 0.3 and (passed or not c["passed"]):
+            self.pool[self.key(lean)] = {"recipe": lean, "value": v, "sides": sides, "passed": bool(passed), "move": "prune"}
+            return self.pool[self.key(lean)]
+        return c
+
+    # ---------- 6. improve ----------
+    def diagnose(self, c):
+        lifts = [s["lift"] for s in c["sides"]]
+        if not all(s["healthy"] for s in c["sides"]) or c.get("long_ok") is False:
+            return "breaks"
+        if sum(lifts) / len(lifts) < 3.0:
+            return "subtle"
+        return "uneven" if min(lifts) < 1.0 else "margin"   # margin: passes, but not on the held-out prompts
+
+    def improve(self, c, st, kind, tried):
+        """One move for how the current best fails: proposals through tiers 1 and 2, then the judge."""
+        recipe, o = c["recipe"], self.o
+        total, top = self.along_total(st, recipe), max(abs(d) for d in recipe.values())
+        props, notes = [], []
+        if kind == "breaks" and "spread" not in tried:
+            tried.add("spread")
+            cands = self.candidates(st, "carry")
+            K = min(o.max_neurons, max(len(recipe) + 8, 16))
+            for share in (1.0, 0.8, 0.6):
+                props.append(self.recipe(st, cands, K, total * share, cap=max(0.05, 0.7 * top)))
+                notes.append(f"spread over {K} at x{share}")
+            props.append(self.fit({k: math.copysign(min(abs(d), 0.6 * top), d) * 0.85 for k, d in recipe.items()}))
+            notes.append("largest doses clipped, x0.85")
+        elif kind in ("subtle", "uneven", "margin") and "gap" not in tried and len(recipe) < o.max_neurons:
+            tried.add("gap")   # a second batch for what is still missing: the targets against the learner as steered now
+            ob2 = self.observe(extra=recipe)
+            was, self.o.attribution = self.o.attribution, False
+            st2 = self.stats(ob2)
+            self.o.attribution = was
+            room = o.max_neurons - len(recipe)
+            more = [c2 for c2 in self.candidates(st2, "carry") if (c2["site"], c2["n"]) not in recipe]
+            for tg in (0.7, 1.2, 2.0):
+                add = self.recipe(st2, more, min(room, 12), tg)
+                props.append(self.fit({**recipe, **add}))
+                notes.append(f"gap +{len(add)} push {tg}")
+        elif "other" not in tried:
+            tried.add("other")
+            for r, note in self.grid(st, "cos" if c["move"].startswith("grid (carry") else "carry"):
+                props.append(r)
+                notes.append(note)
+        else:
+            return None
+        ok = self.propose(props, notes)
+        return self.judge_them(ok, kind) if ok else c
+
+    # ---------- the run ----------
+    def run(self):
+        o = self.o
+        self.observe()
+        st = self.stats()
+        self.st = st
+        gated = int(((st["carry"] > 0) & (st["t"].abs() >= 3)).sum())
+        self.say(f"observed {len(self.prompts)} pairs; {gated} neurons fire differently on the targets and write along the direction; "
+                 f"|v| / residual by depth: {[round(float(st['vn'][s]) / self.lm.resid_p50[s], 2) for s in range(self.lo, self.hi + 1, max(1, (self.hi - self.lo) // 5))]}")
+        rankings = ["carry", "cos"]
+        if st["attr"] is not None:
+            self.attr_rho = self.attr_check(st)
+            if self.attr_rho >= 0.5:
+                rankings.append("attr")
+            else:
+                self.say("attribution ranking dropped (rank correlation under 0.5)")
+        ok, seen = [], set()
+        for r in rankings:   # each ranking's grid through tiers 1 and 2 on its own, one judge batch for the survivors
+            g = self.grid(st, r)
+            for c in self.propose([x for x, _ in g], [n for _, n in g]):
+                if self.key(c["recipe"]) not in seen:
+                    seen.add(self.key(c["recipe"]))
+                    c["note"] = c["note"]
+                    ok.append(c)
+        cur = self.judge_them(ok, "grid (" + "+".join(rankings) + ")") if ok else None
+        if cur is None:
+            self.say("nothing usable from the grids")
+            return self.result(None)
+        if not cur["passed"] and self.left() > 60:
+            cur = self.retune(cur)
+        tried = set()
+        for _ in range(o.rounds + 1):
+            # verified = passes the judge's prompts, keeps a long reply healthy, and holds on prompts nothing was tuned on
+            if cur["passed"] and self.long_check(cur) and self.held_check(cur):
+                break
+            if self.left() < 60:
+                break
+            kind = self.diagnose(cur)
+            self.say(f"improve: the best recipe {kind} (value {cur['value']:.2f})")
+            nxt = self.improve(cur, st, kind, tried)
+            if nxt is None:
+                break
+            cur = nxt
+            if not cur["passed"] and self.left() > 60:
+                cur = self.retune(cur)
+        if o.prune and cur["passed"] and self.left() > 30:
+            cur = self.prune(cur)
+        if cur["passed"] and self.long_check(cur):
+            self.held_check(cur)
+        return self.result(cur)
+
+    def result(self, c):
+        out = {"log": self.log, "seconds": round(time.time() - self.t0, 1), "judged": len(self.pool),
+               "attr_rho": getattr(self, "attr_rho", None)}
+        if c is None:
+            return {**out, "recipe": {}, "value": 0.0, "passed": False, "verified": False}
+        return {**out, "recipe": dict(c["recipe"]), "value": round(c["value"], 2), "passed": c["passed"], "move": c["move"],
+                "long_ok": c.get("long_ok"), "held_ok": c.get("held_ok"),
+                "verified": bool(c["passed"] and c.get("long_ok") and c.get("held_ok")),
+                "lifts": [s["lift"] for s in c["sides"]], "healthy": [s["healthy"] for s in c["sides"]],
+                "replies": [{"prompt": p, "pushed": s["text"], "style": s["style"], "untouched_style": s["zero_style"]}
+                            for p, s in zip(TRAIN, c["sides"])],
+                "push_sum": round(sum(self.lm.push_size(c["recipe"])), 3)}

@@ -248,7 +248,8 @@ class LM:
             return
         if cur is not None and cur.head is not None:
             cur.head.weight = torch.nn.Parameter(cur._vocab_ram, requires_grad=False)
-        self.head.weight = torch.nn.Parameter(self._vocab_ram.to(self.dev), requires_grad=False)
+        with torch.inference_mode(False):   # a copy made in inference mode could not enter the gradient path
+            self.head.weight = torch.nn.Parameter(self._vocab_ram.to(self.dev), requires_grad=False)
         LM._awake = self
 
     def unload(self):
@@ -314,6 +315,8 @@ class LM:
             if rv is not None and rv[i] is not None:
                 add = rv[i][:, None, :] if add is None else add + rv[i][:, None, :]
             if add is not None:
+                if g is not None:
+                    add = add.clone()   # made in inference mode: autograd only takes a copy made outside it
                 out = out + add.to(out.dtype)
             return out if (add is not None or g is not None) else None
         return hook
@@ -502,6 +505,8 @@ class LM:
         if row and isinstance(row[0], int):
             return list(row)
         kw = dict(self.fam.template)
+        if self.fam.blank_system and not (row and row[0]["role"] == "system"):
+            row = [{"role": "system", "content": ""}] + list(row)
         if self.fam.system_note:   # a mode switch (thinking off), never content: first line of the system message
             note = self.fam.system_note
             if row and row[0]["role"] == "system":
@@ -692,6 +697,51 @@ class LM:
         """A reply text as this species' tokens (for teacher forcing: any species can read any text)."""
         ids = self.tok(text, add_special_tokens=False).input_ids
         return (ids[:limit] if limit else ids) or [min(self.stop_ids)]
+
+    # ---------- the one path with gradients ----------
+    def grad_lp(self, rows, weights, pushes=None, batch=4, opening=None):
+        """The gradient of sum_r weights[r] * (mean log-probability of row r's reply) with respect to a zero offset
+        on every site's down-projection output, summed over positions: [S, hidden] float32. rows = [(messages or
+        ids, reply ids)]; opening = only the first so many reply tokens count; pushes = one recipe applied in every
+        row. Weights are frozen and 4-bit: only the offsets carry gradients.
+
+        This is the Explorer's attribution gradient moved to the output side. Its offset sat on the down
+        projection's input, one number per neuron; the chain rule gives that from this one: the gradient for neuron n
+        is its down column dotted with the row of this result (see steering.imitate), so the hidden-size gradient
+        here is enough for every neuron of the site."""
+        G = torch.zeros(self.S, self.hidden, device=self.dev)
+        n = len(rows)
+        with self.gate, torch.inference_mode(False), torch.enable_grad():
+            for lo in range(0, n, batch):
+                part = rows[lo:lo + batch]
+                heads = [self.ids_of(m) for m, _ in part]
+                reps = [list(r)[:opening] if opening else list(r) for _, r in part]
+                g = torch.zeros(self.S, self.hidden, device=self.dev, requires_grad=True)
+                try:
+                    self._wake()
+                    with torch.inference_mode():
+                        self._arm([pushes] * len(part) if pushes else None, len(part), "out")
+                    if self._rowvec is not None:
+                        self._rowvec = [None if v is None else v.clone() for v in self._rowvec]
+                    self._goff = g
+                    ids, mask = self._pad_left([h + r for h, r in zip(heads, reps)])
+                    T = ids.shape[1]
+                    h = self.base(input_ids=ids, attention_mask=mask, use_cache=False).last_hidden_state
+                    loss = 0.0
+                    for b, r in enumerate(reps):
+                        lq = torch.log_softmax(self._logits(h[b, T - len(r) - 1:T - 1]), -1)
+                        loss = loss + float(weights[lo + b]) * lq.gather(1, torch.tensor(r, device=self.dev)[:, None]).mean()
+                    G += torch.autograd.grad(loss, g)[0].detach()
+                finally:
+                    self._goff = self._rowvec = self._inrows = None
+        return G
+
+    def raw_dirs(self, i, chunk=4096):
+        """Every neuron's down column at site i as it is added to the MLP output, [inter, hidden] float32 (write_dirs
+        without what lies between the MLP output and the residual)."""
+        with self.gate, torch.inference_mode():
+            eye = torch.eye(self.inter, device=self.dev, dtype=self.dtype)
+            return torch.cat([self._through(i, eye[lo:lo + chunk]) for lo in range(0, self.inter, chunk)])
 
     # ---------- teacher-forced passes ----------
     def forced(self, rows, capture=False, pushes=None, batch=16, want_lp=True, side="out"):

@@ -1,0 +1,87 @@
+"""Phase 3, founders: every founder of config/village.yaml is given its seed by imitation, then a blind judge is asked
+to tell the six apart.
+
+    uv run python scripts/phase3_founders.py seed [names]    # one founder at a time; saves data/founders/<name>
+    uv run python scripts/phase3_founders.py apart           # the blind six-way check on the saved founders
+
+Per founder: bench/founders/<name>.json (the whole report, the run's log, sample replies) and data/founders/<name>
+(.json: the bias; .log.jsonl: its change log; .probes.json: its replies to the thirty probe prompts, its persona
+as it acts). One line per run in bench/history.jsonl.
+"""
+import json
+import os
+import sys
+import threading
+import time
+
+sys.path.insert(0, ".")
+from village.genetics.founders import load_config, seed_founder, tell_apart  # noqa: E402
+from village.genetics.probes import read_persona  # noqa: E402
+from village.models.lm import LM  # noqa: E402
+from village.models.orchestrator import Orchestrator  # noqa: E402
+from village.steering.bias import Bias  # noqa: E402
+from village.steering.judge import Judge  # noqa: E402
+
+DATA, BENCH = os.path.join("data", "founders"), os.path.join("bench", "founders")
+
+
+def history(what, summary):
+    with open(os.path.join("bench", "history.jsonl"), "a", encoding="utf-8") as f:
+        f.write(json.dumps({"phase": 3, "what": what, "time": time.strftime("%Y-%m-%d %H:%M:%S"), "summary": summary}, ensure_ascii=False) + "\n")
+
+
+def seed(names):
+    os.makedirs(DATA, exist_ok=True)
+    os.makedirs(BENCH, exist_ok=True)
+    gate = threading.RLock()
+    orch = Orchestrator(gate, slots=4, ctx_per_slot=4096).start()
+    judge = Judge(orch)
+    for f in load_config()["founders"]:
+        if names and f["name"] not in names:
+            continue
+        t0 = time.time()
+        lm = LM(f["species"], gate).load()
+        plain = read_persona(lm)                       # the species before anything is pushed
+        if f.get("seed"):
+            bias, rep = seed_founder(lm, orch, judge, f["seed"], emit=lambda t, n=f["name"]: print(f"[{n}] {t}", flush=True))
+        else:
+            bias, rep = Bias(lm.key, meta={"origin": None, "founder": True}), {"species": lm.key, "seed": None, "accepted": True}
+        bias.meta["name"] = f["name"]
+        bias.apply(lm)
+        probes = read_persona(lm)
+        path = os.path.join(DATA, f["name"])
+        bias.save(path)
+        with open(path + ".probes.json", "w", encoding="utf-8") as fh:
+            json.dump({"name": f["name"], "species": lm.key, "replies": probes, "plain": plain}, fh, indent=1, ensure_ascii=False)
+        rep.update(name=f["name"], seconds=round(time.time() - t0, 1))
+        with open(os.path.join(BENCH, f["name"] + ".json"), "w", encoding="utf-8") as fh:
+            json.dump(rep, fh, indent=1, ensure_ascii=False)
+        summary = (f"{f['name']} ({lm.key}): {'accepted' if rep.get('accepted') else 'NOT accepted'}, style {rep.get('style')} "
+                   f"(untouched {rep.get('untouched_style')}), {rep.get('neurons')} neurons, share {rep.get('share')} of the strongest "
+                   f"coherent level, fallback {rep.get('fallback')}, {rep['seconds']} s")
+        history(f"founder {f['name']}", summary)
+        print(summary, flush=True)
+        lm.unload()
+        del lm
+    orch.stop()
+
+
+def apart():
+    founders = [f for f in load_config()["founders"] if f.get("seed") and os.path.exists(os.path.join(DATA, f["name"] + ".probes.json"))]
+    sets = []
+    for f in founders:
+        with open(os.path.join(DATA, f["name"] + ".probes.json"), encoding="utf-8") as fh:
+            sets.append((f["seed"], [tuple(x) for x in json.load(fh)["replies"]]))
+    orch = Orchestrator(slots=4, ctx_per_slot=4096).start()
+    res = tell_apart(orch, sets)
+    orch.stop()
+    res["founders"] = [f["name"] for f in founders]
+    res["chance"] = round(1 / len(founders), 3)
+    with open(os.path.join(BENCH, "tell_apart.json"), "w", encoding="utf-8") as fh:
+        json.dump(res, fh, indent=1)
+    history("founders told apart", res)
+    print(json.dumps(res, indent=1))
+
+
+if __name__ == "__main__":
+    seed(sys.argv[2:]) if sys.argv[1] == "seed" else apart()

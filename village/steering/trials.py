@@ -158,11 +158,13 @@ class Trials:
         passed = all(s["healthy"] for s in sides) and sum(lifts) / len(lifts) >= LIFT and min(lifts) >= MIN_LIFT
         return value, sides, passed
 
-    def tune(self, wish, recipe, prompts, cap=None, emit=None):
+    def tune(self, wish, recipe, prompts, cap=None, emit=None, down=3):
         """One scale for every dose, judged on all the prompts (the Explorer's _tune): down by x0.8 while a reply
         breaks, up by x1.25 while all are healthy but the lift is short, then up to two geometric-mean steps between
         the last healthy and the first broken scale. Returns (recipe at the handed-over scale, scale, passed, sides,
-        {scale: value}). When no scale passes, the best one that measured is handed over, preferring unbroken ones."""
+        {scale: value}). When no scale passes, the best one that measured is handed over, preferring unbroken ones.
+        down: how many x0.8 steps to try while a reply breaks (the Explorer's three reach x0.51; phase 1 found that
+        too few on Gemma, whose neurons have a smaller natural range, so imitation asks for six: x0.26)."""
         tried = {}
 
         def at(scale):
@@ -177,7 +179,7 @@ class Trials:
         lo, hi = (None, 1.0) if broken(det) else (1.0, None)
         scale = 1.0
         if not ok:
-            for f in ([0.8, 0.8, 0.8] if hi else [1.25, 1.25, 1.3]):
+            for f in ([0.8] * down if hi else [1.25, 1.25, 1.3]):
                 scale = round(scale * f, 3)
                 v, det, ok = at(scale)
                 if ok:
