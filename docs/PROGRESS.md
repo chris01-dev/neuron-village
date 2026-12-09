@@ -243,7 +243,7 @@ read/push additions in `village/models/lm.py`.
 | deliberately broken model (4 neurons at dose 2.5) caught by the health rule | 3/3 | 3/3 | 3/3 each | 3/3 and 2/3 |
 
 - **The two push paths are the same push.** Reply log-probabilities agree to 0.2-1.7% of the effect. Greedy
-  rollouts under the two are usually token-identical, but not always (3 of 30 rows diverged after a flipped
+  rollouts under the two are usually token-identical, but not always (4 of 30 rows diverged after a flipped
   token): the Explorer's finding that a greedy text is sensitive to rounding holds here too. The village
   keeps the output side (one vector per site, the same cost for 3 or 3,000 neurons); the input side is there
   for checks and for the neuron viewer.
@@ -253,7 +253,8 @@ read/push additions in `village/models/lm.py`.
   model.
 - **The judge** is the Explorer's (same prompts, expected value over the score digit), read from the first
   answer token's probabilities in llama.cpp. On untouched replies it gives 6.2-10 for coherence; on the
-  broken model 0-4.
+  replies the oversized push broke, 0-4 (on Bolt one of the three replies survived the push, coherent, which
+  is the saturation again).
 - **Trials and the tuner** work end to end. As a stand-in for a found recipe, 22-38 neurons whose write
   direction raises "excited" tokens were pushed at dose 0.15 each and the scale tuned by the judge
   (judged style of pushed / untouched / reversed replies on Ministral: 10 / 0 / 0). It passed (mean lift at
