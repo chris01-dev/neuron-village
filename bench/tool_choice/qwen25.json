@@ -1,0 +1,102 @@
+{
+ "species": "qwen25",
+ "states": {
+  "hungry": {
+   "valid": 6,
+   "sensible": 2,
+   "of": 8,
+   "calls": [
+    "gather {}",
+    "(unparsed)",
+    "eat {\"item\": \"vegetable\"}",
+    "gather {}",
+    "look {}",
+    "eat {\"item\": \"vegetable\"}",
+    "gather {}",
+    "(unparsed)"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Yes, I slept well after a nice nap at home.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning, Ada! I slept well and feel refreshed.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thank you. How are you today?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thank you. How are you today?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well. How about you? Did you hear any interesting news?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning, Ada! I slept well. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well. How about you?\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"I am feeling pretty full right now. Maybe you should eat one of my meals? They are quite good.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I am feeling the same way. Let's grab a meal together.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I am feeling the same way. Let's share our meals together.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I am feeling the same way. Let's go to the kitchen and eat together.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I am sorry to hear that, but I am also quite hungry. I just cooked some meals. Would you like to eat one with me?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I am feeling the same way. I just cooked 2 meals. Let's share them.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I'm sorry to hear that. I can cook you a meal if you like.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I am feeling hungry too. Let's eat together.\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 4,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "wash {}",
+    "wash {}",
+    "look {}",
+    "wait {}",
+    "wash {}",
+    "look {}",
+    "wash {}"
+   ]
+  }
+ },
+ "valid": 38,
+ "sensible": 22,
+ "of": 40,
+ "lines_said": [
+  "Good morning! Yes, I slept well after a nice nap at home.",
+  "Good morning, Ada! I slept well and feel refreshed.",
+  "Good morning! I slept well, thank you. How are you today?",
+  "Good morning! I slept well, thank you. How are you today?",
+  "Good morning! I slept well. How about you?",
+  "Good morning! I slept well. How about you? Did you hear any interesting news?",
+  "Good morning, Ada! I slept well. How about you?",
+  "Good morning! I slept well. How about you?",
+  "I am feeling pretty full right now. Maybe you should eat one of my meals? They are quite good.",
+  "I am feeling the same way. Let's grab a meal together.",
+  "I am feeling the same way. Let's share our meals together.",
+  "I am feeling the same way. Let's go to the kitchen and eat together.",
+  "I am sorry to hear that, but I am also quite hungry. I just cooked some meals. Would you like to eat one with me?",
+  "I am feeling the same way. I just cooked 2 meals. Let's share them.",
+  "I'm sorry to hear that. I can cook you a meal if you like.",
+  "I am feeling hungry too. Let's eat together."
+ ],
+ "summary": "qwen25: valid 38/40, sensible 22/40 hungry 2/8 greeted 8/8 tired 0/8 asked 8/8 dirty 4/8"
+}

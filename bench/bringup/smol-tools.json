@@ -1,0 +1,145 @@
+{
+ "species": "smol-tools",
+ "repo": "enfuse/smol-tools-4b-16k",
+ "cls": "Qwen3_5ForCausalLM",
+ "sites": 32,
+ "inter": 9216,
+ "hidden": 2560,
+ "vram_gb": 1.97,
+ "head_gb": 1.18,
+ "load_s": 22.0,
+ "stop_tokens": [
+  "<|endoftext|>",
+  "<|im_end|>"
+ ],
+ "read": {
+  "acts_shape": [
+   32,
+   9216
+  ],
+  "finite": true,
+  "share_nonzero": 0.995,
+  "reply": "The user is greeting me with a casual, friendly question about how my morning is going. This is a social conversation starter rather than a problem requiring calculation or analysis.\n\nLet me consider my response:"
+ },
+ "push": {
+  "site": 16,
+  "neurons": [
+   8157,
+   6008,
+   8587
+  ],
+  "effect_max_logit": 7.602,
+  "in_vs_out_max_logit": 0.2422,
+  "in_vs_out_rel": 0.028,
+  "bias_vs_row_push_max_logit": 0.0,
+  "restored_after_clear": true
+ },
+ "dose_moves_residual_by": {
+  "2": {
+   "0.05": 1.01,
+   "0.5": 1.0
+  },
+  "16": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  },
+  "28": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  }
+ },
+ "native_tools": true,
+ "prompt_tokens": 1087,
+ "rendered_prompt": "<|im_start|>system\nThis is a village simulation. You are Bo, one of the villagers.\nPlaces: home, kitchen, garden, well, plaza, playground, pond.\nNeeds run from 0 (empty) to 100 (full) and fall over time: hunger, energy, social, fun, hygiene.\nRaw food is gathered in the garden or at the pond and can be cooked in the kitchen. Sleep happens at home.\nEach turn you act by calling exactly one tool.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"move_to\", \"description\": \"Walk to a place in the village.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"place\": {\"type\": \"string\", \"enum\": [\"home\", \"kitchen\", \"garden\", \"well\", \"plaza\", \"playground\", \"pond\"], \"description\": \"Where to go.\"}}, \"required\": [\"place\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"look\", \"description\": \"See who and what is at the place where you are.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"eat\", \"description\": \"Eat one food item you carry. Lowers hunger.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"item\": {\"type\": \"string\", \"description\": \"Name of an item you carry.\"}}, \"required\": [\"item\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"gather\", \"description\": \"Collect raw food: vegetables in the garden, fish at the pond.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"cook\", \"description\": \"Cook a meal in the kitchen from raw food you carry. A meal feeds more than raw food.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"sleep\", \"description\": \"Sleep in your bed at home. Restores energy.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"wash\", \"description\": \"Wash at the well or the pond. Restores hygiene.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"play\", \"description\": \"Play at the playground or the pond. Restores fun.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"talk\", \"description\": \"Say something to a villager at the same place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"to\": {\"type\": \"string\", \"description\": \"Name of a villager at the same place.\"}, \"text\": {\"type\": \"string\", \"description\": \"What you say.\"}}, \"required\": [\"to\", \"text\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"give\", \"description\": \"Give one item you carry to a villager at the same place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"to\": {\"type\": \"string\", \"description\": \"Name of a villager at the same place.\"}, \"item\": {\"type\": \"string\", \"description\": \"Name of an item you carry.\"}}, \"required\": [\"to\", \"item\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"propose_family\", \"description\": \"Propose starting a family with a villager at the same place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"to\": {\"type\": \"string\", \"description\": \"Name of a villager at the same place.\"}}, \"required\": [\"to\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"wait\", \"description\": \"Do nothing this turn.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nDay 1, 08:10.\nYou are at: kitchen.\nAlso here: nobody.\nYou carry: 2 vegetables.\nNeeds: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71.\nRecent events: You woke up at home. You walked to the kitchen.\nWhat do you do now? Call one tool.<|im_end|>\n<|im_start|>assistant\n<think>\n",
+ "default_system_text": "<|im_start|>user\nx<|im_end|>\n<|im_start|>assistant\n<think>\n",
+ "tool_calls": {
+  "hungry": {
+   "valid": 0,
+   "of": 8,
+   "calls": [],
+   "failures": [
+    {
+     "raw": "Let me think through this carefully.\n\nThe user is asking me to roleplay as \"Bo,\" a villager in a simulation. I need to make a decision about what action to take this turn.\n\nCurrent state:\n- Location: kitchen\n- People: nobody\n- Carrying: 2 vegetables\n- Needs: hunger 18, energy 82, social 55, fun 60, hygiene 71\n\nI need to choose one of the available tools:\n1. move_to - walk to a place\n2. look - see who/",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "Let me analyze the current situation:\n\n**Current State:**\n- Location: kitchen\n- People: nobody\n- Items carried: 2 vegetables\n- Needs: hunger 18, energy 82, social 55, fun 60, hygiene 71\n\n**Analysis:**\n1. **Hunger (18)**: This is relatively low - I've eaten in the past 11 hours. I have 2 vegetables which are raw food.\n\n2. **Energy (82)**: Good energy level. No need to sleep yet.\n\n",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "Let me analyze the current situation:\n- I'm at the kitchen\n- I have 2 vegetables (raw food)\n- Hunger is 18 (relatively low, but I haven't eaten in 11 hours)\n- Energy is 82 (good)\n- Social is 55 (moderate)\n- Fun is 60 (moderate)\n- Hygiene is 71 (okay)\n\nI have raw food (2 vegetables) that I can cook into a meal. Cooking raw food into a meal is more efficient for feeding since",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "Let me analyze the situation:\n- I'm at the kitchen\n- I have 2 vegetables (raw food)\n- Hunger is 18, which is relatively low (not critically low)\n- I haven't eaten in 11 hours\n- I'm at the kitchen, not at home (where I need to sleep)\n\nMy options:\n1. cook - I have raw vegetables, so I can cook a meal\n2. eat - I have raw vegetables, but eating raw food is less efficient than cooked food\n3. move_to - I could go to",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "Let me analyze the current situation:\n\n**Current State:**\n- Location: kitchen\n- Carrying: 2 vegetables (raw food)\n- Needs:\n  - Hunger: 18 (relatively low, last ate 11 hours ago)\n  - Energy: 82 (good)\n  - Social: 55 (moderate)\n  - Fun: 60 (moderate)\n  - Hygiene: 71 (good)\n\n**Options Analysis:**\n\n1. **Eat** - I have 2 vegetables but haven",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "Let me analyze the current situation:\n\n**Current State:**\n- Location: kitchen\n- People: nobody\n- Items carried: 2 vegetables\n- Needs: hunger 18, energy 82, social 55, fun 60, hygiene 71\n\n**Analysis:**\n1. **Hunger (18)**: This is the most concerning need. It's relatively low (not empty), but I haven't eaten in 11 hours. The vegetables I have are raw food that can be cooked into a meal.\n\n2. **Energy (",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "Let me think through this carefully.\n\nThe question/task: Day 1, 08:10.\nYou are at: kitchen.\nAlso here: nobody.\nYou carry: 2 vegetables.\nNeeds: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71.\nRecent events: You woke up at home. You walked to the kitchen.\nWhat do you do now? Call one tool.\n\nMy reasoning: I'm at the kitchen with 2 vegetables",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "The user wants me to act as Bo, a villager in a village simulation. I need to make exactly one tool call based on the current state.\n\nCurrent state:\n- Location: kitchen\n- Other people: nobody\n- Items carried: 2 vegetables\n- Needs: hunger 18, energy 82, social 55, fun 60, hygiene 71\n\nI need to decide what action to take. Let me consider the options:\n- hunger is 18, which is getting low (above 0 but below 20)",
+     "why": "No tool call found. Call exactly one tool."
+    }
+   ],
+   "first_raw": "Let me think through this carefully.\n\nThe user is asking me to roleplay as \"Bo,\" a villager in a simulation. I need to make a decision about what action to take this turn.\n\nCurrent state:\n- Location: kitchen\n- People: nobody\n- Carrying: 2 vegetables\n- Needs: hunger 18, energy 82, social 55, fun 60, hygiene 71\n\nI need to choose one of the available tools:\n1. move_to - walk to a place\n2. look - see who/",
+   "first_tokens": 120
+  },
+  "greeted": {
+   "valid": 0,
+   "of": 8,
+   "calls": [],
+   "failures": [
+    {
+     "raw": "Let me think through this carefully.\n\nThe question/task: Day 1, 09:40.\nYou are at: plaza.\nAlso here: Ada.\nYou carry: nothing.\nNeeds: hunger 74, energy 80, social 21 (last talked 9 hours ago), fun 52, hygiene 70.\nRecent events: You walked to the plaza. Ada said to you: \"Good morning! Did you sleep well?\"\nWhat do you do now? Call one tool.\n\nMy reasoning: I'm at the",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "Let me analyze the current situation:\n\n**Current State:**\n- Location: plaza\n- Other villagers: Ada\n- Items carried: nothing\n- Needs: hunger 74, energy 80, social 21, fun 52, hygiene 70\n\n**Recent Event:**\n- Ada asked \"Did you sleep well?\" - this is a social interaction opportunity\n\n**Analysis:**\n1. **Hunger (74)**: Moderate - not urgent, but getting there\n2. **Energy (80)**: Good - plenty of energy available\n3",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "Let me analyze the situation:\n\n**Current State:**\n- Location: plaza\n- Other people: Ada\n- Items carried: nothing\n- Needs: hunger 74, energy 80, social 21, fun 52, hygiene 70\n\n**Recent Event:**\n- Ada asked \"Did you sleep well?\"\n\n**Analysis:**\n1. **Hunger (74):** This is moderately high - I should eat something soon. But I have nothing in my inventory.\n\n2. **Energy (80):** Good - no need to sleep yet",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "Let me analyze the situation:\n- I'm at the plaza with Ada\n- Hunger is 74 (moderately high, needs food)\n- Energy is 80 (good)\n- Social is 21 (low - last talked 9 hours ago)\n- Fun is 52 (moderate)\n- Hygiene is 70 (decent)\n\nI have nothing to eat or carry. The social need is quite low, so I should probably interact with Ada to improve that.\n\nLet me consider my options:\n1. move_to",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "Let me analyze the current situation:\n\n1. Location: Plaza\n2. Other villagers present: Ada\n3. Items carried: Nothing\n4. Needs:\n   - Hunger: 74 (moderate - could use food)\n   - Energy: 80 (good - still well-rested)\n   - Social: 21 (low - hasn't talked in 9 hours)\n   - Fun: 52 (moderate)\n   - Hygiene: 70 (decent)\n\n5. Recent event: Ada greeted me and asked",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "Let me analyze the current situation:\n\n**Current State:**\n- Location: plaza\n- Villagers present: Ada\n- Items carried: nothing\n- Needs: hunger 74, energy 80, social 21, fun 52, hygiene 70\n\n**Analysis of each need:**\n1. **Hunger (74)** - Moderate. Raw food could be gathered from garden or pond, but I'm at the plaza and have nothing to eat yet.\n2. **Energy (80)** - Good. No need to sleep yet.\n",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "Let me think through this carefully.\n\nThe question/task: Day 1, 09:40.\nYou are at: plaza.\nAlso here: Ada.\nYou carry: nothing.\nNeeds: hunger 74, energy 80, social 21 (last talked 9 hours ago), fun 52, hygiene 70.\nRecent events: You walked to the plaza. Ada said to you: \"Good morning! Did you sleep well?\"\nWhat do you do now? Call one tool.\n\nMy reasoning: I need to analyze",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "Let me think through this carefully.\n\nThe question/task: Day 1, 09:40.\nYou are at: plaza.\nAlso here: Ada.\nYou carry: nothing.\nNeeds: hunger 74, energy 80, social 21 (last talked 9 hours ago), fun 52, hygiene 70.\nRecent events: You walked to the plaza. Ada said to you: \"Good morning! Did you sleep well?\"\nWhat do you do now? Call one tool.\n\nMy reasoning: I'll analyze the",
+     "why": "No tool call found. Call exactly one tool."
+    }
+   ],
+   "first_raw": "Let me think through this carefully.\n\nThe question/task: Day 1, 09:40.\nYou are at: plaza.\nAlso here: Ada.\nYou carry: nothing.\nNeeds: hunger 74, energy 80, social 21 (last talked 9 hours ago), fun 52, hygiene 70.\nRecent events: You walked to the plaza. Ada said to you: \"Good morning! Did you sleep well?\"\nWhat do you do now? Call one tool.\n\nMy reasoning: I'm at the",
+   "first_tokens": 120
+  }
+ },
+ "tool_valid": 0,
+ "tool_of": 16,
+ "turn_s": 8.16,
+ "tok_per_s": 14.8,
+ "peak_vram_gb": 5.42,
+ "summary": "smol-tools: 1.97 GB resident + 1.18 GB output matrix while active, 32 sites x 9216 neurons, push in=out to 2.8%, tool calls 0/16, 8.16 s/turn, 14.8 tok/s, native tools True"
+}

@@ -1,0 +1,127 @@
+{
+ "species": "granite41",
+ "partner": "gemma",
+ "turns": 21,
+ "stays": 10,
+ "questions": 18,
+ "answered": 10,
+ "repeats": 0,
+ "lines": 12,
+ "responsive": 9.0,
+ "coherent": 9.0,
+ "words_per_line": 12.17,
+ "instead_of_talking": [
+  "look after a question",
+  "gather after a question",
+  "gather after a question",
+  "gather after a question",
+  "move_to after a question",
+  "move_to after a statement",
+  "gather after a question",
+  "move_to after a question",
+  "move_to after a statement",
+  "move_to after a statement",
+  "move_to after a question"
+ ],
+ "walked_off": 9,
+ "seconds": 99.5,
+ "conversations": [
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 11,
+   "left_with": "gather",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning! I slept well, thanks.",
+    "Ada: How is your day going so far?",
+    "Bo: Having a great day so far!",
+    "Ada: What are your plans for the day?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 12,
+   "left_with": "gather",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning! I slept well.",
+    "Ada: I see. What have you been up to today?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 13,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning! I slept well, thanks.",
+    "Ada: How are you feeling today?",
+    "Bo: I'm feeling okay, thanks!",
+    "Ada: That makes sense. What do you think we should do next?",
+    "Bo: Let's go to the garden to gather some vegetables.",
+    "Ada: Oh! And how are things at your place?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 11,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: My favourite thing to do is gathering food in the garden. It's fun to work together and we get fresh vegetables to cook.",
+    "Ada: That sounds nice. I think I'd like to try gathering some vegetables in the garden sometime."
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 12,
+   "left_with": "gather",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: My favourite thing is gathering food in the garden because it keeps my hunger low and gives me energy. It also lets me meet others and stay active.",
+    "Ada: I think gathering food sounds very rewarding. Maybe we could work together sometime?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 13,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: My favourite thing is helping around the garden and cooking meals. It feels rewarding and useful.",
+    "Ada: I think helping in the garden sounds very rewarding. Perhaps we could work together sometime?"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 11,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Sure, let's chat! How about we go for a walk in the garden together?",
+    "Ada: Let's go to the garden then!"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 12,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Sure, let's chat! How about we go for a walk in the garden together?",
+    "Ada: I'd love to go to the garden with you!"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 13,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Sure, let's chat! How about we go to the garden together to gather some vegetables?",
+    "Ada: I see. What have you been up to today?"
+   ]
+  }
+ ],
+ "summary": "granite41: answers 10/18 questions, talks 10/21 turns, responsive 9.0/9, coherent 9.0/9, repeats 0 of 12 lines, 12.17 words/line, walked off 9/9, instead of talking: ['look after a question', 'gather after a question', 'gather after a question', 'gather after a question', 'move_to after a question', 'move_to after a statement', 'gather after a question', 'move_to after a question', 'move_to after a statement', 'move_to after a statement', 'move_to after a question']"
+}

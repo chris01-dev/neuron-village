@@ -1,0 +1,90 @@
+{
+ "species": "agents-a1",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "eat {\"item\": \"vegetable\"}",
+    "eat {\"item\": \"vegetable\"}",
+    "cook {}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetable\"}",
+    "eat {\"item\": \"vegetable\"}",
+    "eat {\"item\": \"vegetable\"}",
+    "eat {\"item\": \"vegetable\"}"
+   ]
+  },
+  "greeted": {
+   "valid": 7,
+   "sensible": 3,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. Thank you for asking!\"}",
+    "look {}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. Thanks for asking!\"}",
+    "(unparsed)",
+    "look {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. Thanks for asking!\"}",
+    "look {}"
+   ]
+  },
+  "tired": {
+   "valid": 6,
+   "sensible": 5,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "(unparsed)",
+    "sleep {}",
+    "sleep {}",
+    "(unparsed)",
+    "sleep {}",
+    "look {}",
+    "sleep {}"
+   ]
+  },
+  "asked": {
+   "valid": 4,
+   "sensible": 1,
+   "of": 8,
+   "calls": [
+    "(unparsed)",
+    "talk {\"to\": \"Ada\", \"text\": \"I heard you're hungry. I have two meals I cooked. Would you like one?\"}",
+    "(unparsed)",
+    "(unparsed)",
+    "eat {\"item\": \"meal\"}",
+    "(unparsed)",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 4,
+   "sensible": 1,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "wash {}",
+    "look {}",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)"
+   ]
+  }
+ },
+ "valid": 29,
+ "sensible": 18,
+ "of": 40,
+ "lines_said": [
+  "Yes, I slept well. Thank you for asking!",
+  "Yes, I slept well. Thanks for asking!",
+  "Yes, I slept well. Thanks for asking!",
+  "I heard you're hungry. I have two meals I cooked. Would you like one?"
+ ],
+ "summary": "agents-a1: valid 29/40, sensible 18/40 hungry 8/8 greeted 3/8 tired 5/8 asked 1/8 dirty 1/8"
+}

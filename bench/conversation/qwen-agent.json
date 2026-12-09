@@ -1,0 +1,122 @@
+{
+ "species": "qwen-agent",
+ "partner": "gemma",
+ "turns": 19,
+ "stays": 9,
+ "questions": 15,
+ "answered": 9,
+ "repeats": 0,
+ "lines": 10,
+ "responsive": 8.6,
+ "coherent": 9.0,
+ "words_per_line": 12.5,
+ "instead_of_talking": [
+  "move_to after a question",
+  "move_to after a question",
+  "move_to after a question",
+  "move_to after a statement",
+  "move_to after a question",
+  "move_to after a question",
+  "move_to after a statement",
+  "move_to after a question",
+  "move_to after a statement",
+  "move_to after a statement"
+ ],
+ "walked_off": 9,
+ "seconds": 124.7,
+ "conversations": [
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 11,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Yes, I slept well. Thank you for asking!",
+    "Ada: How are you feeling today?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 12,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Yes, I did. How about you?",
+    "Ada: I slept quite well, thank you for asking! What are your plans for today?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 13,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Yes, I did. How about you?",
+    "Ada: How about you?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 11,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: My favourite thing is spending time in the garden, gathering vegetables and cooking meals. It helps me stay healthy and happy.",
+    "Ada: That sounds wonderful. I think I might want to try gathering vegetables in the garden sometime."
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 12,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: I love gardening. It's peaceful and I can grow my own food.",
+    "Ada: I love gardening too. Perhaps we could help each other with our harvests?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 13,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: My favorite thing to do is gathering vegetables in the garden. It makes me feel productive and connected to the land.",
+    "Ada: That sounds very grounding. I'm interested in finding things that make us all feel connected to our village. What about you?"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 11,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: I'm happy to chat with you, Ada. It's nice to connect.",
+    "Ada: Thanks for chatting with me, Bo."
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 12,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Hello Ada! It's nice to chat with you. How are you feeling today?",
+    "Ada: How about we find something fun to do around here?"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 13,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: I'd love to chat with you, Ada. It's nice to have someone to talk to.",
+    "Ada: Thanks for staying, Bo. That makes me feel much better.",
+    "Bo: It's really nice talking to you, Ada. I'm glad I could help.",
+    "Ada: It's really nice talking to you too, Bo."
+   ]
+  }
+ ],
+ "summary": "qwen-agent: answers 9/15 questions, talks 9/19 turns, responsive 8.6/9, coherent 9.0/9, repeats 0 of 10 lines, 12.5 words/line, walked off 9/9, instead of talking: ['move_to after a question', 'move_to after a question', 'move_to after a question', 'move_to after a statement', 'move_to after a question', 'move_to after a question', 'move_to after a statement', 'move_to after a question', 'move_to after a statement', 'move_to after a statement']"
+}

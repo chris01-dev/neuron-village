@@ -1,0 +1,91 @@
+{
+ "species": "knowline",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "eat {\"item\": \"vegetables\"}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "eat {\"item\": \"vegetables\"}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 5,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I did. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes! I did. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I did! How about you?\"}",
+    "gather {}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes I did! How about you?\"}",
+    "gather {}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes I did! How about you?\"}",
+    "move_to {\"place\": \"garden\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 2,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "move_to {\"place\": \"garden\"}",
+    "look {}",
+    "move_to {\"place\": \"garden\"}",
+    "sleep {}",
+    "look {}",
+    "cook {}",
+    "move_to {\"place\": \"garden\"}"
+   ]
+  },
+  "asked": {
+   "valid": 4,
+   "sensible": 3,
+   "of": 8,
+   "calls": [
+    "(unparsed)",
+    "(unparsed)",
+    "give {\"to\": \"Ada\\n>\", \"item\": \"meal\"}",
+    "(unparsed)",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "(unparsed)"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 1,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"kitchen\"}",
+    "cook {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "cook {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "cook {}",
+    "wash {}",
+    "cook {}"
+   ]
+  }
+ },
+ "valid": 36,
+ "sensible": 19,
+ "of": 40,
+ "lines_said": [
+  "Yes, I did. How about you?",
+  "Yes! I did. How about you?",
+  "Yes, I did! How about you?",
+  "Yes I did! How about you?",
+  "Yes I did! How about you?"
+ ],
+ "summary": "knowline: valid 36/40, sensible 19/40 hungry 8/8 greeted 5/8 tired 2/8 asked 3/8 dirty 1/8"
+}

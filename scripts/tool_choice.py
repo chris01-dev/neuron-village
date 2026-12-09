@@ -53,7 +53,11 @@ N = 8
 def main(keys):
     os.makedirs(os.path.join("bench", "tool_choice"), exist_ok=True)
     for key in keys:
-        lm = LM(key).load()
+        try:
+            lm = LM(key).load()
+        except Exception as e:   # a candidate that does not load must not stop the queue
+            print(f"{key}: LOAD FAILED {e!r:.300}", flush=True)
+            continue
         r = {"species": key, "states": {}}
         valid = sensible = total = 0
         said = []

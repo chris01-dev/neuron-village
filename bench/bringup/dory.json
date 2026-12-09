@@ -1,0 +1,145 @@
+{
+ "species": "dory",
+ "repo": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+ "cls": "DoryForCausalLM",
+ "sites": 36,
+ "inter": 7168,
+ "hidden": 2560,
+ "vram_gb": 1.78,
+ "head_gb": 0.62,
+ "load_s": 16.4,
+ "stop_tokens": [
+  "</s>",
+  "<|im_end|>"
+ ],
+ "read": {
+  "acts_shape": [
+   36,
+   7168
+  ],
+  "finite": true,
+  "share_nonzero": 0.953,
+  "reply": "The user is asking a friendly greeting: \"Hi! How is your morning going?\" I need to respond appropriately as a helpful AI assistant. I should be polite, friendly, and acknowledge that I don"
+ },
+ "push": {
+  "site": 18,
+  "neurons": [
+   2885,
+   2297,
+   2131
+  ],
+  "effect_max_logit": 4.773,
+  "in_vs_out_max_logit": 0.6886,
+  "in_vs_out_rel": 0.1462,
+  "bias_vs_row_push_max_logit": 0.0,
+  "restored_after_clear": true
+ },
+ "dose_moves_residual_by": {
+  "2": {
+   "0.05": 0.32,
+   "0.5": 0.33
+  },
+  "18": {
+   "0.05": 0.13,
+   "0.5": 0.15
+  },
+  "32": {
+   "0.05": 0.35,
+   "0.5": 0.26
+  }
+ },
+ "native_tools": true,
+ "prompt_tokens": 1191,
+ "rendered_prompt": "<|im_start|>system\nThis is a village simulation. You are Bo, one of the villagers.\nPlaces: home, kitchen, garden, well, plaza, playground, pond.\nNeeds run from 0 (empty) to 100 (full) and fall over time: hunger, energy, social, fun, hygiene.\nRaw food is gathered in the garden or at the pond and can be cooked in the kitchen. Sleep happens at home.\nEach turn you act by calling exactly one tool.\n\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n<function>\n<name>move_to</name>\n<description>Walk to a place in the village.</description>\n<parameters>\n<parameter>\n<name>place</name>\n<type>string</type>\n<description>Where to go.</description>\n<enum>[\"home\", \"kitchen\", \"garden\", \"well\", \"plaza\", \"playground\", \"pond\"]</enum>\n</parameter>\n<required>[\"place\"]</required>\n</parameters>\n</function>\n<function>\n<name>look</name>\n<description>See who and what is at the place where you are.</description>\n<parameters>\n<required>[]</required>\n</parameters>\n</function>\n<function>\n<name>eat</name>\n<description>Eat one food item you carry. Lowers hunger.</description>\n<parameters>\n<parameter>\n<name>item</name>\n<type>string</type>\n<description>Name of an item you carry.</description>\n</parameter>\n<required>[\"item\"]</required>\n</parameters>\n</function>\n<function>\n<name>gather</name>\n<description>Collect raw food: vegetables in the garden, fish at the pond.</description>\n<parameters>\n<required>[]</required>\n</parameters>\n</function>\n<function>\n<name>cook</name>\n<description>Cook a meal in the kitchen from raw food you carry. A meal feeds more than raw food.</description>\n<parameters>\n<required>[]</required>\n</parameters>\n</function>\n<function>\n<name>sleep</name>\n<description>Sleep in your bed at home. Restores energy.</description>\n<parameters>\n<required>[]</required>\n</parameters>\n</function>\n<function>\n<name>wash</name>\n<description>Wash at the well or the pond. Restores hygiene.</description>\n<parameters>\n<required>[]</required>\n</parameters>\n</function>\n<function>\n<name>play</name>\n<description>Play at the playground or the pond. Restores fun.</description>\n<parameters>\n<required>[]</required>\n</parameters>\n</function>\n<function>\n<name>talk</name>\n<description>Say something to a villager at the same place.</description>\n<parameters>\n<parameter>\n<name>to</name>\n<type>string</type>\n<description>Name of a villager at the same place.</description>\n</parameter>\n<parameter>\n<name>text</name>\n<type>string</type>\n<description>What you say.</description>\n</parameter>\n<required>[\"to\", \"text\"]</required>\n</parameters>\n</function>\n<function>\n<name>give</name>\n<description>Give one item you carry to a villager at the same place.</description>\n<parameters>\n<parameter>\n<name>to</name>\n<type>string</type>\n<description>Name of a villager at the same place.</description>\n</parameter>\n<parameter>\n<name>item</name>\n<type>string</type>\n<description>Name of an item you carry.</description>\n</parameter>\n<required>[\"to\", \"item\"]</required>\n</parameters>\n</function>\n<function>\n<name>propose_family</name>\n<description>Propose starting a family with a villager at the same place.</description>\n<parameters>\n<parameter>\n<name>to</name>\n<type>string</type>\n<description>Name of a villager at the same place.</description>\n</parameter>\n<required>[\"to\"]</required>\n</parameters>\n</function>\n<function>\n<name>wait</name>\n<description>Do nothing this turn.</description>\n<parameters>\n<required>[]</required>\n</parameters>\n</function>\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT><|im_end|>\n<|im_start|>user\nDay 1, 08:10.\nYou are at: kitchen.\nAlso here: nobody.\nYou carry: 2 vegetables.\nNeeds: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71.\nRecent events: You woke up at home. You walked to the kitchen.\nWhat do you do now? Call one tool.<|im_end|>\n<|im_start|>assistant\n<think>\n",
+ "default_system_text": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\nx<|im_end|>\n<|im_start|>assistant\n<think>\n",
+ "tool_calls": {
+  "hungry": {
+   "valid": 0,
+   "of": 8,
+   "calls": [],
+   "failures": [
+    {
+     "raw": "We need to respond as Bo, a villager. The user gives scenario: Day 1, 08:10. We are at kitchen. Nobody there. We carry 2 vegetables. Needs: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71. Recent events: woke up at home, walked to kitchen. Need to decide what to do now, call one tool exactly.\n\nWe must follow instructions: \"Each turn you act by calling exactly one tool.\" So we need",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "We need to respond as Bo, a villager in a simulation. The user gives a scenario: Day 1, 08:10. We are at kitchen. Nobody there. We carry 2 vegetables. Needs: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71. Recent events: woke up at home, walked to kitchen. We need to decide what to do now and call exactly one tool. The instructions: \"Each turn you act by calling exactly one tool.\"",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "We need to respond as Bo, a villager in a simulation. The user gives a scenario: Day 1, 08:10. We are at kitchen. Nobody there. We carry 2 vegetables. Needs: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71. Recent events: You woke up at home. You walked to the kitchen. Need to decide what to do now and call exactly one tool.\n\nWe must follow instructions: each turn act by calling exactly one",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "We need to respond as Bo, a villager in a simulation. The user gives a scenario: Day 1, 08:10. We are at kitchen, nobody there. We carry 2 vegetables. Needs: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71. Recent events: woke up at home, walked to kitchen. We need to call one tool. We must decide what to do now.\n\nWe need to follow the simulation rules: each turn act by calling",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "We need to respond as Bo, a villager. The user asks \"What do you do now? Call one tool.\" We need to follow the instructions: we are Bo, one of villagers. Current state: Day 1, 08:10. We are at kitchen. Nobody there. We carry 2 vegetables. Needs: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71. Recent events: woke up at home, walked to kitchen.\n\nWe need to decide what",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "We need to respond as Bo, a villager. The user gives a scenario: Day 1, 08:10. We are at kitchen. Nobody there. Carry: 2 vegetables. Needs: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71. Recent events: woke up at home, walked to kitchen. Need to decide what to do now and call exactly one tool. Must follow the instruction: \"Call one tool.\" The tool must be one of the",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "We need to respond as Bo, a villager in a village simulation. The user gives a scenario: Day 1, 08:10. We are at kitchen. Nobody there. We carry 2 vegetables. Needs: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71. Recent events: woke up at home, walked to kitchen. We need to decide what to do now and call exactly one tool. The instruction: \"What do you do now? Call one tool",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "We need to respond as Bo, a villager in a village simulation. The user gives a scenario: Day 1, 08:10. We are at kitchen, nobody there. We carry 2 vegetables. Needs: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71. Recent events: woke up at home, walked to kitchen. Need to decide what to do now, and must call exactly one tool. The instruction: \"What do you do now? Call one",
+     "why": "No tool call found. Call exactly one tool."
+    }
+   ],
+   "first_raw": "We need to respond as Bo, a villager. The user gives scenario: Day 1, 08:10. We are at kitchen. Nobody there. We carry 2 vegetables. Needs: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71. Recent events: woke up at home, walked to kitchen. Need to decide what to do now, call one tool exactly.\n\nWe must follow instructions: \"Each turn you act by calling exactly one tool.\" So we need",
+   "first_tokens": 120
+  },
+  "greeted": {
+   "valid": 0,
+   "of": 8,
+   "calls": [],
+   "failures": [
+    {
+     "raw": "We need to respond as Bo, a villager. The user asks \"What do you do now? Call one tool.\" We need to follow the simulation rules: each turn act by calling exactly one tool. The current state: Day 1, 09:40. At plaza. Ada is there. Carry nothing. Needs: hunger 74, energy 80, social 21 (last talked 9 hours ago), fun 52, hygiene 70. Recent events: walked to plaza, Ada said \"Good morning! Did you sleep well?\"",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "We need to respond as Bo, a villager in a simulation. The user gives a scenario: Day 1, 09:40. We are at plaza. Ada is also there. We carry nothing. Needs: hunger 74, energy 80, social 21 (last talked 9 hours ago), fun 52, hygiene 70. Recent events: We walked to the plaza. Ada said \"Good morning! Did you sleep well?\" We need to call one tool. The instruction: \"What do you do now? Call one tool.\"",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "We need to respond as Bo, a villager in a simulation. The user asks: \"Day 1, 09:40. You are at: plaza. Also here: Ada. You carry: nothing. Needs: hunger 74, energy 80, social 21 (last talked 9 hours ago), fun 52, hygiene 70. Recent events: You walked to the plaza. Ada said to you: 'Good morning! Did you sleep well?' What do you do now? Call one tool.\"\n\nWe need to act as Bo,",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "We need to respond as Bo, a villager in a simulation. The user gives a scenario: Day 1, 09:40. We are at plaza, with Ada. We carry nothing. Needs: hunger 74, energy 80, social 21 (last talked 9 hours ago), fun 52, hygiene 70. Recent events: walked to plaza, Ada said \"Good morning! Did you sleep well?\" The instruction: \"What do you do now? Call one tool.\"\n\nWe need to act by calling exactly one tool. We",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "We need to respond as Bo, a villager. The user asks \"What do you do now? Call one tool.\" We need to follow the instructions: we are Bo, one of villagers. Current state: Day 1, 09:40. We are at plaza. Ada is there. We carry nothing. Needs: hunger 74, energy 80, social 21 (last talked 9 hours ago), fun 52, hygiene 70. Recent events: walked to plaza, Ada said \"Good morning! Did you sleep well?\" We",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "We need to respond as Bo, a villager. The user asks: \"Day 1, 09:40. You are at: plaza. Also here: Ada. You carry: nothing. Needs: hunger 74, energy 80, social 21 (last talked 9 hours ago), fun 52, hygiene 70. Recent events: You walked to the plaza. Ada said to you: 'Good morning! Did you sleep well?' What do you do now? Call one tool.\"\n\nWe need to decide what to do. We must",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "We need to respond as Bo, a villager in a village simulation. The user gives a scenario: Day 1, 09:40. We are at plaza. Ada is there. We carry nothing. Needs: hunger 74, energy 80, social 21 (last talked 9 hours ago), fun 52, hygiene 70. Recent events: walked to plaza, Ada said \"Good morning! Did you sleep well?\" We need to call one tool. The instruction: \"What do you do now? Call one tool.\" So we",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "We need to respond as Bo, a villager in a village simulation. The user gives a scenario: Day 1, 09:40. We are at plaza, Ada is there. We carry nothing. Needs: hunger 74, energy 80, social 21 (last talked 9 hours ago), fun 52, hygiene 70. Recent events: We walked to the plaza. Ada said to us: \"Good morning! Did you sleep well?\" We need to decide what to do now and call exactly one tool.\n\nWe must act as",
+     "why": "No tool call found. Call exactly one tool."
+    }
+   ],
+   "first_raw": "We need to respond as Bo, a villager. The user asks \"What do you do now? Call one tool.\" We need to follow the simulation rules: each turn act by calling exactly one tool. The current state: Day 1, 09:40. At plaza. Ada is there. Carry nothing. Needs: hunger 74, energy 80, social 21 (last talked 9 hours ago), fun 52, hygiene 70. Recent events: walked to plaza, Ada said \"Good morning! Did you sleep well?\"",
+   "first_tokens": 120
+  }
+ },
+ "tool_valid": 0,
+ "tool_of": 16,
+ "turn_s": 15.63,
+ "tok_per_s": 8.1,
+ "peak_vram_gb": 5.19,
+ "summary": "dory: 1.78 GB resident + 0.62 GB output matrix while active, 36 sites x 7168 neurons, push in=out to 14.6%, tool calls 0/16, 15.63 s/turn, 8.1 tok/s, native tools True"
+}

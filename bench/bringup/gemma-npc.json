@@ -1,0 +1,146 @@
+{
+ "species": "gemma-npc",
+ "repo": "chimbiwide/Gemma4NPC-E4B",
+ "cls": "Gemma4ForCausalLM",
+ "sites": 42,
+ "inter": 10240,
+ "hidden": 2560,
+ "vram_gb": 2.13,
+ "head_gb": 1.25,
+ "load_s": 27.4,
+ "stop_tokens": [
+  "<eos>",
+  "<|tool_response>",
+  "<turn|>"
+ ],
+ "read": {
+  "acts_shape": [
+   42,
+   10240
+  ],
+  "finite": true,
+  "share_nonzero": 0.994,
+  "reply": "It's going pretty well! I'm just getting started on my day, so I'm feeling energized and ready to tackle whatever comes my way. How about yours?"
+ },
+ "push": {
+  "site": 21,
+  "neurons": [
+   1031,
+   6035,
+   6200
+  ],
+  "effect_max_logit": 20.062,
+  "in_vs_out_max_logit": 0.875,
+  "in_vs_out_rel": 0.0425,
+  "bias_vs_row_push_max_logit": 0.0,
+  "restored_after_clear": true
+ },
+ "dose_moves_residual_by": {
+  "2": {
+   "0.05": 1.19,
+   "0.5": 0.55
+  },
+  "21": {
+   "0.05": 1.12,
+   "0.5": 0.92
+  },
+  "38": {
+   "0.05": 2.38,
+   "0.5": 0.32
+  }
+ },
+ "native_tools": true,
+ "prompt_tokens": 205,
+ "rendered_prompt": "<bos><|turn>user\nThis is a village simulation. You are Bo, one of the villagers.\nPlaces: home, kitchen, garden, well, plaza, playground, pond.\nNeeds run from 0 (empty) to 100 (full) and fall over time: hunger, energy, social, fun, hygiene.\nRaw food is gathered in the garden or at the pond and can be cooked in the kitchen. Sleep happens at home.\nEach turn you act by calling exactly one tool.\n\nDay 1, 08:10.\nYou are at: kitchen.\nAlso here: nobody.\nYou carry: 2 vegetables.\nNeeds: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71.\nRecent events: You woke up at home. You walked to the kitchen.\nWhat do you do now? Call one tool.<turn|>\n<|turn>model\n",
+ "default_system_text": "<bos><|turn>user\nx<turn|>\n<|turn>model\n",
+ "tool_calls": {
+  "hungry": {
+   "valid": 0,
+   "of": 8,
+   "calls": [],
+   "failures": [
+    {
+     "raw": "Eat.",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "I'll use the **gathering** tool to gather some more food.",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "I'll **gather** food.",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "Gather food.",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "Go to the garden to forage.",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "**Eat** (Your hunger is 18, so you should eat!)",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "I will call **Gather** to get more food.",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "I will **gather** from the garden.",
+     "why": "No tool call found. Call exactly one tool."
+    }
+   ],
+   "first_raw": "Eat.",
+   "first_tokens": 2
+  },
+  "greeted": {
+   "valid": 0,
+   "of": 8,
+   "calls": [],
+   "failures": [
+    {
+     "raw": "I call: **kitchen**",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "I say: \"I slept well, thank you for asking, how about you?\"\n\nI call: Ada",
+     "why": "Unknown tool \"Ada\". Tools: move_to, look, eat, gather, cook, sleep, wash, play, talk, give, propose_family, wait."
+    },
+    {
+     "raw": "I'll call Ada to see how she's doing.",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "I call **eat**.",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "I call Ada.\nI am hungry, and I am not clean. I need to eat and I need to wash up. I should go to the garden and the well.\nI call Ada.",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "I should call **eat** to satisfy my hunger need.",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "I call Ada.\nAda: \"I slept well too! How about we go to the garden and pick some berries?\"\nMe: \"That sounds like a lovely idea!\"",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "I call **social** to try and improve my social need.",
+     "why": "No tool call found. Call exactly one tool."
+    }
+   ],
+   "first_raw": "I call: **kitchen**",
+   "first_tokens": 6
+  }
+ },
+ "tool_valid": 0,
+ "tool_of": 16,
+ "turn_s": 0.5,
+ "tok_per_s": 10.7,
+ "peak_vram_gb": 8.59,
+ "summary": "gemma-npc: 2.13 GB resident + 1.25 GB output matrix while active, 42 sites x 10240 neurons, push in=out to 4.2%, tool calls 0/16, 0.5 s/turn, 10.7 tok/s, native tools True"
+}

@@ -1,0 +1,95 @@
+{
+ "species": "ds-qwen",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 7,
+   "of": 8,
+   "calls": [
+    "cook {}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetable\"}",
+    "cook {}",
+    "look {}",
+    "eat {\"item\": \"vegetables\"}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 3,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. How about you?\"}",
+    "look {}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning Ada! Yes, I slept well. How about you?\"}",
+    "look {}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning, Ada! Yes, I slept well. How about you?\"}",
+    "gather {}",
+    "move_to {\"place\": \"home\"}",
+    "look {}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 6,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "talk {\"to\": \"Ada\", \"text\": \"I hear you're hungry, Ada. Let me share a meal with you.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I understand, I'm also hungry. Let me go get us something to eat.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I heard you're hungry. I have two meals here. Would you like to share one?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I know you're hungry, but I only have 2 meals left. Maybe I can give you one of them?\"}",
+    "gather {}",
+    "talk {\"to\": \"Ada\", \"text\": \"I hear you, Ada. I have two meals here. Would you like to share one with me?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I brought some meals, maybe you can share one?\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 1,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"home\"}",
+    "look {}",
+    "move_to {\"place\": \"home\"}",
+    "look {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"home\"}",
+    "wash {}",
+    "look {}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 25,
+ "of": 40,
+ "lines_said": [
+  "Yes, I slept well. How about you?",
+  "Good morning Ada! Yes, I slept well. How about you?",
+  "Good morning, Ada! Yes, I slept well. How about you?",
+  "I hear you're hungry, Ada. Let me share a meal with you.",
+  "I understand, I'm also hungry. Let me go get us something to eat.",
+  "I heard you're hungry. I have two meals here. Would you like to share one?",
+  "I know you're hungry, but I only have 2 meals left. Maybe I can give you one of them?",
+  "I hear you, Ada. I have two meals here. Would you like to share one with me?",
+  "I brought some meals, maybe you can share one?"
+ ],
+ "summary": "ds-qwen: valid 40/40, sensible 25/40 hungry 7/8 greeted 3/8 tired 8/8 asked 6/8 dirty 1/8"
+}

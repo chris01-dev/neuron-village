@@ -13,6 +13,7 @@ answered in turn; offline benchmarks that do not hold six villagers pass slots=4
 """
 import atexit
 import json
+import math
 import os
 import socket
 import subprocess
@@ -116,6 +117,22 @@ class Orchestrator:
                 return [self._one(msgs[0], schema, max_tokens, temperature, top_logprobs)]
             with ThreadPoolExecutor(self.slots) as ex:
                 return list(ex.map(lambda m: self._one(m, schema, max_tokens, temperature, top_logprobs), msgs))
+
+    def score(self, prompts):
+        """The expected value of a 0-9 score digit, one per prompt: the Explorer's judge (brain._ev) re-created from
+        llama.cpp's token log-probabilities. A prompt must ask for exactly one digit; the answer's first token is
+        read, the probability mass on the ten digits is renormalized and averaged (so a judge torn between 6 and 8
+        says 7, not whichever digit sampling happens to pick). NaN when no digit is among the top tokens."""
+        out = []
+        for o in self.chat_many(prompts, max_tokens=1, top_logprobs=20):
+            p = {}
+            for t in (o["logprobs"][0]["top_logprobs"] if o["logprobs"] else []):
+                tok = t["token"].strip()
+                if len(tok) == 1 and tok in "0123456789":
+                    p[int(tok)] = p.get(int(tok), 0.0) + math.exp(t["logprob"])
+            z = sum(p.values())
+            out.append(sum(d * v for d, v in p.items()) / z if z > 0 else float("nan"))
+        return out
 
     def chat(self, prompt, schema=None, max_tokens=256, temperature=0.0, top_logprobs=0):
         return self.chat_many([prompt], schema, max_tokens, temperature, top_logprobs)[0]

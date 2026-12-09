@@ -1,0 +1,92 @@
+{
+ "species": "afm",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 3,
+   "of": 8,
+   "calls": [
+    "eat {\"item\": \"vegetables\"}",
+    "move_to {\"place\": \"home\"}",
+    "move_to {\"place\": \"home\"}",
+    "move_to {\"place\": \"home\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "move_to {\"place\": \"home\"}",
+    "move_to {\"place\": \"home\"}",
+    "eat {\"item\": \"vegetables\"}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 5,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"home\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! How was your day?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Thanks for the greeting.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Hello, Ada! How was your morning?\"}",
+    "move_to {\"place\": \"home\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Thank you for the greeting.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thank you.\"}",
+    "move_to {\"place\": \"home\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "look {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 1,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"home\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "move_to {\"place\": \"home\"}",
+    "eat {\"item\": \"meal\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I will make a meal for us.\"}",
+    "move_to {\"place\": \"home\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 7,
+   "sensible": 1,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "(unparsed)",
+    "move_to {\"place\": \"home\"}",
+    "wash {}",
+    "look {}",
+    "move_to {\"place\": \"home\"}",
+    "wait {}",
+    "look {}"
+   ]
+  }
+ },
+ "valid": 39,
+ "sensible": 10,
+ "of": 40,
+ "lines_said": [
+  "Good morning! How was your day?",
+  "Good morning! Thanks for the greeting.",
+  "Hello, Ada! How was your morning?",
+  "Good morning! Thank you for the greeting.",
+  "Good morning! I slept well, thank you.",
+  "I will make a meal for us."
+ ],
+ "summary": "afm: valid 39/40, sensible 10/40 hungry 3/8 greeted 5/8 tired 0/8 asked 1/8 dirty 1/8"
+}

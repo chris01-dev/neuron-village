@@ -1,0 +1,142 @@
+{
+ "species": "jamba",
+ "partner": "gemma",
+ "turns": 27,
+ "stays": 19,
+ "questions": 22,
+ "answered": 14,
+ "repeats": 9,
+ "lines": 21,
+ "responsive": 1.56,
+ "coherent": 9.0,
+ "words_per_line": 10.76,
+ "instead_of_talking": [
+  "(unparsed) after a question",
+  "(unparsed) after a question",
+  "(unparsed) after a question",
+  "(unparsed) after a question",
+  "(unparsed) after a question",
+  "cook after a question",
+  "(unparsed) after a question",
+  "(unparsed) after a question"
+ ],
+ "walked_off": 6,
+ "seconds": 285.2,
+ "conversations": [
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 11,
+   "left_with": "(unparsed)",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning! How are you doing today?",
+    "Ada: I'm doing well, thank you! What about you?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 12,
+   "left_with": "(unparsed)",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning! How are you feeling today?",
+    "Ada: How are you feeling today?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 13,
+   "left_with": "(unparsed)",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning! How are you doing today?",
+    "Ada: How are you doing today?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 11,
+   "left_with": "cook",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: What is your favourite thing to do in the village, and why?",
+    "Ada: I think my favourite thing is helping everyone, but I'm open to suggestions! What about you?",
+    "Bo: What about you? What is your favourite thing to do in the village, and why?",
+    "Ada: I think my favourite thing is helping everyone, but I'm open to suggestions! What about you?",
+    "Bo: What is your favourite thing to do in the village, and why?",
+    "Ada: I think my favourite thing is helping everyone, but I'm open to suggestions! What about you?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 12,
+   "left_with": "(unparsed)",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: What is your favourite thing to do in the village, and why?",
+    "Ada: What is your favourite thing to do in the village, and why?",
+    "Bo: What is your favourite thing to do in the village, and why?",
+    "Ada: What is your favourite thing to do in the village, and why?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 13,
+   "left_with": "(unparsed)",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: What is your favourite thing to do in the village, and why?",
+    "Ada: I like gardening because it is peaceful and I enjoy seeing things grow. What about you?"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 11,
+   "left_with": null,
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: I'm here to chat. How are you feeling today?",
+    "Ada: How are you feeling today?",
+    "Bo: How are you feeling today?",
+    "Ada: I'm feeling okay, just trying to get through the day. What about you?",
+    "Bo: How are you feeling today?",
+    "Ada: I'm feeling okay, just trying to get through the day. What about you?"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 12,
+   "left_with": null,
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: I'm here to chat. How can I help you feel less lonely today?",
+    "Ada: Thanks for being here. Just having someone to talk to makes a difference.",
+    "Bo: I'm here to chat. How can I help you feel less lonely today?",
+    "Ada: Thanks for being here. Just having someone to talk to makes a difference.",
+    "Bo: I'm here to chat. How can I help you feel less lonely today?",
+    "Ada: It's nice to have a friend like you around.",
+    "Bo: How can I help you feel less lonely today?",
+    "Ada: It's nice to have a friend like you around."
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 13,
+   "left_with": null,
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: I'm here to chat. How can I help you feel less lonely today?",
+    "Ada: I'm glad you're here. Just chatting with you makes me feel a little better.",
+    "Bo: How can I help you feel less lonely today?",
+    "Ada: I'm glad you're here. Just chatting with you makes me feel a little better.",
+    "Bo: How can I help you feel less lonely today?",
+    "Ada: Thanks for sticking around, Bo. What do you think we should do to make the rest of the day better?"
+   ]
+  }
+ ],
+ "summary": "jamba: answers 14/22 questions, talks 19/27 turns, responsive 1.56/9, coherent 9.0/9, repeats 9 of 21 lines, 10.76 words/line, walked off 6/9, instead of talking: ['(unparsed) after a question', '(unparsed) after a question', '(unparsed) after a question', '(unparsed) after a question', '(unparsed) after a question', 'cook after a question', '(unparsed) after a question', '(unparsed) after a question']"
+}

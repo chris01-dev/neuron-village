@@ -1,14 +1,20 @@
 """The species table and the family adapters agree with each other (no GPU, no downloads)."""
 from village.models.adapters import FAMILIES, tools_block
-from village.models.registry import ORCH_FILE, SPECIES
+from village.models.registry import CANDIDATES, ORCH_FILE, SPECIES, STARTING_SIX
 from village.world.tools import PLACES, TOOL_NAMES, TOOLS
 
 
-def test_eight_species_each_with_an_adapter():
-    assert len(SPECIES) == 8
-    for sp in SPECIES.values():
-        assert sp.family in FAMILIES
+def test_roster_and_candidates_each_have_an_adapter():
+    assert len(SPECIES) == 10
+    assert len(STARTING_SIX) == 6 and set(STARTING_SIX) <= set(SPECIES)
+    assert not set(SPECIES) & set(CANDIDATES)
+    for sp in list(SPECIES.values()) + list(CANDIDATES.values()):
+        assert sp.family in FAMILIES, sp.key
         assert "gguf" not in sp.repo.lower()   # villagers load from transformers weights: GGUF cannot be hooked
+
+
+def test_starting_six_cover_every_architecture():
+    assert {SPECIES[k].family for k in STARTING_SIX} == {sp.family for sp in SPECIES.values()}
 
 
 def test_orchestrator_is_gguf():

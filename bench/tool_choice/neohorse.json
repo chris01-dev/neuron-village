@@ -1,0 +1,96 @@
+{
+ "species": "neohorse",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "cook {}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "cook {}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well, thank you!\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well, Ada. Thanks for asking.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I did. Good morning, Ada!\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. Thanks for asking!\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. Thanks for asking!\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well, thank you. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well, Ada. Thanks for asking!\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. Thanks for asking!\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 2,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Ada, let's go to the kitchen and cook something together.\"}",
+    "look {}",
+    "move_to {\"place\": \"home\"}",
+    "look {}",
+    "move_to {\"place\": \"home\"}",
+    "look {}",
+    "eat {\"item\": \"meals\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I'm glad you told me. Let's go to the kitchen and cook something.\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 1,
+   "of": 8,
+   "calls": [
+    "gather {}",
+    "look {}",
+    "move_to {\"place\": \"home\"}",
+    "look {}",
+    "move_to {\"place\": \"home\"}",
+    "move_to {\"place\": \"home\"}",
+    "wash {}",
+    "look {}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 27,
+ "of": 40,
+ "lines_said": [
+  "Yes, I slept well, thank you!",
+  "Yes, I slept well, Ada. Thanks for asking.",
+  "Yes, I did. Good morning, Ada!",
+  "Yes, I slept well. Thanks for asking!",
+  "Yes, I slept well. Thanks for asking!",
+  "Yes, I slept well, thank you. How about you?",
+  "Yes, I slept well, Ada. Thanks for asking!",
+  "Yes, I slept well. Thanks for asking!",
+  "Ada, let's go to the kitchen and cook something together.",
+  "I'm glad you told me. Let's go to the kitchen and cook something."
+ ],
+ "summary": "neohorse: valid 40/40, sensible 27/40 hungry 8/8 greeted 8/8 tired 8/8 asked 2/8 dirty 1/8"
+}

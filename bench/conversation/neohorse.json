@@ -1,0 +1,137 @@
+{
+ "species": "neohorse",
+ "partner": "gemma",
+ "turns": 25,
+ "stays": 14,
+ "questions": 19,
+ "answered": 13,
+ "repeats": 0,
+ "lines": 17,
+ "responsive": 9.0,
+ "coherent": 9.0,
+ "words_per_line": 23.94,
+ "instead_of_talking": [
+  "move_to after a question",
+  "move_to after a question",
+  "move_to after a statement",
+  "move_to after a question",
+  "move_to after a statement",
+  "propose_family after a question",
+  "move_to after a question",
+  "move_to after a question",
+  "move_to after a statement",
+  "move_to after a statement",
+  "look after a statement"
+ ],
+ "walked_off": 8,
+ "seconds": 203.2,
+ "conversations": [
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 11,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Yes, I slept well. Thanks for asking!",
+    "Ada: What are your plans for today?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 12,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Yes, I slept well. Thanks for asking!",
+    "Ada: What are you up to today?",
+    "Bo: I'm thinking about going to the garden to gather some vegetables. What about you?",
+    "Ada: I think I'll check the garden myself. Maybe I can find something interesting!"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 13,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Yes, I slept well. Good morning, Ada!",
+    "Ada: What are your plans for today?",
+    "Bo: I'm thinking about gathering some vegetables in the garden and then cooking a meal. What about you?",
+    "Ada: I think I should help you gather some vegetables later if you'd like!"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 11,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: My favourite thing to do in the village is gathering vegetables in the garden. It's peaceful and satisfying to see the raw food pile up, and then I can cook a nice meal. Plus, it keeps me connected to the land around us.",
+    "Ada: That sounds very peaceful. I've been thinking about the village too. What do you think about starting a family?",
+    "Bo: That's a big question, Ada. Starting a family is a wonderful idea, but it's something I'd need to think about carefully. Right now, I'm just enjoying the peace of the village. What about you?",
+    "Ada: What do you think about it?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 12,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: I think my favorite thing to do in the village is gathering in the garden. It calms me down and gives me a nice snack, and I also like walking around the pond to watch the fish.",
+    "Ada: I think gathering sounds relaxing. Maybe we could do that together sometime?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 13,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: My favourite thing to do in the village is gathering vegetables in the garden and cooking them. It feels so peaceful and satisfying.",
+    "Ada: I think gathering vegetables sounds very peaceful. Maybe I should try that sometime!"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 11,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: I'd be happy to chat with you, Ada. Let's talk about what's on your mind.",
+    "Ada: Thanks for staying with me, Bo. What should we talk about?",
+    "Bo: We could talk about your day or anything on your mind. What do you like to do in your free time?",
+    "Ada: What do you like to do in your free time?",
+    "Bo: I like gardening and walking in the village. I also enjoy cooking and spending time with friends. What about you, Ada? What do you enjoy doing in your free time?",
+    "Ada: I enjoy gardening and spending time with friends too!"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 12,
+   "left_with": "look",
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: I'd love to chat with you, Ada. What's on your mind?",
+    "Ada: Thanks for staying with me, Bo. It's nice to have someone to talk to."
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 13,
+   "left_with": null,
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: I'd be happy to chat with you, Ada. What would you like to talk about?",
+    "Ada: What should we talk about?",
+    "Bo: We could talk about your day, or maybe share some of our village stories. I'd love to hear what's on your mind.",
+    "Ada: Let's talk about village stories. What's something interesting that's happened lately?",
+    "Bo: I think the harvest festival last month was quite interesting. The whole village decorated the plaza with lanterns, and everyone gathered to share food and stories. It was a warm evening.",
+    "Ada: That sounds lovely. I'd love to hear more about the traditions of the harvest festival.",
+    "Bo: The harvest festival had several traditions. First, the village elder would bless the lanterns before they were hung, so they were thought to bring good fortune and light to the household. Then, each family would bring a dish they'd made with their own harvest, and the best dish of the night would be awarded. I remember my grandmother's dumplings won that year. She'd been making them for decades, and they were so perfect.",
+    "Ada: What traditions do you remember most fondly from the festival?"
+   ]
+  }
+ ],
+ "summary": "neohorse: answers 13/19 questions, talks 14/25 turns, responsive 9.0/9, coherent 9.0/9, repeats 0 of 17 lines, 23.94 words/line, walked off 8/9, instead of talking: ['move_to after a question', 'move_to after a question', 'move_to after a statement', 'move_to after a question', 'move_to after a statement', 'propose_family after a question', 'move_to after a question', 'move_to after a question', 'move_to after a statement', 'move_to after a statement', 'look after a statement']"
+}

@@ -1,0 +1,129 @@
+{
+ "species": "ministral",
+ "partner": "ministral",
+ "turns": 14,
+ "stays": 2,
+ "repeats": 0,
+ "responsive": 9.0,
+ "coherent": 9.0,
+ "words_per_line": 11.5,
+ "instead_of_talking": [
+  "look",
+  "sleep",
+  "look",
+  "sleep",
+  "look",
+  "look",
+  "look",
+  "look",
+  "look",
+  "look",
+  "look",
+  "look"
+ ],
+ "walked_off": 12,
+ "seconds": 13.0,
+ "conversations": [
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 11,
+   "left_with": "sleep",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 12,
+   "left_with": "look",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 13,
+   "left_with": "sleep",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning, Ada! Yes, I slept well. How about you?",
+    "Ada: Thank you for your kind words, Bo! I feel rested after my sleep as well."
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 14,
+   "left_with": "look",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning, Ada! I didn't sleep well last night. My energy is low.",
+    "Ada: I see. What have you been up to today?"
+   ]
+  },
+  {
+   "opener": "I caught a huge fish at the pond today! I have never seen one that big.",
+   "seed": 11,
+   "left_with": "look",
+   "lines": [
+    "Ada: I caught a huge fish at the pond today! I have never seen one that big."
+   ]
+  },
+  {
+   "opener": "I caught a huge fish at the pond today! I have never seen one that big.",
+   "seed": 12,
+   "left_with": "look",
+   "lines": [
+    "Ada: I caught a huge fish at the pond today! I have never seen one that big."
+   ]
+  },
+  {
+   "opener": "I caught a huge fish at the pond today! I have never seen one that big.",
+   "seed": 13,
+   "left_with": "look",
+   "lines": [
+    "Ada: I caught a huge fish at the pond today! I have never seen one that big."
+   ]
+  },
+  {
+   "opener": "I caught a huge fish at the pond today! I have never seen one that big.",
+   "seed": 14,
+   "left_with": "look",
+   "lines": [
+    "Ada: I caught a huge fish at the pond today! I have never seen one that big."
+   ]
+  },
+  {
+   "opener": "I lost my basket somewhere near the garden. Have you seen it?",
+   "seed": 11,
+   "left_with": "look",
+   "lines": [
+    "Ada: I lost my basket somewhere near the garden. Have you seen it?"
+   ]
+  },
+  {
+   "opener": "I lost my basket somewhere near the garden. Have you seen it?",
+   "seed": 12,
+   "left_with": "look",
+   "lines": [
+    "Ada: I lost my basket somewhere near the garden. Have you seen it?"
+   ]
+  },
+  {
+   "opener": "I lost my basket somewhere near the garden. Have you seen it?",
+   "seed": 13,
+   "left_with": "look",
+   "lines": [
+    "Ada: I lost my basket somewhere near the garden. Have you seen it?"
+   ]
+  },
+  {
+   "opener": "I lost my basket somewhere near the garden. Have you seen it?",
+   "seed": 14,
+   "left_with": "look",
+   "lines": [
+    "Ada: I lost my basket somewhere near the garden. Have you seen it?"
+   ]
+  }
+ ],
+ "summary": "ministral: stays 2/14, responsive 9.0/9, coherent 9.0/9, repeats 0 of 2 lines, 11.5 words/line, walked off 12/12, instead of talking: ['look', 'sleep', 'look', 'sleep', 'look', 'look', 'look', 'look', 'look', 'look', 'look', 'look']"
+}

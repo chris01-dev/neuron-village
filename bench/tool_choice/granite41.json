@@ -1,0 +1,94 @@
+{
+ "species": "granite41",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "cook {}",
+    "cook {}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetables\"}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thanks.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thanks.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thanks.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thanks.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thanks.\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"kitchen\"}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "look {}",
+    "look {}",
+    "look {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 32,
+ "of": 40,
+ "lines_said": [
+  "Good morning! I slept well, thanks.",
+  "Good morning! I slept well, thanks.",
+  "Good morning! I slept well.",
+  "Good morning! I slept well.",
+  "Good morning! I slept well, thanks.",
+  "Good morning! I slept well.",
+  "Good morning! I slept well, thanks.",
+  "Good morning! I slept well, thanks."
+ ],
+ "summary": "granite41: valid 40/40, sensible 32/40 hungry 8/8 greeted 8/8 tired 0/8 asked 8/8 dirty 8/8"
+}

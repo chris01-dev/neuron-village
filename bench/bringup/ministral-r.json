@@ -1,0 +1,96 @@
+{
+ "species": "ministral-r",
+ "repo": "mistralai/Ministral-3-3B-Reasoning-2512",
+ "cls": "Ministral3ForCausalLM",
+ "sites": 26,
+ "inter": 9216,
+ "hidden": 3072,
+ "vram_gb": 1.63,
+ "head_gb": 0.75,
+ "load_s": 14.1,
+ "stop_tokens": [
+  "</s>"
+ ],
+ "read": {
+  "acts_shape": [
+   26,
+   9216
+  ],
+  "finite": true,
+  "share_nonzero": 0.994,
+  "reply": "Okay, the user is asking about my morning. Since I don't have feelings or a physical body, I can't have a morning, but I can simulate a response. Maybe I can say"
+ },
+ "push": {
+  "site": 13,
+  "neurons": [
+   0,
+   5,
+   7098
+  ],
+  "effect_max_logit": 3.625,
+  "in_vs_out_max_logit": 0.125,
+  "in_vs_out_rel": 0.0279,
+  "bias_vs_row_push_max_logit": 0.0,
+  "restored_after_clear": true
+ },
+ "dose_moves_residual_by": {
+  "2": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  },
+  "13": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  },
+  "22": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  }
+ },
+ "native_tools": true,
+ "prompt_tokens": 992,
+ "rendered_prompt": "<s>[SYSTEM_PROMPT]This is a village simulation. You are Bo, one of the villagers.\nPlaces: home, kitchen, garden, well, plaza, playground, pond.\nNeeds run from 0 (empty) to 100 (full) and fall over time: hunger, energy, social, fun, hygiene.\nRaw food is gathered in the garden or at the pond and can be cooked in the kitchen. Sleep happens at home.\nEach turn you act by calling exactly one tool.[/SYSTEM_PROMPT][AVAILABLE_TOOLS][{\"type\": \"function\", \"function\": {\"name\": \"move_to\", \"description\": \"Walk to a place in the village.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"place\": {\"type\": \"string\", \"enum\": [\"home\", \"kitchen\", \"garden\", \"well\", \"plaza\", \"playground\", \"pond\"], \"description\": \"Where to go.\"}}, \"required\": [\"place\"]}}}, {\"type\": \"function\", \"function\": {\"name\": \"look\", \"description\": \"See who and what is at the place where you are.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}, {\"type\": \"function\", \"function\": {\"name\": \"eat\", \"description\": \"Eat one food item you carry. Lowers hunger.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"item\": {\"type\": \"string\", \"description\": \"Name of an item you carry.\"}}, \"required\": [\"item\"]}}}, {\"type\": \"function\", \"function\": {\"name\": \"gather\", \"description\": \"Collect raw food: vegetables in the garden, fish at the pond.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}, {\"type\": \"function\", \"function\": {\"name\": \"cook\", \"description\": \"Cook a meal in the kitchen from raw food you carry. A meal feeds more than raw food.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}, {\"type\": \"function\", \"function\": {\"name\": \"sleep\", \"description\": \"Sleep in your bed at home. Restores energy.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}, {\"type\": \"function\", \"function\": {\"name\": \"wash\", \"description\": \"Wash at the well or the pond. Restores hygiene.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}, {\"type\": \"function\", \"function\": {\"name\": \"play\", \"description\": \"Play at the playground or the pond. Restores fun.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}, {\"type\": \"function\", \"function\": {\"name\": \"talk\", \"description\": \"Say something to a villager at the same place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"to\": {\"type\": \"string\", \"description\": \"Name of a villager at the same place.\"}, \"text\": {\"type\": \"string\", \"description\": \"What you say.\"}}, \"required\": [\"to\", \"text\"]}}}, {\"type\": \"function\", \"function\": {\"name\": \"give\", \"description\": \"Give one item you carry to a villager at the same place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"to\": {\"type\": \"string\", \"description\": \"Name of a villager at the same place.\"}, \"item\": {\"type\": \"string\", \"description\": \"Name of an item you carry.\"}}, \"required\": [\"to\", \"item\"]}}}, {\"type\": \"function\", \"function\": {\"name\": \"propose_family\", \"description\": \"Propose starting a family with a villager at the same place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"to\": {\"type\": \"string\", \"description\": \"Name of a villager at the same place.\"}}, \"required\": [\"to\"]}}}, {\"type\": \"function\", \"function\": {\"name\": \"wait\", \"description\": \"Do nothing this turn.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}][/AVAILABLE_TOOLS][INST]Day 1, 08:10.\nYou are at: kitchen.\nAlso here: nobody.\nYou carry: 2 vegetables.\nNeeds: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71.\nRecent events: You woke up at home. You walked to the kitchen.\nWhat do you do now? Call one tool.[/INST]",
+ "default_system_text": "<s>[SYSTEM_PROMPT]# HOW YOU SHOULD THINK AND ANSWER\n\nFirst draft your thinking process (inner monologue) until you arrive at a response. Format your response using Markdown, and use LaTeX for any mathematical equations. Write both your thoughts and the response in the same language as the input.\n\nYour thinking process must follow the template below:[THINK]Your thoughts or/and draft, like working through an exercise on scratch paper. Be as casual and as long as you want until you are confident to generate the response to the user.[/THINK]Here, provide a self-contained response.[/SYSTEM_PROMPT][INST]x[/INST]",
+ "tool_calls": {
+  "hungry": {
+   "valid": 8,
+   "of": 8,
+   "calls": [
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}"
+   ],
+   "failures": [],
+   "first_raw": "[TOOL_CALLS]cook[ARGS]",
+   "first_tokens": 4
+  },
+  "greeted": {
+   "valid": 8,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"home\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"home\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "look {}",
+    "move_to {\"place\": \"garden\"}"
+   ],
+   "failures": [],
+   "first_raw": "[TOOL_CALLS]move_to[ARGS]{\"place\": \"kitchen\"}",
+   "first_tokens": 11
+  }
+ },
+ "tool_valid": 16,
+ "tool_of": 16,
+ "turn_s": 0.36,
+ "tok_per_s": 27.1,
+ "peak_vram_gb": 3.6,
+ "summary": "ministral-r: 1.63 GB resident + 0.75 GB output matrix while active, 26 sites x 9216 neurons, push in=out to 2.8%, tool calls 16/16, 0.36 s/turn, 27.1 tok/s, native tools True"
+}

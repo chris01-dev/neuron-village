@@ -1,0 +1,94 @@
+{
+ "species": "wepocket",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"text\": \"Yes, I slept well. How about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning, Ada! Yes, I slept well. How about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Yes, I slept well. How about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning Ada! Yes, I slept well.\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning Ada! Yes, I slept well. How about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Yes, I slept well. Thanks for asking!\", \"to\": \"Ada\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. How about you?\"}",
+    "talk {\"text\": \"Good morning Ada! Yes, I slept well. How about you?\", \"to\": \"Ada\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "give {\"item\": \"meals\", \"to\": \"Ada\"}",
+    "give {\"item\": \"meal\", \"to\": \"Ada\"}",
+    "give {\"item\": \"meals\", \"to\": \"Ada\"}",
+    "give {\"item\": \"meal\", \"to\": \"Ada\"}",
+    "give {\"item\": \"meal\", \"to\": \"Ada\"}",
+    "give {\"item\": \"meal\", \"to\": \"Ada\"}",
+    "give {\"item\": \"meal\", \"to\": \"Ada\"}",
+    "give {\"item\": \"meal\", \"to\": \"Ada\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "cook {}",
+    "look {}",
+    "look {}",
+    "cook {}",
+    "look {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "look {}",
+    "look {}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 32,
+ "of": 40,
+ "lines_said": [
+  "Yes, I slept well. How about you?",
+  "Good morning, Ada! Yes, I slept well. How about you?",
+  "Yes, I slept well. How about you?",
+  "Good morning Ada! Yes, I slept well.",
+  "Good morning Ada! Yes, I slept well. How about you?",
+  "Yes, I slept well. Thanks for asking!",
+  "Yes, I slept well. How about you?",
+  "Good morning Ada! Yes, I slept well. How about you?"
+ ],
+ "summary": "wepocket: valid 40/40, sensible 32/40 hungry 8/8 greeted 8/8 tired 8/8 asked 8/8 dirty 0/8"
+}

@@ -1,0 +1,128 @@
+{
+ "species": "smol",
+ "partner": "gemma",
+ "turns": 19,
+ "stays": 9,
+ "questions": 13,
+ "answered": 5,
+ "repeats": 7,
+ "lines": 13,
+ "responsive": 2.54,
+ "coherent": 9.0,
+ "words_per_line": 11.77,
+ "instead_of_talking": [
+  "look after a question",
+  "look after a question",
+  "look after a question",
+  "look after a question",
+  "look after a question",
+  "look after a question",
+  "look after a question",
+  "look after a statement",
+  "look after a statement",
+  "look after a question"
+ ],
+ "walked_off": 6,
+ "seconds": 133.6,
+ "conversations": [
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 11,
+   "left_with": "look",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 12,
+   "left_with": "look",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 13,
+   "left_with": "look",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 11,
+   "left_with": "look",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: I like playing at the playground. It's a great way to socialize and have fun with the villagers.",
+    "Ada: I see. What have you been up to today?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 12,
+   "left_with": "look",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 13,
+   "left_with": "look",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 11,
+   "left_with": null,
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Hello Ada, I'm here to stay and chat with you.",
+    "Ada: Thank you for staying, Bo. That makes me feel much better.",
+    "Bo: Hello Ada, I'm here to stay and chat with you.",
+    "Ada: It's nice to spend time with you, Bo.",
+    "Bo: Hello Ada, I'm here to stay and chat with you.",
+    "Ada: It's nice spending time with you too, Bo.",
+    "Bo: Hello Ada, I'm here to stay and chat with you.",
+    "Ada: What should we do next?"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 12,
+   "left_with": null,
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: I'd love to chat with you. How are you feeling today?",
+    "Ada: Thanks for chatting with me. It makes me feel much better.",
+    "Bo: I'd love to chat with you. How are you feeling today?",
+    "Ada: Thanks for chatting with me. It makes me feel much better.",
+    "Bo: I'd love to chat with you. How are you feeling today?",
+    "Ada: Thanks for chatting with me. It makes me feel much better.",
+    "Bo: I'm here for you, Ada. Just talk to me, and I'll listen.",
+    "Ada: I really appreciate you being here with me, Bo."
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 13,
+   "left_with": null,
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Hello Ada! I'm here to chat. What brings you to the plaza today?",
+    "Ada: What brings you to the plaza today?",
+    "Bo: Hello Ada! I'm here to chat. What brings you to the plaza today?",
+    "Ada: What brings you to the plaza today?",
+    "Bo: Hello Ada! I'm here to chat. What brings you to the plaza today?",
+    "Ada: What brings you to the plaza today?",
+    "Bo: I'm here to chat. What brings you to the plaza today?",
+    "Ada: What do you enjoy doing around here?"
+   ]
+  }
+ ],
+ "summary": "smol: answers 5/13 questions, talks 9/19 turns, responsive 2.54/9, coherent 9.0/9, repeats 7 of 13 lines, 11.77 words/line, walked off 6/9, instead of talking: ['look after a question', 'look after a question', 'look after a question', 'look after a question', 'look after a question', 'look after a question', 'look after a question', 'look after a statement', 'look after a statement', 'look after a question']"
+}

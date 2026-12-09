@@ -1,0 +1,102 @@
+{
+ "species": "contextpilot",
+ "states": {
+  "hungry": {
+   "valid": 6,
+   "sensible": 5,
+   "of": 8,
+   "calls": [
+    "cook {}",
+    "cook {}",
+    "(unparsed)",
+    "cook {}",
+    "look {}",
+    "eat {\"item\": \"vegetables\"}",
+    "(unparsed)",
+    "cook {}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"text\": \"Good morning! Yes, I slept well, thank you. How are you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! I slept okay, thanks for asking. How about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning to you too! I slept okay, thanks for asking. How are you doing?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning!\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning, Ada! Yes, I slept very well, thank you. How about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! I slept well, thanks. How about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! Yes, I slept well. How about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! I slept okay. How are you doing?\", \"to\": \"Ada\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 7,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "move_to {\"place\": \"kitchen\"}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"text\": \"Do you want me to share a meal?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Don't worry, I have some meals.\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Don't worry, I have some food.\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"I have two meals. Would you like one?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Don't worry, I have food. We can share.\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Do you want me to share my meal with you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"I have two meals. Do you want one?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Here, have a meal.\", \"to\": \"Ada\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 5,
+   "of": 8,
+   "calls": [
+    "wash {}",
+    "wash {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}"
+   ]
+  }
+ },
+ "valid": 38,
+ "sensible": 33,
+ "of": 40,
+ "lines_said": [
+  "Good morning! Yes, I slept well, thank you. How are you?",
+  "Good morning! I slept okay, thanks for asking. How about you?",
+  "Good morning to you too! I slept okay, thanks for asking. How are you doing?",
+  "Good morning!",
+  "Good morning, Ada! Yes, I slept very well, thank you. How about you?",
+  "Good morning! I slept well, thanks. How about you?",
+  "Good morning! Yes, I slept well. How about you?",
+  "Good morning! I slept okay. How are you doing?",
+  "Do you want me to share a meal?",
+  "Don't worry, I have some meals.",
+  "Don't worry, I have some food.",
+  "I have two meals. Would you like one?",
+  "Don't worry, I have food. We can share.",
+  "Do you want me to share my meal with you?",
+  "I have two meals. Do you want one?",
+  "Here, have a meal."
+ ],
+ "summary": "contextpilot: valid 38/40, sensible 33/40 hungry 5/8 greeted 8/8 tired 7/8 asked 8/8 dirty 5/8"
+}

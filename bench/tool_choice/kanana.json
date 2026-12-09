@@ -1,0 +1,85 @@
+{
+ "species": "kanana",
+ "states": {
+  "hungry": {
+   "valid": 4,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "(unparsed)",
+    "wait {}",
+    "sleep {}",
+    "(unparsed)",
+    "(unparsed)",
+    "play {}",
+    "(unparsed)"
+   ]
+  },
+  "greeted": {
+   "valid": 7,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "wait {}",
+    "(unparsed)",
+    "look {}",
+    "wait {}",
+    "wait {}",
+    "sleep {}",
+    "play {}",
+    "look {}"
+   ]
+  },
+  "tired": {
+   "valid": 7,
+   "sensible": 3,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "wait {}",
+    "sleep {}",
+    "(unparsed)",
+    "gather {}",
+    "wait {}",
+    "play {}",
+    "sleep {}"
+   ]
+  },
+  "asked": {
+   "valid": 7,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "gather {}",
+    "gather {}",
+    "look {}",
+    "(unparsed)",
+    "wait {}",
+    "look {}",
+    "play {}",
+    "look {}"
+   ]
+  },
+  "dirty": {
+   "valid": 5,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "gather {}",
+    "(unparsed)",
+    "wait {}",
+    "sleep {}",
+    "(unparsed)",
+    "(unparsed)",
+    "play {}",
+    "gather {}"
+   ]
+  }
+ },
+ "valid": 30,
+ "sensible": 3,
+ "of": 40,
+ "lines_said": [],
+ "summary": "kanana: valid 30/40, sensible 3/40 hungry 0/8 greeted 0/8 tired 3/8 asked 0/8 dirty 0/8"
+}

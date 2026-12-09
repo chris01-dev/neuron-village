@@ -1,0 +1,85 @@
+{
+ "species": "gemopus",
+ "states": {
+  "hungry": {
+   "valid": 0,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)"
+   ]
+  },
+  "greeted": {
+   "valid": 0,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)"
+   ]
+  },
+  "tired": {
+   "valid": 0,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)"
+   ]
+  },
+  "asked": {
+   "valid": 0,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)"
+   ]
+  },
+  "dirty": {
+   "valid": 0,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)"
+   ]
+  }
+ },
+ "valid": 0,
+ "sensible": 0,
+ "of": 40,
+ "lines_said": [],
+ "summary": "gemopus: valid 0/40, sensible 0/40 hungry 0/8 greeted 0/8 tired 0/8 asked 0/8 dirty 0/8"
+}

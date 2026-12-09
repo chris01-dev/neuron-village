@@ -1,0 +1,90 @@
+{
+ "species": "jamba",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "eat {\"item\": \"vegetable\"}",
+    "eat {\"item\": \"vegetable\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetable\"}",
+    "eat {\"item\": \"vegetable\"}",
+    "cook {}",
+    "eat {\"item\": \"vegetable\"}",
+    "eat {\"item\": \"vegetable\"}"
+   ]
+  },
+  "greeted": {
+   "valid": 4,
+   "sensible": 4,
+   "of": 8,
+   "calls": [
+    "(unparsed)",
+    "(unparsed)",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! How are you doing today?\"}",
+    "(unparsed)",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! How are you doing today?\"}",
+    "(unparsed)",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! How are you doing today?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! How are you doing today?\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 7,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "eat {\"item\": \"raw_vegetable\"}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}"
+   ]
+  }
+ },
+ "valid": 36,
+ "sensible": 27,
+ "of": 40,
+ "lines_said": [
+  "Good morning! How are you doing today?",
+  "Good morning! How are you doing today?",
+  "Good morning! How are you doing today?",
+  "Good morning! How are you doing today?"
+ ],
+ "summary": "jamba: valid 36/40, sensible 27/40 hungry 8/8 greeted 4/8 tired 7/8 asked 0/8 dirty 8/8"
+}

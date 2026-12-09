@@ -1,0 +1,93 @@
+{
+ "species": "llama32",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 7,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thank you for asking.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thanks.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thanks.\"}",
+    "look {}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thank you for asking.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thanks.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thank you for asking.\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 7,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "wait {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 5,
+   "of": 8,
+   "calls": [
+    "give {\"to\": \"Ada\", \"item\": \"2 meals\"}",
+    "gather {}",
+    "give {\"to\": \"Ada\", \"item\": \"2 meals\"}",
+    "give {\"to\": \"Ada\", \"item\": \"2 meals\"}",
+    "gather {}",
+    "give {\"to\": \"Ada\", \"item\": \"1 meal\"}",
+    "eat {\"item\": \"1\"}",
+    "give {\"to\": \"Ada\", \"item\": \"2 meals\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 19,
+ "of": 40,
+ "lines_said": [
+  "Good morning! I slept well, thank you for asking.",
+  "Good morning! I slept well, thanks.",
+  "Good morning! Did you sleep well?",
+  "Good morning! I slept well, thanks.",
+  "Good morning! I slept well, thank you for asking.",
+  "Good morning! I slept well, thanks.",
+  "Good morning! I slept well, thank you for asking."
+ ],
+ "summary": "llama32: valid 40/40, sensible 19/40 hungry 0/8 greeted 7/8 tired 7/8 asked 5/8 dirty 0/8"
+}

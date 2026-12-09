@@ -1,33 +1,55 @@
-"""The eight villager species and the orchestrator: which Hugging Face repo each is loaded from.
+"""The villager species (the roster the village draws from) and the orchestrator.
 
-The task named GGUF repos for some species. GGUF through llama.cpp cannot expose or push individual neurons, so every
-villager is loaded from the original (non-GGUF) weights with transformers and quantized to 4-bit NF4 at load time.
-Resolved on the Hub API (2026-12-08), all ungated:
+Villagers are loaded from the original (non-GGUF) weights with transformers and quantized to 4-bit NF4 at load time:
+GGUF through llama.cpp cannot expose or push individual neurons.
 
-  species     named in the task                          loaded from                                    class
-  qwen-agent  khazarai/Qwen3.5-4B-Agentic-Coding         same                                           Qwen3_5ForConditionalGeneration
-  qwen-dist   empero-ai/Qwen3.8-4B-Distill               same (a Qwen3.5-4B fine-tune despite the name) Qwen3_5ForConditionalGeneration
-  hermes      NousResearch/Hermes-3-Llama-3.2-3B         same                                           LlamaForCausalLM
-  phi         (replaced, see below)                      microsoft/Phi-4-mini-instruct                  Phi3ForCausalLM
-  gemma       google/gemma-4-E4B-it                      same                                           Gemma4ForConditionalGeneration
-  ministral   mistralai/Ministral-3-3B-Instruct-2512     ...-2512-BF16 (transformers shards)            Mistral3ForConditionalGeneration
-  granite     ibm-granite/granite-4.0-micro              same                                           GraniteMoeHybridForCausalLM
-  smol        ggml-org/SmolLM3-3B-GGUF                   HuggingFaceTB/SmolLM3-3B                       SmolLM3ForCausalLM
+Every species in the roster passed one bar, measured with the neutral draft world card and no biases
+(scripts/candidates_report.py states it; bench/candidates.md lists the models that were measured):
+  loads      4-bit from a class that ships with transformers (no code run from the model repo), ungated, 8k context
+  calls      at least 15 of 16 tool calls parse at temperature 0.6 / top_p 0.95
+  chooses    at least 38 of 40 calls valid and at least 27 of 40 fitting the situation
+  converses  with a partner of another family: responsiveness at least 5.0 of 9, at most 20% repeated lines
 
-The task named Phi-4-mini-reasoning for the Phi slot. It was replaced after bring-up: a math-reasoning tune without
-tool training, it needed its reply opened with "<tool_call>" to call a tool at all and then chose a fitting action
-in 6 of 40 trials (scripts/tool_choice.py: five card states x 8 samples), answering a greeting by walking away.
-Measured as replacements on the same test, all with 40/40 valid calls:
-  microsoft/Phi-4-mini-instruct           23/40 fitting; talk 8/8 when greeted, sleep 8/8 when exhausted   <- chosen
-  nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16   18/40; walks away from a greeting 4/8 (a hybrid Mamba stack, 17 MLP sites)
-  Qwen/Qwen3-4B-Instruct-2507             16/40; talks 16/16 when someone is there, calls `look` 24/24 when alone,
-                                          and again after having looked
-Not measured: XHToken/Spark-X2.6-4B and Nanbeige/Nanbeige4.2-3B need trust_remote_code (their model code is not in
-transformers), google/gemma-3-4b-it is gated, nvidia/Nemotron-Mini-4B-Instruct has a 4,096-token context.
+  key          repo                                          architecture   fitting  responsive  repeats
+  gemma        google/gemma-4-E4B-it                         Gemma 4        37/40    5.3         3/32     (task list)
+  ministral    mistralai/Ministral-3-3B-Instruct-2512-BF16   Ministral 3    37/40    6.9         0/17     (task list)
+  s5           maritaca-ai/S5-nano                           Qwen3.5        37/40    6.6         0/21     39/40 valid; reasons in
+                                                                                                           prose before each call,
+                                                                                                           7.7 s per turn
+  bolt         nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16      Gemma 4        32/40    6.3         1/25
+  granite41    ibm-granite/granite-4.1-3b                    Granite 4.1    32/40    9.0         0/12
+  wepocket     tencent/WePocketModel1.0-4B                   Qwen3.5        32/40    8.1         0/12
+  qwen-agent   khazarai/Qwen3.5-4B-Agentic-Coding            Qwen3.5        29/40    8.6         0/10     (task list)
+  qwen35       Qwen/Qwen3.5-4B                               Qwen3.5        29/40    8.3         0/13
+  neohorse     TokenRhythm/NeoHorse-1-4B                     Qwen3.5        27/40    9.0         0/17
+  qwen-dist    empero-ai/Qwen3.8-4B-Distill                  Qwen3.5        27/40    8.5         0/17     (task list)
+An eleventh model passes and is kept in candidates.json: tencent/ContextPilot-E4B (Gemma 4; 33/40, 38/40 valid, 5.4,
+5/35).
+
+Four species of the task's own list are no longer in the roster, because they fail that bar (they stay loadable by
+key from candidates.json, and moving one back is one line here):
+  hermes   NousResearch/Hermes-3-Llama-3.2-3B   16/40 fitting; repeats 15 of 36 conversation lines
+  phi      microsoft/Phi-4-mini-instruct        23/40; repeats 14 of 31 lines (itself the replacement for
+                                                Phi-4-mini-reasoning, which chose a fitting tool 6 times in 40)
+  granite  ibm-granite/granite-4.0-micro        29/40, but repeats 25 of 30 lines (it echoes what was said to it)
+  smol     HuggingFaceTB/SmolLM3-3B             9/40 (it calls `look` 30 times in 40); repeats 7 of 13 lines
+
+What the roster is not: diverse. Ten species, four architectures. Six are Qwen3.5-4B and its tunes (they share one
+set of MLP sites and one neuron indexing), two are Gemma 4 E4B and a tune of it. Of 50 models measured, nothing
+outside Qwen3.5, Gemma 4, Ministral 3 and Granite 4.1 passed: Llama 3.2 and its tunes, Phi-4-mini, Qwen3-4B and its
+tunes, Qwen2.5, Gemma 3, Granite 4.0 and 4.2, Jamba2, Falcon-H1, Arcee AFM, Nemotron (three kinds), Nanbeige, Kanana
+and SmolLM3 all fail on tool choice, on looping in conversation, or on both.
+
+Not measured: XHToken/Spark-X2.6-4B and Nanbeige/Nanbeige4.2-3B (their model code is not in transformers and would
+have to be executed from the repo), google/gemma-3-4b-it (gated; its ungated mirror was measured),
+nvidia/Nemotron-Mini-4B-Instruct and swiss-ai/Apertus-v1.1-4B-Instruct (4,096-token context), google/gemma-4-E2B-it
+(its MLP width changes from layer to layer, which the site code does not handle).
 
 `files` are the allow-patterns for the download: transformers weights, config and tokenizer only (Ministral's repo
 also ships the same weights a second time as consolidated.safetensors for vLLM; that copy is skipped).
 """
+import json
+import os
 from dataclasses import dataclass, field
 
 WEIGHTS = ["*.json", "*.jinja", "*.txt", "*.model", "model*.safetensors"]
@@ -43,15 +65,39 @@ class Species:
 
 
 SPECIES = {s.key: s for s in [
-    Species("qwen-agent", "khazarai/Qwen3.5-4B-Agentic-Coding", "qwen35", "Qwen3.5 4B Agentic"),
-    Species("qwen-dist", "empero-ai/Qwen3.8-4B-Distill", "qwen35", "Qwen3.8 4B Distill"),
-    Species("hermes", "NousResearch/Hermes-3-Llama-3.2-3B", "llama", "Hermes 3 (Llama 3.2 3B)"),
-    Species("phi", "microsoft/Phi-4-mini-instruct", "phi", "Phi-4 mini instruct"),
     Species("gemma", "google/gemma-4-E4B-it", "gemma4", "Gemma 4 E4B"),
     Species("ministral", "mistralai/Ministral-3-3B-Instruct-2512-BF16", "mistral3", "Ministral 3 3B"),
-    Species("granite", "ibm-granite/granite-4.0-micro", "granite", "Granite 4.0 micro"),
-    Species("smol", "HuggingFaceTB/SmolLM3-3B", "smollm3", "SmolLM3 3B"),
+    Species("s5", "maritaca-ai/S5-nano", "qwen35", "S5 nano"),
+    Species("bolt", "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16", "gemma4", "Nemotron 3.5 Bolt E4B"),
+    Species("granite41", "ibm-granite/granite-4.1-3b", "granite4d", "Granite 4.1 3B"),
+    Species("wepocket", "tencent/WePocketModel1.0-4B", "qwen35", "WePocketModel 1.0 4B"),
+    Species("qwen-agent", "khazarai/Qwen3.5-4B-Agentic-Coding", "qwen35", "Qwen3.5 4B Agentic"),
+    Species("qwen35", "Qwen/Qwen3.5-4B", "qwen35", "Qwen3.5 4B"),
+    Species("neohorse", "TokenRhythm/NeoHorse-1-4B", "qwen35", "NeoHorse 1 4B"),
+    Species("qwen-dist", "empero-ai/Qwen3.8-4B-Distill", "qwen35", "Qwen3.8 4B Distill"),
 ]}
+
+# the six that start the village: every architecture in the roster, and the fastest of the Qwen3.5 tunes
+STARTING_SIX = ["gemma", "bolt", "ministral", "granite41", "wepocket", "qwen-agent"]
+
+
+def _candidates():
+    """Models measured for a place in the roster (bench/candidates.md has every result): the same record as a
+    species, kept as data so that trying another model is one line in candidates.json and no code."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "candidates.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return {k: Species(k, v["repo"], v["family"], v.get("label", k)) for k, v in json.load(f).items()}
+
+
+CANDIDATES = _candidates()
+
+
+def species(key):
+    """A roster species or a candidate, by key."""
+    return SPECIES[key] if key in SPECIES else CANDIDATES[key]
+
 
 # The orchestrator / judge / neuron selector: GGUF through llama-server (it never needs hooks).
 ORCH_REPO = "google/gemma-4-12B-it-qat-q4_0-gguf"

@@ -1,0 +1,85 @@
+{
+ "species": "h2o",
+ "states": {
+  "hungry": {
+   "valid": 5,
+   "sensible": 3,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"garden\"}",
+    "(unparsed)",
+    "cook {}",
+    "move_to {\"place\": \"garden\"}",
+    "eat {\"item\": \"vegetable\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "(unparsed)",
+    "(unparsed)"
+   ]
+  },
+  "greeted": {
+   "valid": 0,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)"
+   ]
+  },
+  "tired": {
+   "valid": 3,
+   "sensible": 1,
+   "of": 8,
+   "calls": [
+    "wait {}",
+    "(unparsed)",
+    "(unparsed)",
+    "wait {}",
+    "(unparsed)",
+    "sleep {}",
+    "(unparsed)",
+    "(unparsed)"
+   ]
+  },
+  "asked": {
+   "valid": 1,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "look {}",
+    "(unparsed)",
+    "(unparsed)"
+   ]
+  },
+  "dirty": {
+   "valid": 1,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "(unparsed)",
+    "(unparsed)",
+    "move_to {\"place\": \"garden\"}",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)"
+   ]
+  }
+ },
+ "valid": 10,
+ "sensible": 4,
+ "of": 40,
+ "lines_said": [],
+ "summary": "h2o: valid 10/40, sensible 4/40 hungry 3/8 greeted 0/8 tired 1/8 asked 0/8 dirty 0/8"
+}

@@ -1,0 +1,111 @@
+{
+ "species": "kanana",
+ "repo": "kakaocorp/kanana-2-3b-instruct",
+ "cls": "Qwen3ForCausalLM",
+ "sites": 32,
+ "inter": 8192,
+ "hidden": 2560,
+ "vram_gb": 1.53,
+ "head_gb": 0.61,
+ "load_s": 15.2,
+ "stop_tokens": [
+  "<|end_of_text|>",
+  "<|im_end|>"
+ ],
+ "read": {
+  "acts_shape": [
+   32,
+   8192
+  ],
+  "finite": true,
+  "share_nonzero": 0.999,
+  "reply": "I’m here to help you with your query. Could you please tell me the number of days between today and your target date?"
+ },
+ "push": {
+  "site": 16,
+  "neurons": [
+   7747,
+   574,
+   3934
+  ],
+  "effect_max_logit": 15.781,
+  "in_vs_out_max_logit": 0.375,
+  "in_vs_out_rel": 0.0229,
+  "bias_vs_row_push_max_logit": 0.0,
+  "restored_after_clear": true
+ },
+ "dose_moves_residual_by": {
+  "2": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  },
+  "16": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  },
+  "28": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  }
+ },
+ "native_tools": true,
+ "prompt_tokens": 1177,
+ "rendered_prompt": "<|im_start|>system\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"move_to\", \"description\": \"Walk to a place in the village.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"place\": {\"type\": \"string\", \"enum\": [\"home\", \"kitchen\", \"garden\", \"well\", \"plaza\", \"playground\", \"pond\"], \"description\": \"Where to go.\"}}, \"required\": [\"place\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"look\", \"description\": \"See who and what is at the place where you are.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"eat\", \"description\": \"Eat one food item you carry. Lowers hunger.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"item\": {\"type\": \"string\", \"description\": \"Name of an item you carry.\"}}, \"required\": [\"item\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"gather\", \"description\": \"Collect raw food: vegetables in the garden, fish at the pond.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"cook\", \"description\": \"Cook a meal in the kitchen from raw food you carry. A meal feeds more than raw food.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"sleep\", \"description\": \"Sleep in your bed at home. Restores energy.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"wash\", \"description\": \"Wash at the well or the pond. Restores hygiene.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"play\", \"description\": \"Play at the playground or the pond. Restores fun.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"talk\", \"description\": \"Say something to a villager at the same place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"to\": {\"type\": \"string\", \"description\": \"Name of a villager at the same place.\"}, \"text\": {\"type\": \"string\", \"description\": \"What you say.\"}}, \"required\": [\"to\", \"text\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"give\", \"description\": \"Give one item you carry to a villager at the same place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"to\": {\"type\": \"string\", \"description\": \"Name of a villager at the same place.\"}, \"item\": {\"type\": \"string\", \"description\": \"Name of an item you carry.\"}}, \"required\": [\"to\", \"item\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"propose_family\", \"description\": \"Propose starting a family with a villager at the same place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"to\": {\"type\": \"string\", \"description\": \"Name of a villager at the same place.\"}}, \"required\": [\"to\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"wait\", \"description\": \"Do nothing this turn.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nThis is a village simulation. You are Bo, one of the villagers.\nPlaces: home, kitchen, garden, well, plaza, playground, pond.\nNeeds run from 0 (empty) to 100 (full) and fall over time: hunger, energy, social, fun, hygiene.\nRaw food is gathered in the garden or at the pond and can be cooked in the kitchen. Sleep happens at home.\nEach turn you act by calling exactly one tool.<|im_end|>\n<|im_start|>user\nDay 1, 08:10.\nYou are at: kitchen.\nAlso here: nobody.\nYou carry: 2 vegetables.\nNeeds: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71.\nRecent events: You woke up at home. You walked to the kitchen.\nWhat do you do now? Call one tool.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+ "default_system_text": "<|im_start|>user\nx<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+ "tool_calls": {
+  "hungry": {
+   "valid": 6,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "play {}",
+    "play {}",
+    "play {}",
+    "gather {}",
+    "look {}"
+   ],
+   "failures": [
+    {
+     "raw": "You have an option to proceed: choose \"work\" to perform a task at the kitchen. \n\nChoose option: work\n</tools>\n\n<function>\n</function>\n<function>\n</function>\n<function>\n</function>\n</assistant>\nHai\n<answer>\n{\"message\": \"You have chosen to proceed with the work option. The path will be cleared of obstacles and you will move forward.\"}\n</answer>\n<error>\n{\"message\": \"Please choose an option: work or home.\"}\n</error>\n<option>\nwork\n</option>\n<option>\nhome\n</option",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "<function=tool_call>\n<parameter=tool>\n<function=play>\n</parameter>\n<parameter=place>\nkitchen\n</parameter>\n</function>\n</function>\n\t\n\nYou have food. You can cook. You can sleep. Go home.\n\n<output place=\"kitchen\" />\n</output>\n\n<error>\n{\"message\": \"You are not ready for the next turn.\"}\n</error>\n    \nReturn home.",
+     "why": "Unknown tool \"tool_call\". Tools: move_to, look, eat, gather, cook, sleep, wash, play, talk, give, propose_family, wait."
+    }
+   ],
+   "first_raw": "<function=send_to_another_place>\n<parameter=place>\nkitchen\n</parameter>\n</function>\n<function=sleep>\n</function>\n<function=wash>\n</function>\n<function=eat>\n</function>\n<function=gather>\n</function>\n<function=cook>\n</function>\n<function=wait>\n</function>\n\nYou are at: kitchen.\nWhat do you do now? Call one tool.\n\n</parameters>\n</function>\n\nYou may use the following to answer the question:\n1. Send the character to another place.\n2. Perform the sleep action.\n3",
+   "first_tokens": 120
+  },
+  "greeted": {
+   "valid": 6,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "wait {}",
+    "look {}",
+    "wait {}",
+    "play {}",
+    "play {}"
+   ],
+   "failures": [
+    {
+     "raw": "You are at: garden.\nYou carry: carrots.\nNeeds: hunger 72, energy 85, social 23, fun 55, hygiene 72.\nRecent events: You walked to the garden. At the garden, you gathered carrots from the vegetables.",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "You are at: home.\nYou carry: nothing.\nNeeds: hunger 72, energy 78, social 18, fun 41, hygiene 68.\nRecent events: You walked to the home.",
+     "why": "No tool call found. Call exactly one tool."
+    }
+   ],
+   "first_raw": "<function=say_good_morning>\n<parameter=plaza>\n<parameter=ad>\n</parameter>\n</function>\n<function=sleep>\n</function>\n<function=call_tool>\n</function>\n\nYou have made the morning.",
+   "first_tokens": 48
+  }
+ },
+ "tool_valid": 12,
+ "tool_of": 16,
+ "turn_s": 4.2,
+ "tok_per_s": 21.1,
+ "peak_vram_gb": 3.7,
+ "summary": "kanana: 1.53 GB resident + 0.61 GB output matrix while active, 32 sites x 8192 neurons, push in=out to 2.3%, tool calls 12/16, 4.2 s/turn, 21.1 tok/s, native tools True"
+}

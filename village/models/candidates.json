@@ -1,0 +1,166 @@
+{
+ "afm": {
+  "repo": "arcee-ai/AFM-4.5B",
+  "family": "afm"
+ },
+ "agents-a1": {
+  "repo": "InternScience/Agents-A1-4B",
+  "family": "qwen35"
+ },
+ "apodex": {
+  "repo": "apodex/Apodex-1.0-4B-SFT",
+  "family": "qwen35"
+ },
+ "arex": {
+  "repo": "BAAI/AREX-Turbo",
+  "family": "qwen35"
+ },
+ "basal": {
+  "repo": "Remek/basal-omni-1.0-mini",
+  "family": "gemma4"
+ },
+ "contextpilot": {
+  "repo": "tencent/ContextPilot-E4B",
+  "family": "gemma4"
+ },
+ "dory": {
+  "repo": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+  "family": "dory"
+ },
+ "ds-qwen": {
+  "repo": "Jackrong/DeepSeek-V4-Pro-Qwen3.5-4B",
+  "family": "qwen35"
+ },
+ "falcon-h1": {
+  "repo": "tiiuae/Falcon-H1-3B-Instruct",
+  "family": "falcon-h1"
+ },
+ "ferry": {
+  "repo": "ferry-el-kom/qwen3.8-4b-empero-base-Hermes-agentic-subagent-toolcalls",
+  "family": "qwen35"
+ },
+ "gemma-e2b": {
+  "repo": "google/gemma-4-E2B-it",
+  "family": "gemma4"
+ },
+ "gemma-mobile": {
+  "repo": "google/gemma-4-E4B-it-qat-mobile-transformers",
+  "family": "gemma4"
+ },
+ "gemma-npc": {
+  "repo": "chimbiwide/Gemma4NPC-E4B",
+  "family": "gemma4"
+ },
+ "gemma3": {
+  "repo": "unsloth/gemma-3-4b-it",
+  "family": "gemma3"
+ },
+ "gemopus": {
+  "repo": "Jackrong/Gemopus-4-E4B-it",
+  "family": "gemma4"
+ },
+ "granite": {
+  "repo": "ibm-granite/granite-4.0-micro",
+  "family": "granite"
+ },
+ "granite-h": {
+  "repo": "ibm-granite/granite-4.0-h-micro",
+  "family": "granite"
+ },
+ "granite41-hard": {
+  "repo": "hirundo-io/granite-4.1-3b-hardened",
+  "family": "granite4d"
+ },
+ "granite42": {
+  "repo": "ibm-granite/granite-4.2-3b",
+  "family": "granite4d"
+ },
+ "h2o": {
+  "repo": "h2oai/h2o-lightning-4b",
+  "family": "qwen35"
+ },
+ "hermes": {
+  "repo": "NousResearch/Hermes-3-Llama-3.2-3B",
+  "family": "llama"
+ },
+ "jamba": {
+  "repo": "ai21labs/AI21-Jamba2-3B",
+  "family": "jamba"
+ },
+ "jan-nano": {
+  "repo": "Menlo/Jan-nano",
+  "family": "qwen3"
+ },
+ "jan-v3": {
+  "repo": "janhq/Jan-v3-4B-base-instruct",
+  "family": "qwen3"
+ },
+ "kanana": {
+  "repo": "kakaocorp/kanana-2-3b-instruct",
+  "family": "qwen3"
+ },
+ "knowline": {
+  "repo": "PelaAI/KnowLine-4B-Gen5.5",
+  "family": "qwen35"
+ },
+ "llama32": {
+  "repo": "unsloth/Llama-3.2-3B-Instruct",
+  "family": "llama32"
+ },
+ "ministral-r": {
+  "repo": "mistralai/Ministral-3-3B-Reasoning-2512",
+  "family": "mistral3"
+ },
+ "nanbeige": {
+  "repo": "Nanbeige/Nanbeige4.1-3B",
+  "family": "nanbeige"
+ },
+ "nemo-llama": {
+  "repo": "nvidia/Llama-3.1-Nemotron-Nano-4B-v1.1",
+  "family": "nemo-llama"
+ },
+ "occ": {
+  "repo": "occ-ai/OCC-4B",
+  "family": "qwen35"
+ },
+ "phi": {
+  "repo": "microsoft/Phi-4-mini-instruct",
+  "family": "phi"
+ },
+ "qwen-neo": {
+  "repo": "Jackrong/Qwen3.5-4B-Neo",
+  "family": "qwen35"
+ },
+ "qwen25": {
+  "repo": "Qwen/Qwen2.5-3B-Instruct",
+  "family": "qwen3"
+ },
+ "qwen3": {
+  "repo": "Qwen/Qwen3-4B-Instruct-2507",
+  "family": "qwen3"
+ },
+ "qwen3-think": {
+  "repo": "Qwen/Qwen3-4B",
+  "family": "qwen3"
+ },
+ "smol": {
+  "repo": "HuggingFaceTB/SmolLM3-3B",
+  "family": "smollm3"
+ },
+ "smol-tools": {
+  "repo": "enfuse/smol-tools-4b-16k",
+  "family": "qwen35"
+ },
+ "standardone": {
+  "repo": "StandardThinking/StandardOne-3B",
+  "family": "mistral3"
+ },
+ "toffee": {
+  "repo": "zait-ai/toffee-3b-beta",
+  "family": "mistral3-text"
+ },
+ "wald": {
+  "repo": "org2ai/Wald-4B",
+  "family": "qwen35"
+ }
+}

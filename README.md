@@ -3,7 +3,7 @@
 A pixel-art village of small language models whose personalities live in their neurons, change
 through experience, and are inherited.
 
-Six small models ("villagers", from eight species) share a top-down village. They have needs, use
+Six small models ("villagers", from a roster of ten species) share a top-down village. They have needs, use
 objects through tool calls and talk to each other. A larger orchestrator model watches every
 interaction, and the system changes each villager's neurons according to how it went. Villagers can
 have offspring that act like a mix of both parents, even across model families.
@@ -21,7 +21,7 @@ Windows, an NVIDIA GPU with 32 GB (built on an RTX 5090), Python through `uv`.
 
 ```powershell
 uv sync
-uv run python scripts/download_models.py        # eight species (transformers weights) + the orchestrator GGUF
+uv run python scripts/download_models.py        # the ten roster species (transformers weights) + the orchestrator GGUF
 ```
 
 The orchestrator runs in llama.cpp. Put a CUDA build of `llama-server` in `bin/llama/`
@@ -33,12 +33,26 @@ from the llama.cpp releases page).
 ```powershell
 uv run python scripts/phase0_bringup.py species gemma      # one species: load, hooks, dose, tool calls
 uv run python scripts/phase0_bringup.py orch               # the orchestrator alone
-uv run python scripts/phase0_bringup.py village qwen-dist hermes gemma ministral granite phi
-uv run python scripts/tool_choice.py gemma                 # does it pick a fitting tool, not just a valid one
+uv run python scripts/phase0_bringup.py village gemma bolt ministral granite41 wepocket qwen-agent
 uv run pytest
 ```
 
-Results are written to `bench/bringup/` and every run appends a line to `bench/history.jsonl`.
+## Trying another model as a species
+
+Every species in the roster passed one bar (stated in `scripts/candidates_report.py`; `bench/candidates.md`
+lists the 48 models measured against it, 11 of which pass). To measure another one, add a line to
+`village/models/candidates.json` (`"key": {"repo": "...", "family": "..."}`, the family being one of the
+adapters in `village/models/adapters.py`) and run:
+
+```powershell
+uv run python scripts/fetch.py <repo>                      # download weights, config, tokenizer
+bash scripts/screen.sh <key>                               # loads, hooks, tool calls, tool choice
+uv run python scripts/conversation.py <key>                # conversations with a partner of another family
+uv run python scripts/conversation.py --partner qwen-dist <key>    # ... for a Gemma-family model
+uv run python scripts/candidates_report.py                 # the table, pass or fail
+```
+
+Results are written to `bench/` and every run appends a line to `bench/history.jsonl`.
 
 ## Layout
 

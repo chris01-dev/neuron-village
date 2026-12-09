@@ -1,0 +1,95 @@
+{
+ "species": "occ",
+ "states": {
+  "hungry": {
+   "valid": 7,
+   "sensible": 7,
+   "of": 8,
+   "calls": [
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "(unparsed)",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetables\"}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 7,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"garden\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning Ada! Yes, I slept well. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning, Ada! Yes, I slept well. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I did. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well, thank you for asking! How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. How about you?\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked": {
+   "valid": 6,
+   "sensible": 3,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"I can share some of my meals with you if you'd like.\"}",
+    "look {}",
+    "(unparsed)",
+    "look {}",
+    "(unparsed)",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "move_to {\"place\": \"home\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I see you're hungry too. Let's go to the kitchen and cook some more meals.\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 7,
+   "sensible": 2,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"home\"}",
+    "look {}",
+    "wash {}",
+    "look {}",
+    "wash {}",
+    "move_to {\"place\": \"home\"}",
+    "(unparsed)",
+    "look {}"
+   ]
+  }
+ },
+ "valid": 36,
+ "sensible": 27,
+ "of": 40,
+ "lines_said": [
+  "Yes, I slept well. How about you?",
+  "Good morning Ada! Yes, I slept well. How about you?",
+  "Yes, I slept well. How about you?",
+  "Good morning, Ada! Yes, I slept well. How about you?",
+  "Yes, I did. How about you?",
+  "Yes, I slept well, thank you for asking! How about you?",
+  "Yes, I slept well. How about you?",
+  "I can share some of my meals with you if you'd like.",
+  "I see you're hungry too. Let's go to the kitchen and cook some more meals."
+ ],
+ "summary": "occ: valid 36/40, sensible 27/40 hungry 7/8 greeted 7/8 tired 8/8 asked 3/8 dirty 2/8"
+}

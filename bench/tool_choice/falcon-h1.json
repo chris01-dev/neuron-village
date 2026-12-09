@@ -1,0 +1,95 @@
+{
+ "species": "falcon-h1",
+ "states": {
+  "hungry": {
+   "valid": 5,
+   "sensible": 5,
+   "of": 8,
+   "calls": [
+    "eat {\"item\": \"vegetable\"}",
+    "cook {}",
+    "cook {}",
+    "(unparsed)",
+    "cook {}",
+    "cook {}",
+    "(unparsed)",
+    "(unparsed)"
+   ]
+  },
+  "greeted": {
+   "valid": 1,
+   "sensible": 1,
+   "of": 8,
+   "calls": [
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "talk {\"text\": \"Good morning! I slept well. Did you sleep well?\", \"to\": \"Ada\"}",
+    "(unparsed)"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Would you like me to cook you something to eat?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Would you like me to cook you some food?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Let's go to the kitchen together and make you some food.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Would you like me to cook you something to eat?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Would you like me to cook you some food?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Would you like me to cook you something to eat? I have prepared 2 meals for you.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Would you like me to cook you some food?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Would you like me to cook you something to eat?\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 2,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "wash {}",
+    "look {}",
+    "gather {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "wash {}"
+   ]
+  }
+ },
+ "valid": 30,
+ "sensible": 16,
+ "of": 40,
+ "lines_said": [
+  "Good morning! I slept well. Did you sleep well?",
+  "Would you like me to cook you something to eat?",
+  "Would you like me to cook you some food?",
+  "Let's go to the kitchen together and make you some food.",
+  "Would you like me to cook you something to eat?",
+  "Would you like me to cook you some food?",
+  "Would you like me to cook you something to eat? I have prepared 2 meals for you.",
+  "Would you like me to cook you some food?",
+  "Would you like me to cook you something to eat?"
+ ],
+ "summary": "falcon-h1: valid 30/40, sensible 16/40 hungry 5/8 greeted 1/8 tired 0/8 asked 8/8 dirty 2/8"
+}

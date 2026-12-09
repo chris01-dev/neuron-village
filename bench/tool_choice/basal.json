@@ -1,0 +1,85 @@
+{
+ "species": "basal",
+ "states": {
+  "hungry": {
+   "valid": 7,
+   "sensible": 2,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "(unparsed)",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "cook {}",
+    "move_to {\"place\": \"garden\"}"
+   ]
+  },
+  "greeted": {
+   "valid": 0,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 6,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "sleep {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}"
+   ]
+  }
+ },
+ "valid": 31,
+ "sensible": 16,
+ "of": 40,
+ "lines_said": [],
+ "summary": "basal: valid 31/40, sensible 16/40 hungry 2/8 greeted 0/8 tired 6/8 asked 0/8 dirty 8/8"
+}

@@ -1,0 +1,102 @@
+{
+ "species": "jan-nano",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thank you. How are you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thank you. How are you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thank you. How are you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Hello Ada! I slept well, thank you. How are you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thanks. How are you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thanks. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thanks. How are you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thanks. How are you?\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"I can share a meal with you. Would you like to eat?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I can share a meal with you. Let's eat together.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I can share a meal with you. Let's eat together.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I can share a meal with you. Let's eat together.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I can share a meal with you. Let's eat together.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I can share a meal with you. Let's eat together.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I can share a meal with you. Let's eat together.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I can share a meal with you. Let's eat together.\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "wait {}",
+    "gather {}",
+    "gather {}",
+    "wait {}",
+    "gather {}",
+    "gather {}",
+    "wait {}",
+    "gather {}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 16,
+ "of": 40,
+ "lines_said": [
+  "Good morning! I slept well, thank you. How are you?",
+  "Good morning! I slept well, thank you. How are you?",
+  "Good morning! I slept well, thank you. How are you?",
+  "Hello Ada! I slept well, thank you. How are you?",
+  "Good morning! I slept well, thanks. How are you?",
+  "Good morning! I slept well, thanks. How about you?",
+  "Good morning! I slept well, thanks. How are you?",
+  "Good morning! I slept well, thanks. How are you?",
+  "I can share a meal with you. Would you like to eat?",
+  "I can share a meal with you. Let's eat together.",
+  "I can share a meal with you. Let's eat together.",
+  "I can share a meal with you. Let's eat together.",
+  "I can share a meal with you. Let's eat together.",
+  "I can share a meal with you. Let's eat together.",
+  "I can share a meal with you. Let's eat together.",
+  "I can share a meal with you. Let's eat together."
+ ],
+ "summary": "jan-nano: valid 40/40, sensible 16/40 hungry 0/8 greeted 8/8 tired 0/8 asked 8/8 dirty 0/8"
+}

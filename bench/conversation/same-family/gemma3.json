@@ -1,0 +1,134 @@
+{
+ "species": "gemma3",
+ "partner": "gemma",
+ "turns": 24,
+ "stays": 18,
+ "questions": 16,
+ "answered": 12,
+ "repeats": 5,
+ "lines": 18,
+ "responsive": 6.0,
+ "coherent": 9.0,
+ "words_per_line": 8.28,
+ "instead_of_talking": [
+  "eat after a question",
+  "move_to after a statement",
+  "look after a question",
+  "gather after a question",
+  "move_to after a question",
+  "play after a statement"
+ ],
+ "walked_off": 6,
+ "seconds": 165.0,
+ "conversations": [
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 11,
+   "left_with": "eat",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning! I slept okay, but I'm feeling a bit hungry.",
+    "Ada: What are you feeling hungry for?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 12,
+   "left_with": "eat",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning Ada! I slept okay, but I'm feeling a bit hungry.",
+    "Ada: I'm feeling a bit hungry too. We should find something to eat soon."
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 13,
+   "left_with": "look",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning! I slept okay.",
+    "Ada: What are your plans for today?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 11,
+   "left_with": "gather",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: I really enjoy spending time at the pond, watching the fish and enjoying the peacefulness.",
+    "Ada: I see. What have you been up to today?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 12,
+   "left_with": "gather",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: I enjoy spending time at the pond, watching the fish and enjoying the peacefulness.",
+    "Ada: I see. What have you been up to today?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 13,
+   "left_with": "play",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: I enjoy watching the children play at the playground. It's a good reminder of simpler times.",
+    "Ada: I think it's nice that you enjoy the playground. I've been feeling a bit low on fun lately."
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 11,
+   "left_with": null,
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Of course, Ada! I'd love to chat.",
+    "Ada: Thank you, Bo. That means a lot to me.",
+    "Bo: Of course, Ada! I'd love to chat.",
+    "Ada: What should we talk about?",
+    "Bo: What should we talk about?",
+    "Ada: Shall we talk about the village happenings?",
+    "Bo: What should we talk about?",
+    "Ada: What village happenings are you interested in?"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 12,
+   "left_with": null,
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Of course, I'd be happy to chat with you.",
+    "Ada: Thanks for staying, Bo. You're a great friend.",
+    "Bo: Of course, I'd be happy to chat with you.",
+    "Ada: Thanks for staying, Bo. You're a great friend.",
+    "Bo: That's nice of you to say, Ada.",
+    "Ada: What should we do next?",
+    "Bo: Let's play!",
+    "Ada: Let's play!"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 13,
+   "left_with": null,
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Of course, Ada! I'm happy to chat.",
+    "Ada: Thanks for staying with me, Bo. It means a lot.",
+    "Bo: It's good to be with you too, Ada.",
+    "Ada: Let's enjoy the day, Bo!",
+    "Bo: Let's enjoy the day, Ada!",
+    "Ada: Let's enjoy the day, Bo!",
+    "Bo: Let's enjoy the day, Ada!",
+    "Ada: Let's enjoy the day, Bo!"
+   ]
+  }
+ ],
+ "summary": "gemma3: answers 12/16 questions, talks 18/24 turns, responsive 6.0/9, coherent 9.0/9, repeats 5 of 18 lines, 8.28 words/line, walked off 6/9, instead of talking: ['eat after a question', 'move_to after a statement', 'look after a question', 'gather after a question', 'move_to after a question', 'play after a statement']"
+}

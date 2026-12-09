@@ -1,0 +1,110 @@
+{
+ "species": "arex",
+ "repo": "BAAI/AREX-Turbo",
+ "cls": "Qwen3_5ForCausalLM",
+ "sites": 32,
+ "inter": 9216,
+ "hidden": 2560,
+ "vram_gb": 1.94,
+ "head_gb": 1.18,
+ "load_s": 21.0,
+ "stop_tokens": [
+  "<|endoftext|>",
+  "<|im_end|>"
+ ],
+ "read": {
+  "acts_shape": [
+   32,
+   9216
+  ],
+  "finite": true,
+  "share_nonzero": 0.995,
+  "reply": "Hello! Thank you for asking, but I should be honest — as an AI, I don't experience mornings the way humans do. I don't sleep, eat coffee, or check my phone for"
+ },
+ "push": {
+  "site": 16,
+  "neurons": [
+   8157,
+   5193,
+   6367
+  ],
+  "effect_max_logit": 11.281,
+  "in_vs_out_max_logit": 0.4766,
+  "in_vs_out_rel": 0.0335,
+  "bias_vs_row_push_max_logit": 0.0,
+  "restored_after_clear": true
+ },
+ "dose_moves_residual_by": {
+  "2": {
+   "0.05": 0.99,
+   "0.5": 1.0
+  },
+  "16": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  },
+  "28": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  }
+ },
+ "native_tools": true,
+ "prompt_tokens": 1202,
+ "rendered_prompt": "<|im_start|>system\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"move_to\", \"description\": \"Walk to a place in the village.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"place\": {\"type\": \"string\", \"enum\": [\"home\", \"kitchen\", \"garden\", \"well\", \"plaza\", \"playground\", \"pond\"], \"description\": \"Where to go.\"}}, \"required\": [\"place\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"look\", \"description\": \"See who and what is at the place where you are.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"eat\", \"description\": \"Eat one food item you carry. Lowers hunger.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"item\": {\"type\": \"string\", \"description\": \"Name of an item you carry.\"}}, \"required\": [\"item\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"gather\", \"description\": \"Collect raw food: vegetables in the garden, fish at the pond.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"cook\", \"description\": \"Cook a meal in the kitchen from raw food you carry. A meal feeds more than raw food.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"sleep\", \"description\": \"Sleep in your bed at home. Restores energy.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"wash\", \"description\": \"Wash at the well or the pond. Restores hygiene.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"play\", \"description\": \"Play at the playground or the pond. Restores fun.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"talk\", \"description\": \"Say something to a villager at the same place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"to\": {\"type\": \"string\", \"description\": \"Name of a villager at the same place.\"}, \"text\": {\"type\": \"string\", \"description\": \"What you say.\"}}, \"required\": [\"to\", \"text\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"give\", \"description\": \"Give one item you carry to a villager at the same place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"to\": {\"type\": \"string\", \"description\": \"Name of a villager at the same place.\"}, \"item\": {\"type\": \"string\", \"description\": \"Name of an item you carry.\"}}, \"required\": [\"to\", \"item\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"propose_family\", \"description\": \"Propose starting a family with a villager at the same place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"to\": {\"type\": \"string\", \"description\": \"Name of a villager at the same place.\"}}, \"required\": [\"to\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"wait\", \"description\": \"Do nothing this turn.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nThis is a village simulation. You are Bo, one of the villagers.\nPlaces: home, kitchen, garden, well, plaza, playground, pond.\nNeeds run from 0 (empty) to 100 (full) and fall over time: hunger, energy, social, fun, hygiene.\nRaw food is gathered in the garden or at the pond and can be cooked in the kitchen. Sleep happens at home.\nEach turn you act by calling exactly one tool.<|im_end|>\n<|im_start|>user\nDay 1, 08:10.\nYou are at: kitchen.\nAlso here: nobody.\nYou carry: 2 vegetables.\nNeeds: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71.\nRecent events: You woke up at home. You walked to the kitchen.\nWhat do you do now? Call one tool.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+ "default_system_text": "<|im_start|>user\nx<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+ "tool_calls": {
+  "hungry": {
+   "valid": 8,
+   "of": 8,
+   "calls": [
+    "gather {}",
+    "gather {}",
+    "eat {\"item\": \"vegetables\"}",
+    "look {}",
+    "gather {}",
+    "gather {}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetable\"}"
+   ],
+   "failures": [],
+   "first_raw": "<tool_call>\n<function=gather>\n</function>\n</tool_call>",
+   "first_tokens": 13
+  },
+  "greeted": {
+   "valid": 4,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"garden\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning, Ada! Yes, I slept well, thank you for asking. How about you?\\n</parameter\"}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}"
+   ],
+   "failures": [
+    {
+     "raw": "I'm Bo, and I'm at the plaza with Ada. My social need is quite low at 21, and it's been 9 hours since I last talked to someone. Ada just asked if I slept well, which is a good opportunity to interact. I should probably go to the kitchen to cook since I have some raw food, or maybe I should focus on socializing first since that need is low. Let me talk to Ada to improve my social need.\n\nActually, looking at my needs more carefully:\n- Hunger: 74 (getting high)\n- Energy",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "I'm Bo, a villager at the plaza, and Ada just greeted me. My hunger is at 74, energy at 80, social at 21 (last talked 9 hours ago), fun at 52, and hygiene at 70. I need to decide what to do with my single action this turn.\n\nLooking at my stats:\n- Hunger: 74 (moderate, not critical)\n- Energy: 80 (good)\n- Social: 21 (LOW - last talked 9 hours ago, this is",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "I'm Bo, a villager at the plaza, and I need to make a decision based on my current needs and the game state.\n\nLet me analyze:\n- Hunger: 74 (moderate, not urgent)\n- Energy: 80 (good)\n- Social: 21 (LOW - last talked 9 hours ago)\n- Fun: 52 (moderate)\n- Hygiene: 70 (moderate)\n\nThe most pressing need is social at 21, which is quite low. I should try to increase social",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "I'm Bo, and I need to decide what to do on Day 1 at the plaza with Ada. Let me consider my needs:\n\n- Hunger: 74 (getting somewhat high)\n- Energy: 80 (decent)\n- Social: 21 (low! Last talked 9 hours ago)\n- Fun: 52 (moderate)\n- Hygiene: 70 (moderate)\n\nThe most concerning need is social at 21, which is quite low, and I haven't talked to anyone in 9 hours.",
+     "why": "No tool call found. Call exactly one tool."
+    }
+   ],
+   "first_raw": "<tool_call>\n<function=move_to>\n<parameter=place>\ngarden\n</parameter>\n</function>\n</tool_call>",
+   "first_tokens": 27
+  }
+ },
+ "tool_valid": 12,
+ "tool_of": 16,
+ "turn_s": 1.76,
+ "tok_per_s": 14.0,
+ "peak_vram_gb": 5.53,
+ "summary": "arex: 1.94 GB resident + 1.18 GB output matrix while active, 32 sites x 9216 neurons, push in=out to 3.4%, tool calls 12/16, 1.76 s/turn, 14.0 tok/s, native tools True"
+}

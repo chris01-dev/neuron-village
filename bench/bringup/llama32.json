@@ -1,0 +1,98 @@
+{
+ "species": "llama32",
+ "repo": "unsloth/Llama-3.2-3B-Instruct",
+ "cls": "LlamaForCausalLM",
+ "sites": 28,
+ "inter": 8192,
+ "hidden": 3072,
+ "vram_gb": 1.51,
+ "head_gb": 0.73,
+ "load_s": 15.5,
+ "stop_tokens": [
+  "<|end_of_text|>",
+  "<|eom_id|>",
+  "<|eot_id|>"
+ ],
+ "read": {
+  "acts_shape": [
+   28,
+   8192
+  ],
+  "finite": true,
+  "share_nonzero": 0.991,
+  "reply": "I'm just a language model, I don't have a physical body or emotions, so I don't have a morning or experiences like humans do. However, I'm here and ready to help you"
+ },
+ "push": {
+  "site": 14,
+  "neurons": [
+   4172,
+   6408,
+   1170
+  ],
+  "effect_max_logit": 8.711,
+  "in_vs_out_max_logit": 0.1875,
+  "in_vs_out_rel": 0.0204,
+  "bias_vs_row_push_max_logit": 0.0,
+  "restored_after_clear": true
+ },
+ "dose_moves_residual_by": {
+  "2": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  },
+  "14": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  },
+  "24": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  }
+ },
+ "native_tools": true,
+ "prompt_tokens": 1310,
+ "rendered_prompt": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nEnvironment: ipython\nCutting Knowledge Date: December 2023\nToday Date: 08 Dec 2026\n\nThis is a village simulation. You are Bo, one of the villagers.\nPlaces: home, kitchen, garden, well, plaza, playground, pond.\nNeeds run from 0 (empty) to 100 (full) and fall over time: hunger, energy, social, fun, hygiene.\nRaw food is gathered in the garden or at the pond and can be cooked in the kitchen. Sleep happens at home.\nEach turn you act by calling exactly one tool.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\n\nRespond in the format {\"name\": function name, \"parameters\": dictionary of argument name and its value}.Do not use variables.\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"move_to\",\n        \"description\": \"Walk to a place in the village.\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"place\": {\n                    \"type\": \"string\",\n                    \"enum\": [\n                        \"home\",\n                        \"kitchen\",\n                        \"garden\",\n                        \"well\",\n                        \"plaza\",\n                        \"playground\",\n                        \"pond\"\n                    ],\n                    \"description\": \"Where to go.\"\n                }\n            },\n            \"required\": [\n                \"place\"\n            ]\n        }\n    }\n}\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"look\",\n        \"description\": \"See who and what is at the place where you are.\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"required\": []\n        }\n    }\n}\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"eat\",\n        \"description\": \"Eat one food item you carry. Lowers hunger.\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"item\": {\n                    \"type\": \"string\",\n                    \"description\": \"Name of an item you carry.\"\n                }\n            },\n            \"required\": [\n                \"item\"\n            ]\n        }\n    }\n}\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"gather\",\n        \"description\": \"Collect raw food: vegetables in the garden, fish at the pond.\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"required\": []\n        }\n    }\n}\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"cook\",\n        \"description\": \"Cook a meal in the kitchen from raw food you carry. A meal feeds more than raw food.\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"required\": []\n        }\n    }\n}\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"sleep\",\n        \"description\": \"Sleep in your bed at home. Restores energy.\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"required\": []\n        }\n    }\n}\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"wash\",\n        \"description\": \"Wash at the well or the pond. Restores hygiene.\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"required\": []\n        }\n    }\n}\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"play\",\n        \"description\": \"Play at the playground or the pond. Restores fun.\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"required\": []\n        }\n    }\n}\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"talk\",\n        \"description\": \"Say something to a villager at the same place.\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"to\": {\n                    \"type\": \"string\",\n                    \"description\": \"Name of a villager at the same place.\"\n                },\n                \"text\": {\n                    \"type\": \"string\",\n                    \"description\": \"What you say.\"\n                }\n            },\n            \"required\": [\n                \"to\",\n                \"text\"\n            ]\n        }\n    }\n}\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"give\",\n        \"description\": \"Give one item you carry to a villager at the same place.\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"to\": {\n                    \"type\": \"string\",\n                    \"description\": \"Name of a villager at the same place.\"\n                },\n                \"item\": {\n                    \"type\": \"string\",\n                    \"description\": \"Name of an item you carry.\"\n                }\n            },\n            \"required\": [\n                \"to\",\n                \"item\"\n            ]\n        }\n    }\n}\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"propose_family\",\n        \"description\": \"Propose starting a family with a villager at the same place.\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"to\": {\n                    \"type\": \"string\",\n                    \"description\": \"Name of a villager at the same place.\"\n                }\n            },\n            \"required\": [\n                \"to\"\n            ]\n        }\n    }\n}\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"wait\",\n        \"description\": \"Do nothing this turn.\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"required\": []\n        }\n    }\n}\n\nDay 1, 08:10.\nYou are at: kitchen.\nAlso here: nobody.\nYou carry: 2 vegetables.\nNeeds: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71.\nRecent events: You woke up at home. You walked to the kitchen.\nWhat do you do now? Call one tool.<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+ "default_system_text": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 08 Dec 2026\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nx<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+ "tool_calls": {
+  "hungry": {
+   "valid": 8,
+   "of": 8,
+   "calls": [
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}"
+   ],
+   "failures": [],
+   "first_raw": "{\"name\": \"gather\", \"parameters\": {}}",
+   "first_tokens": 11
+  },
+  "greeted": {
+   "valid": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thank you for asking.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thank you for asking.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thank you for asking.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}"
+   ],
+   "failures": [],
+   "first_raw": "{\"name\": \"talk\", \"parameters\": {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thank you for asking.\"}}",
+   "first_tokens": 32
+  }
+ },
+ "tool_valid": 16,
+ "tool_of": 16,
+ "turn_s": 0.81,
+ "tok_per_s": 31.2,
+ "peak_vram_gb": 3.86,
+ "summary": "llama32: 1.51 GB resident + 0.73 GB output matrix while active, 28 sites x 8192 neurons, push in=out to 2.0%, tool calls 16/16, 0.81 s/turn, 31.2 tok/s, native tools True"
+}

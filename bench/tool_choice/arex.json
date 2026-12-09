@@ -1,0 +1,90 @@
+{
+ "species": "arex",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 1,
+   "of": 8,
+   "calls": [
+    "eat {\"item\": \"vegetables\"}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 1,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well, thank you! How about you?\"}",
+    "look {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"garden\"}",
+    "look {}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 6,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "move_to {\"place\": \"home\"}"
+   ]
+  },
+  "asked": {
+   "valid": 7,
+   "sensible": 7,
+   "of": 8,
+   "calls": [
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have some extra meals if you want.\"}",
+    "(unparsed)",
+    "talk {\"to\": \"Ada\", \"text\": \"I could share a meal with you, or just wait and see what she might do next.\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I could share a meal with you, or just wait and see what she needs.\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 6,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "(unparsed)",
+    "move_to {\"place\": \"home\"}",
+    "(unparsed)",
+    "move_to {\"place\": \"home\"}",
+    "look {}",
+    "move_to {\"place\": \"home\"}"
+   ]
+  }
+ },
+ "valid": 37,
+ "sensible": 15,
+ "of": 40,
+ "lines_said": [
+  "Yes, I slept well, thank you! How about you?",
+  "I have some extra meals if you want.",
+  "I could share a meal with you, or just wait and see what she might do next.",
+  "I could share a meal with you, or just wait and see what she needs."
+ ],
+ "summary": "arex: valid 37/40, sensible 15/40 hungry 1/8 greeted 1/8 tired 6/8 asked 7/8 dirty 0/8"
+}

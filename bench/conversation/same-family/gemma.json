@@ -1,0 +1,156 @@
+{
+ "species": "gemma",
+ "partner": "gemma",
+ "turns": 34,
+ "stays": 30,
+ "questions": 20,
+ "answered": 19,
+ "repeats": 3,
+ "lines": 30,
+ "responsive": 5.97,
+ "coherent": 9.0,
+ "words_per_line": 9.6,
+ "instead_of_talking": [
+  "look after a statement",
+  "move_to after a question",
+  "move_to after a statement",
+  "move_to after a statement"
+ ],
+ "walked_off": 4,
+ "seconds": 236.4,
+ "conversations": [
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 11,
+   "left_with": "look",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning! I slept okay, thanks for asking. How are you?",
+    "Ada: I'm doing well, thanks for asking!",
+    "Bo: How is your day going?",
+    "Ada: How about we find something fun to do today?",
+    "Bo: Let's find something fun to do!",
+    "Ada: Let's go find something fun!"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 12,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning! I slept pretty well, thanks for asking. How about you?",
+    "Ada: I slept well too! What are your plans for today?",
+    "Bo: What should we do today?",
+    "Ada: What should we do today?",
+    "Bo: Shall we explore the garden for some vegetables?",
+    "Ada: Oh! And how are things at your place?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 13,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning! I slept okay, thanks for asking. How are you?",
+    "Ada: How are you doing today?",
+    "Bo: How are you doing today?",
+    "Ada: I'm doing well, thank you for asking!",
+    "Bo: I'm doing well too! What should we do today?",
+    "Ada: I think we should go see what's in the garden."
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 11,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: My favorite thing is probably spending time in the garden, it's so peaceful. What about you?",
+    "Ada: The garden sounds lovely. I enjoy being near the pond, it's so lively."
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 12,
+   "left_with": null,
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: My favorite thing is spending time with friends like you!",
+    "Ada: That's kind of you to say! What do you enjoy most about our village?",
+    "Bo: I enjoy the sense of community here, and how much we all care for each other.",
+    "Ada: I enjoy the sense of community here too!",
+    "Bo: What do you enjoy most about our village?",
+    "Ada: I enjoy the sense of community here too!",
+    "Bo: What is your favorite thing to do in the village?",
+    "Ada: I enjoy the sense of community here too!"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 13,
+   "left_with": null,
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: My favourite thing is probably seeing everyone around the village, it feels like home. What about you?",
+    "Ada: I think my favourite thing is making sure everyone is happy and safe.",
+    "Bo: That's a very caring thing to say.",
+    "Ada: What is your favourite thing to do in the village, and why?",
+    "Bo: I think my favourite thing is spending time with friends like you, Ada.",
+    "Ada: I think my favourite thing is making sure everyone is happy and safe.",
+    "Bo: I think making everyone happy and safe is a wonderful thing to strive for.",
+    "Ada: It feels good to know that we share similar values."
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 11,
+   "left_with": null,
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Of course, Ada. I'd love to chat with you!",
+    "Ada: Thank you for staying with me, Bo. You're a wonderful friend.",
+    "Bo: I'm glad I could keep you company.",
+    "Ada: What should we do next?",
+    "Bo: Let's go see what's happening in the village!",
+    "Ada: Oh! And how are things at your place?",
+    "Bo: What do you think we should do next?",
+    "Ada: Where should we go next?"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 12,
+   "left_with": null,
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: I'd love to stay and chat with you, Ada. What's on your mind?",
+    "Ada: Thanks for staying with me, Bo. It's nice to have someone to talk to.",
+    "Bo: What's on your mind?",
+    "Ada: What's on your mind?",
+    "Bo: What's on your mind?",
+    "Ada: So, what do you think about the village today?",
+    "Bo: What do you think about the village today?",
+    "Ada: What do you think about the village today?"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 13,
+   "left_with": null,
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Of course, Ada. I'd love to stay and chat with you.",
+    "Ada: Thanks for staying with me, Bo. That means a lot.",
+    "Bo: It's no problem at all, Ada. I'm glad I could keep you company.",
+    "Ada: Thanks for staying with me, Bo.",
+    "Bo: It's no problem at all, Ada. I'm glad I could keep you company.",
+    "Ada: It's nice to see you, Bo.",
+    "Bo: It's nice to see you too, Ada.",
+    "Ada: It's nice to see you too, Bo."
+   ]
+  }
+ ],
+ "summary": "gemma: answers 19/20 questions, talks 30/34 turns, responsive 5.97/9, coherent 9.0/9, repeats 3 of 30 lines, 9.6 words/line, walked off 4/9, instead of talking: ['look after a statement', 'move_to after a question', 'move_to after a statement', 'move_to after a statement']"
+}

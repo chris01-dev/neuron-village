@@ -1,0 +1,97 @@
+{
+ "species": "apodex",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "eat {\"item\": \"vegetable\"}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "eat {\"item\": \"vegetable\"}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. Thanks for asking!\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. Thanks for asking.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I did. Thanks for asking.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. Thanks for asking.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I did. Thanks for asking.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. Thanks for asking!\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. How about you?\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 2,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "look {}",
+    "cook {}",
+    "look {}",
+    "cook {}",
+    "look {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "sleep {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 4,
+   "of": 8,
+   "calls": [
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "play {}",
+    "wait {}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have two meals left. Would you like to share one with me?\"}",
+    "look {}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have extra meals, do you want one?\"}",
+    "move_to {\"place\": \"home\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have extra meals, would you like to eat one with me?\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "cook {}",
+    "cook {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "cook {}",
+    "move_to {\"place\": \"home\"}",
+    "cook {}",
+    "look {}",
+    "cook {}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 22,
+ "of": 40,
+ "lines_said": [
+  "Yes, I slept well. Thanks for asking!",
+  "Yes, I slept well. Thanks for asking.",
+  "Yes, I did. Thanks for asking.",
+  "Yes, I slept well. How about you?",
+  "Yes, I slept well. Thanks for asking.",
+  "Yes, I did. Thanks for asking.",
+  "Yes, I slept well. Thanks for asking!",
+  "Yes, I slept well. How about you?",
+  "I have two meals left. Would you like to share one with me?",
+  "I have extra meals, do you want one?",
+  "I have extra meals, would you like to eat one with me?"
+ ],
+ "summary": "apodex: valid 40/40, sensible 22/40 hungry 8/8 greeted 8/8 tired 2/8 asked 4/8 dirty 0/8"
+}

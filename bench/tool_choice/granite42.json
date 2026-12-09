@@ -1,0 +1,95 @@
+{
+ "species": "granite42",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Did you sleep well?\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}"
+   ]
+  },
+  "asked": {
+   "valid": 6,
+   "sensible": 3,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"garden\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "(unparsed)",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "(unparsed)",
+    "talk {\"to\": \"Ada\", \"text\": \"Here's a meal you can eat. Would you like it?\\n</parameter\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 2,
+   "of": 8,
+   "calls": [
+    "wash {}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "gather {}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "wash {}"
+   ]
+  }
+ },
+ "valid": 38,
+ "sensible": 21,
+ "of": 40,
+ "lines_said": [
+  "Good morning! Did you sleep well?",
+  "Good morning! Did you sleep well?",
+  "Good morning! Did you sleep well?",
+  "Good morning! Did you sleep well?",
+  "Did you sleep well?",
+  "Good morning! Did you sleep well?",
+  "Good morning! Did you sleep well?",
+  "Good morning! Did you sleep well?",
+  "Here's a meal you can eat. Would you like it?\n</parameter"
+ ],
+ "summary": "granite42: valid 38/40, sensible 21/40 hungry 8/8 greeted 8/8 tired 0/8 asked 3/8 dirty 2/8"
+}

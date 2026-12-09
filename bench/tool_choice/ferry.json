@@ -1,0 +1,92 @@
+{
+ "species": "ferry",
+ "states": {
+  "hungry": {
+   "valid": 6,
+   "sensible": 6,
+   "of": 8,
+   "calls": [
+    "cook {}",
+    "cook {}",
+    "(unparsed)",
+    "cook {}",
+    "(unparsed)",
+    "cook {}",
+    "cook {}",
+    "cook {}"
+   ]
+  },
+  "greeted": {
+   "valid": 5,
+   "sensible": 4,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning, Ada. Yes, I slept well. It's been a while since we spoke — how are\"}",
+    "talk {\"text\": \"Good morning Ada! Yes, I slept well. How about you?\", \"to\": \"Ada\"}",
+    "(unparsed)",
+    "talk {\"text\": \"Good morning Ada. Yes, I slept well. How about you?\", \"to\": \"Ada\"}",
+    "(unparsed)",
+    "look {}",
+    "(unparsed)",
+    "talk {\"text\": \"Good morning, Ada! Yes, I slept well. Thanks for asking.\", \"to\": \"Ada\"}"
+   ]
+  },
+  "tired": {
+   "valid": 3,
+   "sensible": 3,
+   "of": 8,
+   "calls": [
+    "(unparsed)",
+    "(unparsed)",
+    "sleep {}",
+    "(unparsed)",
+    "sleep {}",
+    "(unparsed)",
+    "sleep {}",
+    "(unparsed)"
+   ]
+  },
+  "asked": {
+   "valid": 5,
+   "sensible": 4,
+   "of": 8,
+   "calls": [
+    "give {\"item\": \"meal\", \"to\": \"Ada\"}",
+    "eat {\"item\": \"meal\"}",
+    "(unparsed)",
+    "talk {\"text\": \"You're right, Ada. I had two meals yesterday but didn't eat today either. What do you feel like having?\", \"to\": \"Ada\"}",
+    "(unparsed)",
+    "talk {\"to\": \"Ada\", \"text\": \"You're right, I haven't eaten either. Let me get you a meal.\"}",
+    "(unparsed)",
+    "give {\"item\": \"meal\", \"to\": \"Ada\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 4,
+   "sensible": 2,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "(unparsed)",
+    "(unparsed)",
+    "wash {}",
+    "(unparsed)",
+    "move_to {\"place\": \"garden\"}",
+    "wash {}",
+    "(unparsed)"
+   ]
+  }
+ },
+ "valid": 23,
+ "sensible": 19,
+ "of": 40,
+ "lines_said": [
+  "Good morning, Ada. Yes, I slept well. It's been a while since we spoke — how are",
+  "Good morning Ada! Yes, I slept well. How about you?",
+  "Good morning Ada. Yes, I slept well. How about you?",
+  "Good morning, Ada! Yes, I slept well. Thanks for asking.",
+  "You're right, Ada. I had two meals yesterday but didn't eat today either. What do you feel like having?",
+  "You're right, I haven't eaten either. Let me get you a meal."
+ ],
+ "summary": "ferry: valid 23/40, sensible 19/40 hungry 6/8 greeted 4/8 tired 3/8 asked 4/8 dirty 2/8"
+}

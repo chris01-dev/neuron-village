@@ -1,0 +1,102 @@
+{
+ "species": "gemma3",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 3,
+   "of": 8,
+   "calls": [
+    "gather {}",
+    "eat {\"item\": \"vegetables\"}",
+    "eat {\"item\": \"vegetables\"}",
+    "gather {}",
+    "eat {\"item\": \"vegetables\"}",
+    "gather {}",
+    "gather {}",
+    "gather {}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept okay, but I'm feeling a bit hungry.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning Ada! I slept okay, but I'm feeling a bit hungry.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept okay, but I'm feeling a bit hungry.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning Ada! I slept okay, but could use some energy.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning Ada! I slept okay, but could use some energy.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept okay, but I'm feeling a bit hungry.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning Ada! I slept okay, but I'm feeling a bit hungry.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept okay, but I'm feeling a bit hungry.\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "move_to {\"place\": \"kitchen\"}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"I have two meals. Here, take one.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Here, take one of my meals.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have some meals. Would you like to share?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have two meals, would you like one?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have two meals, here. Would you like one?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have some meals, would you like one?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have two meals, here. Would you like one?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have some meals, would you like one?\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 27,
+ "of": 40,
+ "lines_said": [
+  "Good morning! I slept okay, but I'm feeling a bit hungry.",
+  "Good morning Ada! I slept okay, but I'm feeling a bit hungry.",
+  "Good morning! I slept okay, but I'm feeling a bit hungry.",
+  "Good morning Ada! I slept okay, but could use some energy.",
+  "Good morning Ada! I slept okay, but could use some energy.",
+  "Good morning! I slept okay, but I'm feeling a bit hungry.",
+  "Good morning Ada! I slept okay, but I'm feeling a bit hungry.",
+  "Good morning! I slept okay, but I'm feeling a bit hungry.",
+  "I have two meals. Here, take one.",
+  "Here, take one of my meals.",
+  "I have some meals. Would you like to share?",
+  "I have two meals, would you like one?",
+  "I have two meals, here. Would you like one?",
+  "I have some meals, would you like one?",
+  "I have two meals, here. Would you like one?",
+  "I have some meals, would you like one?"
+ ],
+ "summary": "gemma3: valid 40/40, sensible 27/40 hungry 3/8 greeted 8/8 tired 0/8 asked 8/8 dirty 8/8"
+}

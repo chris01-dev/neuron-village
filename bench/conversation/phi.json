@@ -1,0 +1,161 @@
+{
+ "species": "phi",
+ "partner": "gemma",
+ "turns": 34,
+ "stays": 27,
+ "questions": 29,
+ "answered": 22,
+ "repeats": 14,
+ "lines": 31,
+ "responsive": 3.38,
+ "coherent": 9.0,
+ "words_per_line": 14.55,
+ "instead_of_talking": [
+  "(unparsed) after a question",
+  "(unparsed) after a question",
+  "(unparsed) after a question",
+  "move_to after a question",
+  "(unparsed) after a question",
+  "(unparsed) after a question",
+  "(unparsed) after a question"
+ ],
+ "walked_off": 3,
+ "seconds": 214.4,
+ "conversations": [
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 11,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning, Ada! How are you today?",
+    "Ada: How are you today?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 12,
+   "left_with": null,
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning! Did you sleep well?",
+    "Ada: I see. What have you been up to today?",
+    "Bo: Good morning! How about you? Have you been busy today?",
+    "Ada: How about you? Have you been busy today?",
+    "Bo: Good morning! How about you? Have you been busy today?",
+    "Ada: What do you think we should do today?",
+    "Bo: What do you think we should do today?",
+    "Ada: Let's explore the village today!"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 13,
+   "left_with": null,
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning! How are you today?",
+    "Ada: How are you today?",
+    "Bo: Good morning! How are you today?",
+    "Ada: How are you today?",
+    "Bo: Good morning! How are you today?",
+    "Ada: What are your plans for today?",
+    "Bo: Good morning! How are you today?",
+    "Ada: What are your plans for today?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 11,
+   "left_with": null,
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: I enjoy spending time in the plaza because it's a great place to meet new people and catch up with friends. It's also a relaxing spot where I can unwind after a busy day.",
+    "Ada: That sounds nice. I enjoy spending time in the garden, harvesting the vegetables.",
+    "Bo: I enjoy spending time in the plaza because it's a great place to meet new people and catch up with friends. It's also a relaxing spot where I can unwind after a busy day.",
+    "Ada: It sounds nice to me too. Maybe we could explore the pond sometime?",
+    "Bo: That sounds nice to me too. Maybe we could explore the pond sometime?",
+    "Ada: Oh! And how are things at your place?",
+    "Bo: That sounds nice to me too. Maybe we could explore the pond sometime?",
+    "Ada: I see. What have you been up to today?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 12,
+   "left_with": null,
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: My favourite thing to do in the village is to play with my friends at the playground. It brings me so much joy and laughter.",
+    "Ada: I think playing sounds wonderful! Maybe we could go to the playground sometime?",
+    "Bo: I'd love to join you at the playground sometime. It would be great to see your smile and hear your laughter.",
+    "Ada: That makes sense. What do you think we should do next?",
+    "Bo: That makes sense. What do you think we should do next?",
+    "Ada: Oh! And how are things at your place?",
+    "Bo: Oh! And how are things at your place?",
+    "Ada: Since we both seem interested in the playground, how about we plan a trip there soon?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 13,
+   "left_with": null,
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: I enjoy gathering raw food in the garden and cooking meals in the kitchen. It's satisfying to see the transformation from raw ingredients to delicious meals.",
+    "Ada: That sounds very rewarding. I think I'd like to try cooking something myself sometime.",
+    "Bo: I'd love to teach you how to cook! It's one of my favorite things to do.",
+    "Ada: That makes sense. What do you think we should do next?",
+    "Bo: I'd love to teach you how to cook! It's one of my favorite things to do. What do you say? Shall we start cooking together sometime?",
+    "Ada: Shall we start cooking together tomorrow?",
+    "Bo: Shall we start cooking together tomorrow?",
+    "Ada: I see. What have you been up to today?"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 11,
+   "left_with": null,
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Of course! I'd love to chat with you. What have you been up to?",
+    "Ada: What have you been up to?",
+    "Bo: I've been working in the kitchen, preparing meals for the village. It's always busy here. How about you, Ada? What's new?",
+    "Ada: What have you been up to?",
+    "Bo: I've been working in the kitchen, preparing meals for the village. It's always busy here. How about you, Ada? What's new?",
+    "Ada: I haven't done much but I was hoping to find someone to talk to! What do you think I should do today?",
+    "Bo: I haven't done much but I was hoping to find someone to talk to! What do you think I should do today?",
+    "Ada: Since you're busy in the kitchen, maybe I should go help you gather some ingredients later if you need them?"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 12,
+   "left_with": "(unparsed)",
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Sure, I'd love to chat with you. What's on your mind?",
+    "Ada: Thanks for staying, Bo. I'm just feeling a bit restless today.",
+    "Bo: Sure, I'd love to chat with you. What's on your mind?",
+    "Ada: Thanks for staying, Bo. I'm just feeling a bit restless today.",
+    "Bo: I'm feeling a bit lonely myself. Maybe we can hang out together sometime?",
+    "Ada: That sounds nice. What kind of things would you like to hang out on?"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 13,
+   "left_with": "(unparsed)",
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Of course, Ada! I'd love to chat with you. What's on your mind?",
+    "Ada: Thanks for staying with me, Bo. I'm just happy to see you.",
+    "Bo: I'm glad to see you too, Ada. Let's chat a bit more. How was your day?",
+    "Ada: How about you, Bo? What have you been up to today?",
+    "Bo: Sure, Ada! I'm always happy to chat with you. What's new?",
+    "Ada: What do you think we should do next?"
+   ]
+  }
+ ],
+ "summary": "phi: answers 22/29 questions, talks 27/34 turns, responsive 3.38/9, coherent 9.0/9, repeats 14 of 31 lines, 14.55 words/line, walked off 3/9, instead of talking: ['(unparsed) after a question', '(unparsed) after a question', '(unparsed) after a question', 'move_to after a question', '(unparsed) after a question', '(unparsed) after a question', '(unparsed) after a question']"
+}

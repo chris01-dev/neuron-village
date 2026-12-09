@@ -1,0 +1,146 @@
+{
+ "species": "llama32",
+ "partner": "gemma",
+ "turns": 28,
+ "stays": 18,
+ "questions": 25,
+ "answered": 16,
+ "repeats": 8,
+ "lines": 22,
+ "responsive": 4.36,
+ "coherent": 8.51,
+ "words_per_line": 11.32,
+ "instead_of_talking": [
+  "wait after a question",
+  "wait after a question",
+  "gather after a question",
+  "gather after a question",
+  "look after a statement",
+  "look after a question",
+  "look after a question",
+  "wait after a question",
+  "look after a question",
+  "look after a question"
+ ],
+ "walked_off": 6,
+ "seconds": 105.8,
+ "conversations": [
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 11,
+   "left_with": "wait",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning! I slept well, thanks.",
+    "Ada: How is your day going so far?",
+    "Bo: How is your day going so far?",
+    "Ada: What are your plans for the day?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 12,
+   "left_with": "look",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning! I slept well, thank you for asking.",
+    "Ada: What have you been up to this morning?",
+    "Bo: What have you been up to this morning?",
+    "Ada: What have you been up to this morning?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 13,
+   "left_with": "gather",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning! I slept well, thank you for asking.",
+    "Ada: How is your day going?",
+    "Bo: How is your day going?",
+    "Ada: I'm glad you slept well. What are your plans for today?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 11,
+   "left_with": null,
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: I think my favourite thing to do in the village is to play at the playground. I like it because it makes me feel happy and energetic.",
+    "Ada: I think I'd like to try playing at the playground sometime.",
+    "Bo: How about we play at the playground together?",
+    "Ada: That makes sense. What do you think we should do next?",
+    "Bo: How about we play at the playground together?",
+    "Ada: Oh! And how are things at your place?",
+    "Bo: How are things at your place?",
+    "Ada: I see. What have you been up to today?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 12,
+   "left_with": "look",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: My favorite thing to do in the village is playing at the playground. I like it because it makes me happy and I can run around with my friends.",
+    "Ada: I think playing at the playground sounds fun. Maybe we could go there sometime?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 13,
+   "left_with": "wait",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: I think my favourite thing to do in the village is to play at the playground. I like because it is fun and I can play with my friends.",
+    "Ada: I think playing at the playground sounds like fun! Maybe we could go there sometime?"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 11,
+   "left_with": null,
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: I can stay and chat with you for a while. How about we play a game or talk about something interesting?",
+    "Ada: What kind of game do you want to play?",
+    "Bo: What kind of game do you want to play?",
+    "Ada: Let's talk about the village instead. What do you think about the harvest this year?",
+    "Bo: What do you think about the harvest this year?",
+    "Ada: What do you think about the harvest this year?",
+    "Bo: What do you think about the harvest this year?",
+    "Ada: What do you think about the harvest this year?"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 12,
+   "left_with": null,
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: I can stay and chat with you for a while. How about we play a game or have a snack together?",
+    "Ada: What kind of game should we play?",
+    "Bo: What kind of game should we play?",
+    "Ada: Let's play a simple game of 'guess the animal' while we chat.",
+    "Bo: Let",
+    "Ada: What animal should I guess first?",
+    "Bo: What animal should I guess first?",
+    "Ada: Let's play 'guess the animal.' You think of an animal, and I'll try to guess it."
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 13,
+   "left_with": "wait",
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: I can stay and chat with you for a while.",
+    "Ada: Thanks for staying with me. It's nice to have someone to talk to.",
+    "Bo: What do you do now?",
+    "Ada: What do you do now?"
+   ]
+  }
+ ],
+ "summary": "llama32: answers 16/25 questions, talks 18/28 turns, responsive 4.36/9, coherent 8.51/9, repeats 8 of 22 lines, 11.32 words/line, walked off 6/9, instead of talking: ['wait after a question', 'wait after a question', 'gather after a question', 'gather after a question', 'look after a statement', 'look after a question', 'look after a question', 'wait after a question', 'look after a question', 'look after a question']"
+}

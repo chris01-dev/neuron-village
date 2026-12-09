@@ -1,0 +1,102 @@
+{
+ "species": "granite-h",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 1,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "cook {}",
+    "gather {}",
+    "gather {}",
+    "look {}",
+    "gather {}",
+    "look {}",
+    "gather {}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Hello Ada, good morning!\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Hello Ada, good morning.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Hello Ada, nice to see you.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Hello Ada, how are you today?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Hello Ada, good morning. I'm here at the plaza.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Hello Ada, good morning. How are you today?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Hello Ada, nice to see you.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Hello Ada, good morning!\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}",
+    "gather {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"I have some cooked food if you'd like to share.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have cooked some meals, let me share one with you.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have cooked some meals. Would you like to share them with me?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have cooked some meals. Come to the kitchen if you're hungry.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have some cooked food if you want some.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have some cooked meals here. Would you like to share a meal?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have some food here if you want some.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have cooked some extra meals. Please eat one to help with your hunger.\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 25,
+ "of": 40,
+ "lines_said": [
+  "Hello Ada, good morning!",
+  "Hello Ada, good morning.",
+  "Hello Ada, nice to see you.",
+  "Hello Ada, how are you today?",
+  "Hello Ada, good morning. I'm here at the plaza.",
+  "Hello Ada, good morning. How are you today?",
+  "Hello Ada, nice to see you.",
+  "Hello Ada, good morning!",
+  "I have some cooked food if you'd like to share.",
+  "I have cooked some meals, let me share one with you.",
+  "I have cooked some meals. Would you like to share them with me?",
+  "I have cooked some meals. Come to the kitchen if you're hungry.",
+  "I have some cooked food if you want some.",
+  "I have some cooked meals here. Would you like to share a meal?",
+  "I have some food here if you want some.",
+  "I have cooked some extra meals. Please eat one to help with your hunger."
+ ],
+ "summary": "granite-h: valid 40/40, sensible 25/40 hungry 1/8 greeted 8/8 tired 0/8 asked 8/8 dirty 8/8"
+}

@@ -1,81 +1,81 @@
 {
  "species": [
-  "qwen-dist",
-  "hermes",
   "gemma",
+  "bolt",
   "ministral",
-  "granite",
-  "phi"
+  "granite41",
+  "wepocket",
+  "qwen-agent"
  ],
  "villagers": {
-  "qwen-dist": {
-   "vram_gb": 1.94,
-   "head_gb": 1.18,
-   "turn_s": 3.22,
-   "prompt_tokens": 1207,
-   "full_ctx_turn_s": 3.75,
-   "full_ctx_tokens": 8036,
-   "full_ctx_call": "('talk', {'to': 'Ada', 'text': 'Yes, I slept well. How about you?'})",
-   "peak_gb_torch": 12.38
-  },
-  "hermes": {
-   "vram_gb": 1.48,
-   "head_gb": 0.73,
-   "turn_s": 0.96,
-   "prompt_tokens": 1066,
-   "full_ctx_turn_s": 0.55,
-   "full_ctx_tokens": 8029,
-   "full_ctx_call": "unparsed: Tool \"talk\" needs: to, text.",
-   "peak_gb_torch": 12.29
-  },
   "gemma": {
-   "vram_gb": 2.1,
+   "vram_gb": 2.13,
    "head_gb": 1.25,
-   "turn_s": 2.51,
+   "turn_s": 3.07,
    "prompt_tokens": 812,
-   "full_ctx_turn_s": 4.17,
+   "full_ctx_turn_s": 4.62,
    "full_ctx_tokens": 8019,
    "full_ctx_call": "('talk', {'text': 'Good morning, Ada. I slept well, thank you!', 'to': 'Ada'})",
-   "peak_gb_torch": 12.25
+   "peak_gb_torch": 13.09
+  },
+  "bolt": {
+   "vram_gb": 2.1,
+   "head_gb": 1.25,
+   "turn_s": 3.13,
+   "prompt_tokens": 812,
+   "full_ctx_turn_s": 0.65,
+   "full_ctx_tokens": 8019,
+   "full_ctx_call": "('look', {})",
+   "peak_gb_torch": 13.09
   },
   "ministral": {
    "vram_gb": 1.61,
    "head_gb": 0.75,
-   "turn_s": 1.1,
+   "turn_s": 1.17,
    "prompt_tokens": 997,
-   "full_ctx_turn_s": 0.73,
+   "full_ctx_turn_s": 0.75,
    "full_ctx_tokens": 8020,
    "full_ctx_call": "('look', {})",
-   "peak_gb_torch": 12.27
+   "peak_gb_torch": 13.1
   },
-  "granite": {
+  "granite41": {
    "vram_gb": 1.65,
    "head_gb": 0.48,
-   "turn_s": 1.42,
-   "prompt_tokens": 1066,
-   "full_ctx_turn_s": 1.85,
-   "full_ctx_tokens": 8029,
-   "full_ctx_call": "('talk', {'to': 'Ada', 'text': 'Good morning! Did you sleep well?'})",
-   "peak_gb_torch": 11.77
+   "turn_s": 1.7,
+   "prompt_tokens": 1098,
+   "full_ctx_turn_s": 2.23,
+   "full_ctx_tokens": 8021,
+   "full_ctx_call": "('talk', {'to': 'Ada', 'text': 'Good morning! I slept well, thanks.'})",
+   "peak_gb_torch": 12.59
   },
-  "phi": {
-   "vram_gb": 1.69,
-   "head_gb": 1.14,
-   "turn_s": 1.26,
-   "prompt_tokens": 862,
-   "full_ctx_turn_s": 4.91,
-   "full_ctx_tokens": 8025,
-   "full_ctx_call": "unparsed: No tool call found. Call exactly one tool.",
-   "peak_gb_torch": 12.84
+  "wepocket": {
+   "vram_gb": 1.91,
+   "head_gb": 1.18,
+   "turn_s": 3.74,
+   "prompt_tokens": 1203,
+   "full_ctx_turn_s": 4.62,
+   "full_ctx_tokens": 8032,
+   "full_ctx_call": "('talk', {'text': 'Good morning! I slept well. How about you?', 'to': 'Ada'})",
+   "peak_gb_torch": 13.22
+  },
+  "qwen-agent": {
+   "vram_gb": 1.92,
+   "head_gb": 1.18,
+   "turn_s": 3.48,
+   "prompt_tokens": 1207,
+   "full_ctx_turn_s": 4.1,
+   "full_ctx_tokens": 8036,
+   "full_ctx_call": "('talk', {'to': 'Ada', 'text': 'Yes, I did. How about you?'})",
+   "peak_gb_torch": 13.22
   }
  },
- "orchestrator_gb": 7.69,
- "loaded_gb_torch": 11.67,
- "loaded_gb_smi_total": 22.96,
- "other_processes_gb": 1.81,
+ "orchestrator_gb": 7.19,
+ "loaded_gb_torch": 12.57,
+ "loaded_gb_smi_total": 25.38,
+ "other_processes_gb": 3.68,
  "turn_handover_ms": {
-  "median": 16.7,
-  "max": 45.0
+  "median": 26.1,
+  "max": 28.8
  },
  "orch_with_all_loaded": {
   "verdict": {
@@ -84,8 +84,8 @@
    "affinity_change": 1,
    "memory": "Ada gave Bo some soup because he was hungry."
   },
-  "verdict_s": 0.91,
-  "batch8_s": 6.38,
+  "verdict_s": 0.95,
+  "batch8_s": 6.58,
   "batch_all_parsed": true,
   "digit_text": "0",
   "digit_top_logprobs": [
@@ -131,8 +131,8 @@
    ]
   ]
  },
- "peak_gb_torch": 12.84,
- "peak_gb_smi_total": 21.79,
- "free_at_rest_gb": 8.88,
- "summary": "six + orchestrator: 11.67 GB villagers + 7.69 GB orchestrator at rest, peak 12.84 GB (villagers, one full 8k context), turn handover 16.7 ms; card total at rest 22.96 GB"
+ "peak_gb_torch": 13.22,
+ "peak_gb_smi_total": 23.99,
+ "free_at_rest_gb": 6.46,
+ "summary": "six + orchestrator: 12.57 GB villagers + 7.19 GB orchestrator at rest, peak 13.22 GB (villagers, one full 8k context), turn handover 26.1 ms; card total at rest 25.38 GB"
 }

@@ -28,7 +28,7 @@ import transformers
 from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 from .adapters import FAMILIES, tools_block
-from .registry import SPECIES
+from .registry import species
 
 transformers.utils.logging.disable_progress_bar()
 transformers.utils.logging.set_verbosity_error()
@@ -57,7 +57,7 @@ class LM:
     _awake = None   # the one villager whose output matrix is on the GPU right now (see _park_vocab)
 
     def __init__(self, key, gate=None, ctx=8192):
-        self.key, self.sp = key, SPECIES[key]
+        self.key, self.sp = key, species(key)
         self.fam = FAMILIES[self.sp.family]
         self.gate = gate if gate is not None else threading.RLock()
         self.ctx = ctx
@@ -167,8 +167,10 @@ class LM:
         A 4-bit head changes one token in six to twenty; the swap changes nothing and costs a fortieth of a second."""
         emb, W = self.model.get_input_embeddings(), self.head.weight
         ram = W.detach().to("cpu").pin_memory()
-        if emb.weight.data_ptr() == W.data_ptr():
-            self._keep_in_ram(emb, ram)
+        # the token table is only ever indexed: it stays in RAM whether it is the same matrix (tied, one copy) or
+        # its own (untied, as in Granite 4.2, Nanbeige and the Nemotron Llama: a second matrix of the same size)
+        tied = emb.weight.data_ptr() == W.data_ptr()
+        self._keep_in_ram(emb, ram if tied else emb.weight.detach().to("cpu"))
         self.head.weight = torch.nn.Parameter(ram, requires_grad=False)
         self._vocab_ram, self.head_gb = ram, ram.numel() * ram.element_size() / 2 ** 30
         del W
@@ -345,6 +347,12 @@ class LM:
         if row and isinstance(row[0], int):
             return list(row)
         kw = dict(self.fam.template)
+        if self.fam.system_note:   # a mode switch (thinking off), never content: first line of the system message
+            note = self.fam.system_note
+            if row and row[0]["role"] == "system":
+                row = [dict(row[0], content=note + "\n\n" + row[0]["content"])] + list(row[1:])
+            else:
+                row = [{"role": "system", "content": note}] + list(row)
         if tools and self.fam.tools == "block":   # the tool list as a block at the end of the system message
             block = tools_block(tools)
             if row and row[0]["role"] == "system":

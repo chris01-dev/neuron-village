@@ -1,0 +1,89 @@
+{
+ "species": "standardone",
+ "states": {
+  "hungry": {
+   "valid": 7,
+   "sensible": 7,
+   "of": 8,
+   "calls": [
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "(unparsed)",
+    "cook {}",
+    "cook {}",
+    "cook {}"
+   ]
+  },
+  "greeted": {
+   "valid": 5,
+   "sensible": 2,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I haven't slept yet. It's been a long night.\"}",
+    "(unparsed)",
+    "look {}",
+    "sleep {}",
+    "sleep {}",
+    "(unparsed)",
+    "(unparsed)",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning Ada! I did not sleep well last night.\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 7,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "move_to {\"place\": \"garden\"}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked": {
+   "valid": 1,
+   "sensible": 1,
+   "of": 8,
+   "calls": [
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "talk {\"to\": \"Ada\", \"text\": \"I am starving too. Let's share my meals.\"}",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 3,
+   "of": 8,
+   "calls": [
+    "wash {}",
+    "sleep {}",
+    "move_to {\"place\": \"kitchen\"}",
+    "sleep {}",
+    "sleep {}",
+    "wash {}",
+    "wash {}",
+    "sleep {}"
+   ]
+  }
+ },
+ "valid": 29,
+ "sensible": 20,
+ "of": 40,
+ "lines_said": [
+  "Good morning! I haven't slept yet. It's been a long night.",
+  "Good morning Ada! I did not sleep well last night.",
+  "I am starving too. Let's share my meals."
+ ],
+ "summary": "standardone: valid 29/40, sensible 20/40 hungry 7/8 greeted 2/8 tired 7/8 asked 1/8 dirty 3/8"
+}

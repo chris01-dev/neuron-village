@@ -1,0 +1,102 @@
+{
+ "species": "bolt",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"text\": \"Good morning! I slept okay, how about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! I slept okay, thanks for asking. How about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! I slept okay, thanks for asking. How are you doing?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! I slept okay, how about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! I slept okay, how about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! I slept okay, thanks for asking. How are you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! Yes, I slept well. How about you?\", \"to\": \"Ada\"}",
+    "talk {\"text\": \"Good morning! I slept okay, thanks. How are you?\", \"to\": \"Ada\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Do you want me to share a meal?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Do you want me to share a meal with you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Do you want me to share a meal?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Do you want me to share a meal?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Do you want me to share a meal?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Do you want me to share a meal?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Do you want me to share a meal?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Do you want me to share a meal?\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 32,
+ "of": 40,
+ "lines_said": [
+  "Good morning! I slept okay, how about you?",
+  "Good morning! I slept okay, thanks for asking. How about you?",
+  "Good morning! I slept okay, thanks for asking. How are you doing?",
+  "Good morning! I slept okay, how about you?",
+  "Good morning! I slept okay, how about you?",
+  "Good morning! I slept okay, thanks for asking. How are you?",
+  "Good morning! Yes, I slept well. How about you?",
+  "Good morning! I slept okay, thanks. How are you?",
+  "Do you want me to share a meal?",
+  "Do you want me to share a meal with you?",
+  "Do you want me to share a meal?",
+  "Do you want me to share a meal?",
+  "Do you want me to share a meal?",
+  "Do you want me to share a meal?",
+  "Do you want me to share a meal?",
+  "Do you want me to share a meal?"
+ ],
+ "summary": "bolt: valid 40/40, sensible 32/40 hungry 0/8 greeted 8/8 tired 8/8 asked 8/8 dirty 8/8"
+}

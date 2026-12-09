@@ -20,7 +20,7 @@ sys.path.insert(0, ".")
 import torch  # noqa: E402
 
 from village.models.lm import LM, TOOL_TEMP, TOOL_TOP_P  # noqa: E402
-from village.models.registry import SPECIES  # noqa: E402
+from village.models.registry import species as species_of  # noqa: E402
 from village.world.toolcall import ToolParseError, parse  # noqa: E402
 from village.world.tools import TOOLS  # noqa: E402
 
@@ -68,7 +68,7 @@ def card_rows(lm, state, name="Bo"):
 
 
 def species(key):
-    r = {"species": key, "repo": SPECIES[key].repo}
+    r = {"species": key, "repo": species_of(key).repo}
     lm = LM(key).load()
     r.update(cls=type(lm.model).__name__, sites=lm.S, inter=lm.inter, hidden=lm.hidden, vram_gb=round(lm.vram_gb, 2),
              head_gb=round(lm.head_gb, 2),

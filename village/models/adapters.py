@@ -53,12 +53,18 @@ class Family:
     tools: str = "template"                         # "template": the chat template renders `tools=` itself;
                                                     # "block": tools_block() is appended to the system message;
                                                     # "system_field": a JSON `tools` field of the system message
+    system_note: str = ""                           # a mode switch the model reads in the system message
     key_mapping: dict = None                        # checkpoint key renames for the text-only class
     cpu_modules: tuple = ()                         # submodules of the text model kept in system RAM (lookup tables)
 
 
 def _plain(block):
     return Site(block.mlp.down_proj)
+
+
+def _granite_dense(block):
+    # Granite 4.1 / 4.2 (GraniteForCausalLM): a plain gated MLP, the MLP output times residual_multiplier
+    return Site(block.mlp.down_proj, out_scale=float(block.residual_multiplier))
 
 
 def _granite(block):
@@ -72,7 +78,8 @@ def _gemma(block):
     # hidden state times layer_scalar (a buffer from the checkpoint)
     if getattr(block, "enable_moe_block", False):
         raise RuntimeError("gemma adapter: this checkpoint has an MoE block; only the dense MLP is supported")
-    return Site(block.mlp.down_proj, post=block.post_feedforward_layernorm, out_scale=float(block.layer_scalar))
+    return Site(block.mlp.down_proj, post=block.post_feedforward_layernorm,
+                out_scale=float(getattr(block, "layer_scalar", 1.0)))   # Gemma 3 has the norm but no layer_scalar
 
 
 # multimodal checkpoint -> text-only class: where each checkpoint keeps its language model
@@ -100,5 +107,24 @@ FAMILIES = {
     # following tools ..." after the system message: text about who the model is (rule 1). The neutral <tools> block
     # has the same call format without that sentence (16/16 valid calls either way).
     "granite": Family(_granite, stops=("<|end_of_text|>", "<|end_of_role|>"), tools="block"),
+    # families of the candidates in candidates.json
+    # its reasoning mode is switched by a phrase in the system message; without "detailed thinking off" it opens
+    # every reply with <think> and had not reached a tool call after 120 tokens (0/16)
+    "nemo-llama": Family(_plain, stops=("<|eot_id|>", "<|end_of_text|>"), system_note="detailed thinking off"),
+    "nanbeige": Family(_plain, template={"enable_thinking": False}, stops=("<|im_end|>", "<|endoftext|>")),
+    # like Granite 4.0, the 4.1 template adds "You are a helpful assistant with access to the following tools"
+    # when it renders tools itself (rule 1), so the neutral block is used; measured again with it
+    "granite4d": Family(_granite_dense, template={"enable_thinking": False, "thinking": False},
+                        stops=("<|im_end|>", "<|end_of_text|>", "<|end_of_role|>"), tools="block"),
+    "gemma3": Family(_gemma, stops=("<end_of_turn>", "<eos>"), key_mapping=MISTRAL_KEYS, tools="block"),
+    "jamba": Family(lambda block: Site(block.feed_forward.down_proj), stops=("<|im_end|>", "<|endoftext|>")),
+    "dory": Family(_plain, stops=("<|im_end|>", "<|endoftext|>", "<|eot_id|>")),
+    "afm": Family(_plain, stops=("<|im_end|>", "<|end_of_text|>"), tools="block"),
+    "mistral3-text": Family(_plain, stops=("</s>",)),   # a Ministral 3 checkpoint saved as its text model only
+    "qwen3": Family(_plain, template={"enable_thinking": False}, stops=("<|im_end|>", "<|end_of_text|>", "<|endoftext|>")),
+    # Falcon-H1 runs Mamba and attention in parallel in every block, then a gated MLP whose output is scaled
+    "falcon-h1": Family(lambda block: Site(block.feed_forward.down_proj, out_scale=float(block.feed_forward.down_multiplier)),
+                        stops=("<|im_end|>", "<|end_of_text|>", "<|endoftext|>")),
+    "llama32": Family(_plain, stops=("<|eot_id|>", "<|end_of_text|>", "<|eom_id|>")),
     "smollm3": Family(_plain, template={"enable_thinking": False}, stops=("<|im_end|>", "<|end_of_text|>")),
 }

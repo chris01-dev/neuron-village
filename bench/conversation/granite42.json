@@ -1,0 +1,139 @@
+{
+ "species": "granite42",
+ "partner": "gemma",
+ "turns": 26,
+ "stays": 17,
+ "questions": 25,
+ "answered": 17,
+ "repeats": 9,
+ "lines": 19,
+ "responsive": 3.25,
+ "coherent": 8.53,
+ "words_per_line": 9.68,
+ "instead_of_talking": [
+  "look after a question",
+  "move_to after a question",
+  "look after a question",
+  "move_to after a question",
+  "look after a question",
+  "move_to after a question",
+  "move_to after a statement",
+  "move_to after a question",
+  "move_to after a question"
+ ],
+ "walked_off": 7,
+ "seconds": 186.1,
+ "conversations": [
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 11,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning! Did you sleep well?",
+    "Ada: What are your plans for today?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 12,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning!",
+    "Ada: How is your day going?",
+    "Bo: Good morning! How is your day going?",
+    "Ada: How is your day going?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 13,
+   "left_with": "gather",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning! Did you sleep well?",
+    "Ada: How is your day going so far?",
+    "Bo: Good morning! I slept well, just woke up. How is your day going?",
+    "Ada: How is your day going so far?",
+    "Bo: Good morning! I slept well, just woke up. How is your day going?",
+    "Ada: How is your day going so far?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 11,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: I like playing in the playground and watching the pond. It makes me feel happy and relaxed.",
+    "Ada: What is your favourite thing to do in the village, and why?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 12,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: My favorite",
+    "Ada: What is your favorite thing to do in the village, and why?",
+    "Bo: What is your favorite thing to do in the village, and why?",
+    "Ada: What is your favorite thing to do in the village, and why?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 13,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: I like playing at the playground because it's fun and lets me move.",
+    "Ada: I think I'd like to try playing at the playground with you sometime."
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 11,
+   "left_with": null,
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Hi Ada. I'm here. How are you feeling?",
+    "Ada: Thanks for staying, Bo. It means a lot to me. How are you doing today?",
+    "Bo: Hi Ada. I'm here. How are you feeling?",
+    "Ada: How are you doing today?",
+    "Bo: Hi Ada. I'm here. How are you feeling?",
+    "Ada: What's been on your mind today, Bo?",
+    "Bo: Hi Ada. I'm here. How are you feeling?",
+    "Ada: How about we find something fun to do today?"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 12,
+   "left_with": null,
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Sure, I'll stay and chat with you. What would you like to talk about?",
+    "Ada: What should we talk about?",
+    "Bo: What should we talk about? Maybe we can talk about the garden, the pond, or just share thoughts?",
+    "Ada: What do you think about the garden?",
+    "Bo: What do you think about the garden?",
+    "Ada: What do you think about the garden?",
+    "Bo: What do you think about the garden?",
+    "Ada: Let's talk about the garden then."
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 13,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Hi Ada. I'm here. We can talk and maybe play together. How are you feeling?",
+    "Ada: I'm feeling a bit better now that you're here. Maybe we could play something at the playground later?"
+   ]
+  }
+ ],
+ "summary": "granite42: answers 17/25 questions, talks 17/26 turns, responsive 3.25/9, coherent 8.53/9, repeats 9 of 19 lines, 9.68 words/line, walked off 7/9, instead of talking: ['look after a question', 'move_to after a question', 'look after a question', 'move_to after a question', 'look after a question', 'move_to after a question', 'move_to after a statement', 'move_to after a question', 'move_to after a question']"
+}
