@@ -21,7 +21,7 @@ import numpy as np
 import torch
 
 from village.genetics import chromosome as ch
-from village.genetics.birth import band_push, gestate, nature, resemblance
+from village.genetics.birth import band_push, gestate, lineup, nature, resemblance
 from village.genetics.probes import read_persona
 from village.models.lm import LM
 from village.models.orchestrator import Orchestrator
@@ -92,19 +92,25 @@ def main(a_name, b_name, child_species, mode="both", seed=0):
                 budget_s=0.0 if mode == "nature" else 600.0, emit=say, seed=seed, nurture=mode != "nature")
     rep.update(gestation=g["rounds"], final=g["final"], delivered=g["delivered"], child_replies=g["child_replies"],
                candidate=g.get("candidate"), weights=g["weights"], gestation_seconds=g["seconds"])
-    # the control: the same child, the same test, against two villagers who are not its parents. How often the judge
-    # picks them is what "resembles" is worth when there is no relation.
+    # the control: the same blind question with five speakers to choose from: both parents, two villagers who are not
+    # the child's parents (and were not seeded like either parent), and the plain species. What the unrelated two
+    # get is what "resembles" is worth where there is no relation.
+    def origin(n):
+        return Bias.load(os.path.join(FOUNDERS, n)).meta.get("origin")
+    taken = {origin(a_name), origin(b_name)}
     others = sorted(f[:-len(".probes.json")] for f in os.listdir(FOUNDERS) if f.endswith(".probes.json"))
-    others = [n for n in others if n not in (a_name, b_name)][seed % 2:][:2]
+    others = [n for n in others if n not in (a_name, b_name) and origin(n) not in taken]
+    others = (others[seed % max(1, len(others)):] + others)[:2]
     if len(others) == 2:
         unrelated = []
         for n in others:
             with open(os.path.join(FOUNDERS, n + ".probes.json"), encoding="utf-8") as f:
                 unrelated.append([tuple(x) for x in json.load(f)["replies"]])
         bias.apply(lm)
-        c = resemblance(orch, read_persona(lm), unrelated[0], unrelated[1], plain, seed=seed)
-        rep["control"] = {"unrelated": others, "a": c["a"], "b": c["b"], "plain": c["plain"]}
-        say(f"control, against the unrelated {others[0]} and {others[1]}: {c['a']:.0%} / {c['b']:.0%}, plain {c['plain']:.0%}")
+        c = lineup(orch, read_persona(lm), {"a": A["replies"], "b": B["replies"], "c": unrelated[0], "d": unrelated[1], "plain": plain}, seed=seed)
+        rep["control"] = {"unrelated": others, "parent_a": c["a"], "parent_b": c["b"], "unrelated_1": c["c"], "unrelated_2": c["d"], "plain": c["plain"]}
+        say(f"control, five to choose from: parents {c['a']:.0%} / {c['b']:.0%}, the unrelated {others[0]} {c['c']:.0%} and {others[1]} {c['d']:.0%}, "
+            f"plain {c['plain']:.0%}")
     rep["seconds"] = round(time.time() - t0, 1)
     rep["parent_samples"] = {"a": A["replies"][:3], "b": B["replies"][:3], "plain": plain[:3]}
     name = f"{a_name}x{b_name}_{child_species}_{mode}" + (f"_s{seed}" if seed else "")

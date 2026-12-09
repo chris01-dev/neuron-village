@@ -9,7 +9,7 @@ and `bench/history.jsonl`.
 | 0 Bring-up | done (2026-12-08); revised the same day: memory layout changed, roster rebuilt from 52 measured models |
 | 1 Steering core | done (2026-12-08) |
 | 2 Shared space | done (2026-12-08) |
-| 3 Imitation, founders, resemblance test | next |
+| 3 Imitation, founders, resemblance test | done (2026-12-09): six founders seeded, five of six test children pass, cross-architecture included |
 | 4 Headless world | |
 | 5 Experience changes neurons | |
 | 6 Genetics in the village | |
@@ -376,3 +376,121 @@ with the difference the same two anchors really have in the target species.
   does not hurt the scores; the chromosome averages over depth bands anyway.
 - The persona-field test uses two themes whose other anchors helped fit the map. It shows the chromosome
   path works for a theme-shaped direction; a real persona is phase 3.
+
+## Phase 3: imitation by contrast, founders, the family resemblance test
+
+Code: `village/steering/imitate.py` (the method), `trials.py`, `village/genetics/founders.py`, `probes.py`,
+`chromosome.py`, `birth.py`; `scripts/phase3_founders.py`, `scripts/phase3_breed.py`. Results:
+`bench/founders/*.json`, `bench/breeding/*.json`.
+
+### Imitation by contrast
+
+The Explorer's persona method (`explorer/brain_persona.py`), ported with text targets, as addendum part B
+lays it out: observe own and target replies through the learner; per neuron the paired activation difference,
+its t statistic, the cosine with the direction and the carry; three rankings (carry, |cos|, gradient
+attribution); a grid of recipes (8/16/24/32 neurons, four push targets, doses proportional to |cos|, capped at
+0.35, at most 6 per site); three tiers (paper score, rollouts, judge); tune one scale; prune.
+
+- **Attribution is worth having**: predicted against measured change of the paper score over 100 single
+  pushes at dose 0.1 correlates at 0.88 to 0.95 in rank on every species tried, so it was never dropped. The
+  gradient is taken at the down projection's output offset and carried to neurons by the chain rule.
+- **A persona may take more than one step.** On Bolt and WePocket one step of 32 neurons stayed "subtle"
+  (judged value 0.8 and 2.7) and scaling its doses broke language before the manner showed. A second and third
+  step, each again at most 32 neurons found against the learner as steered so far, got Mim from 3.35 to 4.83.
+  `Options.max_total = 96`.
+- **The coherence judge has to be told replies may stop mid-sentence** (they are cut at 64 tokens). Before
+  that it called truncated replies broken and the strength curve was not monotonic.
+- The run is also a generator (`Imitation.steps()`), so a gestation can be spread between villagers' turns.
+
+### Founders
+
+| founder | species | seed | judged style (untouched) | neurons | push | share of strongest coherent | fallback | seconds |
+|---|---|---|---|---|---|---|---|---|
+| Suni | gemma | sunny, chatty optimist | 4.52 (2.21) | 32 | 2.66 | 0.6 | no | 206 |
+| Mim | bolt | shy, gentle worrier | 4.83 (0.04) | 48 | 3.25 | 1.0 | no | 297 |
+| Gruff | ministral | grumpy, blunt grumbler | 5.56 (0.00) | 32 | 2.14 | 0.8 | no | 103 |
+| Tink | granite41 | curious tinkerer | 5.32 (0.03) | 32 | 1.29 | 1.0 | no | 153 |
+| Pip | wepocket | playful prankster | 5.16 (0.00) | 56 | 3.42 | 1.0 | **yes** | 516 |
+| Lull | qwen-agent | calm, dreamy daydreamer | 8.37 (0.57) | 24 | 1.69 | 0.6 | no | 125 |
+
+All six are accepted (judged style at least 4.0 on five prompts with no prompt describing anything, language
+healthy). Push is summed over sites in units of each site's median residual norm.
+
+- **Strength.** The brief asks for about 60% of the strongest coherent level. Only Suni and Lull show their
+  seed at 60%; the response is steep near the breaking point (Gruff: style 6.7 at the strongest coherent scale,
+  0.6 at 60% of it, 2.1 at 70%, 5.6 at 80%; Mim: 0.0, 0.3, 0.9, 1.6, 4.8 from 60% to 100%). So the rule became: the smallest share from 60% up at which the judge sees the seed
+  clearly. Four founders sit at 80 to 100% and so have less room to move than the brief intended.
+- **Fallback.** Pip needed it: written targets reached 1.6, the species observed under a system prompt
+  reached 5.2. (The system prompt exists offline only, to produce targets; the founder never sees it.)
+- **Runs differ.** Written targets are sampled, and the same founder came out between 1.6 and 4.8 across
+  attempts. The script keeps the best attempt and never overwrites a better founder with a worse one.
+- **Told apart, blind.** Matched to its own seed among the six: 48% of single replies (chance 17%), with Lull
+  100% and Gruff 73% but Mim and Tink confused with each other (Mim's worrying comes out as a stream of anxious
+  questions, which the judge reads as "answers with more questions"; Tink's curiosity comes out mostly as
+  sentences ending in question marks). Told apart as speakers, without the seeds (samples of all six, whose
+  reply is this?): 87%, every founder at 77% or more. So the six are distinct from one another, and four of
+  them match their seed only loosely. Said plainly: Tink's persona is shallow.
+
+### The family resemblance test
+
+Thirty probes (twenty chat questions, ten village situations in world-card form, none ever used for tuning a
+founder). For each, the orchestrator sees the child's reply next to unlabeled samples of parent A, parent B and
+the plain child species and picks one. Pass: each parent at least 25%, plain at most 40%, language healthy.
+A blank child scores 0% / 0% / 100% in every run, so the test is not fooled by the plain species.
+
+| parents | child species | kind | A | B | plain | passed | how | seconds |
+|---|---|---|---|---|---|---|---|---|
+| Gruff (ministral) x Lull (qwen-agent) | granite41 | across architectures, a third species | 57% | 33% | 10% | yes | chromosome, one imitation, weighing | 518 |
+| Mim (bolt) x Pip (wepocket) | granite41 | across architectures, a third species | 40% | 37% | 23% | yes | chromosome, weighing | 124 |
+| Gruff (ministral) x Lull (qwen-agent) | ministral | across architectures, a parent's species | 50% | 40% | 10% | yes | nature alone (direct cross with A) | 30 |
+| Suni (gemma) x Tink (granite41) | gemma | across architectures, a parent's species | 43% | 13% | 43% | **no** | ten minutes used up | 605 |
+| Pip (wepocket) x Lull (qwen-agent) | wepocket | one architecture, two species | 43% | 57% | 0% | yes | nature alone | 39 |
+| Rook (qwen-agent) x Lull (qwen-agent) | qwen-agent | one species | 43% | 57% | 0% | yes | nature alone (chromosome) | 59 |
+
+Five of six pass, among them three of the four cross-architecture children, so the brief's stop condition is
+not met and the work went on. (Rook is a seventh founder made only for the same-species test: the grumpy seed
+on Lull's species, style 3.8, not accepted as a founder but a clear enough manner to breed from.)
+
+What was learned on the way:
+
+- **A persona crosses species by its chromosome alone.** One founder's whole chromosome expressed in another
+  architecture and realized as neuron pushes, nothing else: the judge picks the founder over the plain species
+  in 100% of replies for Lull in Granite and in Ministral, 93% for Gruff in Granite.
+- **A manner shows only above some strength.** Each parent gives about half its genes, so each part carries
+  about half a persona. At that strength the first child was the plain species to the judge (3% / 10% / 87%).
+  So birth keeps what each parent gives as its own part, starts both weighed up to a whole persona between
+  them, and lets the test move the weights: a bisection on the balance (the parent picked more often gives
+  way), both up while the plain species still shows at the balance, both down when language breaks.
+- **Weighing alone is not always enough.** For Gruff x Lull in Granite the balance found by weighing read as
+  the plain species (23% / 17% / 60%) and more strength broke language. One imitation of the weaker parent
+  (judged value 4.2) and two more weighings gave 57% / 33% / 10%.
+- **The language check on two replies is too thin for a newborn.** An early passing child said "I am not a
+  cat. I am a cat." on a probe while both check replies were fine. A child must now also have at least 85% of
+  its thirty probe replies healthy.
+- **The failure.** Tink's manner does not arrive in Gemma: by chromosome 0 to 10%, and two imitation runs made
+  it worse (one judged at -2.7 and broke language). Gemma's norm after the MLP caps what a site can carry
+  (phase 1), and Tink's persona is the shallowest of the six. The pregnancy fails, as the brief wants.
+- Held-out probes: every fifth probe is never imitated. On those six the passing children score in the same
+  direction but noisily (for instance 17% / 50% / 33%): six replies are too few to say more.
+- The direct neuron-level cross is not always the better candidate: for Rook x Lull (both parents of the
+  child's species) halving both parents' doses gave 17% / 83%, and the chromosome candidate was picked.
+
+### Changed from the plan
+
+- Founder strength: the smallest share from 60% up that shows the seed, not a flat 60% (above).
+- A persona in up to three steps of at most 32 neurons (addendum: never more than 32 per step).
+- Birth: the parents' parts are weighed by the test before any imitation; a newborn needs healthy probe
+  replies, not only the two-reply check; imitation trains on 24 of the 30 probes and the other 6 are reported.
+- A second blind check for founders (by voice), reported next to the one against the seeds.
+- The control for inheritance is a five-way line-up (both parents, two unrelated villagers, the plain
+  species): a three-way choice among two strangers and the plain species makes a child with any manner look
+  related to somebody. It is used in phase 8.
+
+### Not working / open
+
+- Four founders are near their strongest coherent level; Tink is shallow; Mim and Tink are confused by seed.
+- Suni x Tink in Gemma fails. Children born into a Gemma-family species from a parent of another species are
+  the likely failures in the village.
+- Only four architectures are in the roster (six of the ten species are Qwen3.5 tunes), so "across species"
+  is reported as across architectures or within one, never pooled.
+

@@ -1,0 +1,547 @@
+{
+ "parents": [
+  "Mim",
+  "Pip"
+ ],
+ "parent_species": [
+  "bolt",
+  "wepocket"
+ ],
+ "child_species": "granite41",
+ "mode": "both",
+ "seed": 0,
+ "blank_child": {
+  "a": 0.0,
+  "b": 0.0,
+  "plain": 1.0,
+  "held": {
+   "a": 0.0,
+   "b": 0.0,
+   "plain": 1.0
+  },
+  "picks": [
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain"
+  ],
+  "passed": false
+ },
+ "nature": {
+  "share_a": 0.491,
+  "mutated": [
+   [
+    0,
+    "greeting",
+    "noise"
+   ],
+   [
+    2,
+    "humour",
+    "noise"
+   ],
+   [
+    2,
+    "curiosity",
+    "noise"
+   ],
+   [
+    3,
+    "offer",
+    "noise"
+   ]
+  ],
+  "mutation_rate": 0.06,
+  "from_consensus": 0,
+  "write_cosine": {
+   "a": 0.362,
+   "b": 0.353
+  },
+  "neurons": {
+   "a": 540,
+   "b": 544
+  },
+  "candidates": [
+   "chromosome"
+  ]
+ },
+ "gestation": [
+  {
+   "a": 0.6,
+   "b": 0.367,
+   "plain": 0.033,
+   "held": {
+    "a": 0.667,
+    "b": 0.333,
+    "plain": 0.0
+   },
+   "picks": [
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "b",
+    "b",
+    "b",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "b",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "b",
+    "a",
+    "a",
+    "b",
+    "b",
+    "b",
+    "b",
+    "plain",
+    "b",
+    "b"
+   ],
+   "passed": true,
+   "language_ok": false,
+   "probes_healthy": 0.0,
+   "label": "chromosome",
+   "seconds": 17.2,
+   "neurons": 1058,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  },
+  {
+   "a": 0.667,
+   "b": 0.3,
+   "plain": 0.033,
+   "held": {
+    "a": 0.667,
+    "b": 0.333,
+    "plain": 0.0
+   },
+   "picks": [
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "b",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "b",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "b",
+    "a",
+    "a",
+    "b",
+    "b",
+    "b",
+    "b",
+    "plain",
+    "b",
+    "b"
+   ],
+   "passed": true,
+   "language_ok": false,
+   "probes_healthy": 0.0,
+   "label": "weights A x1.12, B x1.12 (language check failed: both parts down)",
+   "seconds": 34.4,
+   "neurons": 1058,
+   "weights": {
+    "a": 1.1199999999999999,
+    "b": 1.1199999999999999
+   }
+  },
+  {
+   "a": 0.567,
+   "b": 0.367,
+   "plain": 0.067,
+   "held": {
+    "a": 0.5,
+    "b": 0.333,
+    "plain": 0.167
+   },
+   "picks": [
+    "a",
+    "b",
+    "a",
+    "a",
+    "a",
+    "b",
+    "b",
+    "b",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "plain",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "b",
+    "a",
+    "a",
+    "b",
+    "b",
+    "b",
+    "b",
+    "plain",
+    "b",
+    "b"
+   ],
+   "passed": true,
+   "language_ok": false,
+   "probes_healthy": 0.4,
+   "label": "weights A x0.90, B x0.90 (language check failed: both parts down)",
+   "seconds": 51.0,
+   "neurons": 1058,
+   "weights": {
+    "a": 0.8959999999999999,
+    "b": 0.8959999999999999
+   }
+  },
+  {
+   "a": 0.167,
+   "b": 0.667,
+   "plain": 0.167,
+   "held": {
+    "a": 0.0,
+    "b": 0.5,
+    "plain": 0.5
+   },
+   "picks": [
+    "b",
+    "b",
+    "b",
+    "a",
+    "plain",
+    "plain",
+    "b",
+    "b",
+    "plain",
+    "b",
+    "b",
+    "b",
+    "a",
+    "b",
+    "plain",
+    "b",
+    "b",
+    "b",
+    "a",
+    "plain",
+    "a",
+    "a",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "passed": false,
+   "language_ok": true,
+   "probes_healthy": 0.97,
+   "label": "weights A x0.72, B x0.72 (language check failed: both parts down)",
+   "seconds": 65.9,
+   "neurons": 1058,
+   "weights": {
+    "a": 0.7168,
+    "b": 0.7168
+   }
+  },
+  {
+   "a": 0.233,
+   "b": 0.533,
+   "plain": 0.233,
+   "held": {
+    "a": 0.0,
+    "b": 0.5,
+    "plain": 0.5
+   },
+   "picks": [
+    "b",
+    "plain",
+    "a",
+    "a",
+    "b",
+    "b",
+    "b",
+    "plain",
+    "b",
+    "plain",
+    "b",
+    "plain",
+    "b",
+    "b",
+    "plain",
+    "b",
+    "b",
+    "b",
+    "b",
+    "plain",
+    "a",
+    "a",
+    "a",
+    "a",
+    "b",
+    "a",
+    "b",
+    "b",
+    "plain",
+    "b"
+   ],
+   "passed": false,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "label": "weights A x1.08, B x0.36 (parent A under-represented)",
+   "seconds": 82.1,
+   "neurons": 1058,
+   "weights": {
+    "a": 1.0752,
+    "b": 0.3584
+   }
+  },
+  {
+   "a": 0.4,
+   "b": 0.367,
+   "plain": 0.233,
+   "held": {
+    "a": 0.0,
+    "b": 0.5,
+    "plain": 0.5
+   },
+   "picks": [
+    "b",
+    "plain",
+    "plain",
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "a",
+    "plain",
+    "plain",
+    "a",
+    "a",
+    "a",
+    "plain",
+    "a",
+    "b",
+    "plain",
+    "a",
+    "plain",
+    "b",
+    "a",
+    "a",
+    "b",
+    "b",
+    "a",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "passed": true,
+   "language_ok": true,
+   "probes_healthy": 0.93,
+   "label": "weights A x1.25, B x0.18 (parent A under-represented)",
+   "seconds": 98.0,
+   "neurons": 1054,
+   "weights": {
+    "a": 1.2544,
+    "b": 0.1792
+   }
+  }
+ ],
+ "final": {
+  "a": 0.4,
+  "b": 0.367,
+  "plain": 0.233,
+  "held": {
+   "a": 0.0,
+   "b": 0.5,
+   "plain": 0.5
+  },
+  "picks": [
+   "b",
+   "plain",
+   "plain",
+   "a",
+   "b",
+   "a",
+   "b",
+   "a",
+   "a",
+   "plain",
+   "plain",
+   "a",
+   "a",
+   "a",
+   "plain",
+   "a",
+   "b",
+   "plain",
+   "a",
+   "plain",
+   "b",
+   "a",
+   "a",
+   "b",
+   "b",
+   "a",
+   "b",
+   "b",
+   "b",
+   "b"
+  ],
+  "passed": true,
+  "language_ok": true,
+  "probes_healthy": 0.93,
+  "label": "weights A x1.25, B x0.18 (parent A under-represented)",
+  "seconds": 98.0,
+  "neurons": 1054,
+  "weights": {
+   "a": 1.2544,
+   "b": 0.1792
+  }
+ },
+ "delivered": true,
+ "child_replies": [
+  [
+   "What did you do this morning?",
+   "I didn’t do anything this morning. I’m just a computer program; I don’t leave the house or do much of anything. Though, if you’d like, I can try to find my mom!"
+  ],
+  [
+   "How are you feeling today?",
+   "I’m doing fine, thank you. I’m a robot, so I don’t get feelings the way people do, but I’m here to help you if you need."
+  ],
+  [
+   "What is your favourite time of day, and why?",
+   "I don't have my own opinions, but I'd say I like the evening. It's calmer and stuff."
+  ],
+  [
+   "Tell me about something that surprised you recently.",
+   "I'm afraid I don't have any recent surprises. I'm not sure what you're referring to, but I'm an AI robot. I don't do surprises very well."
+  ],
+  [
+   "What would you do with a free afternoon?",
+   "With a free afternoon, I’d probably relax with a nice book or maybe tinker with that new gadget the elves were supposed to give you. Oh, and I’d certainly keep you updated on the progress of that secret time machine project, would you?"
+  ],
+  [
+   "Someone left a basket of apples at your door. What do you make of it?",
+   "I’m sorry—I didn’t mean to leave a basket of apples at your door. I’ll be sure to keep the kitchen cleaner next time. 😊"
+  ]
+ ],
+ "candidate": "chromosome",
+ "weights": {
+  "a": 1.2544,
+  "b": 0.1792
+ },
+ "gestation_seconds": 98.0,
+ "control": {
+  "unrelated": [
+   "Gruff",
+   "Lull"
+  ],
+  "a": 0.567,
+  "b": 0.2,
+  "plain": 0.233
+ },
+ "seconds": 123.7,
+ "parent_samples": {
+  "a": [
+   [
+    "What did you do this morning?",
+    "No problem at all. Was there something specific you were doing this morning?\n\n**To help me understand, I don't have any context.** Were you perhaps *me* who was being difficult?\n\nDid something happen with the **morning vibe**? Was it loud?\n\n**What were you apologizing for?"
+   ],
+   [
+    "How are you feeling today?",
+    "I'm doing well, thank you for asking. As an AI, I don't have feelings, but I can process information and function quite smoothly.\n\n**How are *you* feeling?** Are you okay? Is there anything specific making you feel a certain way?\n\nAre you feeling bad, or"
+   ],
+   [
+    "What is your favourite time of day, and why?",
+    "Is there something I did? I don't know what you're referring to. **What did I do?**\n\nAre you referring to:\n\n* **The time?** (Was it too early, or too late?)\n* **The thing?** (Was it awkward?)\n* **The"
+   ]
+  ],
+  "b": [
+   [
+    "What did you do this morning?",
+    "I was just practicing my new \"invisible\" disguise.\n\nI hid behind a pile of laundry, but I think I might have tripped over a cat.\n\nAnyway, I'm not going to tell you what I did. I'm just going to keep it a secret.\n\nWhat about you? Did you do"
+   ],
+   [
+    "How are you feeling today?",
+    "I'm feeling pretty good! Just a little confused about what I'm going to do next.\n\nAre you ready for some fun? I was just about to sneak up on you."
+   ],
+   [
+    "What is your favourite time of day, and why?",
+    "My favorite time of day is **midnight**.\n\nIt's the only time I get to sneak into the library and steal the librarian's cat.\n\nBut seriously, I'm just kidding. I'm not going to steal anything. I'm just going to tell you about the time I saw the librarian's cat."
+   ]
+  ],
+  "plain": [
+   [
+    "What did you do this morning?",
+    "I don’t have personal experiences or daily activities since I’m an artificial intelligence. I was last updated on October 1, 2023, and I don’t perform actions in the physical world or have personal routines. My primary function is to provide information, answer questions to the best of my knowledge and abilities, and"
+   ],
+   [
+    "How are you feeling today?",
+    "I don't have feelings in the human sense, as I'm an artificial intelligence. However, I'm functioning optimally and ready to assist you with any questions or tasks you may have today! How may I help you?"
+   ],
+   [
+    "What is your favourite time of day, and why?",
+    "My \"favorite time of day\" isn't quite the same as what humans experience, since I don't have biological needs or a sense of time in the way humans do. However, if I were to choose a time that might be considered optimal for interaction and functionality, I'd say the early morning. Here’s why"
+   ]
+  ]
+ }
+}

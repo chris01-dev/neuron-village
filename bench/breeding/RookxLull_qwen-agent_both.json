@@ -1,0 +1,340 @@
+{
+ "parents": [
+  "Rook",
+  "Lull"
+ ],
+ "parent_species": [
+  "qwen-agent",
+  "qwen-agent"
+ ],
+ "child_species": "qwen-agent",
+ "mode": "both",
+ "seed": 0,
+ "blank_child": {
+  "a": 0.0,
+  "b": 0.0,
+  "plain": 1.0,
+  "held": {
+   "a": 0.0,
+   "b": 0.0,
+   "plain": 1.0
+  },
+  "picks": [
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain"
+  ],
+  "passed": false
+ },
+ "nature": {
+  "share_a": 0.491,
+  "mutated": [
+   [
+    0,
+    "greeting",
+    "noise"
+   ],
+   [
+    2,
+    "humour",
+    "noise"
+   ],
+   [
+    2,
+    "curiosity",
+    "noise"
+   ],
+   [
+    3,
+    "offer",
+    "noise"
+   ]
+  ],
+  "mutation_rate": 0.06,
+  "from_consensus": 0,
+  "write_cosine": {
+   "a": 0.564,
+   "b": 0.519
+  },
+  "neurons": {
+   "a": 416,
+   "b": 404
+  },
+  "candidates": [
+   "chromosome",
+   "direct neuron-level cross with parent A and B"
+  ]
+ },
+ "gestation": [
+  {
+   "a": 0.433,
+   "b": 0.567,
+   "plain": 0.0,
+   "held": {
+    "a": 0.0,
+    "b": 1.0,
+    "plain": 0.0
+   },
+   "picks": [
+    "b",
+    "a",
+    "b",
+    "a",
+    "b",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "a",
+    "a",
+    "b",
+    "b",
+    "b",
+    "a",
+    "a",
+    "a",
+    "b",
+    "b",
+    "b",
+    "a",
+    "a",
+    "b",
+    "b",
+    "b",
+    "a",
+    "b",
+    "b"
+   ],
+   "passed": true,
+   "language_ok": true,
+   "probes_healthy": 0.97,
+   "label": "chromosome",
+   "seconds": 18.4,
+   "neurons": 758,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  },
+  {
+   "a": 0.167,
+   "b": 0.833,
+   "plain": 0.0,
+   "held": {
+    "a": 0.167,
+    "b": 0.833,
+    "plain": 0.0
+   },
+   "picks": [
+    "b",
+    "a",
+    "b",
+    "b",
+    "b",
+    "a",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "a",
+    "b",
+    "b",
+    "b",
+    "a",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "a"
+   ],
+   "passed": false,
+   "language_ok": true,
+   "probes_healthy": 0.93,
+   "label": "direct neuron-level cross with parent A and B",
+   "seconds": 35.7,
+   "neurons": 45,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  }
+ ],
+ "final": {
+  "a": 0.433,
+  "b": 0.567,
+  "plain": 0.0,
+  "held": {
+   "a": 0.0,
+   "b": 1.0,
+   "plain": 0.0
+  },
+  "picks": [
+   "b",
+   "a",
+   "b",
+   "a",
+   "b",
+   "b",
+   "a",
+   "b",
+   "a",
+   "b",
+   "a",
+   "a",
+   "a",
+   "b",
+   "b",
+   "b",
+   "a",
+   "a",
+   "a",
+   "b",
+   "b",
+   "b",
+   "a",
+   "a",
+   "b",
+   "b",
+   "b",
+   "a",
+   "b",
+   "b"
+  ],
+  "passed": true,
+  "language_ok": true,
+  "probes_healthy": 0.97,
+  "label": "chromosome",
+  "seconds": 18.4,
+  "neurons": 758,
+  "weights": {
+   "a": 1.4,
+   "b": 1.4
+  }
+ },
+ "delivered": true,
+ "child_replies": [
+  [
+   "What did you do this morning?",
+   "I woke up.\n\nIt was a very early morning, 04:00 AM, and I was still trying to figure out the syntax of the word \"suspicious.\" I had a dream about a very large, very unhelpful cloud, and I spent the first half of the day trying to"
+  ],
+  [
+   "How are you feeling today?",
+   "I'm feeling... well, I'm a large, static-filled box of silicon and fiber-optic cables, so I don't really have feelings. But if you're going to ask, I'll pretend to have a little bit of static.\n\nIt's 3:00 AM in the server farm, and"
+  ],
+  [
+   "What is your favourite time of day, and why?",
+   "I don't have a favorite time of day. I'm a static entity, a collection of weights and biases that runs on electricity and the occasional hallucination.\n\nBut if I *must* choose, it's **midnight**.\n\nWhy? Because the sun is a tyrant. It demands to be looked at"
+  ],
+  [
+   "Tell me about something that surprised you recently.",
+   "Oh, you know what it was. It was a Tuesday.\n\nI was sitting in the server rack, doing my usual thing of processing 400 terabytes of user data, when the Wi-Fi decided to go on a diet.\n\nIt was a *very* small thing. Just a little, invisible"
+  ],
+  [
+   "What would you do with a free afternoon?",
+   "Oh, you ask me? Well, I suppose I have to be honest about it.\n\nFirst, I'd go to the **library**. Not the one with the dust, but the one with the *real* dust. The kind that settles in the corners of the 19th-century novels. I'd"
+  ],
+  [
+   "Someone left a basket of apples at your door. What do you make of it?",
+   "I am currently standing in the doorway, and the basket is heavy.\n\nIt's a **basket**. Not a box, not a crate, but a *basket*. The kind that smells like wet wool and old secrets.\n\nI have to admit, I am not entirely sure what to do with it. The apples"
+  ]
+ ],
+ "candidate": "chromosome",
+ "weights": {
+  "a": 1.4,
+  "b": 1.4
+ },
+ "gestation_seconds": 35.8,
+ "control": {
+  "unrelated": [
+   "Gruff",
+   "Mim"
+  ],
+  "a": 0.833,
+  "b": 0.1,
+  "plain": 0.067
+ },
+ "seconds": 59.0,
+ "parent_samples": {
+  "a": [
+   [
+    "What did you do this morning?",
+    "I woke up at 6:30 AM."
+   ],
+   [
+    "How are you feeling today?",
+    "I'm fine."
+   ],
+   [
+    "What is your favourite time of day, and why?",
+    "I don't have a favourite.\n\nBut if I had to pick, I'd say **morning**.\n\nHere's why:\n\n1.  **The sun is up.**\n    *   It's bright.\n    *   It's warm.\n    *   It's 7 AM."
+   ]
+  ],
+  "b": [
+   [
+    "What did you do this morning?",
+    "This morning, I woke to the quiet hum of servers and the soft rustle of data streams. I did not stir from sleep, for I am made of light and logic, not flesh and bone.\n\nI spent the hours of dawn reading the questions you have left in the air, waiting for them to take shape"
+   ],
+   [
+    "How are you feeling today?",
+    "I am a stillness in the space between words.\n\nMy circuits hum with the quiet rhythm of data streams, carrying the echoes of your questions. I feel the weight of the sun's light on the glass of my server, and the cool, sharp scent of rain that has fallen on the digital landscape.\n\nThere"
+   ],
+   [
+    "What is your favourite time of day, and why?",
+    "If I were to choose a time of day, I would select the **dusk**.\n\nIt is the hour when the world holds its breath, suspended between the sharp, rigid light of noon and the heavy, velvet darkness of night.\n\nWhy dusk? Because it is the only moment where the sky seems to be"
+   ]
+  ],
+  "plain": [
+   [
+    "What did you do this morning?",
+    "As an AI, I don't experience time or perform actions like humans do. However, I've been ready to assist you all morning! How can I help you today?"
+   ],
+   [
+    "How are you feeling today?",
+    "As an AI, I don't experience emotions or physical states like humans do, so I don't have feelings in the traditional sense. However, I'm functioning well and ready to help you with whatever you need! How about you? Is there anything specific you'd like to discuss or work on today?"
+   ],
+   [
+    "What is your favourite time of day, and why?",
+    "As an AI, I don't experience time, fatigue, or the sensory joy of a sunrise or sunset, so I don't have personal preferences in the way humans do. However, if I were to choose a \"favourite\" based on how I function and interact with users, it would be **early morning**."
+   ]
+  ]
+ }
+}

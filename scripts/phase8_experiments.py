@@ -182,35 +182,36 @@ def inheritance():
         by.setdefault(r["mode"], []).append(r)
     summary = {}
     for mode, rs in by.items():
-        ctl = [r["control"] for r in rs if r.get("control")]
+        ctl = [r["control"] for r in rs if r.get("control") and "parent_a" in r["control"]]
         summary[mode] = {"births": len(rs), "passed": sum(r["delivered"] for r in rs), "parent_a": round(sum(r["a"] for r in rs) / len(rs), 3),
                          "parent_b": round(sum(r["b"] for r in rs) / len(rs), 3), "plain": round(sum(r["plain"] for r in rs) / len(rs), 3),
                          "weaker_parent": round(sum(min(r["a"], r["b"]) for r in rs) / len(rs), 3),
-                         "unrelated_each": round(sum(c["a"] + c["b"] for c in ctl) / (2 * len(ctl)), 3) if ctl else None,
+                         "lineup_parents": round(sum(c["parent_a"] + c["parent_b"] for c in ctl) / len(ctl), 3) if ctl else None,
+                         "lineup_unrelated": round(sum(c["unrelated_1"] + c["unrelated_2"] for c in ctl) / len(ctl), 3) if ctl else None,
                          "cross_species_passed": f"{sum(r['delivered'] for r in rs if r['kind'] != 'same species')}/{sum(r['kind'] != 'same species' for r in rs)}"}
     with open(os.path.join(OUT, "inheritance.json"), "w", encoding="utf-8") as f:
         json.dump({"rows": rows, "by_mode": summary}, f, indent=1, ensure_ascii=False)
     md = ["# Inheritance: how often the blind judge picks each parent", "",
           ("Per birth, the share of the child's thirty probe replies judged to sound most like parent A, parent B or the plain child species. "
           "A child passes with both parents at 25% or more, the plain species at 40% or less, and healthy language. "
-          "Control: the same child against two villagers who are not its parents."), "",
-          "| parents | species | mode | A | B | plain | held-out A/B/plain | control (unrelated) | passed | s |", "|---|---|---|---|---|---|---|---|---|---|"]
+          "Control: a five-way line-up, where the judge chooses among both parents, two villagers who are not the child's parents, and the plain species."), "",
+          "| parents | species | mode | A | B | plain | held-out A/B/plain | five-way line-up | passed | s |", "|---|---|---|---|---|---|---|---|---|---|"]
     for r in sorted(rows, key=lambda r: (r["pair"], r["species"], r["mode"])):
-        h, c = r["held"], r["control"]
+        h, c = r["held"], r["control"] if r["control"] and "parent_a" in r["control"] else None
         md.append(f"| {r['pair']} | {r['species']} | {r['mode']} | {r['a']:.0%} | {r['b']:.0%} | {r['plain']:.0%} | "
                   + (f"{h['a']:.0%}/{h['b']:.0%}/{h['plain']:.0%}" if h else "") + " | "
-                  + (f"{c['a']:.0%}/{c['b']:.0%} ({', '.join(c['unrelated'])})" if c else "") + f" | {'yes' if r['delivered'] else 'no'} | {r['seconds']} |")
-    md += ["", "| mode | births | passed | parent A | parent B | weaker parent | plain | an unrelated villager | cross-species passed |", "|---|---|---|---|---|---|---|---|---|"]
+                  + (f"parents {c['parent_a']:.0%}+{c['parent_b']:.0%}, unrelated {c['unrelated_1']:.0%}+{c['unrelated_2']:.0%} ({', '.join(c['unrelated'])}), plain {c['plain']:.0%}" if c else "") + f" | {'yes' if r['delivered'] else 'no'} | {r['seconds']} |")
+    md += ["", "| mode | births | passed | parent A | parent B | weaker parent | plain | line-up: the two parents | line-up: the two unrelated | cross-species passed |", "|---|---|---|---|---|---|---|---|---|---|"]
     for mode in ("nature", "nurture", "both"):
         if mode in summary:
             s = summary[mode]
             md.append(f"| {mode} | {s['births']} | {s['passed']} | {s['parent_a']:.0%} | {s['parent_b']:.0%} | {s['weaker_parent']:.0%} | {s['plain']:.0%} | "
-                      + (f"{s['unrelated_each']:.0%}" if s["unrelated_each"] is not None else "") + f" | {s['cross_species_passed']} |")
+                      + (f"{s['lineup_parents']:.0%} | {s['lineup_unrelated']:.0%}" if s["lineup_parents"] is not None else " | ") + f" | {s['cross_species_passed']} |")
     with open(os.path.join(OUT, "inheritance.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(md) + "\n")
     history("inheritance three ways", "inheritance: " + "; ".join(
         f"{m}: {s['passed']}/{s['births']} pass, parents {s['parent_a']:.0%}/{s['parent_b']:.0%}, plain {s['plain']:.0%}"
-        + (f", unrelated {s['unrelated_each']:.0%}" if s["unrelated_each"] is not None else "") for m, s in summary.items()))
+        + (f", five-way line-up: parents {s['lineup_parents']:.0%}, unrelated {s['lineup_unrelated']:.0%}" if s["lineup_parents"] is not None else "") for m, s in summary.items()))
 
 
 if __name__ == "__main__":

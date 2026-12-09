@@ -215,3 +215,5 @@
 {"phase": 3, "what": "breeding PipxLull_wepocket_both", "time": "2026-12-09 00:12:48", "summary": "Pip (wepocket) x Lull (qwen-agent) -> wepocket, both: A 43%, B 57%, plain 0%, DELIVERED (blank child: 0%/0%/100%), 50.5 s"}
 {"phase": 3, "what": "breeding SunixTink_gemma_both", "time": "2026-12-09 00:24:17", "summary": "Suni (gemma) x Tink (granite41) -> gemma, both: A 43%, B 13%, plain 43%, not delivered (blank child: 0%/0%/100%), 618.9 s"}
 {"phase": 3, "what": "founder Rook", "time": "2026-12-09 00:30:23", "summary": "Rook (qwen-agent): NOT accepted, style 3.83 (untouched 0.03), 24 neurons, share 1.0 of the strongest coherent level, fallback True, 353.3 s"}
+{"phase": 3, "what": "breeding RookxLull_qwen-agent_both", "time": "2026-12-09 00:32:00", "summary": "Rook (qwen-agent) x Lull (qwen-agent) -> qwen-agent, both: A 43%, B 57%, plain 0%, DELIVERED (blank child: 0%/0%/100%), 59.0 s"}
+{"phase": 3, "what": "breeding MimxPip_granite41_both", "time": "2026-12-09 00:34:53", "summary": "Mim (bolt) x Pip (wepocket) -> granite41, both: A 40%, B 37%, plain 23%, DELIVERED (blank child: 0%/0%/100%), 123.7 s"}

@@ -79,9 +79,10 @@ def strongest_coherent(im, recipe, cap=1.0, emit=None):
 
 def settle(im, res, seed, emit=None):
     """A found recipe at its founder strength: about 60% of the strongest coherent level - but the persona has to
-    show. On the first founder tried (Ministral, grumpy) the judged style was 4.3 at the strongest coherent scale and
-    1.6 at 60% of it: the response is steep near the breaking point. So the strength is the smallest share from 60%
-    up at which the judge sees the seed clearly on five prompts, and the report says which share that was.
+    show. Measured on the six (bench/founders): Ministral's grumbler is judged 6.7 at its strongest coherent scale,
+    0.6 at 60% of it, 2.1 at 70% and 5.6 at 80%; Bolt's worrier 0.0, 0.3, 0.9, 1.6 and 4.8 from 60% to 100%. The
+    response is steep near the breaking point. So the strength is the smallest share from 60% up at which the judge
+    sees the seed clearly on five prompts, and the report says which share that was.
     Returns (doses, report fields)."""
     top, seen = strongest_coherent(im, res["recipe"], emit=emit)
     prompts = TRAIN + HOLDOUT

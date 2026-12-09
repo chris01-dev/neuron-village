@@ -186,6 +186,36 @@ def resemblance(orch, child, parent_a, parent_b, plain, seed=0, samples=3):
     return res
 
 
+LINEUP = ('A new speaker was asked: "{prompt}"\nThe new speaker replied: """{reply}"""\n\n'
+          "Here is how {n} other speakers answered questions:\n{samples}\n\n"
+          "Which of them does the new speaker sound most like - in voice, mood and attitude, not in topic? "
+          "Answer as JSON with that speaker's number.")
+
+
+def lineup(orch, child, sources, seed=0, samples=3):
+    """The control for the resemblance test: the same blind question with more speakers to choose from. sources =
+    {label: [(prompt, reply)]}, for instance both parents, two villagers who are not the child's parents, and the
+    plain species. Returns the share of the child's replies given to each label."""
+    rng = random.Random(seed)
+    labels = list(sources)
+    schema = {"type": "object", "properties": {"speaker": {"type": "integer", "minimum": 1, "maximum": len(labels)}},
+              "required": ["speaker"], "additionalProperties": False}
+    asks, orders = [], []
+    for i, (prompt, reply) in enumerate(child):
+        others = [j for j in range(len(child)) if j != i]
+        order = list(labels)
+        rng.shuffle(order)
+        blocks = []
+        for k, name in enumerate(order):
+            picks = [i] + rng.sample(others, samples - 1)
+            blocks.append(f"Speaker {k + 1}:\n" + "\n".join(f'- asked "{sources[name][j][0][:90]}": """{sources[name][j][1][:220]}"""' for j in picks))
+        asks.append(LINEUP.format(prompt=prompt, reply=reply[:400], n=len(labels), samples="\n\n".join(blocks)))
+        orders.append(order)
+    out = orch.chat_many(asks, schema=schema, max_tokens=20)
+    picks = [order[min(max(int(o["json"]["speaker"]), 1), len(labels)) - 1] for order, o in zip(orders, out)]
+    return {k: round(picks.count(k) / max(1, len(picks)), 3) for k in labels}
+
+
 def better(x, y):
     """Is test result x nearer to passing than y? Both parents showing counts first, then the plain species fading."""
     key = lambda r: (r["language_ok"], passes(r), min(r["a"], r["b"]) - max(0.0, r["plain"] - PLAIN_MAX), -r["plain"])
