@@ -506,7 +506,9 @@ class Experience:
             self.good.setdefault(name, dict(mind.bias.doses))
             dropped = mind.bias.prune()
             mind.bias.bound(mind.lm)
-            out.update(doses_pruned=len(dropped), language_ok=self.check(name, why="sleep"),
+            # the check costs about a minute: it runs when something has changed since the last one, not every night
+            changed = bool(dropped) or self.pending.get(name, 0.0) > 0 or name not in self.language
+            out.update(doses_pruned=len(dropped), language_ok=self.check(name, why="sleep") if changed else True,
                        neurons=len(mind.bias), push_total=round(sum(mind.lm.push_size(mind.bias.doses)), 3))
         if mind is not None:
             out["readout"] = self.readout(name)
