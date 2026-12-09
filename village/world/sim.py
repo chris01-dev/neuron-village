@@ -10,8 +10,9 @@ Hooks: `listeners` are called with every event (the experience system of phase 5
 front end of phase 7 all listen here); the scheduler itself knows nothing about neurons.
 
 Loop prevention (section 8): the world blocks the same tool and arguments three times in a row; a conversation is
-capped; the same two villagers cannot start another one before a cooldown has passed; a line that fails the loop
-check is treated as malformed.
+capped; the same two villagers cannot start another one before a cooldown has passed (and whoever got no answer cannot
+ask the same villager again at once, while the one spoken to may still answer later); a line that fails the loop
+check is treated as malformed; the same line is not written to a villager's memory twice in a row.
 """
 import json
 import os
@@ -39,6 +40,8 @@ class Village:
         self.between = []            # called after every step: long work that is spread between turns (gestation)
         self.order, self.cursor = [], 0
         self.last_talk = {}          # frozenset({a, b}) -> minute their last conversation ended
+        self.unanswered = {}         # (a, b) -> minute a spoke to b and got no answer
+        self._last_line = {}         # villager -> the last line written to its memory
         self.turns = 0
         self.log_path = log_path
         self.paused = False
@@ -57,6 +60,11 @@ class Village:
         return event
 
     def remember(self, name, text, who="", valence=0.0, importance=0.3):
+        """One line into a villager's memory. The same line twice in a row is kept once: in the first headless run a
+        villager's whole card was the repeat block's message, eight times over, and it never left it."""
+        if self._last_line.get(name) == text:
+            return
+        self._last_line[name] = text
         v = self.world.villagers[name]
         self.memory.add(name, self.world.minute, text, place=v.place, who=who, valence=valence, importance=importance)
 
@@ -101,6 +109,10 @@ class Village:
                 rec.update(ok=False, result=f"You talked with {other} a short while ago. Give it some time.")
                 self.remember(name, rec["result"])
                 return self.emit("turn", **rec)
+            if in_conversation is None and w.minute - self.unanswered.get((name, other), -10 ** 9) < COOLDOWN:
+                rec.update(ok=False, result=f"You spoke to {other} a short while ago and got no answer. Give it some time.")
+                self.remember(name, rec["result"])
+                return self.emit("turn", **rec)
             rec["result"] = f'You said to {other}: "{args["text"]}"'
             rec["_capture"] = capture
             self.say(name, other, args["text"])
@@ -141,7 +153,7 @@ class Village:
         captures, place = [(a, capture)], w.villagers[a].place
         ended = "cap"
         while len(lines) < MAX_LINES:
-            rec = self.turn(speaker, in_conversation=listener)
+            rec = self.turn(speaker, note=f"{listener} is waiting for your answer.", in_conversation=listener)
             if rec["tool"] == "talk" and rec["ok"] and rec["args"]["to"].strip().lower() == listener.lower():
                 lines.append((speaker, rec["args"]["text"]))
                 captures.append((speaker, rec.get("_capture")))
@@ -149,7 +161,11 @@ class Village:
                 continue
             ended = "left" if len(lines) > 1 else "ignored"
             break
-        self.last_talk[frozenset((a, b))] = w.minute
+        if ended == "ignored":      # b may still answer later (that starts a conversation); a may not ask again at once
+            self.unanswered[(a, b)] = w.minute
+        else:
+            self.last_talk[frozenset((a, b))] = w.minute
+            self.unanswered.pop((b, a), None)
         if ended == "ignored":
             self.remember(a, f"{b} did not answer you.", who=b, valence=-0.3, importance=0.4)
             self.emit("interaction", type="ignored", participants=[a, b], transcript=lines, by=b, place=place, _captures=captures)
@@ -205,6 +221,7 @@ class Village:
                 "rng": list(w.rng.getstate()[1]), "rng_pos": w.rng.getstate()[2], "sim_rng": list(self.rng.getstate()[1]),
                 "proposals": [[a, b, m] for (a, b), m in w.proposals.items()],
                 "last_talk": [[*sorted(k), m] for k, m in self.last_talk.items()], "turns": self.turns,
+                "unanswered": [[a, b, m] for (a, b), m in self.unanswered.items()],
                 "order": self.order, "cursor": self.cursor,
                 "villagers": [{k: (list(x) if isinstance(x, tuple) else x) for k, x in vars(v).items() if k != "recent_calls"}
                               for v in w.villagers.values()]}
@@ -217,6 +234,7 @@ class Village:
         self.rng.setstate((3, tuple(s["sim_rng"]), None))
         w.proposals = {(a, b): m for a, b, m in s["proposals"]}
         self.last_talk = {frozenset((a, b)): m for a, b, m in s["last_talk"]}
+        self.unanswered = {(a, b): m for a, b, m in s.get("unanswered", [])}
         self.turns, self.order, self.cursor = s["turns"], s["order"], s["cursor"]
         w.villagers = {}
         for d in s["villagers"]:

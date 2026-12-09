@@ -1,0 +1,18 @@
+{
+ "species": "ministral",
+ "harmless_change_passed": true,
+ "breaking_change_passed": false,
+ "restored_exactly": true,
+ "rollback_events": 1,
+ "broken_reply": "port port port port port port port port port port port port port port port port port port port port port port port port port port port port port port port port port port port port port port port port port port port port port port port port",
+ "reply_after_rollback": "I don’t have personal experiences or memories like humans do, so I don’t have a \"day\" to tell you about! However, I’m here to help with any questions you might have—whether it’s about current events, general",
+ "stats": {
+  "interactions": 0,
+  "steps": 0,
+  "no_candidates": 0,
+  "checks": 2,
+  "rollbacks": 1,
+  "trait_memories": 0
+ },
+ "summary": "rollback ministral: harmless change kept, breaking change ROLLED BACK, bias restored exactly: True"
+}

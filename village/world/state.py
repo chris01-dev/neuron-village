@@ -27,6 +27,7 @@ ASLEEP = {"hunger": 2.0, "energy": -12.0, "social": 0.5, "fun": 0.5, "hygiene": 
 FOOD = {"vegetable": 18, "fish": 22, "meal": 42, "stew": 65}                         # hunger restored
 RAW = ("vegetable", "fish")
 DAY_START, NIGHT_START = 6 * 60, 21 * 60       # minutes of the day: it is dark from 21:00 to 06:00
+NAP_UNDER = 60                                  # by day a villager can only sleep when its energy is under this
 WAKE_AT = 90                                    # a sleeper wakes when its energy is back to this (or at dawn)
 REPEAT_LIMIT = 3                                # the same tool and arguments this many times in a row is blocked
 
@@ -249,7 +250,7 @@ class World:
     def _sleep(self, v):
         if v.place != "home":
             return False, "You can only sleep in your bed at home."
-        if v.needs["energy"] >= WAKE_AT:
+        if v.needs["energy"] >= (WAKE_AT if self.is_night() else NAP_UNDER):
             return False, "You are not tired."
         v.asleep = True
         self.place_on_tile(v)                   # into bed

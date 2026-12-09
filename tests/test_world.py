@@ -195,3 +195,53 @@ def test_save_and_restore_round_trip():
     v.run(turns=4)
     v2.run(turns=4)
     assert v2.state() == v.state()                              # the same future from the same save
+
+
+def test_the_one_spoken_to_may_answer_later_and_the_speaker_may_not_ask_again_at_once():
+    asked = {"n": 0}
+
+    def ada(m):
+        asked["n"] += 1
+        return "talk", {"to": "Bo", "text": f"Good morning number {asked['n']}, did you sleep well?"}
+    replies = iter([("wait", {}), ("talk", {"to": "Ada", "text": "Sorry, I was miles away. Good morning to you too."}), ("wait", {}), ("wait", {})])
+    v = village({"Ada": ada, "Bo": lambda m: next(replies, ("wait", {}))})
+    for x in v.world.villagers.values():
+        x.place = "plaza"
+    events = []
+    v.listeners.append(events.append)
+    v.step()                                                    # Ada speaks, Bo does not answer
+    assert [e["type"] for e in events if e["kind"] == "interaction"] == ["ignored"]
+    rec = v.turn("Ada")                                         # Ada may not ask again at once
+    assert not rec["ok"] and "got no answer" in rec["result"]
+    rec = v.turn("Bo")                                          # but Bo may still answer: that is a conversation
+    assert rec["tool"] == "talk" and [e["type"] for e in events if e["kind"] == "interaction"][-1] == "conversation"
+
+
+def test_the_one_who_is_answering_is_told_someone_is_waiting():
+    seen = []
+
+    def bo(m):
+        seen.append(m[1]["content"])
+        return "wait", {}
+    v = village({"Ada": lambda m: ("talk", {"to": "Bo", "text": "Good morning, did you sleep well?"}), "Bo": bo})
+    for x in v.world.villagers.values():
+        x.place = "plaza"
+    v.step()
+    assert "Ada is waiting for your answer." in seen[0] and 'Ada said to you: "Good morning' in seen[0]
+
+
+def test_the_same_line_is_remembered_once():
+    v = village({"Ada": wait})
+    for _ in range(8):
+        v.step()
+    lines = [t for _, t in v.memory.recent("Ada", 20)]
+    assert lines.count("You waited.") == 1 and sum("in a row" in t for t in lines) == 1
+
+
+def test_no_naps_when_rested():
+    w = World(seed=6)
+    v = w.add("Ada", "test")
+    v.needs["energy"] = 80
+    assert not w.act(v, "sleep", {})[0]                         # by day, only when tired
+    w.minute = 23 * 60
+    assert w.act(v, "sleep", {})[0]                             # at night, whenever not fully rested
