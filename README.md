@@ -40,7 +40,7 @@ uv run pytest
 ## Trying another model as a species
 
 Every species in the roster passed one bar (stated in `scripts/candidates_report.py`; `bench/candidates.md`
-lists the 48 models measured against it, 11 of which pass). To measure another one, add a line to
+lists every model measured against it, 11 of which pass). To measure another one, add a line to
 `village/models/candidates.json` (`"key": {"repo": "...", "family": "..."}`, the family being one of the
 adapters in `village/models/adapters.py`) and run:
 

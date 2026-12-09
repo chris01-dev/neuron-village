@@ -115,6 +115,11 @@
   "repo": "Nanbeige/Nanbeige4.1-3B",
   "family": "nanbeige"
  },
+ "nanbeige42": {
+  "repo": "Nanbeige/Nanbeige4.2-3B",
+  "family": "nanbeige42",
+  "revision": "b82e54bd609793562a75cbf9337970a93369eab5"
+ },
  "nemo-llama": {
   "repo": "nvidia/Llama-3.1-Nemotron-Nano-4B-v1.1",
   "family": "nemo-llama"
@@ -150,6 +155,16 @@
  "smol-tools": {
   "repo": "enfuse/smol-tools-4b-16k",
   "family": "qwen35"
+ },
+ "spark": {
+  "repo": "XHToken/Spark-X2.6-4B",
+  "family": "spark",
+  "revision": "17e5f5b18c36bf32f2a91032070746dc94a7aaf0"
+ },
+ "spark-block": {
+  "repo": "XHToken/Spark-X2.6-4B",
+  "family": "spark-block",
+  "revision": "17e5f5b18c36bf32f2a91032070746dc94a7aaf0"
  },
  "standardone": {
   "repo": "StandardThinking/StandardOne-3B",

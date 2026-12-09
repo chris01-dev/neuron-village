@@ -14,7 +14,15 @@ def test_roster_and_candidates_each_have_an_adapter():
 
 
 def test_starting_six_cover_every_architecture():
-    assert {SPECIES[k].family for k in STARTING_SIX} == {sp.family for sp in SPECIES.values()}
+    arch = lambda family: family.removesuffix("-block")   # noqa: E731  (the same model with the neutral tool block)
+    assert {arch(SPECIES[k].family) for k in STARTING_SIX} == {arch(sp.family) for sp in SPECIES.values()}
+
+
+def test_code_from_a_model_repo_is_pinned():
+    """A species whose class is defined in its repo is only ever loaded at the commit at which that code was read."""
+    for sp in list(SPECIES.values()) + list(CANDIDATES.values()):
+        if FAMILIES[sp.family].remote_code:
+            assert sp.revision and len(sp.revision) == 40, sp.key
 
 
 def test_orchestrator_is_gguf():

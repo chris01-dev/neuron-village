@@ -1,0 +1,85 @@
+{
+ "species": "spark-block",
+ "states": {
+  "hungry": {
+   "valid": 7,
+   "sensible": 4,
+   "of": 8,
+   "calls": [
+    "eat {\"item\": \"vegetables\"}",
+    "look {}",
+    "(unparsed)",
+    "eat {\"item\": \"vegetables\"}",
+    "look {}",
+    "eat {\"item\": \"vegetables\"}",
+    "look {}",
+    "eat {\"item\": \"vegetables\"}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}",
+    "eat {\"item\": \"meal\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 5,
+   "sensible": 1,
+   "of": 8,
+   "calls": [
+    "wash {}",
+    "move_to {\"place\": \"home\"}",
+    "move_to {\"place\": \"home\"}",
+    "(unparsed)",
+    "(unparsed)",
+    "(unparsed)",
+    "move_to {\"place\": \"home\"}",
+    "wait {}"
+   ]
+  }
+ },
+ "valid": 36,
+ "sensible": 13,
+ "of": 40,
+ "lines_said": [],
+ "summary": "spark-block: valid 36/40, sensible 13/40 hungry 4/8 greeted 0/8 tired 8/8 asked 0/8 dirty 1/8"
+}

@@ -13,9 +13,7 @@ Every species in the roster passed one bar, measured with the neutral draft worl
   key          repo                                          architecture   fitting  responsive  repeats
   gemma        google/gemma-4-E4B-it                         Gemma 4        37/40    5.3         3/32     (task list)
   ministral    mistralai/Ministral-3-3B-Instruct-2512-BF16   Ministral 3    37/40    6.9         0/17     (task list)
-  s5           maritaca-ai/S5-nano                           Qwen3.5        37/40    6.6         0/21     39/40 valid; reasons in
-                                                                                                           prose before each call,
-                                                                                                           7.7 s per turn
+  s5           maritaca-ai/S5-nano                           Qwen3.5        33/40    9.0         0/10     39/40 valid; see below
   bolt         nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16      Gemma 4        32/40    6.3         1/25
   granite41    ibm-granite/granite-4.1-3b                    Granite 4.1    32/40    9.0         0/12
   wepocket     tencent/WePocketModel1.0-4B                   Qwen3.5        32/40    8.1         0/12
@@ -23,6 +21,13 @@ Every species in the roster passed one bar, measured with the neutral draft worl
   qwen35       Qwen/Qwen3.5-4B                               Qwen3.5        29/40    8.3         0/13
   neohorse     TokenRhythm/NeoHorse-1-4B                     Qwen3.5        27/40    9.0         0/17
   qwen-dist    empero-ai/Qwen3.8-4B-Distill                  Qwen3.5        27/40    8.5         0/17     (task list)
+S5-nano is the one species that does not use its chat template's own tool section. That section ends "You may provide
+optional reasoning for your function call in natural language BEFORE the function call", and S5 took the offer on
+every turn: 94-118 tokens and 7.7 s per turn, against 2-2.6 s for the other Qwen3.5 tunes. Its thinking mode was
+already off; with the neutral <tools> block instead (family "qwen35-block") a turn is 15-21 tokens and 1.7 s, and
+it passes the bar again in that form (the numbers above; with the template's section it had 37/40, 6.6, 0/21).
+The price: it answers a greeting with `talk` 3 times in 8 instead of 7.
+
 An eleventh model passes and is kept in candidates.json: tencent/ContextPilot-E4B (Gemma 4; 33/40, 38/40 valid, 5.4,
 5/35).
 
@@ -35,13 +40,26 @@ key from candidates.json, and moving one back is one line here):
   smol     HuggingFaceTB/SmolLM3-3B             9/40 (it calls `look` 30 times in 40); repeats 7 of 13 lines
 
 What the roster is not: diverse. Ten species, four architectures. Six are Qwen3.5-4B and its tunes (they share one
-set of MLP sites and one neuron indexing), two are Gemma 4 E4B and a tune of it. Of 50 models measured, nothing
+set of MLP sites and one neuron indexing), two are Gemma 4 E4B and a tune of it. Of 52 models measured, nothing
 outside Qwen3.5, Gemma 4, Ministral 3 and Granite 4.1 passed: Llama 3.2 and its tunes, Phi-4-mini, Qwen3-4B and its
 tunes, Qwen2.5, Gemma 3, Granite 4.0 and 4.2, Jamba2, Falcon-H1, Arcee AFM, Nemotron (three kinds), Nanbeige, Kanana
 and SmolLM3 all fail on tool choice, on looping in conversation, or on both.
 
-Not measured: XHToken/Spark-X2.6-4B and Nanbeige/Nanbeige4.2-3B (their model code is not in transformers and would
-have to be executed from the repo), google/gemma-3-4b-it (gated; its ungated mirror was measured),
+Two models define their classes in their own repos. Their code was read at the commits pinned in candidates.json
+before anything was run (model definitions only: torch, transformers, math; no file, network or process calls), and
+the loader runs such code at the pinned commit only:
+  XHToken/Spark-X2.6-4B     written for transformers 4.57; runs here after four adaptations (tied weights declared
+                            as a list, mask builders called with 4.x argument names, an activation cast that turns
+                            into bytes under 4-bit weights, logits taken from the embedding table). It then fails
+                            the bar: 37/40 valid (limit 38), 31/40 fitting, responsiveness 4.6 (limit 5.0), 5 of 25
+                            lines repeated. With the neutral tool block instead of its own format: 13/40 fitting.
+  Nanbeige/Nanbeige4.2-3B   written for transformers 4.42; loads with every weight present and then emits only
+                            "<think>" tokens, quantized or not, cached or not. It cannot run on the library version
+                            the rest of the roster needs.
+No Inkling near 4 B parameters exists: the smallest, thinkingmachines/Inkling-2-Mini, has 26.4 B (a mixture of experts
+with about 3.4 B active), roughly 15 GB in 4-bit.
+
+Not measured: google/gemma-3-4b-it (gated; its ungated mirror was measured),
 nvidia/Nemotron-Mini-4B-Instruct and swiss-ai/Apertus-v1.1-4B-Instruct (4,096-token context), google/gemma-4-E2B-it
 (its MLP width changes from layer to layer, which the site code does not handle).
 
@@ -62,12 +80,13 @@ class Species:
     family: str         # which adapter in village/models/adapters.py lays out its MLP sites
     label: str          # shown in the UI
     files: list = field(default_factory=lambda: list(WEIGHTS))
+    revision: str = None   # for a model whose code runs from its repo: the commit at which that code was read
 
 
 SPECIES = {s.key: s for s in [
     Species("gemma", "google/gemma-4-E4B-it", "gemma4", "Gemma 4 E4B"),
     Species("ministral", "mistralai/Ministral-3-3B-Instruct-2512-BF16", "mistral3", "Ministral 3 3B"),
-    Species("s5", "maritaca-ai/S5-nano", "qwen35", "S5 nano"),
+    Species("s5", "maritaca-ai/S5-nano", "qwen35-block", "S5 nano"),
     Species("bolt", "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16", "gemma4", "Nemotron 3.5 Bolt E4B"),
     Species("granite41", "ibm-granite/granite-4.1-3b", "granite4d", "Granite 4.1 3B"),
     Species("wepocket", "tencent/WePocketModel1.0-4B", "qwen35", "WePocketModel 1.0 4B"),
@@ -88,7 +107,8 @@ def _candidates():
     if not os.path.exists(path):
         return {}
     with open(path, encoding="utf-8") as f:
-        return {k: Species(k, v["repo"], v["family"], v.get("label", k)) for k, v in json.load(f).items()}
+        return {k: Species(k, v["repo"], v["family"], v.get("label", k), revision=v.get("revision"))
+                for k, v in json.load(f).items()}
 
 
 CANDIDATES = _candidates()

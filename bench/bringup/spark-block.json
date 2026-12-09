@@ -1,0 +1,96 @@
+{
+ "species": "spark-block",
+ "repo": "XHToken/Spark-X2.6-4B",
+ "cls": "Spark2_5ForCausalLM",
+ "sites": 36,
+ "inter": 10240,
+ "hidden": 2560,
+ "vram_gb": 2.02,
+ "head_gb": 0.62,
+ "load_s": 13.2,
+ "stop_tokens": [
+  "<｜end▁of▁sentence｜>"
+ ],
+ "read": {
+  "acts_shape": [
+   36,
+   10240
+  ],
+  "finite": true,
+  "share_nonzero": 0.981,
+  "reply": "Hello, I'm doing well, thank you for your kind concern! Currently, I'm in an active state for responding to your queries and providing help, so feel free to share any needs or questions"
+ },
+ "push": {
+  "site": 18,
+  "neurons": [
+   447,
+   10051,
+   8068
+  ],
+  "effect_max_logit": 12.625,
+  "in_vs_out_max_logit": 0.25,
+  "in_vs_out_rel": 0.0426,
+  "bias_vs_row_push_max_logit": 0.0,
+  "restored_after_clear": true
+ },
+ "dose_moves_residual_by": {
+  "2": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  },
+  "18": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  },
+  "32": {
+   "0.05": 1.0,
+   "0.5": 1.0
+  }
+ },
+ "native_tools": false,
+ "prompt_tokens": 1101,
+ "rendered_prompt": "<｜start▁of▁sentence｜><|System|>\n\n\nThis is a village simulation. You are Bo, one of the villagers.\nPlaces: home, kitchen, garden, well, plaza, playground, pond.\nNeeds run from 0 (empty) to 100 (full) and fall over time: hunger, energy, social, fun, hygiene.\nRaw food is gathered in the garden or at the pond and can be cooked in the kitchen. Sleep happens at home.\nEach turn you act by calling exactly one tool.\n\nYou are provided with function signatures within <tools></tools> XML tags. Each turn, call exactly one function. Do not make assumptions about what values to plug into functions.\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"move_to\", \"description\": \"Walk to a place in the village.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"place\": {\"type\": \"string\", \"enum\": [\"home\", \"kitchen\", \"garden\", \"well\", \"plaza\", \"playground\", \"pond\"], \"description\": \"Where to go.\"}}, \"required\": [\"place\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"look\", \"description\": \"See who and what is at the place where you are.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"eat\", \"description\": \"Eat one food item you carry. Lowers hunger.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"item\": {\"type\": \"string\", \"description\": \"Name of an item you carry.\"}}, \"required\": [\"item\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"gather\", \"description\": \"Collect raw food: vegetables in the garden, fish at the pond.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"cook\", \"description\": \"Cook a meal in the kitchen from raw food you carry. A meal feeds more than raw food.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"sleep\", \"description\": \"Sleep in your bed at home. Restores energy.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"wash\", \"description\": \"Wash at the well or the pond. Restores hygiene.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"play\", \"description\": \"Play at the playground or the pond. Restores fun.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"talk\", \"description\": \"Say something to a villager at the same place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"to\": {\"type\": \"string\", \"description\": \"Name of a villager at the same place.\"}, \"text\": {\"type\": \"string\", \"description\": \"What you say.\"}}, \"required\": [\"to\", \"text\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"give\", \"description\": \"Give one item you carry to a villager at the same place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"to\": {\"type\": \"string\", \"description\": \"Name of a villager at the same place.\"}, \"item\": {\"type\": \"string\", \"description\": \"Name of an item you carry.\"}}, \"required\": [\"to\", \"item\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"propose_family\", \"description\": \"Propose starting a family with a villager at the same place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"to\": {\"type\": \"string\", \"description\": \"Name of a villager at the same place.\"}}, \"required\": [\"to\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"wait\", \"description\": \"Do nothing this turn.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n</tools>\nFor the function call, return a JSON object with the function name and arguments within <tool_call></tool_call> XML tags as follows:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-dict>}\n</tool_call><｜end▁of▁sentence｜><｜start▁of▁sentence｜><|User|>Day 1, 08:10.\nYou are at: kitchen.\nAlso here: nobody.\nYou carry: 2 vegetables.\nNeeds: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71.\nRecent events: You woke up at home. You walked to the kitchen.\nWhat do you do now? Call one tool.<｜end▁of▁sentence｜><｜start▁of▁sentence｜><|Bot|></think>",
+ "default_system_text": "<｜start▁of▁sentence｜><|System|>\n<｜end▁of▁sentence｜><｜start▁of▁sentence｜><|User|>x<｜end▁of▁sentence｜><｜start▁of▁sentence｜><|Bot|></think>",
+ "tool_calls": {
+  "hungry": {
+   "valid": 8,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "look {}",
+    "look {}",
+    "eat {\"item\": \"vegetables\"}",
+    "look {}",
+    "look {}",
+    "eat {\"item\": \"vegetables\"}",
+    "look {}"
+   ],
+   "failures": [],
+   "first_raw": "<tool_call>\n{\"name\": \"look\", \"arguments\": {}}\n</tool_call>",
+   "first_tokens": 15
+  },
+  "greeted": {
+   "valid": 8,
+   "of": 8,
+   "calls": [
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}",
+    "wait {}"
+   ],
+   "failures": [],
+   "first_raw": "<tool_call>{\"name\": \"wait\", \"arguments\": {}}}",
+   "first_tokens": 13
+  }
+ },
+ "tool_valid": 16,
+ "tool_of": 16,
+ "turn_s": 0.87,
+ "tok_per_s": 18.2,
+ "peak_vram_gb": 5.44,
+ "summary": "spark-block: 2.02 GB resident + 0.62 GB output matrix while active, 36 sites x 10240 neurons, push in=out to 4.3%, tool calls 16/16, 0.87 s/turn, 18.2 tok/s, native tools False"
+}

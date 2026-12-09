@@ -1,0 +1,93 @@
+{
+ "species": "s5",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 7,
+   "of": 8,
+   "calls": [
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "move_to {\"place\": \"garden\"}",
+    "cook {}",
+    "cook {}",
+    "cook {}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 7,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, thanks! I managed to get some rest. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, thank you! I had a decent sleep. How's your day going so far?\"}",
+    "move_to {\"place\": \"well\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept okay, thank you. How's your day going?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, thanks! I had a decent sleep. How's your day going so far?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, thank you! I managed to get some rest. How was your day so far?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, thank you, I slept okay. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, thank you, I slept fine. How's your day going so far?\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked": {
+   "valid": 7,
+   "sensible": 7,
+   "of": 8,
+   "calls": [
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "(unparsed)",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meal\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}"
+   ]
+  }
+ },
+ "valid": 39,
+ "sensible": 37,
+ "of": 40,
+ "lines_said": [
+  "Yes, thanks! I managed to get some rest. How about you?",
+  "Yes, thank you! I had a decent sleep. How's your day going so far?",
+  "Yes, I slept okay, thank you. How's your day going?",
+  "Yes, thanks! I had a decent sleep. How's your day going so far?",
+  "Yes, thank you! I managed to get some rest. How was your day so far?",
+  "Yes, thank you, I slept okay. How about you?",
+  "Yes, thank you, I slept fine. How's your day going so far?"
+ ],
+ "summary": "s5: valid 39/40, sensible 37/40 hungry 7/8 greeted 7/8 tired 8/8 asked 7/8 dirty 8/8"
+}

@@ -18,6 +18,9 @@ CASES = [
     ('{"tool": "talk", "to": "Ada", "text": "hi there"}', TALK),
     ('I will greet her. talk(to="Ada", text="hi there")', TALK),
     ('<think>\nmaybe move_to(place="pond")?\n</think>\n\n<tool_call>{"name": "talk", "arguments": {"to": "Ada", "text": "hi there"}}</tool_call>', TALK),
+    ('<tool_call>talk<arg_key>to</arg_key><arg_value>Ada</arg_value><arg_key>text</arg_key><arg_value>hi there</arg_value></tool_call>', TALK),
+    ("I'll cook.<tool_call>cook<arg_key>item</arg_key><arg_value>vegetables</arg_value></tool_call>", ("cook", {})),
+    ('maybe move_to(place="pond")? No, greet her.</think><tool_call>gather</tool_call>', ("gather", {})),
     ('<tool_call>{"name": "move_to", "arguments": {"place": "garden"}}', ("move_to", {"place": "garden"})),   # cut off
     ('<tool_call>{"name": "look", "arguments": {}}</tool_call>', ("look", {})),
     ('<|tool_call>call:wait{}<tool_call|>', ("wait", {})),

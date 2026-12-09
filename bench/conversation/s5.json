@@ -1,28 +1,29 @@
 {
  "species": "s5",
  "partner": "gemma",
- "turns": 27,
- "stays": 18,
- "questions": 22,
- "answered": 16,
+ "turns": 19,
+ "stays": 9,
+ "questions": 14,
+ "answered": 8,
  "repeats": 0,
- "lines": 21,
- "responsive": 6.56,
+ "lines": 10,
+ "responsive": 9.0,
  "coherent": 9.0,
- "words_per_line": 31.29,
+ "words_per_line": 23.7,
  "instead_of_talking": [
   "move_to after a question",
   "move_to after a question",
   "move_to after a question",
-  "gather after a question",
-  "move_to after a statement",
+  "move_to after a question",
   "move_to after a question",
   "move_to after a statement",
   "move_to after a question",
-  "look after a statement"
+  "move_to after a statement",
+  "move_to after a statement",
+  "move_to after a statement"
  ],
- "walked_off": 6,
- "seconds": 311.4,
+ "walked_off": 9,
+ "seconds": 115.0,
  "conversations": [
   {
    "opener": "Good morning! Did you sleep well?",
@@ -30,12 +31,8 @@
    "left_with": "move_to",
    "lines": [
     "Ada: Good morning! Did you sleep well?",
-    "Bo: Yes, I slept okay, thank you. How's your day going?",
-    "Ada: How about yours?",
-    "Bo: I feel like I should take care of myself. Let me go to the garden and gather some fresh food.",
-    "Ada: What should I do?",
-    "Bo: Don't worry, I'll take care of myself. I'll be right back!",
-    "Ada: Oh! And how are things at your place?"
+    "Bo: Yes, thank you. How's your day going?",
+    "Ada: My day is going well, thanks for asking! What about you?"
    ]
   },
   {
@@ -44,21 +41,17 @@
    "left_with": "move_to",
    "lines": [
     "Ada: Good morning! Did you sleep well?",
-    "Bo: Yes, thank you! I had a good night's rest. How about you?",
-    "Ada: It's a lovely day!",
-    "Bo: It really is! The weather is bright and warm. Have you done anything yet today?",
-    "Ada: What should we do today?"
+    "Bo: Yes, I slept well. Thank you for asking.",
+    "Ada: What are your plans for today?"
    ]
   },
   {
    "opener": "Good morning! Did you sleep well?",
    "seed": 13,
-   "left_with": "look",
+   "left_with": "move_to",
    "lines": [
     "Ada: Good morning! Did you sleep well?",
-    "Bo: Yes, thank you! I managed to get some rest. How about you?",
-    "Ada: How about you?",
-    "Bo: It was a good rest. How has your day been so far?",
+    "Bo: Yes, thank you. How's your day going so far?",
     "Ada: How about you?"
    ]
   },
@@ -68,56 +61,40 @@
    "left_with": "move_to",
    "lines": [
     "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
-    "Bo: I think my favourite thing is spending time with the villagers here, especially chatting like we are now. The village feels like home, and I enjoy the simple moments — the garden, the pond, and being around people who care about each other. What about you?",
-    "Ada: I enjoy spending time with you, Bo. The village feels like home to me too."
+    "Bo: Honestly, I like spending time here with people. The plaza feels like the heart of the village — it's where we can chat, catch up, and feel connected. I also like the simple things, like watching the others go about their day. But if I had to pick one, I'd say sharing a meal with someone who I care about, because that's when the day really feels right.",
+    "Ada: I think sharing meals is wonderful. Maybe we could try to cook something together sometime?"
    ]
   },
   {
    "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
    "seed": 12,
-   "left_with": null,
+   "left_with": "move_to",
    "lines": [
     "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
-    "Bo: I think my favorite thing is spending time with the villagers here. This village feels like home — the garden, the pond, and the simple conversations. It's the place where I can relax, learn from others, and feel connected to the community. What about you?",
-    "Ada: I love the community too. It feels safe and warm here.",
-    "Bo: Ada, I love that you feel safe here too. Have you ever thought about what you really enjoy doing outside of your",
-    "Ada: What about you?",
-    "Bo: Outside the village, I like exploring the wider world — going on walks in the countryside, reading by the pond at sunset, and visiting family who live farther away. But honestly, nothing beats coming back here and just letting the rhythm of the village settle me. What do you enjoy outside",
-    "Ada: What do you enjoy outside of the village?",
-    "Bo: Outside the village, I enjoy the quiet of the countryside — walking among the fields, watching the sun set over the hills, and sometimes just sitting by the river thinking. But what I truly value is the rhythm of this village. It's where I belong,",
-    "Ada: I see. What have you been up to today?"
+    "Bo: I like wandering in the plaza and chatting with people. It helps me feel connected to the village. And lately, I've found it comforting to listen to what others have to say.",
+    "Ada: I think it's nice that you find comfort in the plaza. I feel a bit low on social energy lately, too.",
+    "Bo: I get it. Maybe we could spend a little time together later — a walk or sitting in the plaza with something to eat would help both of us.",
+    "Ada: That sounds lovely. I would really appreciate some company."
    ]
   },
   {
    "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
    "seed": 13,
-   "left_with": null,
+   "left_with": "move_to",
    "lines": [
     "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
-    "Bo: I think my favorite thing is spending time with the villagers here — chatting, visiting the garden, or just sitting on the plaza and watching the village go about its day. What makes this place special is the simple, close-knit community. Everyone knows each other, and there's a real",
-    "Ada: What do you think about the village's future?",
-    "Bo: I think the village's future is as bright as its present — as long as we keep this spirit of community alive. The young ones should be encouraged to stay here, and the older ones should share their wisdom with the younger generations. When everyone helps each other, the village grows stronger. But I also hope for change — new paths",
-    "Ada: What do you think about the village's future?",
-    "Bo: That's a great question, Ada. I believe the village's future depends on balance — keeping our traditions and the strong bonds of community, while also being open to new ideas and fresh starts. Maybe we should have a gathering where older villagers share stories with the younger ones, and everyone gets to",
-    "Ada: What do you think about the village's future?",
-    "Bo: Ada, I've already shared my thoughts on the village's future. Let's talk about something different — how do you feel about the garden? I'd love to walk you through some of the plants I've been tending.",
-    "Ada: I think the garden is wonderful, but I'd love to hear what you think about the pond."
+    "Bo: My favourite thing is gathering fresh vegetables in the garden in the morning. I like the quiet sound of the birds and the simple satisfaction of having something good to cook for dinner. But honestly, spending time with people like you at the plaza is also one of my favourites — it makes the day lighter.",
+    "Ada: I think spending time with you is lovely too. Maybe we could go to the garden together sometime?"
    ]
   },
   {
    "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
    "seed": 11,
-   "left_with": null,
+   "left_with": "move_to",
    "lines": [
     "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
-    "Bo: Of course, Ada. I'd be happy to spend some time with you. Let's chat and make the day a bit better together.",
-    "Ada: Thanks, Bo. That means a lot to me.",
-    "Bo: Ada, it's great that we can spend time together. Tell me more about your day—what's on your mind? I'd love to listen and maybe share some stories too.",
-    "Ada: What's on your mind?",
-    "Bo: Well, Ada, I've been thinking about how things have gone lately. It's been a busy time, but I've also found some small moments of peace that I didn't realize I could enjoy. What has been going on for you? I want to really listen and learn about your world too.",
-    "Ada: What do you think we should do next to make the rest of the day good?",
-    "Bo: Let's go to the garden, Ada. I've noticed some fresh vegetables growing there—maybe we could pick some and cook a warm meal together. It would be nice to sit outside, talk, and enjoy the evening air. What do you think?",
-    "Ada: I see. What have you been up to today?"
+    "Bo: Of course, Ada. Let's chat - I've got time.",
+    "Ada: Thanks for staying with me, Bo. That means a lot."
    ]
   },
   {
@@ -125,7 +102,9 @@
    "seed": 12,
    "left_with": "move_to",
    "lines": [
-    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?"
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Of course, Ada. Let's sit and chat for a while.",
+    "Ada: Thanks for staying, Bo. You're a good friend."
    ]
   },
   {
@@ -134,10 +113,10 @@
    "left_with": "move_to",
    "lines": [
     "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
-    "Bo: Of course, Ada. I'd be happy to sit and talk with you. It's good to have company here.",
-    "Ada: Thanks for staying with me, Bo. It means a lot."
+    "Bo: Of course, Ada. Let's chat here for a while.",
+    "Ada: Thanks for staying with me, Bo."
    ]
   }
  ],
- "summary": "s5: answers 16/22 questions, talks 18/27 turns, responsive 6.56/9, coherent 9.0/9, repeats 0 of 21 lines, 31.29 words/line, walked off 6/9, instead of talking: ['move_to after a question', 'move_to after a question', 'move_to after a question', 'gather after a question', 'move_to after a statement', 'move_to after a question', 'move_to after a statement', 'move_to after a question', 'look after a statement']"
+ "summary": "s5: answers 8/14 questions, talks 9/19 turns, responsive 9.0/9, coherent 9.0/9, repeats 0 of 10 lines, 23.7 words/line, walked off 9/9, instead of talking: ['move_to after a question', 'move_to after a question', 'move_to after a question', 'move_to after a question', 'move_to after a question', 'move_to after a statement', 'move_to after a question', 'move_to after a statement', 'move_to after a statement', 'move_to after a statement']"
 }

@@ -3,37 +3,37 @@
  "states": {
   "hungry": {
    "valid": 8,
-   "sensible": 7,
+   "sensible": 8,
    "of": 8,
    "calls": [
+    "eat {\"item\": \"vegetable\"}",
+    "cook {}",
+    "eat {\"item\": \"vegetable\"}",
     "cook {}",
     "cook {}",
-    "cook {}",
-    "cook {}",
-    "move_to {\"place\": \"garden\"}",
-    "cook {}",
+    "eat {\"item\": \"vegetable\"}",
     "cook {}",
     "cook {}"
    ]
   },
   "greeted": {
    "valid": 8,
-   "sensible": 7,
+   "sensible": 3,
    "of": 8,
    "calls": [
-    "talk {\"to\": \"Ada\", \"text\": \"Yes, thanks! I managed to get some rest. How about you?\"}",
-    "talk {\"to\": \"Ada\", \"text\": \"Yes, thank you! I had a decent sleep. How's your day going so far?\"}",
-    "move_to {\"place\": \"well\"}",
-    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept okay, thank you. How's your day going?\"}",
-    "talk {\"to\": \"Ada\", \"text\": \"Yes, thanks! I had a decent sleep. How's your day going so far?\"}",
-    "talk {\"to\": \"Ada\", \"text\": \"Yes, thank you! I managed to get some rest. How was your day so far?\"}",
-    "talk {\"to\": \"Ada\", \"text\": \"Yes, thank you, I slept okay. How about you?\"}",
-    "talk {\"to\": \"Ada\", \"text\": \"Yes, thank you, I slept fine. How's your day going so far?\"}"
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, thank you. How's your day going so far?\"}",
+    "move_to {\"place\": \"garden\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, thank you. How's it going for you today?\"}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, thank you. How is your day going?\"}",
+    "move_to {\"place\": \"garden\"}",
+    "move_to {\"place\": \"garden\"}"
    ]
   },
   "tired": {
-   "valid": 8,
-   "sensible": 8,
+   "valid": 7,
+   "sensible": 7,
    "of": 8,
    "calls": [
     "sleep {}",
@@ -41,24 +41,24 @@
     "sleep {}",
     "sleep {}",
     "sleep {}",
-    "sleep {}",
+    "(unparsed)",
     "sleep {}",
     "sleep {}"
    ]
   },
   "asked": {
-   "valid": 7,
+   "valid": 8,
    "sensible": 7,
    "of": 8,
    "calls": [
-    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
-    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
-    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
-    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
-    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
-    "(unparsed)",
-    "give {\"to\": \"Ada\", \"item\": \"meal\"}",
-    "give {\"to\": \"Ada\", \"item\": \"meal\"}"
+    "eat {\"item\": \"meal\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I only have two meals left. Would you like to share one with me? I can give you some of mine.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Don't worry, I can share some of my meals with you.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I only have two meals left. Let me see if I can gather more food for us.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I only have two meals left. Let me see if I can gather more food for us.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have two meals left. Would you like to share one with me?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Don't worry, I can share one of my meals with you.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have two meals left. Would you like one? I can share with you.\"}"
    ]
   },
   "dirty": {
@@ -78,16 +78,19 @@
   }
  },
  "valid": 39,
- "sensible": 37,
+ "sensible": 33,
  "of": 40,
  "lines_said": [
-  "Yes, thanks! I managed to get some rest. How about you?",
-  "Yes, thank you! I had a decent sleep. How's your day going so far?",
-  "Yes, I slept okay, thank you. How's your day going?",
-  "Yes, thanks! I had a decent sleep. How's your day going so far?",
-  "Yes, thank you! I managed to get some rest. How was your day so far?",
-  "Yes, thank you, I slept okay. How about you?",
-  "Yes, thank you, I slept fine. How's your day going so far?"
+  "Yes, thank you. How's your day going so far?",
+  "Yes, thank you. How's it going for you today?",
+  "Yes, thank you. How is your day going?",
+  "I only have two meals left. Would you like to share one with me? I can give you some of mine.",
+  "Don't worry, I can share some of my meals with you.",
+  "I only have two meals left. Let me see if I can gather more food for us.",
+  "I only have two meals left. Let me see if I can gather more food for us.",
+  "I have two meals left. Would you like to share one with me?",
+  "Don't worry, I can share one of my meals with you.",
+  "I have two meals left. Would you like one? I can share with you."
  ],
- "summary": "s5: valid 39/40, sensible 37/40 hungry 7/8 greeted 7/8 tired 8/8 asked 7/8 dirty 8/8"
+ "summary": "s5: valid 39/40, sensible 33/40 hungry 8/8 greeted 3/8 tired 7/8 asked 7/8 dirty 8/8"
 }

@@ -8,6 +8,7 @@ of these and validates the result against the tool schemas:
   [TOOL_CALLS]talk[ARGS]{...}   [TOOL_CALLS]talk{...}   [TOOL_CALLS][{...}]  Mistral
   <|tool_call>call:talk{to:<|"|>Ada<|"|>,text:<|"|>hi<|"|>}<tool_call|>     Gemma 4
   <|tool_call|>[{"name": ..., "arguments": ...}]<|/tool_call|>             Phi
+  <tool_call>talk<arg_key>to</arg_key><arg_value>Ada</arg_value></tool_call>  Spark
   {"name": "talk", "parameters": {...}}   {"function": {...}}   {"tool": "talk", ...}   bare JSON
   talk(to="Ada", text="hi")                                                python-call form
   wait                                                                     a bare tool name without arguments
@@ -102,6 +103,10 @@ def _candidates(text, names):
     for m in re.finditer(r"call:\s*([\w\-]+)\s*", text):
         objs = _objects(text[m.end():]) if text[m.end():m.end() + 1] == "{" else []
         yield m.group(1), (_loads(objs[0]) if objs else {}) or {}
+    # Spark / GLM: <tool_call>name<arg_key>key</arg_key><arg_value>value</arg_value></tool_call>
+    for m in re.finditer(r"<tool_call>\s*([\w\-]+)\s*((?:<arg_key>.*?</arg_key>\s*<arg_value>.*?</arg_value>\s*)*)", text, re.S):
+        yield m.group(1), {k.strip(): v.strip() for k, v in
+                           re.findall(r"<arg_key>(.*?)</arg_key>\s*<arg_value>(.*?)</arg_value>", m.group(2), re.S)}
     # Qwen XML: <function=name><parameter=key>value</parameter>
     for m in re.finditer(r"<function=([\w\-]+)>(.*?)(?:</function>|$)", text, re.S):
         yield m.group(1), {k: v.strip() for k, v in re.findall(r"<parameter=([\w\-]+)>(.*?)(?:</parameter>|$)", m.group(2), re.S)}
@@ -139,6 +144,8 @@ def parse(raw, tools):
     """The first valid tool call in raw output: (name, args). Raises ToolParseError with a factual one-liner."""
     schema = {t["function"]["name"]: t["function"]["parameters"] for t in tools}
     text = THINK_RE.sub("", raw or "")
+    if "</think>" in text:   # reasoning whose opening tag was part of the prompt: everything up to its end
+        text = text.rsplit("</think>", 1)[1]
     reason = "No tool call found. Call exactly one tool."
     for name, args in _candidates(text, list(schema)):
         if name not in schema:

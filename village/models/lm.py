@@ -25,7 +25,7 @@ import time
 
 import torch
 import transformers
-from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, DynamicCache
 
 from .adapters import FAMILIES, tools_block
 from .registry import species
@@ -84,17 +84,44 @@ class LM:
         repo, t0 = self.sp.repo, time.time()
         torch.cuda.synchronize()
         before = torch.cuda.memory_allocated()
-        self.tok = AutoTokenizer.from_pretrained(repo)
-        cfg = AutoConfig.from_pretrained(repo)
+        rc = {}
+        if self.fam.remote_code:   # code from the model repo runs only at the commit at which it was read
+            if not self.sp.revision:
+                raise RuntimeError(f"{self.key}: its model code comes from the repo; pin the reviewed revision first")
+            rc = {"trust_remote_code": True, "revision": self.sp.revision}
+        mk = {}
+        if self.fam.remote_code:
+            # repo code written for 4.x adds the attention mask to the scores; 5.x builds a boolean mask unless the
+            # attention implementation is declared as the eager one
+            mk["attn_implementation"] = "eager"
+        self.tok = AutoTokenizer.from_pretrained(repo, **rc)
+        if self.fam.template_edit:
+            old, new = self.fam.template_edit
+            if old not in self.tok.chat_template:
+                raise RuntimeError(f"{self.key}: the chat template no longer contains {old!r}")
+            self.tok.chat_template = self.tok.chat_template.replace(old, new)
+        cfg = AutoConfig.from_pretrained(repo, **rc)
         text = getattr(cfg, "text_config", None)   # multimodal checkpoint: build the text-only CausalLM
         cpu = self.fam.cpu_modules
         quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16,
                                    llm_int8_enable_fp32_cpu_offload=bool(cpu))
         kw = {"key_mapping": self.fam.key_mapping} if self.fam.key_mapping else {}
-        m, info = AutoModelForCausalLM.from_pretrained(
+        loader = AutoModelForCausalLM
+        if self.fam.remote_code:
+            loader = self._remote_class(cfg, repo)
+        m, info = loader.from_pretrained(
             repo, config=text if text is not None else cfg, quantization_config=quant,
             device_map={"": 0, **{name: "cpu" for name in cpu}}, dtype=torch.bfloat16, output_loading_info=True,
-            use_kernels=False, **kw)
+            use_kernels=False, **kw, **rc, **mk)
+        if self.fam.patch:
+            self.fam.patch(m)
+        if self.fam.head_from_embedding:
+            # the output matrix is the embedding table used directly: give it an lm_head of its own on that table
+            emb = m.get_input_embeddings()
+            head = torch.nn.Linear(emb.weight.shape[1], emb.weight.shape[0], bias=False, device="cuda:0", dtype=emb.weight.dtype)
+            head.weight = emb.weight
+            m.set_output_embeddings(head)
+            info["missing_keys"] = [k for k in info["missing_keys"] if k != "lm_head.weight"]
         for name in cpu:
             self._keep_in_ram(m.get_submodule(name))
         if cpu:
@@ -120,7 +147,7 @@ class LM:
         self.inter, self.hidden = self.sites[0].down.in_features, self.sites[0].down.out_features
         sig = inspect.signature(m.forward).parameters
         self._cache_kw = "cache" if "cache" in sig else "past_key_values"
-        self._keep = "logits_to_keep" in sig
+        self._keep = "logits_to_keep" in sig and not self.fam.head_from_embedding
         for i, (blk, site) in enumerate(zip(self.blocks, self.sites)):
             self._hooks += [site.down.register_forward_pre_hook(self._pre(i)),
                             site.down.register_forward_hook(self._out(i)),
@@ -132,6 +159,39 @@ class LM:
         self.vram_gb = (torch.cuda.memory_allocated() - before) / 2 ** 30
         self.load_s = time.time() - t0
         return self
+
+    def _remote_class(self, cfg, repo):
+        """The causal-LM class defined in the model's own repo, at the pinned revision, made loadable by this
+        transformers: repo code written for 4.x declares tied weights as a list where 5.x expects a mapping (the
+        tie itself is then made in load(), see Family.head_from_embedding)."""
+        import sys
+        from transformers.dynamic_module_utils import get_class_from_dynamic_module
+        cls = get_class_from_dynamic_module(cfg.auto_map["AutoModelForCausalLM"], repo, revision=self.sp.revision)
+        mod = sys.modules[cls.__module__]
+        for obj in vars(mod).values():
+            if isinstance(obj, type) and isinstance(getattr(obj, "_tied_weights_keys", None), list):
+                obj._tied_weights_keys = {}
+
+        def renamed(fn):   # 4.x called the mask builders with input_embeds= and cache_position=
+            params = inspect.signature(fn).parameters
+
+            def call(**kw):
+                if "input_embeds" in kw and "input_embeds" not in params:
+                    kw["inputs_embeds"] = kw.pop("input_embeds")
+                mask = fn(**{k: v for k, v in kw.items() if k in params})
+                if mask is not None and not mask.is_floating_point():
+                    # 5.x returns "may attend" booleans; 4.x code adds the mask to the attention scores
+                    x = kw["inputs_embeds"]
+                    mask = torch.zeros(mask.shape, dtype=x.dtype, device=mask.device).masked_fill(~mask.bool(), torch.finfo(x.dtype).min)
+                return mask
+            return call
+
+        for name in ("create_causal_mask", "create_sliding_window_causal_mask"):
+            if hasattr(mod, name) and not getattr(getattr(mod, name), "_village_compat", False):
+                wrapped = renamed(getattr(mod, name))
+                wrapped._village_compat = True
+                setattr(mod, name, wrapped)
+        return cls
 
     def _keep_in_ram(self, mod, weight=None):
         """Makes an embedding table a true system-RAM lookup. Loading it with device "cpu" next to a GPU model gives
@@ -202,7 +262,8 @@ class LM:
 
     def _stops(self):
         ids = set()
-        for e in (self.tok.eos_token_id, getattr(self.model.generation_config, "eos_token_id", None)):
+        gen_cfg = getattr(self.model, "generation_config", None)   # absent on repo code that predates GenerationMixin
+        for e in (self.tok.eos_token_id, getattr(gen_cfg, "eos_token_id", None), getattr(self.model.config, "eos_token_id", None)):
             ids.update(e if isinstance(e, (list, tuple)) else [e])
         unk = self.tok.unk_token_id
         for s in self.fam.stops:
@@ -388,6 +449,8 @@ class LM:
     def _step(self, ids, mask, cache):
         """One forward with the KV cache: (logits at the last position [B, V] float32, the cache)."""
         kw = {"input_ids": ids, "attention_mask": mask, "use_cache": True}
+        if cache is None and self.fam.fresh_cache:
+            cache = DynamicCache()
         if cache is not None:
             kw[self._cache_kw] = cache
         if self._keep:

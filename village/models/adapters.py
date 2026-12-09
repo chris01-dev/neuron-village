@@ -53,6 +53,12 @@ class Family:
     tools: str = "template"                         # "template": the chat template renders `tools=` itself;
                                                     # "block": tools_block() is appended to the system message;
                                                     # "system_field": a JSON `tools` field of the system message
+    remote_code: bool = False                       # the model class is defined in the repo, not in transformers:
+                                                    # it is loaded only at the species' pinned, reviewed revision
+    head_from_embedding: bool = False               # the model computes logits from its embedding table directly
+    fresh_cache: bool = False                       # hand the model an empty DynamicCache instead of None
+    template_edit: tuple = None                     # (text, replacement) applied to the chat template at load
+    patch: Callable = None                          # model -> None, applied once after loading (see _spark_4bit)
     system_note: str = ""                           # a mode switch the model reads in the system message
     key_mapping: dict = None                        # checkpoint key renames for the text-only class
     cpu_modules: tuple = ()                         # submodules of the text model kept in system RAM (lookup tables)
@@ -60,6 +66,31 @@ class Family:
 
 def _plain(block):
     return Site(block.mlp.down_proj)
+
+
+def _spark_4bit(model):
+    """Spark's decoder layer casts its activations to `self.mlp.gate_proj.weight.dtype` before attention and before
+    the MLP. Under 4-bit quantization that weight is the packed storage (uint8), so the activations became bytes
+    ("baddbmm not implemented for Byte"). Each layer gets the same forward with the cast going to bfloat16, the
+    dtype the checkpoint was trained and saved in; nothing else differs from the repo's code."""
+    import types
+
+    import torch
+
+    def forward(self, hidden_states, position_embeddings, attention_mask=None, past_key_values=None,
+                cache_position=None, position_ids=None, **kwargs):
+        residual = hidden_states
+        hidden_states = self.input_layernorm(hidden_states).to(torch.bfloat16)
+        hidden_states, _ = self.self_attn(hidden_states=hidden_states, position_embeddings=position_embeddings,
+                                          attention_mask=attention_mask, past_key_values=past_key_values,
+                                          cache_position=cache_position, position_ids=position_ids)
+        hidden_states = residual + hidden_states
+        residual = hidden_states
+        hidden_states = self.post_attention_layernorm(hidden_states).to(torch.bfloat16)
+        return residual + self.mlp(hidden_states)
+
+    for layer in model.base_model.layers:
+        layer.forward = types.MethodType(forward, layer)
 
 
 def _granite_dense(block):
@@ -91,6 +122,14 @@ FAMILIES = {
     # enable_thinking=False makes the template open the reply with an empty think block
     "qwen35": Family(_plain, template={"enable_thinking": False}, stops=("<|im_end|>", "<|endoftext|>")),
     # Hermes 3's template is plain ChatML without a tool section; its tool format is the <tools> block
+    # the same model family with the neutral <tools> block instead of the template's own tool section, which
+    # ends "You may provide optional reasoning for your function call in natural language BEFORE the function
+    # call": S5-nano takes that offer on every turn (see registry.py)
+    "qwen35-block": Family(_plain, template={"enable_thinking": False}, stops=("<|im_end|>", "<|endoftext|>"), tools="block"),
+    # the same model family with the neutral <tools> block instead of the template's own tool section, which
+    # ends "You may provide optional reasoning for your function call in natural language BEFORE the function
+    # call": S5-nano takes that offer on every turn (see registry.py)
+    "qwen35-block": Family(_plain, template={"enable_thinking": False}, stops=("<|im_end|>", "<|endoftext|>"), tools="block"),
     "llama": Family(_plain, stops=("<|im_end|>", "<|eot_id|>", "<|end_of_text|>"), tools="block"),
     # Phi-4-mini-instruct: its template takes the tool list as a JSON string field of the system message and
     # renders it as <|tool|>...<|/tool|>; nothing else is added. (Phi-4-mini-reasoning, first in this slot, had a
@@ -120,6 +159,21 @@ FAMILIES = {
     "jamba": Family(lambda block: Site(block.feed_forward.down_proj), stops=("<|im_end|>", "<|endoftext|>")),
     "dory": Family(_plain, stops=("<|im_end|>", "<|endoftext|>", "<|eot_id|>")),
     "afm": Family(_plain, stops=("<|im_end|>", "<|end_of_text|>"), tools="block"),
+    # Two models whose classes ship in their own repos. Both files were read at the pinned commits before anything
+    # was run: model definitions only (torch, transformers, math; no file, network or process calls).
+    # Spark 2.5: a conventional gated MLP (gelu); its forward multiplies by the embedding table itself, so the
+    # output matrix swap needs an lm_head built on that table.
+    # Its template opens every system block with "you are a helpful assistant." (rule 1): that line is removed.
+    "spark": Family(_plain, template={"enable_thinking": False}, stops=("<|im_end|>", "<|endoftext|>"),
+                    remote_code=True, head_from_embedding=True, patch=_spark_4bit,
+                    template_edit=("you are a helpful assistant.", "")),
+    "spark-block": Family(_plain, template={"enable_thinking": False}, stops=("<|im_end|>", "<|endoftext|>"),
+                          remote_code=True, head_from_embedding=True, patch=_spark_4bit,
+                          template_edit=("you are a helpful assistant.", ""), tools="block"),
+    # Nanbeige 4.2 runs its 22 layers twice ("num_loops": 2) and converts a missing cache through an API that 5.x
+    # no longer has; given an empty cache object it skips that conversion.
+    "nanbeige42": Family(_plain, template={"enable_thinking": False}, stops=("<|im_end|>", "<|endoftext|>"),
+                         remote_code=True, fresh_cache=True),
     "mistral3-text": Family(_plain, stops=("</s>",)),   # a Ministral 3 checkpoint saved as its text model only
     "qwen3": Family(_plain, template={"enable_thinking": False}, stops=("<|im_end|>", "<|end_of_text|>", "<|endoftext|>")),
     # Falcon-H1 runs Mamba and attention in parallel in every block, then a gated MLP whose output is scaled

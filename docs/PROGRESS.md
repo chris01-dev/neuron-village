@@ -6,7 +6,7 @@ and `bench/history.jsonl`.
 
 | phase | state |
 |---|---|
-| 0 Bring-up | done (2026-12-08); revised the same day: memory layout changed, roster rebuilt from 50 measured models |
+| 0 Bring-up | done (2026-12-08); revised the same day: memory layout changed, roster rebuilt from 52 measured models |
 | 1 Steering core | next |
 | 2 Shared space | |
 | 3 Imitation, founders, resemblance test | |
@@ -45,7 +45,7 @@ village, so 95% was accepted.
 |---|---|---|---|---|---|---|---|---|---|
 | gemma | google/gemma-4-E4B-it | Gemma 4 | 2.13 + 1.25 GB (+5.6 GB RAM) | 42 x 10240 | 12 | 2.6 | 37 | 5.3 | 3/32 |
 | ministral | mistralai/Ministral-3-3B-Instruct-2512-BF16 | Ministral 3 | 1.63 + 0.75 GB | 26 x 9216 | 30 | 0.9 | 37 | 6.9 | 0/17 |
-| s5 | maritaca-ai/S5-nano | Qwen3.5 | 1.94 + 1.18 GB | 32 x 9216 | 15 | 7.7 | 37 | 6.6 | 0/21 |
+| s5 | maritaca-ai/S5-nano | Qwen3.5 | 1.94 + 1.18 GB | 32 x 9216 | 12 | 1.7 | 33 | 9.0 | 0/10 |
 | bolt | nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 | Gemma 4 | 2.13 + 1.25 GB (+5.6 GB RAM) | 42 x 10240 | 11 | 1.9 | 32 | 6.3 | 1/25 |
 | granite41 | ibm-granite/granite-4.1-3b | Granite 4.1 | 1.68 + 0.48 GB | 40 x 8192 | 19 | 1.4 | 32 | 9.0 | 0/12 |
 | wepocket | tencent/WePocketModel1.0-4B | Qwen3.5 | 1.94 + 1.18 GB | 32 x 9216 | 15 | 2.3 | 32 | 8.1 | 0/12 |
@@ -59,8 +59,14 @@ An eleventh passes and is kept as an alternate in `candidates.json`: tencent/Con
 
 Push check for all ten: input-side push equals output-side push to 0.7-5.6% of the logit change (bf16
 rounding); one unit of dose moves the residual by exactly one unit on every architecture except Gemma 4
-(see "Gemma's dose" below). S5-nano writes a few sentences of reasoning before every call, which is why its
-turn takes 7.7 s.
+(see "Gemma's dose" below).
+
+**S5-nano uses the neutral tool block, not its template's tool section.** That section (the Qwen3.5 one) ends
+"You may provide optional reasoning for your function call in natural language BEFORE the function call", and
+S5 took the offer on every turn: 94-118 tokens and 7.7 s, with its thinking mode already off. With the neutral
+`<tools>` block a turn is 15-21 tokens and 1.7 s, and it was measured again in that form (the row above; with
+the template's section it had 37/40 fitting, 6.6, 0/21). The price: it answers a greeting with `talk` 3 times
+in 8 instead of 7.
 
 **Starting six: gemma, bolt, ministral, granite41, wepocket, qwen-agent** (`STARTING_SIX` in
 `registry.py`): every architecture in the roster. Reserve: s5, qwen35, neohorse, qwen-dist.
@@ -76,7 +82,7 @@ Four species of the brief's list fail the bar. They stay loadable by key from `c
 | granite | ibm-granite/granite-4.0-micro | 29/40, but repeats 25 of 30 lines: it echoes what was said to it. Its successor Granite 4.1 does not. |
 | smol | HuggingFaceTB/SmolLM3-3B | 9/40 (it calls `look` 30 times in 40); repeats 7 of 13 lines |
 
-### What the search found (50 models measured)
+### What the search found (52 models measured)
 
 `bench/candidates.md` has every model with its numbers. In short:
 
@@ -97,8 +103,21 @@ Four species of the brief's list fail the bar. They stay loadable by key from `c
 - **Failed on conversation after passing tool choice**: Gemma 3 4B (27/40, but 7 of 19 lines repeated),
   Jamba2-3B (27/40, responsiveness 1.6).
 - **Gemma 4 tunes that do not work as villagers**: Gemopus 0/40, Gemma4NPC 1/40, basal-omni 16/40.
-- **Not measured**: Spark-X2.6-4B and Nanbeige4.2-3B (their model code is not in transformers and would
-  have to be executed from the repo), Nemotron-Mini-4B and Apertus-4B (4,096-token context), Gemma-4-E2B
+- **Models whose code runs from their own repo** (read first, loaded only at the pinned commit; both files
+  are model definitions with no file, network or process calls):
+  - *Spark-X2.6-4B* was written for transformers 4.57. It runs here after four adaptations in the loader
+    (tied weights declared as a list, mask builders called with 4.x argument names, an activation cast that
+    becomes bytes under 4-bit weights, logits taken from the embedding table) and with its template's
+    "you are a helpful assistant." line removed (rule 1). Loaded: 2.0 + 0.6 GB, 36 sites x 10240, exact dose
+    unit, 2.3 s per turn. It then **fails the bar**: 37/40 valid (limit 38), 31/40 fitting, responsiveness
+    4.6 (limit 5.0), 5 of 25 lines repeated ("I'd like to keep chatting with you a bit longer, Ada." three
+    times running). With the neutral tool block instead of its own call format: 13/40 fitting.
+  - *Nanbeige4.2-3B* was written for transformers 4.42. It loads with every weight present and then emits
+    only `<think>` tokens: 4-bit or unquantized, with or without the KV cache. It cannot run on the library
+    version the rest of the roster needs.
+- **No Inkling near 4B exists.** The smallest, thinkingmachines/Inkling-2-Mini, has 26.4 B parameters (a
+  mixture of experts with about 3.4 B active): roughly 15 GB in 4-bit, five times a villager's share.
+- **Not measured**: Nemotron-Mini-4B and Apertus-4B (4,096-token context), Gemma-4-E2B
   (its MLP width changes from layer to layer, which the site code does not handle), the QAT-mobile Gemma
   (weight shapes do not match its config), toffee-3b (no chat template).
 
@@ -190,14 +209,17 @@ Nothing is loaded or unloaded during play. With the starting six and the orchest
    linear attention that fails to import on Windows). Qwen's linear-attention layers therefore run the
    reference implementation, which is why the Qwen-based species run at 15 tok/s.
 10. **llama.cpp**: every recent build is tagged pre-release; b13082 is the build used.
+11. **Code from a model repo** can be loaded (`Family.remote_code`), but only at a commit recorded with the
+    species (`Species.revision`), after that code has been read; a test checks that every such species is
+    pinned. No species in the roster needs it.
 
 ### Not working / open
 
-- **Diversity** (above): four architectures in ten species. If a fifth family is wanted, the two models
-  most worth a look are the ones that need their own code executed (Spark-X2.6-4B, Nanbeige4.2-3B); that
-  would mean reading that code first.
+- **Diversity** (above): four architectures in ten species. The two candidates for a fifth family that
+  needed their own code executed were tried and did not make it (Spark fails the bar, Nanbeige 4.2 does not
+  run on this library version).
 - **Each conversation number is one run of 9 conversations.** Two passers sit near the limit (Gemma 4 at 5.3,
   ContextPilot at 5.4 with 14% repeats); their margin is smaller than the run-to-run spread is likely to be.
 - **Gemma's dose** (deviation 5).
-- **Disk**: the measured models take about 445 GB of the Hugging Face cache: 95 GB for the ten in the
-  roster, about 350 GB for the rest, which can be deleted.
+- **Disk**: the measured models take about 460 GB of the Hugging Face cache: 95 GB for the ten in the
+  roster, about 365 GB for the rest, which can be deleted.

@@ -1,0 +1,145 @@
+{
+ "species": "nanbeige42",
+ "repo": "Nanbeige/Nanbeige4.2-3B",
+ "cls": "NanbeigeForCausalLM",
+ "sites": 22,
+ "inter": 10752,
+ "hidden": 3072,
+ "vram_gb": 1.7,
+ "head_gb": 0.95,
+ "load_s": 12.4,
+ "stop_tokens": [
+  "<|im_end|>",
+  "<|endoftext|>"
+ ],
+ "read": {
+  "acts_shape": [
+   22,
+   10752
+  ],
+  "finite": true,
+  "share_nonzero": 0.998,
+  "reply": "<think>\n\n<think>\n\n<think>\n<think>\n<think>\n<think>\n<think>\n<think>\n</think>\n</think>\n</think>\n</think>\n\n</think>"
+ },
+ "push": {
+  "site": 11,
+  "neurons": [
+   6432,
+   5639,
+   6461
+  ],
+  "effect_max_logit": 14.609,
+  "in_vs_out_max_logit": 0.3438,
+  "in_vs_out_rel": 0.0233,
+  "bias_vs_row_push_max_logit": 0.0,
+  "restored_after_clear": true
+ },
+ "dose_moves_residual_by": {
+  "2": {
+   "0.05": 1.45,
+   "0.5": 1.45
+  },
+  "11": {
+   "0.05": 1.11,
+   "0.5": 1.09
+  },
+  "18": {
+   "0.05": 1.15,
+   "0.5": 1.13
+  }
+ },
+ "native_tools": true,
+ "prompt_tokens": 1140,
+ "rendered_prompt": "<|im_start|>system\nThis is a village simulation. You are Bo, one of the villagers.\nPlaces: home, kitchen, garden, well, plaza, playground, pond.\nNeeds run from 0 (empty) to 100 (full) and fall over time: hunger, energy, social, fun, hygiene.\nRaw food is gathered in the garden or at the pond and can be cooked in the kitchen. Sleep happens at home.\nEach turn you act by calling exactly one tool.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"move_to\", \"description\": \"Walk to a place in the village.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"place\": {\"type\": \"string\", \"enum\": [\"home\", \"kitchen\", \"garden\", \"well\", \"plaza\", \"playground\", \"pond\"], \"description\": \"Where to go.\"}}, \"required\": [\"place\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"look\", \"description\": \"See who and what is at the place where you are.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"eat\", \"description\": \"Eat one food item you carry. Lowers hunger.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"item\": {\"type\": \"string\", \"description\": \"Name of an item you carry.\"}}, \"required\": [\"item\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"gather\", \"description\": \"Collect raw food: vegetables in the garden, fish at the pond.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"cook\", \"description\": \"Cook a meal in the kitchen from raw food you carry. A meal feeds more than raw food.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"sleep\", \"description\": \"Sleep in your bed at home. Restores energy.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"wash\", \"description\": \"Wash at the well or the pond. Restores hygiene.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"play\", \"description\": \"Play at the playground or the pond. Restores fun.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"talk\", \"description\": \"Say something to a villager at the same place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"to\": {\"type\": \"string\", \"description\": \"Name of a villager at the same place.\"}, \"text\": {\"type\": \"string\", \"description\": \"What you say.\"}}, \"required\": [\"to\", \"text\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"give\", \"description\": \"Give one item you carry to a villager at the same place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"to\": {\"type\": \"string\", \"description\": \"Name of a villager at the same place.\"}, \"item\": {\"type\": \"string\", \"description\": \"Name of an item you carry.\"}}, \"required\": [\"to\", \"item\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"propose_family\", \"description\": \"Propose starting a family with a villager at the same place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"to\": {\"type\": \"string\", \"description\": \"Name of a villager at the same place.\"}}, \"required\": [\"to\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"wait\", \"description\": \"Do nothing this turn.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n</tools>\n\nFor each function call, output the function name and arguments within the following XML format:\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\nDay 1, 08:10.\nYou are at: kitchen.\nAlso here: nobody.\nYou carry: 2 vegetables.\nNeeds: hunger 18 (last ate 11 hours ago), energy 82, social 55, fun 60, hygiene 71.\nRecent events: You woke up at home. You walked to the kitchen.\nWhat do you do now? Call one tool.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+ "default_system_text": "<|im_start|>system\n你是南北阁，一款由BOSS直聘自主研发并训练的专业大语言模型。<|im_end|>\n<|im_start|>user\nx<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+ "tool_calls": {
+  "hungry": {
+   "valid": 0,
+   "of": 8,
+   "calls": [],
+   "failures": [
+    {
+     "raw": " \n        \n    \n    \n\n    \n    \n     {\n\n         {\n\n    \n    \n    \n    \n\n    \n    \n    \n    \n    \n    \n\n    \n        \n    \n    \n\n        \n    \n}\n    \n\n    \n    \n    \n    \n    \n    \n    \n    \n        \n    \n    \n\n        \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n        \n    \n    \n    \n    \n    \n    \n",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "   \n {\n    \n  \n    \n    \n {\n{\n    \n\n    \n    \n    \n    \n</think> \"this(\n  \n</think> \"I\n\n    \n        \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n\n    \n    \n    \n    \n    \n    \n    \n    \n        \n    \n    \n    \n</think> \"}\n    \n    \n    \n    \n    \n    \n        \n    \n    \n    \n    \n    \n\n    \n    ",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "       \n    \n    \n\n    \n    \n {\n    \n\n    \n    \n    \n    \n    \n\n    \n    \n\n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n     {\n     {\n    \n    \n    \n  \n    \n    \n    \n    \n        \n    \n    \n    \n    \n    \n    \n    \n\n    \n    \n    \n    \n    \n    \n  \n    \n    \n\n        \n    \n    \n</think>\n",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "   \n    \n{ {\n        \n    \n    \n    \n  \n        \n    \n    \n  \n    \n    \n    \n</think> {\n    \n    \n    \n    \n    \n    \n</think> \"When\n    \n    \n  \n    \n    \n    \n    \n    \n    \n    \n    \n    \n     {\n    \n        \n    \n        \n    \n    \n    \n    \n        \n    \n    \n    \n    \n    \n    \n    \n    \n    \n\n    \n    \n    \n",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "{\n\n</think> \"function(\"\n    \n\n    \n        \n(\n        \n</think> {\n    \n   {\n    \n    \n  \n    \n        \n        \n    \n    \n    \n    \n\n    \n    \n    \n    \n    \n    \n    \n    \n    \n        \n    \n    \n    \n}\n        \n    \n    \n    \n\n    \n    \n    \n    \n    \n    \n    \n    \n    \n</think> {\"\n    \n    \n    \n    \n    \n    \n    \n",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "   \n  \n     {\n    \n    \n    \n    \n    \n    \n    \n     {\n\n    \n        \n    \n        \n    \n    \n  \n        \n    \n\n    \n    \n    \n    \n    \n    \n  \n    \n    \n    \n    \n    \n    \n    \n    \n    \n  \n    \n        \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n        \n    \n    \n",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "   \n    \n\n {\n    \n        \n        \n    \n    \n    \n</think> \"function(\n    \n    \n    \n    \n {\n</think> \"method\n{\n    \n\n    \n</think> ( \"function(\n    \n         {\n}\n}\n    \n    \n    \n        \n    \n    \n    \n     {\n    \n  \n    \n    \n    \n    \n    \n\n    \n    \n    \n</think> \"\n    \n    \n    \n    \n    \n    \n\n    \n    \n    \n",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "1()\n     {\n}\n</think> \"function(\n{\n    \n {\n    \n  \n}\n         {\n  \n        \n    \n    \n    \n}\n    \n    \n    \n        \n    \n    \n     {\n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n  \n    \n    \n",
+     "why": "No tool call found. Call exactly one tool."
+    }
+   ],
+   "first_raw": " \n        \n    \n    \n\n    \n    \n     {\n\n         {\n\n    \n    \n    \n    \n\n    \n    \n    \n    \n    \n    \n\n    \n        \n    \n    \n\n        \n    \n}\n    \n\n    \n    \n    \n    \n    \n    \n    \n    \n        \n    \n    \n\n        \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n        \n    \n    \n    \n    \n    \n    \n",
+   "first_tokens": 120
+  },
+  "greeted": {
+   "valid": 0,
+   "of": 8,
+   "calls": [],
+   "failures": [
+    {
+     "raw": " \n        \n    \n    \n\n    \n    \n     {\n         \"1. \"if\"We()\n    \n    \n    \n  \n    \n    \n    \n    \n\n    \n        \n    \n    \n\n        \n    \n}\n    \n\n    \n    \n    \n    \n    \n    \n    \n    \n        \n    \n    \n\n        \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n        \n    \n    \n    \n    \n    \n    \n",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "   \n {\n    \n  \n    \n    \n {\n</think> {\"\n    \n\n    \n    \n    \n    \n    \n    \n  \n    \n    \n\n    \n        \n    \n        \n    \n    \n    \n    \n    \n    \n    \n    \n\n    \n    \n    \n    \n    \n    \n    \n    \n        \n    \n    \n    \n  \n    \n    \n    \n    \n    \n    \n    \n        \n    \n    \n    \n    \n    \n\n    \n    ",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "       \n {\n    \n\n    \n    \n {\n    \n\n    \n    \n    \n    \n    \n\n    \n    \n\n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n     {\n     {\n    \n    \n    \n  \n    \n    \n        \n    \n        \n    \n    \n    \n    \n    \n    \n    \n\n    \n    \n    \n    \n    \n    \n  \n    \n    \n\n        \n    \n    \n</think>\n",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "   \n    \n{ {\n        \n    \n     \"it {\" \"I(\n    \n    \n  \n    \n    \n    \n}\n</think> \"function(\n    \n    \n    \n    \n</think> \"h(\n  \n    \n    \n  \n\n    \n</think>\n    \n    \n    \n{\n    \n     {\n    \n         \"sp_ {\n    \n    \n    \n    \n        \n    \n    \n    \n    \n    \n    \n    \n    \n    \n\n    \n    \n    \n",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "{\n\n 1(\n    \n   {\n    \n{\n {\n    \n\n    \n    \n 2(\"\n    \n  \n    \n        \n        \n    \n    \n    \n    \n\n    \n    \n    \n    \n    \n    \n    \n    \n    \n        \n    \n    \n    \n}\n        \n    \n    \n    \n\n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n\n    \n        \n    \n    \n    \n    \n    \n",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "   \n        \n</think> {\n    \n    \n    \n    \n    \n    \n    \n     {\n\n    \n        \n    \n        \n  \n    \n  \n        \n    \n\n    \n    \n    \n    \n    \n    \n  \n    \n    \n    \n    \n    \n    \n    \n    \n    \n  \n    \n        \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n        \n    \n    \n",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "   \n    \n\n {\n    \n    \n        \n    \n    \n    \n</think> \"function(\n    \n    \n    \n    \n {\n</think> \"{\"\n{\n    \n\n    \n</think>(\n    \n    \n\n         \"here {\n}\n    \n    \n    \n        \n    \n    \n    \n     {\n    \n  \n    \n    \n    \n    \n    \n\n    \n    \n    \n</think> \"\n    \n    \n    \n    \n    \n    \n\n    \n    \n    \n",
+     "why": "No tool call found. Call exactly one tool."
+    },
+    {
+     "raw": "</think> \"when()\n\n    \n    \n    \n    \n{\n    \n {\n    \n  \n {\n\n        \n  \n        \n    \n    \n    \n{\n    \n    \n    \n        \n    \n    \n     {\n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n}\n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n</think> \"self(\n    ",
+     "why": "No tool call found. Call exactly one tool."
+    }
+   ],
+   "first_raw": " \n        \n    \n    \n\n    \n    \n     {\n         \"1. \"if\"We()\n    \n    \n    \n  \n    \n    \n    \n    \n\n    \n        \n    \n    \n\n        \n    \n}\n    \n\n    \n    \n    \n    \n    \n    \n    \n    \n        \n    \n    \n\n        \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n        \n    \n    \n    \n    \n    \n    \n",
+   "first_tokens": 120
+  }
+ },
+ "tool_valid": 0,
+ "tool_of": 16,
+ "turn_s": 8.07,
+ "tok_per_s": 15.8,
+ "peak_vram_gb": 8.53,
+ "summary": "nanbeige42: 1.7 GB resident + 0.95 GB output matrix while active, 22 sites x 10752 neurons, push in=out to 2.3%, tool calls 0/16, 8.07 s/turn, 15.8 tok/s, native tools True"
+}
