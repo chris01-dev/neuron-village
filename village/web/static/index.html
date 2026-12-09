@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neuron Village</title>
-<link rel="stylesheet" href="/static/style.css?v=8">
+<link rel="stylesheet" href="/static/style.css?v=9">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
@@ -18,7 +18,7 @@
   <span id="clock">Day 1, 06:00</span>
   <button id="play" title="play / pause">&#9654;</button>
   <button id="step" title="one turn">STEP</button>
-  <select id="speed" title="speed"><option value="slow">slow</option><option value="normal" selected>normal</option><option value="fast">fast</option></select>
+  <select id="speed" title="speed"><option value="slow">slow</option><option value="normal" selected>normal</option><option value="fast">fast</option><option value="faster">faster (clock x2)</option><option value="fastest">fastest (clock x3)</option></select>
   <button id="save" title="save the village">SAVE</button>
   <button id="load" title="back to the last save">LOAD</button>
   <button id="neurons" class="on" title="open the neuron explorer for the selected villager">NEURON EXPLORER</button>
@@ -53,6 +53,6 @@
   <div id="brain-token"></div>
   <div id="brain-info"></div>
 </div>
-<script type="module" src="/static/village.js?v=8"></script>
+<script type="module" src="/static/village.js?v=9"></script>
 </body>
 </html>

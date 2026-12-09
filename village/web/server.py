@@ -27,7 +27,10 @@ from ..world.tools import TOOLS
 from .looks import look
 
 STATIC = os.path.join(os.path.dirname(__file__), "static")
-SPEEDS = {"slow": 2.5, "normal": 0.6, "fast": 0.0}     # seconds the simulation rests after a turn
+SPEEDS = {"slow": 2.5, "normal": 0.6, "fast": 0.0, "faster": 0.0, "fastest": 0.0}     # seconds the simulation rests after a turn
+# "fast" already rests no time at all: what a turn takes is the models. Beyond it the village's clock runs faster instead:
+# more game minutes pass in a round of turns, so needs fall, days end and children come sooner in real time.
+CLOCK = {"faster": 2, "fastest": 3}
 
 
 def lean(e):
@@ -47,6 +50,8 @@ class Sim:
         self.turns = {}                       # event id -> the turn's exact prompts and raw outputs (the last 400)
         self.verdicts = {}                    # event id -> what the orchestrator was asked and answered
         self.paused, self.speed, self.steps_due, self.stop = True, "normal", 0, False
+        self.round_minutes = min(10, self.v.world.minutes_per_turn)     # a round of turns at the ordinary clock
+        self.v.world.minutes_per_turn = self.round_minutes
         self.busy = ""                        # what the simulation is doing right now (shown in the top bar)
         self.lock = threading.Lock()
         self.error = None
@@ -271,6 +276,7 @@ def create_app(rt):
             sim.steps_due += 1
         elif action == "speed" and value in SPEEDS:
             sim.speed = value
+            sim.v.world.minutes_per_turn = sim.round_minutes * CLOCK.get(value, 1)
         elif action == "save":
             with rt.gate:
                 rt.save()

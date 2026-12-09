@@ -47,7 +47,7 @@ function actor(v) {
 }
 
 function walk(a, dt) {
-  let left = SPEED * dt;
+  let left = SPEED * dt * (state && ["fast", "faster", "fastest"].includes(state.speed) ? 2 : 1);
   a.moving = a.path.length > 0;
   while (left > 0 && a.path.length) {
     const [tx, ty] = a.path[0], dx = tx * T - a.x, dy = ty * T - a.y, d = Math.hypot(dx, dy);
@@ -219,7 +219,7 @@ async function showVillager(name, force) {
   const rel = Object.entries(d.relationships).sort((p, q) => q[1].affinity - p[1].affinity).map(([o, r]) => `<div class="rel"><div class="bar"><span>${esc(o)}</span><div class="track"><div class="mid0"></div><div class="fill ${r.affinity < 0 ? "low" : ""}" style="left:${r.affinity < 0 ? 50 + r.affinity * 50 : 50}%;width:${Math.abs(r.affinity) * 50}%"></div></div><span class="val">${r.affinity >= 0 ? "+" : ""}${r.affinity.toFixed(2)}</span></div>
       <div class="n">${esc(name)} sees ${esc(o)} as <b>${esc(r.bond.replace(" with you", "").replace("someone you have met", "someone met in passing").replace("someone you know well", "someone known well"))}</b>${r.back != null ? ` · ${esc(o)} feels ${r.back >= 0 ? "+" : ""}${r.back.toFixed(2)} back` : ""}${r.shared.length ? `<br>last: ${esc(named(r.shared[r.shared.length - 1].text, name))}` : ""}</div></div>`).join("") || `<p class="hint">has met nobody yet</p>`;
   // what experience has done to it, in words: each interaction, how it felt, what it left, how many neurons moved
-  const marks = d.marks.slice(0, 14).map(m => `<div class="mark ${m.valence > 0.2 ? "good" : m.valence < -0.2 ? "bad" : ""}">
+  const marks = d.marks.map(m => `<div class="mark ${m.valence > 0.2 ? "good" : m.valence < -0.2 ? "bad" : ""}">
       <div class="what"><span class="t">${m.day === state.day ? "" : "D" + m.day + " "}${String(Math.floor(m.minute % 1440 / 60)).padStart(2, "0")}:${String(m.minute % 60).padStart(2, "0")}</span>${esc(TYPE[m.type] || m.type)} with ${esc(m.with)} · felt <b>${esc(m.feeling)}</b>${m.lesson !== "none" ? ` · became <b class="lesson">${esc(m.lesson)}</b>` : ""}</div>
       <div class="n">${m.what.map(esc).join(" / ")}</div>
       ${m.lesson !== "none" && m.why ? `<div class="n">why: ${esc(m.why)}</div>` : ""}
@@ -244,7 +244,8 @@ async function showVillager(name, force) {
     const top = c.top.map(([s, n, a, b]) => `L${s} N${n} ${b - a >= 0 ? "+" : ""}${(b - a).toFixed(3)}`).join(", ");
     return `<div class="change ${cls}"><div class="what">${esc(what)}</div><div class="n">${k.day ? "day " + k.day + " · " : ""}${c.neurons} neurons${top ? ": " + top + (c.neurons > c.top.length ? " …" : "") : ""}${k.heard && k.heard.length ? `<br>heard: “${esc(k.heard[0])}”` : ""}</div></div>`; }).join("") || `<p class="hint">no change yet</p>`;
   const el = $("tab-villager");
-  const scroll = el.scrollTop;
+  const scroll = el.scrollTop, inner = {};
+  el.querySelectorAll(".scrollbox").forEach(b => { inner[b.id] = b.scrollTop; });
   el.innerHTML = `<div class="who"><canvas id="face" width="${SW}" height="${SH}" style="width:${SW * 5}px;height:${SH * 5}px"></canvas><div><div class="name">${esc(d.name)}</div>
       <div class="sub">${esc(v ? v.label : d.species)} · born day ${d.born}${d.parents.length ? " · child of " + esc(d.parents.join(" and ")) : " · founder"}</div>
       <div class="sub">at ${esc(d.place)} · <img class="ic" src="${iconURL("coins")}"> ${d.coins} coins</div>
@@ -259,16 +260,17 @@ async function showVillager(name, force) {
     <h3>HOW ${esc(d.name.toUpperCase())} COMES ACROSS</h3>${readout}
     <h3>WHAT HAS SHAPED ${esc(d.name.toUpperCase())}</h3>
     <p class="hint">${esc(d.name)}'s personality is ${v ? v.neurons : 0} neurons of its model, each pushed a little up or down. Nothing in its prompt says what it is like. After every interaction a reader model says how it felt and what it left behind, and a few neurons are moved to match.</p>
-    ${marks}
+    <div class="scrollbox" id="sb-marks">${marks}</div>
     <h3>WHERE ITS LESSONS HAVE LEANED IT</h3>${drift}
     <h3>WHERE ITS PERSONALITY CAME FROM</h3>${sources}
     <h3>RELATIONSHIPS</h3>${rel}
     <h3>CHROMOSOME</h3>${genes || ""}
     ${strip("ALL GENES", d.table, d.themes)}
-    <h3>NEURON CHANGE LOG</h3>${changes}
-    <h3>RECENT EVENTS</h3>${mem(d.recent)}
-    <h3>MEMORIES</h3>${mem(d.memories)}`;
+    <h3>NEURON CHANGE LOG</h3><div class="scrollbox" id="sb-changes">${changes}</div>
+    <h3>RECENT EVENTS</h3><div class="scrollbox" id="sb-recent">${mem(d.recent)}</div>
+    <h3>MEMORIES</h3><div class="scrollbox" id="sb-mem">${mem(d.memories)}</div>`;
   el.scrollTop = scroll;
+  el.querySelectorAll(".scrollbox").forEach(b => { if (inner[b.id]) b.scrollTop = inner[b.id]; });
   if (v) $("face").getContext("2d").drawImage(sprite(v.look).down[0], 0, 0);
   $("see").onclick = () => openBrain(name);
 }
@@ -313,6 +315,7 @@ function tab(name) {
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.id === "tab-" + name));
   if (name === "village") showVillage();
+  if (name === "log") { const box = $("tab-log"); box.scrollTop = box.scrollHeight; }      // the newest line first
 }
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => tab(b.dataset.tab));
 

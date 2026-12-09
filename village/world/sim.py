@@ -176,6 +176,12 @@ class Village:
     def turn(self, name, note="", in_conversation=None):
         """A villager's whole turn. Returns the event record."""
         w, v = self.world, self.world.villagers[name]
+        if v.place == "doorstep":            # nobody waits at the door of a home whose owner has gone out or to sleep
+            o = w.by_name(v.knocking)
+            if o is None or o.asleep or o.place != "home" or w.host(o) != o.slot:
+                self.remember(name, f"{v.knocking} {'went to sleep' if o is not None and o.asleep else 'is not at home any more'}. You walked back to the plaza.", who=v.knocking)
+                v.place, v.knocking, v.arrived = "plaza", "", w.minute
+                w.place_on_tile(v)
         self.wants(v)
         call, tries, secs = self.ask(name, note)
         tool, args = call

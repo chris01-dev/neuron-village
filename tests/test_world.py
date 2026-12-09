@@ -528,3 +528,19 @@ def test_nobody_is_offered_the_place_where_it_is_and_idling_ends():
     for tool in ("look", "wait", "look"):
         w.act(ada, tool, {})
     assert not {"look", "wait"} & {t["function"]["name"] for t in w.offered(ada, TOOLS)}
+
+
+def test_a_door_is_knocked_on_only_while_its_owner_is_awake_at_home():
+    v, events = together({"Ada": wait, "Bo": wait})
+    ada, bo = v.world.villagers["Ada"], v.world.villagers["Bo"]
+    offered = lambda: {t["function"]["name"] for t in v.world.offered(ada, TOOLS)}   # noqa: E731
+    assert "knock" not in offered() and not v.world.act(ada, "knock", {"on": "Bo"})[0]      # Bo is out
+    bo.place = "home"
+    assert "knock" in offered()
+    bo.asleep = True
+    assert "knock" not in offered() and not v.world.act(ada, "knock", {"on": "Bo"})[0]      # Bo is asleep
+    bo.asleep = False
+    assert v.world.act(ada, "knock", {"on": "Bo"})[0] and ada.place == "doorstep"
+    bo.place = "garden"                                                                     # Bo goes out by the back
+    v.turn("Ada")
+    assert ada.place == "plaza" and any("not at home any more" in t for _, t in v.memory.recent("Ada"))

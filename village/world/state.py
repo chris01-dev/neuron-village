@@ -243,6 +243,8 @@ class World:
         time, so no repeat): a tool the world has refused three times running is put away as well."""
         gone = {t for t, n in v.hidden.items() if n > 0}
         v.hidden = {t: n - 1 for t, n in v.hidden.items() if n > 1}
+        if not any(o is not v and not o.retired and not o.asleep and o.place == "home" and self.host(o) == o.slot for o in self.villagers.values()):
+            gone.add("knock")                   # only when someone is awake in their own home
         if v.name not in self.offers:
             gone.add("accept")                  # only when a trade has just been offered
         if v.place != "market":
@@ -471,11 +473,13 @@ class World:
             return False, f"There is no villager called {on}."
         if o.place != "home" or self.host(o) != o.slot:
             return False, f"{o.name} is not at home."
+        if o.asleep:
+            return False, f"{o.name} is asleep at home."
         if v.place == "home" and self.host(v) == o.slot:
             return False, f"You are already inside {o.name}'s home."
         v.place, v.knocking, v.home_of = "doorstep", o.name, -1
         self.place_on_tile(v)
-        return True, f"You went to {o.name}'s home and knocked on the door." + (" Nobody answers: it is quiet inside." if o.asleep else "")
+        return True, f"You went to {o.name}'s home and knocked on the door."
 
     def _open_door(self, v):
         if v.place != "home" or self.host(v) != v.slot:
