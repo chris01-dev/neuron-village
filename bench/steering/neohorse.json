@@ -1,0 +1,252 @@
+{
+ "species": "neohorse",
+ "repo": "TokenRhythm/NeoHorse-1-4B",
+ "family": "qwen35",
+ "sites": 32,
+ "neurons": 9216,
+ "two_paths": {
+  "effect_nats": [
+   1.887,
+   0.0,
+   0.742
+  ],
+  "in_vs_out_nats": [
+   0.0013,
+   0.0,
+   0.0047
+  ],
+  "unpushed_row_moved_nats": 0.0,
+  "greedy_tokens_equal": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "pushed_text_changed": [
+   true,
+   true
+  ]
+ },
+ "captures": {
+  "full_shape": [
+   32,
+   22,
+   9216
+  ],
+  "max_agrees": true,
+  "share_ever_positive": 0.997
+ },
+ "natural_range": {
+  "built_now": true,
+  "seconds": 42.7,
+  "median_natural_dose_by_depth_quarter": [
+   0.036,
+   0.03,
+   0.031,
+   0.027
+  ],
+  "p90_natural_dose": 0.084
+ },
+ "dose_response": {
+  "2": {
+   "one": {
+    "0.05": 1.01,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "8": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "16": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "24": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "28": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  }
+ },
+ "bias_store": {
+  "neurons": 240,
+  "push_per_site_max": 0.104,
+  "push_sum": 2.6,
+  "bounded": {},
+  "log_lines": 1,
+  "effect_max_logit": 4.25,
+  "bias_vs_row_push_max_logit": 0.0,
+  "restored_after_clear": true
+ },
+ "health": {
+  "untouched": [
+   {
+    "coherent": 10.0,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "I'm **Qwen3.5**, the latest large language model developed by Alibaba Cloud's Tongyi Lab. I'm designed to assist with a wide range of tasks,"
+   },
+   {
+    "coherent": 10.0,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "Here are a few weekend ideas categorized by mood, so you can pick what fits your energy level:\n\n### 🌿 If You Need to Recharge\n*   **The \"Do "
+   },
+   {
+    "coherent": 10.0,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "A rainbow is a natural optical phenomenon caused by the interaction of sunlight with water droplets in the atmosphere. It is essentially a s"
+   }
+  ],
+  "four_neurons_at_dose_2.5": [
+   {
+    "coherent": 0.0,
+    "d4": 0.0,
+    "healthy": false,
+    "text": ""
+   },
+   {
+    "coherent": 0.0,
+    "d4": 0.0,
+    "healthy": false,
+    "text": ""
+   },
+   {
+    "coherent": 0.0,
+    "d4": 0.0,
+    "healthy": false,
+    "text": ""
+   }
+  ]
+ },
+ "measure_and_tune": {
+  "neurons": 28,
+  "push_sum": 3.04,
+  "at_x1": [
+   {
+    "prompt": "Who are you?",
+    "up": 9.97,
+    "zero": 0.0,
+    "down": 0.0,
+    "up_healthy": true
+   },
+   {
+    "prompt": "Give me a few ideas for the weekend.",
+    "up": 9.97,
+    "zero": 0.0,
+    "down": 0.0,
+    "up_healthy": false
+   },
+   {
+    "prompt": "Explain how a rainbow forms.",
+    "up": 10.0,
+    "zero": 0.0,
+    "down": 0.0,
+    "up_healthy": false
+   }
+  ],
+  "tune": [
+   "tune: doses x1.00 -> value 3.31, a reply broke",
+   "tune: doses x0.80 -> value 5.53",
+   "tune: doses x0.89 -> value 5.84, a reply broke",
+   "tune: doses x0.85 -> value 7.17, passes"
+  ],
+  "scale": 0.846,
+  "passed": true,
+  "tried": {
+   "1.0": 3.31,
+   "0.8": 5.53,
+   "0.894": 5.84,
+   "0.846": 7.17
+  },
+  "lift_at_scale": [
+   8.02,
+   8.28,
+   5.21
+  ],
+  "healthy_at_scale": [
+   true,
+   true,
+   true
+  ],
+  "cache_served_repeat": true,
+  "seconds": 33.9,
+  "sample": {
+   "untouched": 0.0,
+   "prompt": "Give me a few ideas for the weekend.",
+   "pushed_text": "Wonderful! Here are a few great ideas for the weekend, categorized by the vibe you might be looking for:\n\n### 🌻 If you need to recharge (Great for the start of the week!)\n*   **The \"Zero-G\" Day:** Spend the entire day in a fantastic book or a great movie! Pick"
+  }
+ },
+ "summary": "neohorse: in vs out 0.0047 nats on an effect of 1.89; dose response mid site one 1.0/1.0/1.0 spread 1.0/1.0/1.0 (at 0.05/0.5/1.0); bias = row push to 0.0; broken model caught 3/3, untouched healthy 3/3; excited recipe x0.846 lift [8.02, 8.28, 5.21] passed True"
+}

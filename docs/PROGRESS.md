@@ -7,8 +7,8 @@ and `bench/history.jsonl`.
 | phase | state |
 |---|---|
 | 0 Bring-up | done (2026-12-08); revised the same day: memory layout changed, roster rebuilt from 52 measured models |
-| 1 Steering core | next |
-| 2 Shared space | |
+| 1 Steering core | done (2026-12-08) |
+| 2 Shared space | next |
 | 3 Imitation, founders, resemblance test | |
 | 4 Headless world | |
 | 5 Experience changes neurons | |
@@ -223,3 +223,84 @@ Nothing is loaded or unloaded during play. With the starting six and the orchest
 - **Gemma's dose** (deviation 5).
 - **Disk**: the measured models take about 460 GB of the Hugging Face cache: 95 GB for the ten in the
   roster, about 365 GB for the rest, which can be deleted.
+
+## Phase 1: steering core
+
+`scripts/phase1_steering.py <key>` runs everything below on one species; all ten roster species were run
+(`bench/steering/<key>.json`). New code: `village/steering/` (health, judge, scale, bias, trials) and the
+read/push additions in `village/models/lm.py`.
+
+### What works, with the numbers
+
+| | Ministral 3 | Granite 4.1 | Qwen3.5 (six species) | Gemma 4 (gemma, bolt) |
+|---|---|---|---|---|
+| input-side push against output-side push, per batch row (difference in reply log-probability / size of the effect) | 0.019 / 8.3 nats | 0.105 / 27.4 | 0.005-0.007 / 0.5-2.7 | 0.009-0.020 / 1.2-1.3 |
+| a row without a push, in a batch whose other rows are pushed | unchanged (0.0) | 0.0 | 0.0 | 0.0 |
+| a push of nominal size d at a site moves the residual by (16 neurons, five depths; x nominal) | 1.00 at every d | 1.00 | 1.00 | 0.05: 0.98-1.26; 0.2: 0.83-0.99; 0.35: 0.63-0.94; 0.5: 0.49-0.87; 1.0: 0.27-0.66 |
+| a neuron's natural range as a dose (median by depth quarter) | 0.049, 0.037, 0.036, 0.037 | 0.037, 0.027, 0.021, 0.030 | about 0.036, 0.029, 0.030, 0.025 | 0.024, 0.020, 0.014, 0.008 |
+| stored bias against the same pushes given per row (max logit difference) | 0.0 | 0.0 | 0.0 | 0.0 |
+| untouched replies judged healthy | 3/3 | 3/3 | 3/3 each | 3/3 each |
+| deliberately broken model (4 neurons at dose 2.5) caught by the health rule | 3/3 | 3/3 | 3/3 each | 3/3 and 2/3 |
+
+- **The two push paths are the same push.** Reply log-probabilities agree to 0.2-1.7% of the effect. Greedy
+  rollouts under the two are usually token-identical, but not always (3 of 30 rows diverged after a flipped
+  token): the Explorer's finding that a greedy text is sensitive to rounding holds here too. The village
+  keeps the output side (one vector per site, the same cost for 3 or 3,000 neurons); the input side is there
+  for checks and for the neuron viewer.
+- **The bias store** holds `{(site, neuron): dose}`, saves atomically, appends every change with its cause
+  to a log, prunes small doses and bounds the push per site and in total. A 240-neuron bias saved, loaded
+  and applied gives exactly the logits of the same pushes passed per row, and removing it restores the
+  model.
+- **The judge** is the Explorer's (same prompts, expected value over the score digit), read from the first
+  answer token's probabilities in llama.cpp. On untouched replies it gives 6.2-10 for coherence; on the
+  broken model 0-4.
+- **Trials and the tuner** work end to end. As a stand-in for a found recipe, 22-38 neurons whose write
+  direction raises "excited" tokens were pushed at dose 0.15 each and the scale tuned by the judge
+  (judged style of pushed / untouched / reversed replies on Ministral: 10 / 0 / 0). It passed (mean lift at
+  least 3, every reply healthy) on Ministral (lifts 10, 9.8, 9.2 at x1.0), S5, WePocket, qwen-agent and
+  NeoHorse; it did not on qwen35 (one prompt at 0.6), qwen-dist (lost its effect at x0.57), Granite 4.1
+  (lift 10 but emoji loops at most scales) and both Gemmas ("great great great ..." at every scale tried).
+  That recipe is crude on purpose; finding real ones is phase 3. A repeated measurement is served from the
+  cache without generating.
+
+### Gemma's dose (the open item from phase 0)
+
+Two things were wrong, and they are separate:
+
+1. *The small-push gain was off.* The gain through the post-MLP norm was a median over tokens of the
+   reference text; a nominal push of 0.05 moved the residual 1.08-2.46 times that. Each such site is now
+   calibrated at load with one probe push (all 42 sites in one batch, one site pushed per row). After it:
+   0.98-1.03 at four of five depths, 1.26 at the last one measured.
+2. *Large pushes saturate, and that cannot be calibrated away.* The norm fixes the length of the MLP's
+   write, so a push bends it instead of adding to it. What saturates is the total push at a site (one neuron
+   and sixteen behave alike). The bias store therefore caps a normed site at 0.25 of the residual norm
+   (`SITE_NORMED`), where the response is still 0.8-1.0 of nominal, against 0.6 elsewhere; more than that
+   has to be spread over other sites.
+
+A third fact matters for phase 3: Gemma's neurons have a natural range two to four times smaller in dose
+units than the other families', so a recipe sized for Qwen is far too strong on Gemma.
+
+### Against addendum part A
+
+| asked for | where it is | differs how |
+|---|---|---|
+| pre-hook on the down projection's input, reads and adds per batch row | `LM._pre`, `LM._rows_in`, `side="in"` | ported; the village's own pushes go through the output side instead (measured equal) |
+| dose unit | `LM._measure_sites`, `LM.unit` | the same definition; the path from the MLP output to the residual is measured per family, and calibrated where a norm follows |
+| batched generation with left padding | `LM.generate` | any number of rows with per-row pushes and limits, greedy or sampled; not the three-row streaming form of `steer_multi` (no UI yet) |
+| `all_activations`, `full_activations`, `next_logprobs` | `LM`, same names | ported |
+| natural range | `village/steering/scale.py` | per species, cached outside git |
+| judge, `_ev`, the two prompts | `village/steering/judge.py`, `Orchestrator.score` | the prompts end "Answer with one digit only." because llama-server's chat endpoint gives the first answer token, not a token after a forced prefix |
+| `_d4`, health rule | `village/steering/health.py` | unchanged |
+| `_batch_logp` | `LM.forced(pushes=..., side=...)` | one pass for any rows, each with its own pushes |
+| `_trial`, `_measure`, `_value`, `_tune` | `village/steering/trials.py` | ported, with the fixed-shape batches of the persona method; the "never do X" violation check of `_measure` is not ported (no wish in the village carries such a rule) |
+| history file | `bench/history.jsonl` | every benchmark script appends to it |
+
+### Not working / open
+
+- The tuner stops at x0.51 going down; on Gemma that was not low enough for the stand-in recipe.
+- `PER_SITE` (0.6) and `TOTAL` (6.0) are placeholders: nothing in this phase measures where a real
+  personality breaks.
+- Gradient attribution (addendum part B) is not exercised yet: the autograd path through the 4-bit models
+  exists in the hook and is phase 3 work.
+- The site of Gemma nearest the output still reads 1.26 at a small push after calibration (the probe text
+  and the test text differ); the last few sites are outside the band phase 3 will use.

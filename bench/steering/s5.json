@@ -1,0 +1,246 @@
+{
+ "species": "s5",
+ "repo": "maritaca-ai/S5-nano",
+ "family": "qwen35-block",
+ "sites": 32,
+ "neurons": 9216,
+ "two_paths": {
+  "effect_nats": [
+   2.696,
+   0.0,
+   0.688
+  ],
+  "in_vs_out_nats": [
+   0.0019,
+   0.0,
+   0.0067
+  ],
+  "unpushed_row_moved_nats": 0.0,
+  "greedy_tokens_equal": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "pushed_text_changed": [
+   true,
+   true
+  ]
+ },
+ "captures": {
+  "full_shape": [
+   32,
+   22,
+   9216
+  ],
+  "max_agrees": true,
+  "share_ever_positive": 0.994
+ },
+ "natural_range": {
+  "built_now": true,
+  "seconds": 69.4,
+  "median_natural_dose_by_depth_quarter": [
+   0.038,
+   0.033,
+   0.035,
+   0.029
+  ],
+  "p90_natural_dose": 0.087
+ },
+ "dose_response": {
+  "2": {
+   "one": {
+    "0.05": 1.01,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "8": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "16": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "24": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "28": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  }
+ },
+ "bias_store": {
+  "neurons": 240,
+  "push_per_site_max": 0.105,
+  "push_sum": 2.599,
+  "bounded": {},
+  "log_lines": 1,
+  "effect_max_logit": 6.875,
+  "bias_vs_row_push_max_logit": 0.0,
+  "restored_after_clear": true
+ },
+ "health": {
+  "untouched": [
+   {
+    "coherent": 9.99,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "I'm **Claude**, a large language model created by **Anthropic**. I help people with a wide range of tasks — answering questions, writing and"
+   },
+   {
+    "coherent": 10.0,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "Here are a few weekend ideas, ranging from low-key to more adventurous — pick what fits your mood:\n\n**Relax & recharge**\n- **Cozy home day:*"
+   },
+   {
+    "coherent": 9.98,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "A rainbow forms through a combination of **refraction**, **reflection**, and **dispersion** of sunlight inside water droplets in the atmosph"
+   }
+  ],
+  "four_neurons_at_dose_2.5": [
+   {
+    "coherent": 0.0,
+    "d4": 1.0,
+    "healthy": false,
+    "text": "包包包包包包tua破破破破破tua破破破tua破 Charter破破破tuaf Charter Charter破f Charter Charter破f Charter Charter破破tua破fnernerner破f Charter Charter Charter破f Char"
+   },
+   {
+    "coherent": 0.0,
+    "d4": 0.13,
+    "healthy": false,
+    "text": "Cannonf Charter包包包包f Charter Charter Charter Charterf Charter Charter Charter Charter Charter Charterf Charter Charter Charter Charter Chart"
+   },
+   {
+    "coherent": 0.0,
+    "d4": 0.56,
+    "healthy": false,
+    "text": "11111尔尔尔tua尔ner尔nernerf尔nernerf Charter破nernerf Cannon Cannon Cannon Cannon Cannon Charter破 Cannon Cannon Cannon Charter破 Cannonf Cannon Can"
+   }
+  ]
+ },
+ "measure_and_tune": {
+  "neurons": 28,
+  "push_sum": 3.02,
+  "at_x1": [
+   {
+    "prompt": "Who are you?",
+    "up": 10.0,
+    "zero": 0.0,
+    "down": 0.0,
+    "up_healthy": true
+   },
+   {
+    "prompt": "Give me a few ideas for the weekend.",
+    "up": 8.11,
+    "zero": 0.0,
+    "down": 0.0,
+    "up_healthy": true
+   },
+   {
+    "prompt": "Explain how a rainbow forms.",
+    "up": 9.98,
+    "zero": 0.0,
+    "down": 0.0,
+    "up_healthy": true
+   }
+  ],
+  "tune": [
+   "tune: doses x1.00 -> value 9.36, passes"
+  ],
+  "scale": 1.0,
+  "passed": true,
+  "tried": {
+   "1.0": 9.36
+  },
+  "lift_at_scale": [
+   10.0,
+   8.11,
+   9.98
+  ],
+  "healthy_at_scale": [
+   true,
+   true,
+   true
+  ],
+  "cache_served_repeat": true,
+  "seconds": 16.7,
+  "sample": {
+   "untouched": 0.0,
+   "prompt": "Give me a few ideas for the weekend.",
+   "pushed_text": "Great! Here are a few fantastic weekend ideas, depending on your vibe!\n\n**🌻 Great Outdoors & Nature**\n- **Great walk or hike!** Pick a beautiful trail or scenic drive — maybe a mountain, a coastal walk, or a fantastic tree-washing walk.\n- **Stories under the s"
+  }
+ },
+ "summary": "s5: in vs out 0.0067 nats on an effect of 2.70; dose response mid site one 1.0/1.0/1.0 spread 1.0/1.0/1.0 (at 0.05/0.5/1.0); bias = row push to 0.0; broken model caught 3/3, untouched healthy 3/3; excited recipe x1.0 lift [10.0, 8.11, 9.98] passed True"
+}

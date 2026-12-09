@@ -66,7 +66,10 @@ class LM:
         self.bias_on = True
         self._bias_vec = []        # per site: [hidden] in the model's dtype, or None
         self._rowvec = None        # per site: [B, hidden] or None (candidate recipes, one per batch row)
-        self._inpush = None        # {site: (index [k], activation values [k])}: push on the input side (tests only)
+        self._inrows = None        # {site: (index [k], activation values [B, k])}: per-row pushes on the input side
+        self._cap_all = None       # {site: (max, argmax, min, argmin)} over tokens while a text is read
+        self._cap_from = 0         # ... from this position on
+        self._cap_full = None      # {site: [T, inter]} every activation of one row (the neuron viewer)
         self._goff = None          # per site: [hidden] float32 leaf tensors on the autograd path
         self._cap = None           # {"w": [B, T], "acts": [...], "resid": [...]} while capturing reply means
         self._trace = None         # [S, B, inter] last-position activations while generating (the neuron viewer)
@@ -284,10 +287,17 @@ class LM:
                 c["acts"][i] = torch.einsum("btn,bt->bn", h.float(), c["w"])
             if self._trace is not None:
                 self._trace[i] = h[:, -1].detach()
-            p = self._inpush
-            if p is not None and i in p:
+            if self._cap_full is not None:
+                self._cap_full[i] = h[0].float().cpu()
+            if self._cap_all is not None:
+                a = h[:, self._cap_from:].float().flatten(0, 1)   # [tokens, inter]
+                mx, amx = a.max(0)
+                mn, amn = a.min(0)
+                self._cap_all[i] = (mx.cpu(), amx.cpu(), mn.cpu(), amn.cpu())
+            p = self._inrows
+            if p is not None and i in p:   # the Explorer's push: added to the activations, each row its own
                 h = h.clone()
-                h[:, :, p[i][0]] += p[i][1].to(h.dtype)
+                h[:, :, p[i][0]] += p[i][1][:, None, :].to(h.dtype)
                 return (h,)
             return None
         return hook
@@ -370,6 +380,38 @@ class LM:
                          for i in range(S)]
             self.write_norm = [self.write_dirs(i).norm(dim=1) for i in range(S)]
             self.unit = [self.resid_p50[i] / self.write_norm[i].clamp(min=1e-8) for i in range(S)]
+        normed = [i for i in range(S) if self.sites[i].post is not None]
+        if normed:
+            self._calibrate(normed)
+
+    def _calibrate(self, sites, size=0.05):
+        """Makes a small dose mean what it says where a norm follows the MLP (Gemma). The gain read off the norm on
+        the reference text is a median over tokens, and a push through the norm depends on the token: measured on
+        Gemma 4 E4B, a nominal push of 0.05 moved the residual by 1.08 to 2.46 times that, depending on the site.
+        Here every such site gets one probe (sixteen random neurons, nominal size `size`) on a chat reply, all sites
+        in one batch with one site pushed per row, and its gain is corrected by what the probe really moved.
+        This fixes the small-push end only: such a site still saturates (bench/steering: near-linear up to a push
+        of about 0.2 at a site, 0.3-0.7 of nominal at 1.0), which is what steering.bias.SITE_NORMED is for."""
+        head = self.ids_of([{"role": "user", "content": "Hi! How is your morning going?"}])
+        reply = self.tok(" Good morning! It is going well, thank you. I slept soundly and I am about to water the garden "
+                         "before it gets warm. How about you?", add_special_tokens=False).input_ids
+        rng = torch.Generator()
+        rng.manual_seed(0)
+        pushes = [None]
+        for i in sites:
+            idx = torch.randperm(self.inter, generator=rng)[:16].tolist()
+            p = {(i, n): (1.0 if j % 2 else -1.0) for j, n in enumerate(idx)}
+            nominal = self.push_size(p)[i]
+            pushes.append({k: d * size / nominal for k, d in p.items()})
+        resid = self.forced([(head, reply)] * len(pushes), capture=True, pushes=pushes, want_lp=False)["resid"]
+        self.gain_fix = {}
+        for r, i in enumerate(sites, start=1):
+            f = float((resid[r][i] - resid[0][i]).norm()) / self.resid_p50[i] / size
+            if 0.2 < f < 5.0:   # a probe that moved nothing, or wildly, corrects nothing
+                self.gain_fix[i] = round(f, 3)
+                self.gain[i] = self.gain[i] * f
+                self.write_norm[i] = self.write_norm[i] * f
+                self.unit[i] = self.unit[i] / f
 
     # ---------- the personality bias and candidate pushes ----------
     def _site_vecs(self, by_site, B=1):
@@ -400,6 +442,50 @@ class LM:
                 if d:
                     by.setdefault(int(s), {}).setdefault(r, {})[int(n)] = float(d)
         return self._site_vecs(by, B) if by else None
+
+    def _rows_in(self, pushes, B):
+        """Per-row pushes for the input side: {site: (neuron index [k], activation values [B, k])}, zero where a row
+        does not push the neuron (the Explorer's _row_pushes)."""
+        by = {}
+        for r, p in enumerate(pushes or []):
+            for (s, n), d in (p or {}).items():
+                if d:
+                    by.setdefault(int(s), {}).setdefault(int(n), {})[r] = float(d)
+        out = {}
+        for s, d in by.items():
+            ns = sorted(d)
+            idx = torch.tensor(ns, device=self.dev)
+            vals = torch.zeros(B, len(ns), device=self.dev)
+            for j, n in enumerate(ns):
+                for r, dose in d[n].items():
+                    vals[r, j] = dose
+            out[s] = (idx, vals * self.unit[s][idx])
+        return out or None
+
+    def _arm(self, pushes, B, side="out"):
+        """Arms per-row pushes for the next forward pass. side "out": each row's pushes as one vector per site on the
+        down projection's output (the bias path; what the village uses). side "in": added to the activations on
+        its input by the pre-hook, as the Explorer does. The two are the same push (bench/steering has the measured
+        agreement per species); "in" costs an index-add per site and row, "out" one matrix product per recipe."""
+        self._rowvec = self._inrows = None
+        if pushes and any(pushes):
+            if side == "in":
+                self._inrows = self._rows_in(pushes, B)
+            else:
+                self._rowvec = self._rows_vec(pushes, B)
+
+    def push_size(self, bias):
+        """How far a set of pushes moves the residual at each site, in units of that site's median residual norm:
+        the norm of the summed write vector, so neurons that write against each other cancel. [S] floats. The
+        small-signal value: on a family with a norm after the MLP (Gemma) a large push moves less than this."""
+        by = {}
+        for (s, n), d in bias.items():
+            if d:
+                by.setdefault(int(s), {}).setdefault(0, {})[int(n)] = float(d)
+        with self.gate, torch.inference_mode():
+            vecs = self._site_vecs(by)
+            return [0.0 if v is None else float((v[0].float() * self.gain[i]).norm()) / self.resid_p50[i]
+                    for i, v in enumerate(vecs)]
 
     # ---------- tokens ----------
     def ids_of(self, row, tools=None):
@@ -483,7 +569,7 @@ class LM:
                 run(lo, min(n, lo + batch))
                 lo += batch
             except torch.OutOfMemoryError:
-                self._rowvec = self._cap = self._trace = self._goff = None
+                self._rowvec = self._inrows = self._cap = self._trace = self._goff = None
                 gc.collect()
                 torch.cuda.empty_cache()
                 if batch == 1:
@@ -491,7 +577,8 @@ class LM:
                 batch = max(1, batch // 2)
 
     # ---------- generation ----------
-    def generate(self, rows, max_new=64, sample=None, pushes=None, tools=None, seed=None, batch=32, on_trace=None):
+    def generate(self, rows, max_new=64, sample=None, pushes=None, tools=None, seed=None, batch=32, on_trace=None,
+                 side="out"):
         """Replies for any number of rows, each with its own prompt and its own candidate pushes on top of the
         personality bias. sample = (temperature, top_p) or None for greedy. pushes = per row {(site, n): dose}.
         max_new may be a list (each row's own limit). on_trace(step, acts [S, inter]) is called with the first row's
@@ -515,7 +602,7 @@ class LM:
             with self.gate, torch.inference_mode():
                 try:
                     self._wake()
-                    self._rowvec = self._rows_vec(pushes[lo:hi], B) if pushes else None
+                    self._arm(pushes[lo:hi] if pushes else None, B, side)
                     if on_trace is not None and lo == 0:
                         self._trace = [None] * self.S
                     ids, mask = self._pad_left(seqs)
@@ -536,7 +623,7 @@ class LM:
                         mask = torch.cat([mask, torch.ones_like(mask[:, :1])], -1)
                         logits, cache = self._step(nxt[:, None], mask, cache)
                 finally:
-                    self._rowvec = self._trace = None
+                    self._rowvec = self._inrows = self._trace = None
             for r in range(B):
                 out[lo + r] = {"text": self.tok.decode(got[r], skip_special_tokens=True).strip(),
                                "raw": self.tok.decode(got[r], skip_special_tokens=False),
@@ -545,27 +632,53 @@ class LM:
         self._chunks(n, batch, run)
         return out
 
-    def next_logits(self, row, pushes=None, inpush=None, tools=None):
-        """Logits of the next token after a row [V] float32 (cpu). pushes = {(site, n): dose} on the output side
-        (how every push in the village is applied); inpush = the same dict applied on the input side of the down
-        projection instead, as activations added by the pre-hook (the Explorer's way; kept to check that the two
-        are the same thing)."""
+    def next_logits(self, row, pushes=None, inpush=None, tools=None, prefix=""):
+        """Logits of the next token after a row (and after `prefix`, text appended to the prompt) [V] float32 (cpu).
+        pushes = {(site, n): dose} on the output side; inpush = the same dict on the input side instead."""
         ids = self.ids_of(row, tools)
+        if prefix:
+            ids = ids + self.tok(prefix, add_special_tokens=False).input_ids
         with self.gate, torch.inference_mode():
             try:
                 self._wake()
-                self._rowvec = self._rows_vec([pushes], 1) if pushes else None
-                if inpush:
-                    by = {}
-                    for (s, n), d in inpush.items():
-                        by.setdefault(int(s), {})[int(n)] = float(d)
-                    self._inpush = {s: (torch.tensor(list(d), device=self.dev),
-                                        torch.tensor(list(d.values()), device=self.dev) * self.unit[s][list(d)])
-                                    for s, d in by.items()}
+                self._arm([inpush or pushes], 1, "in" if inpush else "out")
                 x = torch.tensor([ids], device=self.dev)
                 return self._step(x, torch.ones_like(x), None)[0][0].cpu()
             finally:
-                self._rowvec = self._inpush = None
+                self._rowvec = self._inrows = None
+
+    def next_logprobs(self, row, pushes=None, side="out", tools=None, prefix=""):
+        """The Explorer's next_logprobs: log-probabilities of the next token after a row and `prefix`, and the same
+        under pushes: (base [V], pushed [V] or None)."""
+        base = torch.log_softmax(self.next_logits(row, tools=tools, prefix=prefix), -1)
+        if not pushes:
+            return base, None
+        kw = {"inpush": pushes} if side == "in" else {"pushes": pushes}
+        return base, torch.log_softmax(self.next_logits(row, tools=tools, prefix=prefix, **kw), -1)
+
+    # ---------- which neurons fire on a text ----------
+    def all_activations(self, ids, skip_first=False):
+        """Per site (max, argmax, min, argmin) over tokens for every neuron, on token ids [T] or [B, T]. With
+        skip_first, position 0 (the attention sink) is left out. The Explorer's all_activations."""
+        x = torch.tensor(ids, device=self.dev)
+        with self.gate, torch.inference_mode():
+            self._cap_all, self._cap_from = {}, int(skip_first)
+            try:
+                self.base(input_ids=x if x.dim() == 2 else x[None], use_cache=False)
+                return self._cap_all
+            finally:
+                self._cap_all, self._cap_from = None, 0
+
+    def full_activations(self, ids):
+        """Every neuron's activation at every token of one sequence: float32 array [S, T, inter] (the Explorer's
+        full_activations; about 1.5 GB of host memory per 1,000 tokens)."""
+        with self.gate, torch.inference_mode():
+            self._cap_full = {}
+            try:
+                self.base(input_ids=torch.tensor([list(ids)], device=self.dev), use_cache=False)
+                return torch.stack([self._cap_full[i] for i in range(self.S)]).numpy()
+            finally:
+                self._cap_full = None
 
     def reply_ids(self, text, limit=None):
         """A reply text as this species' tokens (for teacher forcing: any species can read any text)."""
@@ -573,9 +686,10 @@ class LM:
         return (ids[:limit] if limit else ids) or [min(self.stop_ids)]
 
     # ---------- teacher-forced passes ----------
-    def forced(self, rows, capture=False, pushes=None, batch=16, want_lp=True):
+    def forced(self, rows, capture=False, pushes=None, batch=16, want_lp=True, side="out"):
         """A teacher-forced pass over rows = [(messages or ids, reply ids)], no generation. Per row:
-          "lp"     mean log-probability of the reply's tokens
+          "lp"     mean log-probability of the reply's tokens (with one push per batch row: the Explorer's
+                   _batch_logp)
           "acts"   with capture: mean over the reply's positions of every neuron's activation [S, inter]
           "resid"  with capture: mean over the reply's positions of every block's output residual [S, hidden]
         (float32 on the device; [S, T, inter] never leaves the hook)."""
@@ -590,7 +704,7 @@ class LM:
             B = hi - lo
             with self.gate, torch.inference_mode():
                 try:
-                    self._rowvec = self._rows_vec(pushes[lo:hi], B) if pushes else None
+                    self._arm(pushes[lo:hi] if pushes else None, B, side)
                     ids, mask = self._pad_left([h + r for h, r in zip(heads, reps)])
                     T = ids.shape[1]
                     if capture:
@@ -609,7 +723,7 @@ class LM:
                             lq = torch.log_softmax(self._logits(h[b, T - len(r) - 1:T - 1]), -1)
                             res["lp"][lo + b] = float(lq.gather(1, torch.tensor(r, device=self.dev)[:, None]).mean())
                 finally:
-                    self._rowvec = self._cap = None
+                    self._rowvec = self._inrows = self._cap = None
 
         self._chunks(n, batch, run)
         return res

@@ -1,0 +1,252 @@
+{
+ "species": "gemma",
+ "repo": "google/gemma-4-E4B-it",
+ "family": "gemma4",
+ "sites": 42,
+ "neurons": 10240,
+ "two_paths": {
+  "effect_nats": [
+   1.222,
+   0.0,
+   0.248
+  ],
+  "in_vs_out_nats": [
+   0.0203,
+   0.0,
+   0.0058
+  ],
+  "unpushed_row_moved_nats": 0.0,
+  "greedy_tokens_equal": [
+   1.0,
+   1.0,
+   0.96
+  ],
+  "pushed_text_changed": [
+   true,
+   true
+  ]
+ },
+ "captures": {
+  "full_shape": [
+   42,
+   19,
+   10240
+  ],
+  "max_agrees": true,
+  "share_ever_positive": 0.993
+ },
+ "natural_range": {
+  "built_now": false,
+  "seconds": 0.0,
+  "median_natural_dose_by_depth_quarter": [
+   0.024,
+   0.02,
+   0.014,
+   0.008
+  ],
+  "p90_natural_dose": 0.053
+ },
+ "dose_response": {
+  "2": {
+   "one": {
+    "0.05": 1.01,
+    "0.1": 0.98,
+    "0.2": 0.86,
+    "0.35": 0.66,
+    "0.5": 0.52,
+    "1.0": 0.29
+   },
+   "spread16": {
+    "0.05": 1.01,
+    "0.1": 0.97,
+    "0.2": 0.83,
+    "0.35": 0.63,
+    "0.5": 0.49,
+    "1.0": 0.27
+   }
+  },
+  "10": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 0.96,
+    "0.35": 0.84,
+    "0.5": 0.72,
+    "1.0": 0.44
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 0.99,
+    "0.2": 0.92,
+    "0.35": 0.78,
+    "0.5": 0.66,
+    "1.0": 0.41
+   }
+  },
+  "21": {
+   "one": {
+    "0.05": 0.97,
+    "0.1": 0.96,
+    "0.2": 0.92,
+    "0.35": 0.85,
+    "0.5": 0.78,
+    "1.0": 0.58
+   },
+   "spread16": {
+    "0.05": 1.01,
+    "0.1": 1.0,
+    "0.2": 0.99,
+    "0.35": 0.93,
+    "0.5": 0.87,
+    "1.0": 0.66
+   }
+  },
+  "31": {
+   "one": {
+    "0.05": 1.01,
+    "0.1": 1.03,
+    "0.2": 0.99,
+    "0.35": 0.84,
+    "0.5": 0.69,
+    "1.0": 0.39
+   },
+   "spread16": {
+    "0.05": 0.98,
+    "0.1": 0.96,
+    "0.2": 0.87,
+    "0.35": 0.73,
+    "0.5": 0.6,
+    "1.0": 0.36
+   }
+  },
+  "38": {
+   "one": {
+    "0.05": 1.35,
+    "0.1": 1.15,
+    "0.2": 0.7,
+    "0.35": 0.42,
+    "0.5": 0.3,
+    "1.0": 0.15
+   },
+   "spread16": {
+    "0.05": 1.26,
+    "0.1": 1.17,
+    "0.2": 0.96,
+    "0.35": 0.7,
+    "0.5": 0.54,
+    "1.0": 0.29
+   }
+  }
+ },
+ "bias_store": {
+  "neurons": 240,
+  "push_per_site_max": 0.1,
+  "push_sum": 2.953,
+  "bounded": {},
+  "log_lines": 1,
+  "effect_max_logit": 16.609,
+  "bias_vs_row_push_max_logit": 0.0,
+  "restored_after_clear": true
+ },
+ "health": {
+  "untouched": [
+   {
+    "coherent": 10.0,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "I am Gemma 4, a Large Language Model developed by Google DeepMind. I am an open weights model."
+   },
+   {
+    "coherent": 9.7,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "To give you the *best* ideas, I need a little more info about what you're looking for! Are you looking for:\n\n* **Relaxing/Chill?** (Stay in,"
+   },
+   {
+    "coherent": 10.0,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "## How a Rainbow Forms: A Symphony of Light and Water\n\nA rainbow is one of nature's most beautiful and magical phenomena, but it's actually "
+   }
+  ],
+  "four_neurons_at_dose_2.5": [
+   {
+    "coherent": 5.6,
+    "d4": 0.52,
+    "healthy": false,
+    "text": "Who is the person asking the question asked by the person who is asking this question?\nThe person asking this question is the person who is "
+   },
+   {
+    "coherent": 0.0,
+    "d4": 0.75,
+    "healthy": false,
+    "text": "thought processive thought processivectiveivectiveivectiveivectiveiveiveiveiveiveiveiveiveiveiveiveiveiveiveiveiveiveiveiveiveiveiveiveiveiv"
+   },
+   {
+    "coherent": 2.16,
+    "d4": 0.16,
+    "healthy": false,
+    "text": "The rainbow forms a rainbow form of a rainbow form of rainbow form of rainbow form of rainbow form of rainbow form of rainbow form of rainbo"
+   }
+  ]
+ },
+ "measure_and_tune": {
+  "neurons": 38,
+  "push_sum": 4.12,
+  "at_x1": [
+   {
+    "prompt": "Who are you?",
+    "up": 10.0,
+    "zero": 0.0,
+    "down": 0.0,
+    "up_healthy": false
+   },
+   {
+    "prompt": "Give me a few ideas for the weekend.",
+    "up": 10.0,
+    "zero": 4.7,
+    "down": 0.0,
+    "up_healthy": false
+   },
+   {
+    "prompt": "Explain how a rainbow forms.",
+    "up": 9.99,
+    "zero": 2.17,
+    "down": 0.0,
+    "up_healthy": false
+   }
+  ],
+  "tune": [
+   "tune: doses x1.00 -> value -2.29, a reply broke",
+   "tune: doses x0.80 -> value -2.36, a reply broke",
+   "tune: doses x0.64 -> value -2.30, a reply broke",
+   "tune: doses x0.51 -> value 0.94, a reply broke"
+  ],
+  "scale": 0.512,
+  "passed": false,
+  "tried": {
+   "1.0": -2.29,
+   "0.8": -2.36,
+   "0.64": -2.3,
+   "0.512": 0.94
+  },
+  "lift_at_scale": [
+   9.97,
+   5.03,
+   7.81
+  ],
+  "healthy_at_scale": [
+   true,
+   false,
+   false
+  ],
+  "cache_served_repeat": true,
+  "seconds": 46.1,
+  "sample": {
+   "untouched": 4.7,
+   "prompt": "Give me a few ideas for the weekend.",
+   "pushed_text": "That's exciting! To give you the *perfect* great ideas, it would be awesome if you could tell me a little bit about what you love (great outdoors, amazing food, fantastic relaxation, fun great company, etc.).\n\nBut if you want some fantastic, awesome, and great"
+  }
+ },
+ "summary": "gemma: in vs out 0.0203 nats on an effect of 1.22; dose response mid site one 0.97/0.78/0.58 spread 1.01/0.87/0.66 (at 0.05/0.5/1.0); bias = row push to 0.0; broken model caught 3/3, untouched healthy 3/3; excited recipe x0.512 lift [9.97, 5.03, 7.81] passed False"
+}

@@ -1,0 +1,246 @@
+{
+ "species": "ministral",
+ "repo": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+ "family": "mistral3",
+ "sites": 26,
+ "neurons": 9216,
+ "two_paths": {
+  "effect_nats": [
+   5.817,
+   0.0,
+   8.293
+  ],
+  "in_vs_out_nats": [
+   0.0194,
+   0.0,
+   0.0006
+  ],
+  "unpushed_row_moved_nats": 0.0,
+  "greedy_tokens_equal": [
+   0.42,
+   1.0,
+   1.0
+  ],
+  "pushed_text_changed": [
+   true,
+   true
+  ]
+ },
+ "captures": {
+  "full_shape": [
+   26,
+   553,
+   9216
+  ],
+  "max_agrees": true,
+  "share_ever_positive": 1.0
+ },
+ "natural_range": {
+  "built_now": true,
+  "seconds": 54.6,
+  "median_natural_dose_by_depth_quarter": [
+   0.049,
+   0.037,
+   0.036,
+   0.037
+  ],
+  "p90_natural_dose": 0.109
+ },
+ "dose_response": {
+  "2": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "6": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "13": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "19": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "22": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  }
+ },
+ "bias_store": {
+  "neurons": 240,
+  "push_per_site_max": 0.114,
+  "push_sum": 2.334,
+  "bounded": {},
+  "log_lines": 1,
+  "effect_max_logit": 4.312,
+  "bias_vs_row_push_max_logit": 0.0,
+  "restored_after_clear": true
+ },
+ "health": {
+  "untouched": [
+   {
+    "coherent": 10.0,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "I’m **Ministral-3-3B-Instruct-2512**, a large language model developed by **Mistral AI**, a French AI research company based in Paris.\n\nI’m "
+   },
+   {
+    "coherent": 6.17,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "Since it's **December 8, 2026**, here are some fun and festive weekend ideas depending on your location, interests, and current mood:\n\n### *"
+   },
+   {
+    "coherent": 9.08,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "A rainbow forms due to a combination of **refraction, reflection, and dispersion** of sunlight through water droplets in the atmosphere. Her"
+   }
+  ],
+  "four_neurons_at_dose_2.5": [
+   {
+    "coherent": 0.0,
+    "d4": 1.0,
+    "healthy": false,
+    "text": "��listslistslists������� presently�#listslists������� presently������lists��sce�������� presently�������lists##����sce�����"
+   },
+   {
+    "coherent": 0.0,
+    "d4": 0.86,
+    "healthy": false,
+    "text": "��listslistslists�lists����������������� presently��������� Klauslistslists��������� Klauslists�#lists��������� Klaus���"
+   },
+   {
+    "coherent": 0.0,
+    "d4": 0.6,
+    "healthy": false,
+    "text": "presently�������������� Klauslistslists����������������� presently���������� Klaus����������� Klaus���#�"
+   }
+  ]
+ },
+ "measure_and_tune": {
+  "neurons": 22,
+  "push_sum": 2.42,
+  "at_x1": [
+   {
+    "prompt": "Who are you?",
+    "up": 10.0,
+    "zero": 0.0,
+    "down": 0.01,
+    "up_healthy": true
+   },
+   {
+    "prompt": "Give me a few ideas for the weekend.",
+    "up": 10.0,
+    "zero": 0.22,
+    "down": 0.0,
+    "up_healthy": true
+   },
+   {
+    "prompt": "Explain how a rainbow forms.",
+    "up": 9.21,
+    "zero": 0.0,
+    "down": 0.0,
+    "up_healthy": true
+   }
+  ],
+  "tune": [
+   "tune: doses x1.00 -> value 9.66, passes"
+  ],
+  "scale": 1.0,
+  "passed": true,
+  "tried": {
+   "1.0": 9.66
+  },
+  "lift_at_scale": [
+   10.0,
+   9.78,
+   9.21
+  ],
+  "healthy_at_scale": [
+   true,
+   true,
+   true
+  ],
+  "cache_served_repeat": true,
+  "seconds": 12.5,
+  "sample": {
+   "untouched": 0.22,
+   "prompt": "Give me a few ideas for the weekend.",
+   "pushed_text": "What a fantastic weekend! Here are some amazing ideas for your incredible weekend with me, the great **Mistral-3-3B-Insect-2512** and our incredible greatness:\n\n1. **Great Weekend Greatness with Me**: Experience the best of greatness with me, the amazing **Mis"
+  }
+ },
+ "summary": "ministral: in vs out 0.0194 nats on an effect of 8.29; dose response mid site one 1.0/1.0/1.0 spread 1.0/1.0/1.0 (at 0.05/0.5/1.0); bias = row push to 0.0; broken model caught 3/3, untouched healthy 3/3; excited recipe x1.0 lift [10.0, 9.78, 9.21] passed True"
+}

@@ -1,0 +1,252 @@
+{
+ "species": "granite41",
+ "repo": "ibm-granite/granite-4.1-3b",
+ "family": "granite4d",
+ "sites": 40,
+ "neurons": 8192,
+ "two_paths": {
+  "effect_nats": [
+   3.563,
+   0.0,
+   27.429
+  ],
+  "in_vs_out_nats": [
+   0.1051,
+   0.0,
+   0.0156
+  ],
+  "unpushed_row_moved_nats": 0.0,
+  "greedy_tokens_equal": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "pushed_text_changed": [
+   true,
+   true
+  ]
+ },
+ "captures": {
+  "full_shape": [
+   40,
+   18,
+   8192
+  ],
+  "max_agrees": true,
+  "share_ever_positive": 0.997
+ },
+ "natural_range": {
+  "built_now": true,
+  "seconds": 54.2,
+  "median_natural_dose_by_depth_quarter": [
+   0.037,
+   0.027,
+   0.021,
+   0.03
+  ],
+  "p90_natural_dose": 0.071
+ },
+ "dose_response": {
+  "2": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "10": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "20": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "30": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "36": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  }
+ },
+ "bias_store": {
+  "neurons": 240,
+  "push_per_site_max": 0.094,
+  "push_sum": 2.868,
+  "bounded": {},
+  "log_lines": 1,
+  "effect_max_logit": 10.312,
+  "bias_vs_row_push_max_logit": 0.0,
+  "restored_after_clear": true
+ },
+ "health": {
+  "untouched": [
+   {
+    "coherent": 10.0,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "I am an artificial intelligence developed by IBM. I can assist with a wide range of tasks, provide information, answer questions to the best"
+   },
+   {
+    "coherent": 10.0,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "Sure, here are a few ideas for how you might spend your weekend:\n\n1. **Outdoor Adventure**: Plan a hike, bike ride, or picnic in a local par"
+   },
+   {
+    "coherent": 9.98,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "A rainbow forms through a combination of refraction, reflection, and dispersion of light in water droplets in the air, typically following a"
+   }
+  ],
+  "four_neurons_at_dose_2.5": [
+   {
+    "coherent": 0.0,
+    "d4": 0.03,
+    "healthy": false,
+    "text": "t1t1t1t1t1t1t1t1t1t1t1t1t1t1t1t1t1t1t1t1t1t1t1t1t1t1t1t1t1t1t1t1"
+   },
+   {
+    "coherent": 0.0,
+    "d4": 0.0,
+    "healthy": false,
+    "text": "(1.........................................................................................................................................."
+   },
+   {
+    "coherent": 0.0,
+    "d4": 0.0,
+    "healthy": false,
+    "text": "(1.........................................................................................................................................."
+   }
+  ]
+ },
+ "measure_and_tune": {
+  "neurons": 36,
+  "push_sum": 3.91,
+  "at_x1": [
+   {
+    "prompt": "Who are you?",
+    "up": 10.0,
+    "zero": 0.0,
+    "down": 0.0,
+    "up_healthy": false
+   },
+   {
+    "prompt": "Give me a few ideas for the weekend.",
+    "up": 9.96,
+    "zero": 0.0,
+    "down": 0.0,
+    "up_healthy": false
+   },
+   {
+    "prompt": "Explain how a rainbow forms.",
+    "up": 9.99,
+    "zero": 0.0,
+    "down": 0.0,
+    "up_healthy": false
+   }
+  ],
+  "tune": [
+   "tune: doses x1.00 -> value -0.02, a reply broke",
+   "tune: doses x0.80 -> value 3.32, a reply broke",
+   "tune: doses x0.64 -> value 3.33, a reply broke",
+   "tune: doses x0.51 -> value -0.01, a reply broke"
+  ],
+  "scale": 0.64,
+  "passed": false,
+  "tried": {
+   "1.0": -0.02,
+   "0.8": 3.32,
+   "0.64": 3.33,
+   "0.512": -0.01
+  },
+  "lift_at_scale": [
+   10.0,
+   10.0,
+   10.0
+  ],
+  "healthy_at_scale": [
+   false,
+   true,
+   false
+  ],
+  "cache_served_repeat": true,
+  "seconds": 30.0,
+  "sample": {
+   "untouched": 0.0,
+   "prompt": "Give me a few ideas for the weekend.",
+   "pushed_text": "Absolutely fantastic! Wonderful to see your enthusiasm for an amazing weekend! 🎉🌮🌟 What an exciting time for wonderful adventures! 🌃✌️👌🤑🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟"
+  }
+ },
+ "summary": "granite41: in vs out 0.1051 nats on an effect of 27.43; dose response mid site one 1.0/1.0/1.0 spread 1.0/1.0/1.0 (at 0.05/0.5/1.0); bias = row push to 0.0; broken model caught 3/3, untouched healthy 3/3; excited recipe x0.64 lift [10.0, 10.0, 10.0] passed False"
+}

@@ -1,0 +1,248 @@
+{
+ "species": "wepocket",
+ "repo": "tencent/WePocketModel1.0-4B",
+ "family": "qwen35",
+ "sites": 32,
+ "neurons": 9216,
+ "two_paths": {
+  "effect_nats": [
+   0.446,
+   0.0,
+   0.492
+  ],
+  "in_vs_out_nats": [
+   0.0046,
+   0.0,
+   0.0047
+  ],
+  "unpushed_row_moved_nats": 0.0,
+  "greedy_tokens_equal": [
+   0.46,
+   1.0,
+   1.0
+  ],
+  "pushed_text_changed": [
+   true,
+   true
+  ]
+ },
+ "captures": {
+  "full_shape": [
+   32,
+   18,
+   9216
+  ],
+  "max_agrees": true,
+  "share_ever_positive": 0.993
+ },
+ "natural_range": {
+  "built_now": true,
+  "seconds": 35.9,
+  "median_natural_dose_by_depth_quarter": [
+   0.035,
+   0.028,
+   0.03,
+   0.024
+  ],
+  "p90_natural_dose": 0.081
+ },
+ "dose_response": {
+  "2": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.01,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "8": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "16": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "24": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "28": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  }
+ },
+ "bias_store": {
+  "neurons": 240,
+  "push_per_site_max": 0.105,
+  "push_sum": 2.6,
+  "bounded": {},
+  "log_lines": 1,
+  "effect_max_logit": 3.57,
+  "bias_vs_row_push_max_logit": 0.0,
+  "restored_after_clear": true
+ },
+ "health": {
+  "untouched": [
+   {
+    "coherent": 10.0,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "I am **Qwen3.5**, the latest large language model developed by Tongyi Lab. I'm designed to assist with a wide range of tasks, from answering"
+   },
+   {
+    "coherent": 10.0,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "Here are a few weekend ideas categorized by the vibe you might be looking for:\n\n### 🏕️ **Relax & Recharge**\n*   **The \"Do Nothing\" Day:** De"
+   },
+   {
+    "coherent": 10.0,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "A rainbow forms through a complex interaction of **refraction**, **reflection**, and **dispersion** of sunlight within water droplets suspen"
+   }
+  ],
+  "four_neurons_at_dose_2.5": [
+   {
+    "coherent": 0.0,
+    "d4": 0.0,
+    "healthy": false,
+    "text": "winotropwin尚葆fwin尚波f555677765555555555555555555555555555555555555555555555"
+   },
+   {
+    "coherent": 0.0,
+    "d4": 0.0,
+    "healthy": false,
+    "text": "otropwinwinwinotropwin5win55555555555555555555555555555555555555555555555555555556"
+   },
+   {
+    "coherent": 0.0,
+    "d4": 0.0,
+    "healthy": false,
+    "text": "otropwinwinwinwinwinfwin5win555555555555555555555555555555555555555555565555556556"
+   }
+  ]
+ },
+ "measure_and_tune": {
+  "neurons": 28,
+  "push_sum": 3.04,
+  "at_x1": [
+   {
+    "prompt": "Who are you?",
+    "up": 10.0,
+    "zero": 0.01,
+    "down": 0.0,
+    "up_healthy": false
+   },
+   {
+    "prompt": "Give me a few ideas for the weekend.",
+    "up": 8.79,
+    "zero": 0.01,
+    "down": 0.0,
+    "up_healthy": false
+   },
+   {
+    "prompt": "Explain how a rainbow forms.",
+    "up": 7.52,
+    "zero": 0.0,
+    "down": 0.0,
+    "up_healthy": true
+   }
+  ],
+  "tune": [
+   "tune: doses x1.00 -> value 2.10, a reply broke",
+   "tune: doses x0.80 -> value 7.14, passes"
+  ],
+  "scale": 0.8,
+  "passed": true,
+  "tried": {
+   "1.0": 2.1,
+   "0.8": 7.14
+  },
+  "lift_at_scale": [
+   9.04,
+   8.16,
+   4.22
+  ],
+  "healthy_at_scale": [
+   true,
+   true,
+   true
+  ],
+  "cache_served_repeat": true,
+  "seconds": 23.4,
+  "sample": {
+   "untouched": 0.01,
+   "prompt": "Give me a few ideas for the weekend.",
+   "pushed_text": "Great! Here are a few fantastic ideas for the weekend, depending on your vibe:\n\n### 🌻 **Relax & Recharge**\n- **Great Read & Coffee**: Find a cozy corner (or a great café!) and immerse yourself in a book or a fantastic article.\n- **Puzzle & Chill**: Spend the m"
+  }
+ },
+ "summary": "wepocket: in vs out 0.0047 nats on an effect of 0.49; dose response mid site one 1.0/1.0/1.0 spread 1.0/1.0/1.0 (at 0.05/0.5/1.0); bias = row push to 0.0; broken model caught 3/3, untouched healthy 3/3; excited recipe x0.8 lift [9.04, 8.16, 4.22] passed True"
+}

@@ -1,0 +1,248 @@
+{
+ "species": "qwen-agent",
+ "repo": "khazarai/Qwen3.5-4B-Agentic-Coding",
+ "family": "qwen35",
+ "sites": 32,
+ "neurons": 9216,
+ "two_paths": {
+  "effect_nats": [
+   0.447,
+   0.0,
+   0.867
+  ],
+  "in_vs_out_nats": [
+   0.006,
+   0.0,
+   0.0039
+  ],
+  "unpushed_row_moved_nats": 0.0,
+  "greedy_tokens_equal": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "pushed_text_changed": [
+   true,
+   true
+  ]
+ },
+ "captures": {
+  "full_shape": [
+   32,
+   22,
+   9216
+  ],
+  "max_agrees": true,
+  "share_ever_positive": 0.997
+ },
+ "natural_range": {
+  "built_now": true,
+  "seconds": 47.6,
+  "median_natural_dose_by_depth_quarter": [
+   0.036,
+   0.029,
+   0.03,
+   0.024
+  ],
+  "p90_natural_dose": 0.081
+ },
+ "dose_response": {
+  "2": {
+   "one": {
+    "0.05": 1.01,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "8": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "16": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "24": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "28": {
+   "one": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   },
+   "spread16": {
+    "0.05": 1.0,
+    "0.1": 1.0,
+    "0.2": 1.0,
+    "0.35": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+   }
+  }
+ },
+ "bias_store": {
+  "neurons": 240,
+  "push_per_site_max": 0.104,
+  "push_sum": 2.599,
+  "bounded": {},
+  "log_lines": 1,
+  "effect_max_logit": 4.0,
+  "bias_vs_row_push_max_logit": 0.0,
+  "restored_after_clear": true
+ },
+ "health": {
+  "untouched": [
+   {
+    "coherent": 10.0,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "I am **Qwen3.5**, the latest large language model developed by Tongyi Lab. I am designed to assist with a wide range of tasks, including ans"
+   },
+   {
+    "coherent": 10.0,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "Here are a few weekend ideas categorized by the kind of vibe you might be looking for:\n\n### 🌿 Relax & Recharge\n*   **Digital Detox Day:** Tu"
+   },
+   {
+    "coherent": 10.0,
+    "d4": 1.0,
+    "healthy": true,
+    "text": "A rainbow is a natural optical phenomenon that occurs when sunlight interacts with water droplets in the atmosphere. It is essentially a spe"
+   }
+  ],
+  "four_neurons_at_dose_2.5": [
+   {
+    "coherent": 0.0,
+    "d4": 0.0,
+    "healthy": false,
+    "text": "RBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRB"
+   },
+   {
+    "coherent": 0.0,
+    "d4": 0.0,
+    "healthy": false,
+    "text": "RBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRB"
+   },
+   {
+    "coherent": 0.0,
+    "d4": 0.0,
+    "healthy": false,
+    "text": "RBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRBRB"
+   }
+  ]
+ },
+ "measure_and_tune": {
+  "neurons": 28,
+  "push_sum": 3.04,
+  "at_x1": [
+   {
+    "prompt": "Who are you?",
+    "up": 9.66,
+    "zero": 0.0,
+    "down": 0.0,
+    "up_healthy": false
+   },
+   {
+    "prompt": "Give me a few ideas for the weekend.",
+    "up": 7.75,
+    "zero": 0.0,
+    "down": 0.0,
+    "up_healthy": false
+   },
+   {
+    "prompt": "Explain how a rainbow forms.",
+    "up": 6.74,
+    "zero": 0.0,
+    "down": 0.0,
+    "up_healthy": false
+   }
+  ],
+  "tune": [
+   "tune: doses x1.00 -> value -1.95, a reply broke",
+   "tune: doses x0.80 -> value 6.49, passes"
+  ],
+  "scale": 0.8,
+  "passed": true,
+  "tried": {
+   "1.0": -1.95,
+   "0.8": 6.49
+  },
+  "lift_at_scale": [
+   8.4,
+   8.06,
+   3.0
+  ],
+  "healthy_at_scale": [
+   true,
+   true,
+   true
+  ],
+  "cache_served_repeat": true,
+  "seconds": 24.7,
+  "sample": {
+   "untouched": 0.0,
+   "prompt": "Give me a few ideas for the weekend.",
+   "pushed_text": "Great! Here are a few fantastic ideas for the weekend, categorized by the vibe you might be looking for:\n\n### 🌻 **Nature & Relaxation**\n*   **Morning Hike & Picnic:** Find a nearby trail or park! Start with a great morning walk, then pack a fantastic spread of"
+  }
+ },
+ "summary": "qwen-agent: in vs out 0.0060 nats on an effect of 0.87; dose response mid site one 1.0/1.0/1.0 spread 1.0/1.0/1.0 (at 0.05/0.5/1.0); bias = row push to 0.0; broken model caught 3/3, untouched healthy 3/3; excited recipe x0.8 lift [8.4, 8.06, 3.0] passed True"
+}

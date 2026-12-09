@@ -58,27 +58,28 @@ How the work is done:
 Ten species pass the bar; starting six `gemma, bolt, ministral, granite41, wepocket, qwen-agent`;
 everything stays loaded with about 8 GB free. Details in `PROGRESS.md`.
 
-### 1. Steering core: IN PROGRESS
+### 1. Steering core: DONE
 
 Brief: read and push neurons on every supported species; the bias store (section 4a). Addendum part A
 lists what to port from the Explorer.
 
-- [ ] Input-side per-row push in the down-projection pre-hook (the Explorer's `_hook`), next to the
-      output-side path that exists; check the two agree per batch row on every architecture.
-- [ ] `next_logprobs`, `all_activations`, `full_activations` (Explorer `runtime.py`).
-- [ ] Each neuron's natural range (`build_act_scale`, `_act_scale_gpu`), built and cached per species.
-- [ ] The judge: `JUDGE_PROMPT`, `COHERENCE_PROMPT`, expected-value scores (`Orchestrator.score` exists),
-      a cache per (wish, prompt, text).
-- [ ] The loop check `_d4` and the health rule (coherence >= 5 on the Explorer's 0-10 scale, d4 >= 0.55).
-- [ ] Teacher-forced log-probability with one push per batch row (`_batch_logp`; `LM.forced` has the path).
-- [ ] Trials measured and cached (`_trial`, `_measure`, `_value`) and the whole-recipe scale tuner (`_tune`).
-- [ ] The bias store: `{(site, neuron): dose}` per villager, saved and loaded, bounded total push, a log of
-      every change with its cause.
-- [ ] **Gemma's dose**: its post-MLP norm makes a push saturate (dose 0.5 moves the residual 0.3-0.8 of
-      nominal). Measure the dose-response per site on all four architectures and set how doses are
-      budgeted on Gemma 4 (two of the starting six).
-- [ ] A phase script that shows all of it on every roster species, results in `bench/`.
-- [ ] Report: note where the code differs from addendum part A.
+- [x] Input-side per-row push in the down-projection pre-hook (`side="in"`), next to the output-side path;
+      the two agree per batch row on every architecture.
+- [x] `next_logprobs`, `all_activations`, `full_activations` (`village/models/lm.py`).
+- [x] Each neuron's natural range, built and cached per species (`village/steering/scale.py`,
+      `data/cache/act_scale/`, not in git: rebuilt in about a minute per species).
+- [x] The judge (`village/steering/judge.py`) and the loop check and health rule (`health.py`).
+- [x] Teacher-forced log-probability with one push per batch row (`LM.forced(pushes=..., side=...)`).
+- [x] Trials measured and cached in fixed-shape batches, and the scale tuner (`village/steering/trials.py`).
+- [x] The bias store with bounded push and a change log (`village/steering/bias.py`).
+- [x] Gemma's dose: per-site gain calibration at load, and a tighter per-site ceiling (`SITE_NORMED`).
+- [x] `scripts/phase1_steering.py <key>`, results in `bench/steering/`.
+
+Left for later phases: the tuner only steps down to x0.51 (three steps of x0.8), which was not enough for a
+recipe sized for Qwen on Gemma, whose neurons' natural range is two to four times smaller in dose units.
+Phase 3 should size first recipes per species (for example from the natural range) rather than use one dose
+for all. The budget numbers `PER_SITE` and `TOTAL` are provisional until phase 3 measures the strongest
+coherent level.
 
 ### 2. Shared space
 
