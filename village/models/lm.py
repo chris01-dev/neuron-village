@@ -478,14 +478,22 @@ class LM:
         """How far a set of pushes moves the residual at each site, in units of that site's median residual norm:
         the norm of the summed write vector, so neurons that write against each other cancel. [S] floats. The
         small-signal value: on a family with a norm after the MLP (Gemma) a large push moves less than this."""
+        return self.bias_vectors(bias).norm(dim=1).tolist()
+
+    def bias_vectors(self, bias):
+        """What a set of pushes writes into the residual at each site, in dose units: [S, hidden] float32 on the
+        device (each site's summed write vector over that site's median residual norm; zeros where nothing is
+        pushed). This is the persona as directions, which is what the shared space encodes."""
         by = {}
         for (s, n), d in bias.items():
             if d:
                 by.setdefault(int(s), {}).setdefault(0, {})[int(n)] = float(d)
+        out = torch.zeros(self.S, self.hidden, device=self.dev)
         with self.gate, torch.inference_mode():
-            vecs = self._site_vecs(by)
-            return [0.0 if v is None else float((v[0].float() * self.gain[i]).norm()) / self.resid_p50[i]
-                    for i, v in enumerate(vecs)]
+            for i, v in enumerate(self._site_vecs(by)):
+                if v is not None:
+                    out[i] = v[0].float() * self.gain[i] / self.resid_p50[i]
+        return out
 
     # ---------- tokens ----------
     def ids_of(self, row, tools=None):
