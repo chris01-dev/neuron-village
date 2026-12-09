@@ -41,17 +41,18 @@ class Village:
         self.turns = 0
         self.log_path = log_path
         self.paused = False
+        self._capture = None
         if log_path:
             os.makedirs(os.path.dirname(os.path.abspath(log_path)), exist_ok=True)
 
     # ---------- events ----------
     def emit(self, kind, **data):
         event = {"kind": kind, "minute": self.world.minute, "day": self.world.day, **data}
-        for fn in self.listeners:
+        for fn in list(self.listeners):
             fn(event)
-        if self.log_path:
+        if self.log_path:   # fields starting with "_" are for listeners only (token ids, tensors): not logged
             with open(self.log_path, "a", encoding="utf-8") as f:
-                f.write(json.dumps(event, ensure_ascii=False, default=str) + "\n")
+                f.write(json.dumps({k: x for k, x in event.items() if not k.startswith("_")}, ensure_ascii=False, default=str) + "\n")
         return event
 
     def remember(self, name, text, who="", valence=0.0, importance=0.3):
@@ -72,11 +73,14 @@ class Village:
                 call = parse(raw, TOOLS)
                 if call[0] == "talk" and len(call[1]["text"].split()) > 7 and d4(call[1]["text"]) < D4_MIN:
                     raise ToolParseError("What you said repeated itself. Say it once.")
+                last = getattr(mind, "last", None)
                 tries.append({"messages": msgs, "raw": raw})
+                self._capture = {"messages": msgs, "raw": raw, "ids": last["ids"] if last else None}
                 return call, tries, time.time() - t0
             except ToolParseError as e:
                 tries.append({"messages": msgs, "raw": raw, "error": str(e)})
                 extra = (note + "\n" if note else "") + f"Your last reply was not a valid tool call. {e}"
+        self._capture = None
         return ("wait", {}), tries, time.time() - t0
 
     def turn(self, name, note="", in_conversation=None):
@@ -84,6 +88,7 @@ class Village:
         w, v = self.world, self.world.villagers[name]
         call, tries, secs = self.ask(name, note)
         tool, args = call
+        capture = self._capture     # this turn as the model saw and wrote it, for the experience system
         ok, result = w.act(v, tool, args)
         self.turns += 1
         rec = {"name": name, "tool": tool, "args": args, "ok": ok, "result": result, "tries": tries, "seconds": round(secs, 2),
@@ -96,18 +101,19 @@ class Village:
                 self.remember(name, rec["result"])
                 return self.emit("turn", **rec)
             rec["result"] = f'You said to {other}: "{args["text"]}"'
+            rec["_capture"] = capture
             self.say(name, other, args["text"])
             self.emit("turn", **rec)
             if in_conversation is None:
-                self.converse(name, other, args["text"])
+                self.converse(name, other, args["text"], capture)
             return rec
         self.remember(name, result, who=args.get("to", ""))
         self.emit("turn", **rec)
         if tool == "give" and ok:
             o = w.find(v, args["to"]) or next(x for x in w.villagers.values() if x.name.lower() == args["to"].lower())
             self.remember(o.name, f"{name} gave you a {result.split(' a ')[-1].rstrip('.')}.", who=name, valence=0.3, importance=0.5)
-            self.emit("interaction", type="gift", participants=[name, o.name],
-                      transcript=[(name, f"gave {o.name} a {result.split(' a ')[-1].rstrip('.')}")])
+            self.emit("interaction", type="gift", participants=[name, o.name], place=v.place,
+                      transcript=[(name, f"gave {o.name} a {result.split(' a ')[-1].rstrip('.')}")], _captures=[(name, capture)])
         if tool == "propose_family" and ok:
             o = w.find(v, args["to"])
             self.remember(o.name, f"{name} proposed starting a family with you.", who=name, importance=0.7)
@@ -126,16 +132,18 @@ class Village:
             x.last["social"] = w.minute
         w.advance(LINE_MINUTES)
 
-    def converse(self, a, b, first):
+    def converse(self, a, b, first, capture=None):
         """The bounded exchange that follows a `talk`: the one spoken to answers at once, then the first speaker, up to
         MAX_LINES lines. It ends when someone does anything other than talk back. Whoever is left without an answer
         was ignored."""
         w, lines, speaker, listener = self.world, [(a, first)], b, a
+        captures, place = [(a, capture)], w.villagers[a].place
         ended = "cap"
         while len(lines) < MAX_LINES:
             rec = self.turn(speaker, in_conversation=listener)
             if rec["tool"] == "talk" and rec["ok"] and rec["args"]["to"].strip().lower() == listener.lower():
                 lines.append((speaker, rec["args"]["text"]))
+                captures.append((speaker, rec.get("_capture")))
                 speaker, listener = listener, speaker
                 continue
             ended = "left" if len(lines) > 1 else "ignored"
@@ -143,9 +151,10 @@ class Village:
         self.last_talk[frozenset((a, b))] = w.minute
         if ended == "ignored":
             self.remember(a, f"{b} did not answer you.", who=b, valence=-0.3, importance=0.4)
-            self.emit("interaction", type="ignored", participants=[a, b], transcript=lines, by=b)
+            self.emit("interaction", type="ignored", participants=[a, b], transcript=lines, by=b, place=place, _captures=captures)
         else:
-            self.emit("interaction", type="conversation", participants=[a, b], transcript=lines, ended=ended)
+            self.emit("interaction", type="conversation", participants=[a, b], transcript=lines, ended=ended, place=place,
+                      _captures=captures)
         return lines
 
     # ---------- the rotation ----------

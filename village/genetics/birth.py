@@ -21,24 +21,13 @@ import numpy as np
 import torch
 
 from ..steering.bias import PER_SITE, SITE_NORMED
-from ..steering.health import d4, healthy
+from ..steering.health import language_check
 from ..steering.imitate import Imitation, Options
 from ..steering.trials import rounded
 from .probes import PROBES, read_persona
 
 PARENT_MIN, PLAIN_MAX = 0.25, 0.40
 PER_SITE_NEURONS, CANDIDATES, DOSE_CAP = 16, 96, 0.35
-LANGUAGE_PROMPTS = ["Tell me about your day.", "What should we do this afternoon?"]   # section 6's two fixed prompts
-
-
-# ---------- language ----------
-def language_check(lm, judge, tokens=48):
-    """Section 6's check: two fixed neutral prompts, short free-running replies, the loop check and the judge's
-    coherence. Returns (ok, [{text, coherent, d4}])."""
-    texts = [g["text"] for g in lm.generate([[{"role": "user", "content": p}] for p in LANGUAGE_PROMPTS], max_new=tokens, batch=2)]
-    coh = judge.coherent(texts)
-    rows = [{"text": t, "coherent": c, "d4": round(d4(t), 2)} for t, c in zip(texts, coh)]
-    return all(healthy(r["coherent"], r["d4"]) for r in rows), rows
 
 
 # ---------- nature ----------

@@ -197,3 +197,7 @@
 {"phase": 3, "what": "founder Mim", "time": "2026-12-08 23:03:12", "summary": "Mim (bolt): NOT accepted, style 3.35 (untouched 0.05), 32 neurons, share 1.0 of the strongest coherent level, fallback False, 276.5 s"}
 {"phase": 3, "what": "founder Gruff", "time": "2026-12-08 23:04:56", "summary": "Gruff (ministral): accepted, style 5.56 (untouched 0.0), 32 neurons, share 0.8 of the strongest coherent level, fallback False, 103.3 s"}
 {"phase": 3, "what": "founder Tink", "time": "2026-12-08 23:07:29", "summary": "Tink (granite41): accepted, style 5.32 (untouched 0.03), 32 neurons, share 1.0 of the strongest coherent level, fallback False, 153.2 s"}
+{"phase": 3, "what": "founder Pip", "time": "2026-12-08 23:10:27", "summary": "Pip (wepocket): NOT accepted, style 3.28 (untouched 0.0), 24 neurons, share 0.8 of the strongest coherent level, fallback False, 177.9 s"}
+{"phase": 3, "what": "founder Lull", "time": "2026-12-08 23:12:32", "summary": "Lull (qwen-agent): accepted, style 8.37 (untouched 0.57), 24 neurons, share 0.6 of the strongest coherent level, fallback False, 125.0 s"}
+{"phase": 3, "what": "founder Mim", "time": "2026-12-08 23:19:09", "summary": "Mim (bolt): NOT accepted, style 1.59 (untouched 0.04), 32 neurons, share 1.0 of the strongest coherent level, fallback False, 361.3 s"}
+{"phase": 3, "what": "founder Pip", "time": "2026-12-08 23:24:09", "summary": "Pip (wepocket): NOT accepted, style 2.65 (untouched 0.0), 24 neurons, share 1.0 of the strongest coherent level, fallback False, 299.6 s"}

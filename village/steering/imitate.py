@@ -67,6 +67,10 @@ class Options:
     open: int = 12              # reply tokens the paper score reads
     per_site: int = 6           # candidates per site and ranking
     max_neurons: int = 32       # never more per step
+    max_total: int = 96         # a persona may be built in up to three steps (each a batch found against the learner
+                                # as steered so far). Measured need: on Bolt and WePocket one step of 32 stayed "subtle"
+                                # (judged value 0.8 and 2.7) and scaling its doses broke language before the manner
+                                # showed, so what is missing has to come from more neurons at more sites, not larger doses
     dose_cap: float = 0.35      # every dose of a built recipe stays under this ...
     tune_cap: float = 0.5       # ... and under this after the scale is tuned
     grid_k: tuple = (8, 16, 24, 32)
@@ -311,7 +315,7 @@ class Imitation:
         o = self.o
         uniq = {}
         for r, note in zip(recipes, notes):
-            if r and len(r) <= o.max_neurons and self.key(r) not in uniq and self.key(r) not in self.pool:
+            if r and len(r) <= o.max_total and self.key(r) not in uniq and self.key(r) not in self.pool:
                 uniq[self.key(r)] = {"recipe": r, "note": note}
         cands = list(uniq.values())
         if not cands:
@@ -421,18 +425,19 @@ class Imitation:
                 notes.append(f"spread over {K} at x{share}")
             props.append(self.fit({k: math.copysign(min(abs(d), 0.6 * top), d) * 0.85 for k, d in recipe.items()}))
             notes.append("largest doses clipped, x0.85")
-        elif kind in ("subtle", "uneven", "margin") and "gap" not in tried and len(recipe) < o.max_neurons:
-            tried.add("gap")   # a second batch for what is still missing: the targets against the learner as steered now
-            ob2 = self.observe(extra=recipe)
+        elif kind in ("subtle", "uneven", "margin") and f"gap{len(recipe)}" not in tried and len(recipe) < o.max_total:
+            tried.add(f"gap{len(recipe)}")   # the next step, for what is still missing: the targets against the learner
+            ob2 = self.observe(extra=recipe)   # as steered now. Again at most max_neurons, and only while the recipe grows
             was, self.o.attribution = self.o.attribution, False
             st2 = self.stats(ob2)
             self.o.attribution = was
-            room = o.max_neurons - len(recipe)
+            room = min(o.max_neurons, o.max_total - len(recipe))
             more = [c2 for c2 in self.candidates(st2, "carry") if (c2["site"], c2["n"]) not in recipe]
-            for tg in (0.7, 1.2, 2.0):
-                add = self.recipe(st2, more, min(room, 12), tg)
-                props.append(self.fit({**recipe, **add}))
-                notes.append(f"gap +{len(add)} push {tg}")
+            for K in sorted({min(room, 12), min(room, 24), room}):
+                for tg in (0.7, 1.2, 2.0):
+                    add = self.recipe(st2, more, K, tg)
+                    props.append(self.fit({**recipe, **add}))
+                    notes.append(f"step +{len(add)} push {tg}")
         elif "other" not in tried:
             tried.add("other")
             for r, note in self.grid(st, "cos" if c["move"].startswith("grid (carry") else "carry"):

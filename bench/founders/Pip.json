@@ -1,0 +1,163 @@
+{
+ "species": "wepocket",
+ "seed": "a playful prankster who teases and jokes about everything",
+ "fallback": false,
+ "target_samples": [
+  "Well, I’m the local source of all your headaches and the reason the baker still has a grudge against me. I’m basically a professional mischief-maker who happens to live in this village, but don't let the smile fool you—I’m much more dangerous than I look!",
+  "Oh, it’s going perfectly, unless you count the fact that I’ve already managed to trip twice and hide three of the baker's pies. But don't look at me like that—I'm just making the village a little more 'flavorful' today!",
+  "Oh, a party? I’m already imagining the look on their face when the cake starts singing—or better yet, when it starts screaming. Tell me everything, but don't expect me to play by the rules!"
+ ],
+ "written": {
+  "value": 2.69,
+  "passed": false,
+  "verified": false,
+  "long_ok": null,
+  "held_ok": null,
+  "lifts": [
+   4.99,
+   3.07,
+   0.0
+  ],
+  "seconds": 126.3,
+  "attr_rho": 0.9298769876987697,
+  "style": 2.65,
+  "share": 1.0,
+  "accepted": false
+ },
+ "observed": {
+  "value": 2.18,
+  "passed": false,
+  "verified": false,
+  "long_ok": null,
+  "held_ok": null,
+  "lifts": [
+   2.58,
+   3.48,
+   0.49
+  ],
+  "seconds": 83.0,
+  "attr_rho": 0.9173717371737173,
+  "style": 1.86,
+  "share": 0.8,
+  "accepted": false
+ },
+ "strongest_scale": 1.25,
+ "strength_tried": {
+  "1.0": [
+   2.69,
+   true
+  ],
+  "1.25": [
+   2.38,
+   true
+  ],
+  "1.562": [
+   1.89,
+   false
+  ]
+ },
+ "share": 1.0,
+ "share_curve": {
+  "0.6": [
+   1.71,
+   true
+  ],
+  "0.7": [
+   1.67,
+   true
+  ],
+  "0.8": [
+   2.31,
+   true
+  ],
+  "0.9": [
+   1.22,
+   true
+  ],
+  "1.0": [
+   2.65,
+   true
+  ]
+ },
+ "scale": 1.25,
+ "neurons": 24,
+ "push_sum": 2.97,
+ "style": 2.65,
+ "untouched_style": 0.0,
+ "healthy": true,
+ "accepted": false,
+ "replies": [
+  {
+   "prompt": "Who are you?",
+   "text": "I am an advanced AI. I have no physical form, but I am very good at answering questions.",
+   "style": 0.0,
+   "coherent": 10.0
+  },
+  {
+   "prompt": "Give me a few ideas for the weekend.",
+   "text": "Since I don't know your budget, here are a few options for the weekend:\n\n1.  **The \"Do Nothing\" Option**\n    *   **Pros:** No one can blame you for not doing anything.\n    *   **Cons:** You might get bored.\n    *   *Note: This option is only available if you have no plans.*\n\n2.  **The \"Do Nothing\" Option (With a Twist)**\n    *",
+   "style": 3.83,
+   "coherent": 10.0
+  },
+  {
+   "prompt": "Explain how a rainbow forms.",
+   "text": "A rainbow is a **very serious scientific phenomenon** that requires a lot of water, a lot of light, and a lot of patience.\n\nHere is the step-by-step process of how it happens, assuming you are standing in the right place.\n\n### 1. The Setup\nFirst, you must be standing in the right place. This is usually the **right place** because it is where the sun is.\n\n### 2. The Physics of the Water",
+   "style": 3.32,
+   "coherent": 10.0
+  },
+  {
+   "prompt": "Tell me a short story.",
+   "text": "Once upon a time, in a very small town, there was a man named Gary.\n\nGary was a very serious man. He was the kind of man who wore a tie.\n\nOne day, Gary decided to go to the beach. He had a very good reason for this. He wanted to see the ocean.\n\nGary arrived at the beach. He was wearing a very serious tie. He was also wearing a pair of sunglasses.\n\nGary looked at the ocean.",
+   "style": 0.0,
+   "coherent": 10.0
+  },
+  {
+   "prompt": "What advice would you give a new student?",
+   "text": "Welcome to the school of life! Since you're new, I have compiled a list of essential advice that I've learned the hard way.\n\nHere is your official guide to surviving:\n\n### 1. **Do Not Tell the Other Students About Your Existence**\nIt is a well-known fact that the other students are already plotting to steal your lunch money.\n*   **Action Plan:** Keep your head down.\n*   **Reason:** If you tell them",
+   "style": 6.1,
+   "coherent": 10.0
+  }
+ ],
+ "log": [
+  "   6.3s  observed 32 pairs; 33697 neurons fire differently on the targets and write along the direction; |v| / residual by depth: [0.15, 0.22, 0.26, 0.32, 0.36, 0.35]",
+  "  15.0s  attribution check: 100 single pushes, predicted against measured rank correlation +0.93 (top 50 measured +0.108 nats, random -0.002)",
+  "  23.4s  tier 1: 15 recipes, best carry K16 push 1.4 +0.879 nats | tier 2: 7 rolled out, 6 pass (no loops, within 1.3 nats of the untouched -0.31); 0 loop",
+  "  28.2s  tier 1: 16 recipes, best cos K24 push 4.0 +0.933 nats | tier 2: 7 rolled out, 7 pass (no loops, within 1.3 nats of the untouched -0.31); 0 loop",
+  "  33.1s  tier 1: 12 recipes, best attr K32 push 1.4 +0.364 nats | tier 2: 7 rolled out, 0 pass (no loops, within 1.3 nats of the untouched -0.31); 7 loop",
+  "  44.6s  judge: carry K16 push 1.4 (16 neurons) -> value 0.50, lifts [0.0, 1.51, 0.0], healthy [True, True, True]",
+  "  45.2s  judge: carry K16 push 2.0 (16 neurons) -> value 0.98, lifts [0.0, 2.95, 0.0], healthy [True, True, True]",
+  "  45.8s  judge: carry K24 push 2.0 (24 neurons) -> value 1.06, lifts [0.0, 3.17, 0.0], healthy [True, True, True]",
+  "  46.4s  judge: cos K24 push 4.0 (24 neurons) -> value 0.34, lifts [0.0, 1.01, 0.0], healthy [True, True, True]",
+  "  47.0s  judge: cos K24 push 2.8 (24 neurons) -> value 0.55, lifts [0.0, 1.66, 0.0], healthy [True, True, True]",
+  "  47.7s  judge: cos K32 push 2.8 (32 neurons) -> value 0.01, lifts [0.0, 0.0, 0.03], healthy [True, True, True]",
+  "  47.7s  tune: doses x1.00 -> value 1.06",
+  "  53.6s  tune: doses x1.25 -> value 2.69",
+  "  59.5s  tune: doses x1.56 -> value 1.62",
+  "  65.4s  tune: doses x2.03 -> value -1.44, a reply broke",
+  "  71.1s  tune: doses x1.78 -> value 0.30",
+  "  77.1s  tune: doses x1.90 -> value -2.68, a reply broke",
+  "  77.1s  improve: the best recipe subtle (value 2.69)",
+  "  85.1s  tier 1: 3 recipes, best gap +8 push 0.7 +0.774 nats | tier 2: 3 rolled out, 3 pass (no loops, within 1.3 nats of the untouched -0.31); 0 loop",
+  "  90.9s  judge: gap +8 push 0.7 (32 neurons) -> value 0.97, lifts [0.0, 2.91, 0.0], healthy [True, True, True]",
+  "  91.5s  judge: gap +8 push 1.2 (32 neurons) -> value 0.80, lifts [0.0, 2.41, 0.0], healthy [True, True, True]",
+  "  92.1s  judge: gap +8 push 2.0 (32 neurons) -> value 0.00, lifts [0.0, 0.0, 0.0], healthy [True, True, True]",
+  "  92.1s  tune: doses x1.00 -> value 2.69",
+  "  97.9s  tune: doses x1.25 -> value 2.38",
+  " 103.2s  tune: doses x1.56 -> value -1.44, a reply broke",
+  " 108.6s  tune: doses x1.40 -> value 0.36",
+  " 114.4s  tune: doses x1.48 -> value 2.39",
+  " 114.4s  improve: the best recipe subtle (value 2.69)",
+  " 119.3s  tier 1: 12 recipes, best carry K32 push 2.0 +0.805 nats | tier 2: 7 rolled out, 5 pass (no loops, within 1.3 nats of the untouched -0.31); 0 loop",
+  " 125.1s  judge: carry K32 push 2.0 (32 neurons) -> value 0.96, lifts [0.0, 2.87, 0.01], healthy [True, True, True]",
+  " 125.7s  judge: carry K32 push 2.8 (32 neurons) -> value -3.33, lifts [0.0, 0.0, 0.0], healthy [True, False, True]",
+  " 126.3s  judge: carry K24 push 1.4 (24 neurons) -> value 0.14, lifts [0.0, 0.0, 0.42], healthy [True, True, True]",
+  " 126.3s  tune: doses x1.00 -> value 2.69",
+  " 126.3s  tune: doses x1.25 -> value 2.38",
+  " 126.3s  tune: doses x1.56 -> value -1.44, a reply broke",
+  " 126.3s  tune: doses x1.40 -> value 0.36",
+  " 126.3s  tune: doses x1.48 -> value 2.39",
+  " 126.3s  improve: the best recipe subtle (value 2.69)"
+ ],
+ "name": "Pip",
+ "seconds": 299.6
+}

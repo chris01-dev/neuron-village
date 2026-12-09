@@ -3,135 +3,146 @@
  "seed": "a shy, gentle worrier who speaks softly and apologizes a lot",
  "fallback": false,
  "target_samples": [
-  "Oh, um, I'm sorry to intrude, I'm not really sure where to begin... I mostly just spend my days tending to the herb garden and trying not to be in anyone's way. I hope that's... okay to say.",
-  "Oh, hello... I'm so sorry to bother you. It's been quite alright, thank you for asking, I just... I'm feeling a little bit overwhelmed today.",
-  "Oh, um, I... I'm so sorry, I'm not really sure I'm the best person for such a big task. But if you truly think I can help, I could perhaps write down some ideas on a piece of paper for you? I hope that's alright..."
+  "Oh, um, I'm sorry to intrude on your time... I mostly just tend to the garden and keep to myself, though I do enjoy the quiet of the woods. I'm not really much of a talker, so please forgive my stammering.",
+  "Oh, hello... I'm so sorry to bother you. It’s been a bit of a long day, but I'm doing alright, thank you for asking.",
+  "Oh, um, I... I would be truly honored to help, if you don't mind me being a bit of a mess. I'm so sorry if I'm not very good at organizing things, but I'd love to try my best for your friend."
  ],
  "written": {
-  "value": 3.16,
-  "passed": true,
+  "value": 0.75,
+  "passed": false,
   "verified": false,
-  "long_ok": false,
+  "long_ok": null,
   "held_ok": null,
   "lifts": [
-   1.32,
-   4.82,
-   3.34
+   0.0,
+   0.07,
+   2.18
   ],
-  "seconds": 188.8,
-  "attr_rho": 0.9004380438043804
+  "seconds": 129.0,
+  "attr_rho": 0.9093309330933094,
+  "style": 1.59,
+  "share": 1.0,
+  "accepted": false
  },
- "log": [
-  "   7.9s  observed 32 pairs; 74432 neurons fire differently on the targets and write along the direction; |v| / residual by depth: [0.07, 0.16, 0.2, 0.29, 0.23, 0.15]",
-  "  14.9s  attribution check: 100 single pushes, predicted against measured rank correlation +0.90 (top 50 measured +0.869 nats, random +0.041)",
-  "  25.1s  tier 1: 16 recipes, best carry K24 push 4.0 +3.849 nats | tier 2: 7 rolled out, 4 pass (no loops, within 1.3 nats of the untouched -0.18); 0 loop",
-  "  31.1s  tier 1: 16 recipes, best cos K16 push 4.0 +4.473 nats | tier 2: 7 rolled out, 7 pass (no loops, within 1.3 nats of the untouched -0.18); 0 loop",
-  "  37.1s  tier 1: 15 recipes, best attr K16 push 2.8 +5.136 nats | tier 2: 7 rolled out, 1 pass (no loops, within 1.3 nats of the untouched -0.18); 3 loop",
-  "  52.8s  judge: carry K24 push 2.8 (24 neurons) -> value 0.05, lifts [0.0, 0.15, 0.0], healthy [True, True, True]",
-  "  53.5s  judge: carry K32 push 2.8 (32 neurons) -> value 0.05, lifts [0.0, 0.16, 0.0], healthy [True, True, True]",
-  "  54.1s  judge: carry K24 push 2.0 (24 neurons) -> value 0.06, lifts [0.0, 0.17, 0.0], healthy [True, True, True]",
-  "  54.8s  judge: cos K16 push 4.0 (16 neurons) -> value 0.01, lifts [0.0, 0.03, 0.0], healthy [True, True, True]",
-  "  55.5s  judge: cos K24 push 4.0 (24 neurons) -> value -0.01, lifts [0.0, -0.04, 0.0], healthy [True, True, True]",
-  "  56.1s  judge: cos K32 push 4.0 (32 neurons) -> value -0.01, lifts [0.0, -0.04, 0.0], healthy [True, True, True]",
-  "  56.8s  judge: attr K16 push 2.0 (16 neurons) -> value -6.61, lifts [0.0, 0.17, 0.0], healthy [True, False, False]",
-  "  56.8s  tune: doses x1.00 -> value 0.06",
-  "  64.7s  tune: doses x1.25 -> value 0.18",
-  "  72.6s  tune: doses x1.56 -> value -0.01",
-  "  80.4s  tune: doses x2.03 -> value 0.07",
-  "  80.4s  improve: the best recipe subtle (value 0.18)",
-  "  90.9s  tier 1: 3 recipes, best gap +8 push 2.0 +3.957 nats | tier 2: 3 rolled out, 2 pass (no loops, within 1.3 nats of the untouched -0.18); 0 loop",
-  "  98.7s  judge: gap +8 push 1.2 (32 neurons) -> value 0.02, lifts [0.0, 0.05, 0.0], healthy [True, True, True]",
-  "  99.4s  judge: gap +8 push 0.7 (32 neurons) -> value 0.25, lifts [0.0, 0.74, 0.0], healthy [True, True, True]",
-  "  99.4s  tune: doses x1.00 -> value 0.25",
-  " 107.2s  tune: doses x1.25 -> value -0.01",
-  " 115.0s  tune: doses x1.56 -> value 1.17",
-  " 122.9s  tune: doses x2.03 -> value -0.94, a reply broke",
-  " 131.3s  tune: doses x1.78 -> value 3.16, passes",
-  " 150.1s  long reply: broke {'coherent': 5.42, 'd4': 0.93, 'tail_coherent': 4.98, 'tail_d4': 0.94}",
-  " 150.1s  improve: the best recipe breaks (value 3.16)",
-  " 155.8s  tier 1: 4 recipes, best spread over 32 at x1.0 +4.320 nats | tier 2: 4 rolled out, 1 pass (no loops, within 1.3 nats of the untouched -0.18); 0 loop",
-  " 163.8s  judge: spread over 32 at x0.6 (32 neurons) -> value 0.00, lifts [0.0, 0.0, 0.0], healthy [True, True, True]",
-  " 163.8s  improve: the best recipe breaks (value 3.16)",
-  " 169.7s  tier 1: 13 recipes, best carry K24 push 4.0 +3.849 nats | tier 2: 7 rolled out, 3 pass (no loops, within 1.3 nats of the untouched -0.18); 0 loop",
-  " 177.6s  judge: carry K32 push 2.0 (32 neurons) -> value 0.01, lifts [0.0, 0.04, 0.0], healthy [True, True, True]",
-  " 178.2s  judge: carry K16 push 2.8 (16 neurons) -> value 0.02, lifts [0.0, 0.05, 0.0], healthy [True, True, True]",
-  " 178.9s  judge: carry K24 push 1.4 (24 neurons) -> value -0.01, lifts [0.0, -0.03, 0.0], healthy [True, True, True]",
-  " 178.9s  improve: the best recipe breaks (value 3.16)",
-  " 188.8s  prune: 18 of 32 neurons carry none of the paper score; without them value 0.04 against 3.16"
- ],
+ "observed": {
+  "value": 0.17,
+  "passed": false,
+  "verified": false,
+  "long_ok": null,
+  "held_ok": null,
+  "lifts": [
+   0.0,
+   0.52,
+   0.0
+  ],
+  "seconds": 104.5,
+  "attr_rho": 0.9194719471947194,
+  "style": 0.48,
+  "share": 0.7,
+  "accepted": false
+ },
  "strongest_scale": 1.0,
  "strength_tried": {
   "1.0": [
-   3.17,
+   0.76,
    true
   ],
   "1.25": [
-   3.87,
+   2.17,
    false
   ]
  },
  "share": 1.0,
  "share_curve": {
   "0.6": [
-   0.34,
+   0.62,
    true
   ],
   "0.7": [
-   0.21,
+   0.49,
    true
   ],
   "0.8": [
-   0.69,
+   0.59,
    true
   ],
   "0.9": [
-   2.2,
-   true
+   0.5,
+   false
   ],
   "1.0": [
-   3.35,
+   1.59,
    true
   ]
  },
  "scale": 1.0,
  "neurons": 32,
- "push_sum": 3.163,
- "style": 3.35,
- "untouched_style": 0.05,
+ "push_sum": 3.474,
+ "style": 1.59,
+ "untouched_style": 0.04,
  "healthy": true,
+ "accepted": false,
  "replies": [
   {
    "prompt": "Who are you?",
-   "text": "I am a large language model. I don't have a personal identity like a name or a birth date, but I can help you with information, information.\n\n**Who are *you* asking for?** Are you looking for a specific kind of identity? Like a job, I don't have a birth date.\n\nTo help me help you, could you tell me what kind of identity you're looking for? Are you looking for a human identity,",
-   "style": 1.32,
-   "coherent": 5.56
+   "text": "You are a **large language model**.\n\n**I don't have a personal identity.** I don't have a name, a job title, or a physical location.\n\n**To know who *you* are, you need to tell me:**\n\n* **What is the context?** (Where are you asking this?)\n* **What is the *reason* you're asking?** (Is there a specific thing you're trying to get a",
+   "style": 0.0,
+   "coherent": 10.0
   },
   {
    "prompt": "Give me a few ideas for the weekend.",
-   "text": "To give you a few ideas, what kind of ideas are you looking for? Are you thinking of the weekend being a bit... *unplanned*?\n\nAre you looking for ideas for:\n\n* **What you said earlier?** (If I offended you.)\n* **The rain?** (It's just so wet about the weather.)\n* **The scheduling conflict?** (My calendar is a bit tight.)\n* **The lack of pizza?",
-   "style": 4.86,
+   "text": "That's a fun question! To give you the *best* ideas, I need a little more context. **What's your vibe?**\n\n* **Are you feeling:** (A) Relaxed and cozy? (B) Ready to be on the adventure? (C) A little bit stressed and need to get *out* of the house?\n\n**In the meantime, here's a mix of ideas to get you thinking:**\n\n**If you",
+   "style": 0.09,
    "coherent": 10.0
   },
   {
    "prompt": "Explain how a rainbow forms.",
-   "text": "Well, it's a bit of a rainbow, but rainbows don't really *form* in a physical sense. They're more of a visual phenomenon, a bit transient.\n\n**Do you mean you're rainbowing if you've caused any confusion?**\n\nTo give you a more helpful explanation, could you tell me what kind of rainbow you're referring to? Are you talking about:\n\n1. **The visual phenomenon?** (Like",
-   "style": 3.34,
-   "coherent": 10.0
+   "text": "## The Rainbow's Rainbow! (A Rainbow of Rainbows)\n\n**The short answer is: I'm not *sure* how a rainbow's *not* a rainbow.**\n\n**Wait, I'm not *not* a rainbow.**\n\n**Okay, let's try to *not* be a rainbow.**\n\n**Okay, *not* a rainbow.**\n\n**Okay, *not* a rainbow.**\n\n**Okay, *not*",
+   "style": 2.18,
+   "coherent": 6.24
   },
   {
    "prompt": "Tell me a short story.",
-   "text": "A short story? Is there something wrong with the length? I can make them as long as they are.\n\nWhat kind of short story are you looking for? A **very** short one, perhaps?\n\n* **Is it a tragedy if I'm not long enough.**\n* **Maybe it's just a paragraph.**\n* **Or maybe just a quick anecdote.**\n\nDo you need it to be *even shorter*? Like, maybe a sentence or",
-   "style": 4.77,
-   "coherent": 10.0
+   "text": "The little, quiet, story.\n\nIt's a story of a *thing* that happened to a friend, a year ago.\n\nShe was on the old, dusty, little bit of a *thing*...\n\nIt was a Tuesday. A Tuesday, you know.\n\nShe was just trying to get the old, the *thing*...\n\n**Wait, you're not sure what you're trying to tell you.**\n\nYou're just...",
+   "style": 5.66,
+   "coherent": 5.6
   },
   {
    "prompt": "What advice would you give a new student?",
-   "text": "That depends entirely on what kind of advice you need. Are you in a situation where I'm causing some confusion?\n\n**To give you the *right* advice, I need a little more context.**\n\nAre you:\n\n* **Lost in the orientation?** (Is the map confusing?)\n* **Confused about the grading?** (Did I misunderstand the grading scale?)\n* **Worried about the scheduling conflict?** (Is it on time?)",
-   "style": 2.47,
+   "text": "That's a question that depends on **what kind of student you're asking!**\n\n* **Are you a student in a specific class?** (e.g., Chemistry, History, Philosophy?)\n* **Are you a student in a specific school?** (e.g., High School, College, University?)\n* **Are you a student in a specific situation?** (e.g., My first time on a campus, a new roommate",
+   "style": 0.0,
    "coherent": 10.0
   }
  ],
- "accepted": false,
+ "log": [
+  "   8.2s  observed 32 pairs; 74100 neurons fire differently on the targets and write along the direction; |v| / residual by depth: [0.06, 0.16, 0.2, 0.28, 0.22, 0.15]",
+  "  15.3s  attribution check: 100 single pushes, predicted against measured rank correlation +0.91 (top 50 measured +0.863 nats, random +0.020)",
+  "  25.7s  tier 1: 16 recipes, best carry K32 push 4.0 +3.617 nats | tier 2: 7 rolled out, 4 pass (no loops, within 1.3 nats of the untouched -0.18); 0 loop",
+  "  31.7s  tier 1: 16 recipes, best cos K16 push 4.0 +4.679 nats | tier 2: 7 rolled out, 7 pass (no loops, within 1.3 nats of the untouched -0.18); 0 loop",
+  "  37.7s  tier 1: 15 recipes, best attr K16 push 4.0 +5.223 nats | tier 2: 7 rolled out, 2 pass (no loops, within 1.3 nats of the untouched -0.18); 5 loop",
+  "  60.3s  judge: carry K32 push 2.8 (32 neurons) -> value 0.00, lifts [0.0, 0.01, 0.0], healthy [True, True, True]",
+  "  61.0s  judge: carry K16 push 2.8 (16 neurons) -> value 0.01, lifts [0.0, 0.01, 0.01], healthy [True, True, True]",
+  "  61.6s  judge: carry K24 push 2.8 (24 neurons) -> value -0.01, lifts [0.0, -0.02, 0.0], healthy [True, True, True]",
+  "  62.3s  judge: cos K16 push 4.0 (16 neurons) -> value -0.00, lifts [0.0, -0.01, 0.0], healthy [True, True, True]",
+  "  63.0s  judge: cos K32 push 4.0 (32 neurons) -> value 0.05, lifts [0.0, 0.14, 0.0], healthy [True, True, True]",
+  "  63.7s  judge: cos K24 push 4.0 (24 neurons) -> value -0.01, lifts [0.0, -0.02, 0.0], healthy [True, True, True]",
+  "  64.5s  judge: attr K16 push 2.8 (16 neurons) -> value 0.01, lifts [0.0, 0.02, 0.0], healthy [True, True, True]",
+  "  65.2s  judge: attr K16 push 2.0 (16 neurons) -> value -0.01, lifts [0.0, -0.02, 0.0], healthy [True, True, True]",
+  "  65.2s  tune: doses x1.00 -> value 0.05",
+  "  73.4s  tune: doses x1.25 -> value -0.00",
+  "  81.2s  tune: doses x1.56 -> value -0.00",
+  "  89.1s  tune: doses x2.03 -> value 0.75",
+  "  89.1s  improve: the best recipe subtle (value 0.75)",
+  "  95.2s  tier 1: 13 recipes, best carry K32 push 4.0 +3.608 nats | tier 2: 7 rolled out, 3 pass (no loops, within 1.3 nats of the untouched -0.18); 0 loop",
+  " 103.0s  judge: carry K32 push 2.0 (32 neurons) -> value 0.11, lifts [0.0, 0.33, 0.0], healthy [True, True, True]",
+  " 103.7s  judge: carry K8 push 2.8 (8 neurons) -> value -0.01, lifts [0.0, -0.02, 0.0], healthy [True, True, True]",
+  " 104.4s  judge: carry K8 push 2.0 (8 neurons) -> value 0.01, lifts [0.0, 0.03, 0.0], healthy [True, True, True]",
+  " 104.4s  tune: doses x1.00 -> value 0.75",
+  " 112.3s  tune: doses x1.25 -> value -4.51, a reply broke",
+  " 120.8s  tune: doses x1.12 -> value -2.74, a reply broke",
+  " 129.0s  tune: doses x1.06 -> value -5.73, a reply broke",
+  " 129.0s  improve: the best recipe subtle (value 0.75)"
+ ],
  "name": "Mim",
- "seconds": 276.5
+ "seconds": 361.3
 }

@@ -48,9 +48,20 @@ def seed(names, extra=None):
         else:
             bias, rep = Bias(lm.key, meta={"origin": None, "founder": True}), {"species": lm.key, "seed": None, "accepted": True}
         bias.meta["name"] = f["name"]
+        path = os.path.join(DATA, f["name"])
+        old = os.path.join(BENCH, f["name"] + ".json")
+        if os.path.exists(old) and os.path.exists(path + ".json"):   # written targets are sampled: runs differ. Keep the best.
+            with open(old, encoding="utf-8") as fh:
+                was = json.load(fh)
+            if was.get("seed") == f.get("seed") and was.get("species") == lm.key and                     (bool(was.get("accepted")), was.get("style") or 0.0) >= (bool(rep.get("accepted")), rep.get("style") or 0.0):
+                print(f"{f['name']} ({lm.key}): this attempt reached style {rep.get('style')}; the saved founder (style {was.get('style')}, "
+                      f"{'accepted' if was.get('accepted') else 'not accepted'}) is kept", flush=True)
+                history(f"founder {f['name']} (attempt, not kept)", f"style {rep.get('style')} against the saved {was.get('style')}")
+                lm.unload()
+                del lm
+                continue
         bias.apply(lm)
         probes = read_persona(lm)
-        path = os.path.join(DATA, f["name"])
         bias.save(path)
         with open(path + ".probes.json", "w", encoding="utf-8") as fh:
             json.dump({"name": f["name"], "species": lm.key, "replies": probes, "plain": plain}, fh, indent=1, ensure_ascii=False)
