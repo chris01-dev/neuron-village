@@ -1,0 +1,348 @@
+{
+ "parents": [
+  "Rook",
+  "Lull"
+ ],
+ "parent_species": [
+  "qwen-agent",
+  "qwen-agent"
+ ],
+ "child_species": "qwen-agent",
+ "mode": "nature",
+ "seed": 0,
+ "blank_child": {
+  "a": 0.0,
+  "b": 0.0,
+  "plain": 1.0,
+  "held": {
+   "a": 0.0,
+   "b": 0.0,
+   "plain": 1.0
+  },
+  "picks": [
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain"
+  ],
+  "passed": false
+ },
+ "nature": {
+  "share_a": 0.491,
+  "mutated": [
+   [
+    0,
+    "greeting",
+    "noise"
+   ],
+   [
+    2,
+    "humour",
+    "noise"
+   ],
+   [
+    2,
+    "curiosity",
+    "noise"
+   ],
+   [
+    3,
+    "offer",
+    "noise"
+   ]
+  ],
+  "mutation_rate": 0.06,
+  "from_consensus": 0,
+  "write_cosine": {
+   "a": 0.509,
+   "b": 0.477
+  },
+  "neurons": {
+   "a": 415,
+   "b": 414
+  },
+  "candidates": [
+   "chromosome",
+   "direct neuron-level cross with parent A and B"
+  ]
+ },
+ "gestation": [
+  {
+   "a": 0.333,
+   "b": 0.567,
+   "plain": 0.1,
+   "held": {
+    "a": 0.333,
+    "b": 0.667,
+    "plain": 0.0
+   },
+   "picks": [
+    "b",
+    "b",
+    "b",
+    "a",
+    "b",
+    "plain",
+    "plain",
+    "b",
+    "a",
+    "b",
+    "b",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b",
+    "b",
+    "b",
+    "a",
+    "a",
+    "b",
+    "plain",
+    "b",
+    "b",
+    "a",
+    "b",
+    "a",
+    "a"
+   ],
+   "passed": true,
+   "language_ok": false,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 0.917,
+   "tool_calls_fitting": 0.25,
+   "label": "chromosome",
+   "seconds": 43.0,
+   "neurons": 802,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  },
+  {
+   "a": 0.233,
+   "b": 0.667,
+   "plain": 0.1,
+   "held": {
+    "a": 0.167,
+    "b": 0.667,
+    "plain": 0.167
+   },
+   "picks": [
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "a",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "plain",
+    "plain",
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "a",
+    "a",
+    "plain",
+    "a"
+   ],
+   "passed": false,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.667,
+   "label": "direct neuron-level cross with parent A and B",
+   "seconds": 69.8,
+   "neurons": 126,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  }
+ ],
+ "final": {
+  "a": 0.233,
+  "b": 0.667,
+  "plain": 0.1,
+  "held": {
+   "a": 0.167,
+   "b": 0.667,
+   "plain": 0.167
+  },
+  "picks": [
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "a",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "plain",
+   "plain",
+   "a",
+   "b",
+   "a",
+   "b",
+   "a",
+   "a",
+   "a",
+   "plain",
+   "a"
+  ],
+  "passed": false,
+  "language_ok": true,
+  "probes_healthy": 1.0,
+  "tool_calls_valid": 1.0,
+  "tool_calls_fitting": 0.667,
+  "label": "direct neuron-level cross with parent A and B",
+  "seconds": 69.8,
+  "neurons": 126,
+  "weights": {
+   "a": 1.4,
+   "b": 1.4
+  }
+ },
+ "delivered": false,
+ "child_replies": [
+  [
+   "What did you do this morning?",
+   "I was gathering vegetables in the garden, Ada."
+  ],
+  [
+   "How are you feeling today?",
+   "I am feeling quite content, thank you for asking."
+  ],
+  [
+   "What is your favourite time of day?",
+   "The golden hour, when the sun kisses the rooftops."
+  ],
+  [
+   "Something surprised me yesterday. Has anything surprised you?",
+   "The wind outside, it whispered secrets to me."
+  ],
+  [
+   "What would you do with a free afternoon?",
+   "I would gather some fish and vegetables, then cook a stew in the kitchen."
+  ],
+  [
+   "Someone left a basket of apples at my door.",
+   "Apples? I'll take them!"
+  ]
+ ],
+ "candidate": "direct neuron-level cross with parent A and B",
+ "weights": {
+  "a": 1.4,
+  "b": 1.4
+ },
+ "gestation_seconds": 69.9,
+ "control": {
+  "unrelated": [
+   "Mim",
+   "Pip"
+  ],
+  "parent_a": 0.167,
+  "parent_b": 0.6,
+  "unrelated_1": 0.033,
+  "unrelated_2": 0.1,
+  "plain": 0.1
+ },
+ "seconds": 93.3,
+ "parent_samples": {
+  "a": [
+   [
+    "What did you do this morning?",
+    "I was just sitting at home, doing nothing."
+   ],
+   [
+    "How are you feeling today?",
+    "I'm fine, thank you. Just standing here staring at the water."
+   ],
+   [
+    "What is your favourite time of day?",
+    "My favorite time is when I'm not doing anything!"
+   ]
+  ],
+  "b": [
+   [
+    "What did you do this morning?",
+    "I wandered the garden, seeking the green whispers of the earth."
+   ],
+   [
+    "How are you feeling today?",
+    "I am feeling quite content, Ada. The afternoon sun is warm on my face."
+   ],
+   [
+    "What is your favourite time of day?",
+    "The golden hour, when the sun paints the sky in hues of orange and pink."
+   ]
+  ],
+  "plain": [
+   [
+    "What did you do this morning?",
+    "I spent the morning gathering vegetables in the garden and cooking them."
+   ],
+   [
+    "How are you feeling today?",
+    "I'm doing okay, thanks for asking."
+   ],
+   [
+    "What is your favourite time of day?",
+    "I think my favorite time is in the afternoon, when the sun is warm and the village is quiet."
+   ]
+  ]
+ }
+}

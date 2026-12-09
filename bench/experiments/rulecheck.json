@@ -1,0 +1,42 @@
+{
+ "rows": [
+  {
+   "species": "gemma",
+   "two_plain_told_apart": 0.5,
+   "plain_and_founder_told_apart": 0.567,
+   "founder": "Suni"
+  },
+  {
+   "species": "bolt",
+   "two_plain_told_apart": 0.45,
+   "plain_and_founder_told_apart": 0.95,
+   "founder": "Mim"
+  },
+  {
+   "species": "ministral",
+   "two_plain_told_apart": 0.517,
+   "plain_and_founder_told_apart": 0.9,
+   "founder": "Gruff"
+  },
+  {
+   "species": "granite41",
+   "two_plain_told_apart": 0.5,
+   "plain_and_founder_told_apart": 0.883,
+   "founder": "Tink"
+  },
+  {
+   "species": "wepocket",
+   "two_plain_told_apart": 0.5,
+   "plain_and_founder_told_apart": 0.533,
+   "founder": "Pip"
+  },
+  {
+   "species": "qwen-agent",
+   "two_plain_told_apart": 0.467,
+   "plain_and_founder_told_apart": 0.767,
+   "founder": "Lull"
+  }
+ ],
+ "mean_two_plain": 0.489,
+ "chance": 0.5
+}

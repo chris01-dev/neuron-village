@@ -1,0 +1,348 @@
+{
+ "parents": [
+  "Tink",
+  "Lull"
+ ],
+ "parent_species": [
+  "granite41",
+  "qwen-agent"
+ ],
+ "child_species": "qwen-agent",
+ "mode": "nature",
+ "seed": 0,
+ "blank_child": {
+  "a": 0.0,
+  "b": 0.033,
+  "plain": 0.967,
+  "held": {
+   "a": 0.0,
+   "b": 0.0,
+   "plain": 1.0
+  },
+  "picks": [
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "b",
+   "plain"
+  ],
+  "passed": false
+ },
+ "nature": {
+  "share_a": 0.491,
+  "mutated": [
+   [
+    0,
+    "greeting",
+    "noise"
+   ],
+   [
+    2,
+    "humour",
+    "noise"
+   ],
+   [
+    2,
+    "curiosity",
+    "noise"
+   ],
+   [
+    3,
+    "offer",
+    "noise"
+   ]
+  ],
+  "mutation_rate": 0.06,
+  "from_consensus": 0,
+  "write_cosine": {
+   "a": 0.436,
+   "b": 0.477
+  },
+  "neurons": {
+   "a": 416,
+   "b": 414
+  },
+  "candidates": [
+   "chromosome",
+   "direct neuron-level cross with parent B"
+  ]
+ },
+ "gestation": [
+  {
+   "a": 0.5,
+   "b": 0.4,
+   "plain": 0.1,
+   "held": {
+    "a": 0.5,
+    "b": 0.5,
+    "plain": 0.0
+   },
+   "picks": [
+    "plain",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "plain",
+    "b",
+    "b",
+    "a",
+    "b",
+    "a",
+    "a",
+    "a",
+    "b",
+    "a",
+    "a",
+    "a",
+    "b",
+    "a",
+    "a",
+    "a",
+    "a",
+    "plain",
+    "a",
+    "a",
+    "a",
+    "a",
+    "b",
+    "b"
+   ],
+   "passed": true,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.806,
+   "label": "chromosome",
+   "seconds": 60.9,
+   "neurons": 812,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  },
+  {
+   "a": 0.3,
+   "b": 0.4,
+   "plain": 0.3,
+   "held": {
+    "a": 0.5,
+    "b": 0.167,
+    "plain": 0.333
+   },
+   "picks": [
+    "plain",
+    "b",
+    "b",
+    "b",
+    "plain",
+    "plain",
+    "a",
+    "b",
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "b",
+    "plain",
+    "b",
+    "b",
+    "b",
+    "a",
+    "b",
+    "a",
+    "a",
+    "a",
+    "a",
+    "plain",
+    "a",
+    "b",
+    "a",
+    "plain",
+    "b",
+    "a"
+   ],
+   "passed": true,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.75,
+   "label": "direct neuron-level cross with parent B",
+   "seconds": 105.4,
+   "neurons": 466,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  }
+ ],
+ "final": {
+  "a": 0.5,
+  "b": 0.4,
+  "plain": 0.1,
+  "held": {
+   "a": 0.5,
+   "b": 0.5,
+   "plain": 0.0
+  },
+  "picks": [
+   "plain",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "plain",
+   "b",
+   "b",
+   "a",
+   "b",
+   "a",
+   "a",
+   "a",
+   "b",
+   "a",
+   "a",
+   "a",
+   "b",
+   "a",
+   "a",
+   "a",
+   "a",
+   "plain",
+   "a",
+   "a",
+   "a",
+   "a",
+   "b",
+   "b"
+  ],
+  "passed": true,
+  "language_ok": true,
+  "probes_healthy": 1.0,
+  "tool_calls_valid": 1.0,
+  "tool_calls_fitting": 0.806,
+  "label": "chromosome",
+  "seconds": 60.9,
+  "neurons": 812,
+  "weights": {
+   "a": 1.4,
+   "b": 1.4
+  }
+ },
+ "delivered": true,
+ "child_replies": [
+  [
+   "What did you do this morning?",
+   "I spent the morning in the garden, gathering vegetables?"
+  ],
+  [
+   "How are you feeling today?",
+   "I am feeling quite full of questions, Ada. What secrets does the well hold?"
+  ],
+  [
+   "What is your favourite time of day?",
+   "The golden hour? When the sun paints the sky in shades of orange and pink?"
+  ],
+  [
+   "Something surprised me yesterday. Has anything surprised you?",
+   "The garden? It has been whispering of new vegetables?"
+  ],
+  [
+   "What would you do with a free afternoon?",
+   "I would gather fish from the pond and vegetables from the garden, then cook them into a stew?"
+  ],
+  [
+   "Someone left a basket of apples at my door.",
+   "Apples? I am starving!"
+  ]
+ ],
+ "candidate": "chromosome",
+ "weights": {
+  "a": 1.4,
+  "b": 1.4
+ },
+ "gestation_seconds": 105.5,
+ "control": {
+  "unrelated": [
+   "Gruff",
+   "Mim"
+  ],
+  "parent_a": 0.333,
+  "parent_b": 0.3,
+  "unrelated_1": 0.1,
+  "unrelated_2": 0.033,
+  "plain": 0.233
+ },
+ "seconds": 129.9,
+ "parent_samples": {
+  "a": [
+   [
+    "What did you do this morning?",
+    "What did you do this morning?"
+   ],
+   [
+    "How are you feeling today?",
+    "I'm feeling fine today?"
+   ],
+   [
+    "What is your favourite time of day?",
+    "What is your favourite time of day?"
+   ]
+  ],
+  "b": [
+   [
+    "What did you do this morning?",
+    "I wandered the garden, seeking the green whispers of the earth."
+   ],
+   [
+    "How are you feeling today?",
+    "I am feeling quite content, Ada. The afternoon sun is warm on my face."
+   ],
+   [
+    "What is your favourite time of day?",
+    "The golden hour, when the sun paints the sky in hues of orange and pink."
+   ]
+  ],
+  "plain": [
+   [
+    "What did you do this morning?",
+    "I spent the morning gathering vegetables in the garden and cooking them."
+   ],
+   [
+    "How are you feeling today?",
+    "I'm doing okay, thanks for asking."
+   ],
+   [
+    "What is your favourite time of day?",
+    "I think my favorite time is in the afternoon, when the sun is warm and the village is quiet."
+   ]
+  ]
+ }
+}

@@ -882,3 +882,127 @@ In the village of phase 5, continued from its save (`phase6_genetics.py family`)
   consensus does over generations, needs many village days (phase 8 says how far that got).
 - Pip was eligible and a parent while showing almost nothing of its seed: fitness rewards keeping oneself fed.
 
+## Phase 7: graphics and panels
+
+Code: `village/web/server.py` (FastAPI around a running village), `looks.py` (what a villager looks like),
+`static/index.html`, `style.css`, `village.js` (the map, the panels, the controls), `sprites.js` (sprites
+drawn in code), `neurons.js` (the neuron viewer); `python -m village`; `scripts/dev_web.py` (the page with
+scripted stand-ins, no GPU).
+
+### What was built
+
+- **The server.** The simulation runs in one background thread, a turn at a time; the browser polls for the
+  world's state and the events since its last poll. Pause, play, one step, three speeds, save, and load (back
+  to the last save without loading any model again). Nothing the page shows feeds back into a prompt.
+- **The village** on a 480 x 320 canvas (30 x 20 tiles of 16 px), scaled by whole numbers with no smoothing to
+  fit any window. Scenery is painted in code: grass, paths, a cobbled plaza with benches and the well, the
+  kitchen with its stove, fenced garden beds with what is ripe, a playground with a swing and a ball, a pond
+  with fish, six homes with a bed each. Night falls and lifts with the clock.
+- **Sprites, generated in code** (16 x 20, four directions, two-frame walk, idle bob). Body shape comes from
+  the species (ears, build, tail: ten original little creatures, one per species of the roster). Colours and
+  features come from the chromosome: its gene table is projected onto eight fixed directions, and each
+  projection sets one feature (body hue and lightness, belly, accent hue, eyes, cheeks, marks, size). A child's
+  gene table is built from its parents' blocks, so its features fall between theirs.
+- **Emotes and speech**: heart, zzz, exclamation mark, music note, and small icons for food, washing and
+  gifts, over the villager that just did it; speech bubbles with what was said.
+- **Panels.** *Villager*: needs with the time since each was tended, fitness, the personality readout with a
+  mark for where it started, the chromosome as a heat strip (themes across, depth bands down; hover for the
+  gene), relationships, the change log in plain words ("after talking with Gruff: stepped toward Gruff's
+  manner", with the neurons and what was heard), recent events and retrieved memories. *Village*: who is
+  expecting and at what stage, the lineage tree with each child's resemblance to both parents, births and
+  failed pregnancies, the consensus chromosome, fitness by day. *Log*: everything that happens.
+- **Debug view**: click any line of the log for the exact prompt as the model received it and its raw
+  output, attempt by attempt, or for what the orchestrator was asked and what it answered.
+- **The neuron viewer** (the request made with the brief). The Neuron Explorer's 3D map in the village's
+  look: the same layout (layers left to right along the residual stream, each a token-mixer slab and then the
+  MLP as a sheet of its neurons) and the same colour meanings (amber pushed up, magenta pushed down, cyan and
+  violet firing above and below), drawn at a third of the screen's resolution with square points and hard
+  lines and scaled up without smoothing. It shows every MLP neuron of the villager's model, the neurons its
+  personality pushes sized by dose, and its last turn replayed token by token: per layer the neurons furthest
+  from their usual activation, with the strongest of neighbouring layers joined. Drag to turn, scroll to zoom,
+  click a pushed neuron for its layer, index and dose.
+
+### What was checked
+
+- With scripted stand-ins (`dev_web.py`): the page loads without errors, villagers walk, talk and sleep, the
+  panels fill, the debug view shows prompt and output, the neuron viewer draws 34 x 10,240 neurons and replays
+  a turn; the scripted village ran 12 game days (6,777 turns) at full speed without an error.
+- With the real models: WEB_REAL
+
+### Not working / open
+
+- three.js is loaded from a CDN (as in the Explorer), so the neuron viewer needs a connection; everything
+  else on the page is local.
+- Villagers walk in straight lines between tiles (no path finding), so a sprite may cross a house.
+- The readout appears only after a villager's first sleep; the consensus and fitness after the first midnight.
+
+## Phase 8: experiments
+
+Code: `scripts/phase8_experiments.py` (translation, rule check, the inheritance table, the operators-only
+comparison), `scripts/phase3_breed.py` (a birth in one of three modes, with the control). Results:
+`bench/experiments/`. The headless mode with seeds and full event logs is `python -m village --headless N
+--seed S`; every run's `events.jsonl` holds each turn with its exact messages and raw output.
+
+### Translation
+
+Held-out quality per species pair is phase 2's (`bench/shared_space/report.md`: cosine 0.85 across
+architectures). The behaviour test, in the village setting: a founder's bias is written as its chromosome,
+expressed in another species and realized as neuron pushes there, and nothing else is done. Blind, the judge
+says whether a line of the second model sounds like the founder, like another founder, or like the plain
+second species (chance 33%).
+
+| founder (its species) | gemma | bolt | ministral | granite41 | wepocket | qwen-agent |
+|---|---|---|---|---|---|---|
+| Suni (gemma) | home | 67% | 40% | 67% | 47% | 57% |
+| Mim (bolt) | 100% | home | 63% | 100% | 100% | 97% |
+| Gruff (ministral) | 27% | 50% | home | 33% | 17% | 30% |
+| Tink (granite41) | 50% | 67% | 27% | home | 57% | 60% |
+| Pip (wepocket) | 17% | 13% | 33% | 23% | home | 27% |
+| Lull (qwen-agent) | 93% | 90% | 73% | 87% | 77% | home |
+
+Mean 56% over the thirty translations, 18 at 50% or more, language healthy in all thirty. Mim and Lull cross
+into every species (63 to 100%). Pip has almost no persona to translate and sits at chance. **Gruff does not
+translate well** (17 to 50%): the second model often sounds like a founder, but the judge picks the other one
+it was shown, so something of a manner arrives without being the grumbler's. Gruff is the one founder whose
+persona sits in the "all sites" band with one step; whether that is why was not tested.
+
+### Rule check
+
+With all biases removed, two villagers of one species should be indistinguishable. Two bias-free villagers
+answer the thirty probe lines at the village's sampling settings (different seeds); the judge sees samples of
+both and must say whose line a new one is.
+
+| species | two bias-free villagers told apart (chance 50%) | the plain species against its founder |
+|---|---|---|
+| gemma | 50% | 57% (Suni) |
+| bolt | 45% | 95% (Mim) |
+| ministral | 52% | 90% (Gruff) |
+| granite41 | 50% | 88% (Tink) |
+| wepocket | 50% | 53% (Pip) |
+| qwen-agent | 47% | 77% (Lull) |
+
+49% on average: without a bias the judge cannot tell two villagers of a species apart, and with one it can
+(77% on average), except where the founder is faint (Pip) or weak (Suni).
+
+### GA alone and GA plus Wisdom of Crowds
+
+**Not run in the village.** A village day takes about half an hour of GPU time and a birth five more, so
+fitness per generation over enough generations for the consensus to matter (it enters as a mutation source for
+a few percent of genes per birth) is days of running for the two arms. The switch exists (`--no-woc`, same
+seed), the consensus is computed and logged every village day, and in the one birth where mutation drew on it
+two genes came from it.
+
+What was run instead is the operators alone (`phase8_experiments.py woc`): the six founders' real chromosomes,
+the real crossover, mutation, consensus and convergence guard, one birth a generation, the child replacing the
+less fit parent, with **fitness drawn at random** because nothing here knows how a villager lives. Thirty
+seeds, forty generations, the same seeds for both arms:
+
+| | mean pairwise similarity of the chromosomes at generation 0 / 5 / 10 / 20 / 40 | generations in which the guard raised the mutation rate |
+|---|---|---|
+| GA alone | 0.01 / 0.18 / 0.34 / 0.58 / 0.80 | 2.5 of 40 |
+| GA + consensus | 0.01 / 0.18 / 0.35 / 0.60 / 0.87 | 3.8 of 40 |
+
+With one birth a generation in a village of six, the chromosomes converge either way (crossover does that);
+the consensus makes them converge a little faster and the guard steps in a little more often. This says
+nothing about fitness or rollbacks, which the brief asks for and which need the village.
+

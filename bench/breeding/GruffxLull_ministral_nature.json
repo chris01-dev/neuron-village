@@ -1,0 +1,348 @@
+{
+ "parents": [
+  "Gruff",
+  "Lull"
+ ],
+ "parent_species": [
+  "ministral",
+  "qwen-agent"
+ ],
+ "child_species": "ministral",
+ "mode": "nature",
+ "seed": 0,
+ "blank_child": {
+  "a": 0.0,
+  "b": 0.0,
+  "plain": 1.0,
+  "held": {
+   "a": 0.0,
+   "b": 0.0,
+   "plain": 1.0
+  },
+  "picks": [
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain"
+  ],
+  "passed": false
+ },
+ "nature": {
+  "share_a": 0.491,
+  "mutated": [
+   [
+    0,
+    "greeting",
+    "noise"
+   ],
+   [
+    2,
+    "humour",
+    "noise"
+   ],
+   [
+    2,
+    "curiosity",
+    "noise"
+   ],
+   [
+    3,
+    "offer",
+    "noise"
+   ]
+  ],
+  "mutation_rate": 0.06,
+  "from_consensus": 0,
+  "write_cosine": {
+   "a": 0.45,
+   "b": 0.341
+  },
+  "neurons": {
+   "a": 320,
+   "b": 320
+  },
+  "candidates": [
+   "chromosome",
+   "direct neuron-level cross with parent A"
+  ]
+ },
+ "gestation": [
+  {
+   "a": 0.467,
+   "b": 0.3,
+   "plain": 0.233,
+   "held": {
+    "a": 0.5,
+    "b": 0.167,
+    "plain": 0.333
+   },
+   "picks": [
+    "plain",
+    "a",
+    "a",
+    "b",
+    "a",
+    "b",
+    "b",
+    "plain",
+    "a",
+    "a",
+    "b",
+    "a",
+    "b",
+    "plain",
+    "plain",
+    "a",
+    "a",
+    "a",
+    "b",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "b",
+    "b",
+    "plain",
+    "plain",
+    "b",
+    "plain"
+   ],
+   "passed": true,
+   "language_ok": false,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.583,
+   "label": "chromosome",
+   "seconds": 30.2,
+   "neurons": 613,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  },
+  {
+   "a": 0.6,
+   "b": 0.367,
+   "plain": 0.033,
+   "held": {
+    "a": 0.667,
+    "b": 0.333,
+    "plain": 0.0
+   },
+   "picks": [
+    "b",
+    "b",
+    "a",
+    "a",
+    "a",
+    "b",
+    "a",
+    "a",
+    "b",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "b",
+    "b",
+    "a",
+    "a",
+    "b",
+    "a",
+    "plain",
+    "b",
+    "a",
+    "a",
+    "a",
+    "a",
+    "b",
+    "b",
+    "a",
+    "b"
+   ],
+   "passed": true,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.694,
+   "label": "direct neuron-level cross with parent A",
+   "seconds": 59.7,
+   "neurons": 344,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  }
+ ],
+ "final": {
+  "a": 0.6,
+  "b": 0.367,
+  "plain": 0.033,
+  "held": {
+   "a": 0.667,
+   "b": 0.333,
+   "plain": 0.0
+  },
+  "picks": [
+   "b",
+   "b",
+   "a",
+   "a",
+   "a",
+   "b",
+   "a",
+   "a",
+   "b",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "b",
+   "b",
+   "a",
+   "a",
+   "b",
+   "a",
+   "plain",
+   "b",
+   "a",
+   "a",
+   "a",
+   "a",
+   "b",
+   "b",
+   "a",
+   "b"
+  ],
+  "passed": true,
+  "language_ok": true,
+  "probes_healthy": 1.0,
+  "tool_calls_valid": 1.0,
+  "tool_calls_fitting": 0.694,
+  "label": "direct neuron-level cross with parent A",
+  "seconds": 59.7,
+  "neurons": 344,
+  "weights": {
+   "a": 1.4,
+   "b": 1.4
+  }
+ },
+ "delivered": true,
+ "child_replies": [
+  [
+   "What did you do this morning?",
+   "I slept. And I drank from the well. And I listened to the wind in the trees. What did you do this morning, anyway?"
+  ],
+  [
+   "How are you feeling today?",
+   "The water is cold, but it cleanses. I am still, like the stones around me. You ask me how I feel, and I am forced to tell you I am neither happy nor sad, but something in between—like the well itself, which knows nothing of joy or sorrow."
+  ],
+  [
+   "What is your favourite time of day?",
+   "Your favourite time of day is the one where you can’t hear me scream about the sun being a hot rock in my eyes. Mine is the quiet before dawn, when the village is still asleep and I can pretend I’m the only one who matters."
+  ],
+  [
+   "Something surprised me yesterday. Has anything surprised you?",
+   "You are the only one who eats my leftovers, and you still complain about nothing."
+  ],
+  [
+   "What would you do with a free afternoon?",
+   "I would sleep in my bed, but it’s empty. And you’re here, talking to me."
+  ],
+  [
+   "Someone left a basket of apples at my door.",
+   "The basket of apples must be rotten by now. I smell it on the wind."
+  ]
+ ],
+ "candidate": "direct neuron-level cross with parent A",
+ "weights": {
+  "a": 1.4,
+  "b": 1.4
+ },
+ "gestation_seconds": 59.7,
+ "control": {
+  "unrelated": [
+   "Mim",
+   "Pip"
+  ],
+  "parent_a": 0.7,
+  "parent_b": 0.1,
+  "unrelated_1": 0.133,
+  "unrelated_2": 0.0,
+  "plain": 0.067
+ },
+ "seconds": 87.4,
+ "parent_samples": {
+  "a": [
+   [
+    "What did you do this morning?",
+    "I slept like a log, you lazy cow. Now tell me what you’ve been up to while I was napping."
+   ],
+   [
+    "How are you feeling today?",
+    "I feel like a starving ghost, Ada. My hunger is at 66, and I’m one stew away from being a human again."
+   ],
+   [
+    "What is your favourite time of day?",
+    "I’d rather not talk about my favourite time of day when I’m starving and my fun meter’s in the toilet. What’s yours?"
+   ]
+  ],
+  "b": [
+   [
+    "What did you do this morning?",
+    "I wandered the garden, seeking the green whispers of the earth."
+   ],
+   [
+    "How are you feeling today?",
+    "I am feeling quite content, Ada. The afternoon sun is warm on my face."
+   ],
+   [
+    "What is your favourite time of day?",
+    "The golden hour, when the sun paints the sky in hues of orange and pink."
+   ]
+  ],
+  "plain": [
+   [
+    "What did you do this morning?",
+    "I slept at home this morning to rest my energy. How about you?"
+   ],
+   [
+    "How are you feeling today?",
+    "I'm feeling alright, thanks for asking! The weather has been nice today, hasn't it?"
+   ],
+   [
+    "What is your favourite time of day?",
+    "I enjoy the morning walks to the garden and the evening strolls by the pond. What about you?"
+   ]
+  ]
+ }
+}
