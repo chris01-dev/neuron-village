@@ -52,6 +52,7 @@ class Sim:
         self.paused, self.speed, self.steps_due, self.stop = True, "normal", 0, False
         self.round_minutes = min(10, self.v.world.minutes_per_turn)     # a round of turns at the ordinary clock
         self.v.world.minutes_per_turn = self.round_minutes
+        self._doing, self._since = "", time.time()   # what the village was last seen doing, and since when
         self.jobs = deque()                   # what the admin panel asked for: done by the simulation thread, between turns
         self.busy = ""                        # what the simulation is doing right now (shown in the top bar)
         self.lock = threading.Lock()
@@ -125,6 +126,21 @@ class Sim:
             self.events.append({**out, "id": eid})
 
     # ---------- what the browser sees ----------
+    def doing(self):
+        """What the simulation is busy with right now, for the progress bar: what, for how long, how far through the
+        model pass it is in, and how long since any model pass last moved."""
+        from ..models.lm import LM
+        running = (not self.paused) or self.steps_due > 0 or bool(self.jobs)
+        what = self.v.status or (f"{self.v.acting}'s turn" if running and self.v.acting else "")
+        if not running and not self.v.status:
+            what = ""
+        now = time.time()
+        if what != self._doing:
+            self._doing, self._since = what, now
+        p = LM.progress
+        return {"what": what, "seconds": round(now - self._since, 1), "done": p["done"], "of": p["of"],
+                "quiet": round(now - p["at"], 1) if p["at"] else None, "queued": len(self.jobs)}
+
     def snapshot(self):
         w, g, ex = self.v.world, self.rt.genetics, self.rt.experience
         people = []
@@ -143,7 +159,7 @@ class Sim:
                 "feeling": ({k: m[k] for k in ("feeling", "minute", "with")} if (m := ((ex.marks.get(name) or [None])[-1] if ex else None)) else None),
                 "readout": (ex.readouts.get(name) or [None])[-1] if ex else None})
         return {"time": w.time_text(), "minute": w.minute, "day": w.day, "clock": w.clock, "night": w.is_night(),
-                "paused": self.paused, "speed": self.speed, "turns": self.v.turns, "error": self.error, "status": self.v.status,
+                "paused": self.paused, "speed": self.speed, "turns": self.v.turns, "error": self.error, "status": self.v.status, "doing": self.doing(),
                 "market": {k: n for k, n in w.market.items() if n},
                 "artworks": [{k: a.get(k) for k in ("id", "form", "place", "title", "by", "quality")} for a in w.artworks[-40:]],
                 "garden": w.garden, "pond": w.pond, "stock": dict(w.stock), "fire": w.fire_until > w.minute, "villagers": people,

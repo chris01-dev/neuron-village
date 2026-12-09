@@ -95,6 +95,7 @@ class Village:
         world.feel = lambda a, b: (self.memory.relationship(a, b) or {}).get("affinity")
         self._want_day = {}          # villager -> the day its wants were last looked at
         self._knocks = {}            # who knocked -> that turn, for when the door opens
+        self.acting = ""             # whose turn is being taken
         self.status = ""             # what the village is busy with besides turns (shown in the top bar)
         if log_path:
             os.makedirs(os.path.dirname(os.path.abspath(log_path)), exist_ok=True)
@@ -152,6 +153,7 @@ class Village:
         the parser's one-line reason, RETRIES times; then the villager waits."""
         v, mind = self.world.villagers[name], self.minds[name]
         tries, t0 = [], time.time()
+        self.acting = name
         extra = note
         tools = self.world.offered(v, TOOLS)
         for attempt in range(RETRIES + 1):

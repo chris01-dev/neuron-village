@@ -115,3 +115,10 @@ img.ic { width: 12px; height: 12px; image-rendering: pixelated; vertical-align: 
 .feed.admin { color: var(--green); }
 #tabs button { font-size: 11px; }
 .feed.link { text-decoration: underline dotted; }
+#status { margin-left: auto; max-width: 30vw; }
+#doing { display: flex; align-items: center; gap: 8px; padding: 2px 8px; border: 2px solid var(--line); background: var(--panel2); max-width: 44vw; white-space: nowrap; }
+#doing-text { overflow: hidden; text-overflow: ellipsis; color: var(--ink); } #doing-time { color: var(--dim); }
+#doing-bar { flex: none; width: 90px; height: 8px; background: #15121e; border: 1px solid var(--line); position: relative; overflow: hidden; }
+#doing-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--gold); }
+#doing-bar.busy i { width: 30%; animation: slide 1.1s steps(8) infinite; } @keyframes slide { from { left: -30%; } to { left: 100%; } }
+#doing.stuck { border-color: var(--red); } #doing.stuck #doing-time { color: var(--red); } #doing.stuck #doing-bar i { background: var(--red); }

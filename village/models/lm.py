@@ -574,13 +574,32 @@ class LM:
             logits, cache = self._step(ids[:, lo:hi], mask[:, :hi], cache)
         return logits, cache
 
-    def _chunks(self, n, batch, run):
-        """run(lo, hi) over 0..n; a CUDA out-of-memory error halves the chunk and runs the same rows again."""
+    # Rows of a pass are sized to the memory that is free. On Windows a pass that does not fit is not refused: the
+    # driver spills into system memory and the pass runs a hundred times slower (the village "hung" three times that
+    # way as the world card grew). About 2500 tokens of rows fit in a gigabyte; one gigabyte is left alone.
+    TOKENS_PER_GB, KEEP_FREE_GB = 2500, 1.0
+    progress = {"done": 0, "of": 0, "at": 0.0}      # the pass running now, for whoever shows progress (any model)
+
+    def _fits(self, batch, tokens):
+        if not tokens or not torch.cuda.is_available() or self.dev.type != "cuda":
+            return batch
+        free = torch.cuda.mem_get_info(self.dev)[0] / 2 ** 30
+        if free < 4.0:
+            torch.cuda.empty_cache()
+            free = torch.cuda.mem_get_info(self.dev)[0] / 2 ** 30
+        return max(1, min(batch, int(max(0.4, free - self.KEEP_FREE_GB) * self.TOKENS_PER_GB / tokens)))
+
+    def _chunks(self, n, batch, run, tokens=0):
+        """run(lo, hi) over 0..n, as many rows at a time as fit (`tokens`: about how long one row is); a CUDA
+        out-of-memory error halves the chunk and runs the same rows again."""
         lo, batch = 0, max(1, int(batch))
         while lo < n:
             try:
-                run(lo, min(n, lo + batch))
-                lo += batch
+                step = self._fits(batch, tokens)
+                LM.progress.update(done=lo, of=n, at=time.time())
+                run(lo, min(n, lo + step))
+                lo += step
+                LM.progress.update(done=min(lo, n), of=n, at=time.time())
             except torch.OutOfMemoryError:
                 self._rowvec = self._inrows = self._cap = self._trace = self._goff = None
                 gc.collect()
@@ -642,7 +661,7 @@ class LM:
                                "raw": self.tok.decode(got[r], skip_special_tokens=False),
                                "ids": got[r], "done": done[r], "n_prompt": len(seqs[r])}
 
-        self._chunks(n, batch, run)
+        self._chunks(n, batch, run, tokens=(len(self.ids_of(rows[0], tools)) + max(limits)) if n > 1 else 0)
         return out
 
     def next_logits(self, row, pushes=None, inpush=None, tools=None, prefix=""):
@@ -794,5 +813,5 @@ class LM:
                 finally:
                     self._rowvec = self._inrows = self._cap = None
 
-        self._chunks(n, batch, run)
+        self._chunks(n, batch, run, tokens=(len(self.ids_of(rows[0][0])) + len(rows[0][1])) if n > 1 else 0)
         return res

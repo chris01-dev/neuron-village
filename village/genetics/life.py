@@ -242,10 +242,13 @@ class Genetics:
             return
         self._since = 0
         t0 = time.time()
+        self.v.status = f"a child is on the way ({self.pregnancy['a']} × {self.pregnancy['b']}), after: {self.pregnancy.get('stage') or 'starting'}"
         try:
             self.pregnancy["stage"] = next(self._gen)
         except StopIteration:
             self._gen = None
+        finally:
+            self.v.status = ""
         if self.pregnancy is not None:
             self.pregnancy["gpu_seconds"] = round(self.pregnancy.get("gpu_seconds", 0.0) + time.time() - t0, 1)
 

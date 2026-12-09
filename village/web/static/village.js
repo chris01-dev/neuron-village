@@ -445,7 +445,17 @@ async function poll() {
     $("play").innerHTML = state.paused ? "&#9654;" : "&#10074;&#10074;";
     $("speed").value = state.speed;
     const st = $("status"); st.className = state.error ? "bad" : "";
-    st.textContent = state.error ? "stopped: " + state.error : state.pregnancy ? `a child is on the way (${state.pregnancy.a} × ${state.pregnancy.b}): ${state.pregnancy.stage || ""}` : state.status ? state.status + "…" : state.paused ? "paused" : `turn ${state.turns}`;
+    st.textContent = state.error ? "stopped: " + state.error : state.pregnancy ? `a child is on the way (${state.pregnancy.a} × ${state.pregnancy.b}), done so far: ${state.pregnancy.stage || "nothing yet"}${state.paused ? " — paused: press play for it to go on" : ""}` : state.paused ? "paused" : `turn ${state.turns}`;
+    // what the village is busy with: what, how far through, for how long; red when nothing has moved for a long while
+    const dg = state.doing, box = $("doing");
+    box.classList.toggle("hidden", !dg || !dg.what);
+    if (dg && dg.what) {
+      const stuck = dg.quiet != null && dg.quiet > 120 && dg.seconds > 120, part = dg.of > 1 && dg.done < dg.of;
+      $("doing-text").textContent = dg.what + (dg.queued ? ` (+${dg.queued} waiting)` : "");
+      $("doing-bar").className = part ? "" : "busy"; $("doing-bar").firstChild.style.width = part ? Math.max(4, dg.done / dg.of * 100) + "%" : "";
+      $("doing-time").textContent = (dg.seconds >= 60 ? Math.floor(dg.seconds / 60) + " min " : "") + Math.round(dg.seconds % 60) + " s" + (part ? ` · ${dg.done}/${dg.of}` : "") + (stuck ? ` · nothing has moved for ${Math.round(dg.quiet)} s: it may be stuck` : "");
+      box.classList.toggle("stuck", stuck);
+    }
     const living = new Set(state.villagers.map(v => v.name));
     for (const v of state.villagers) if (!tags.has(v.name)) { const t = document.createElement("div"); t.className = "nametag"; t.textContent = v.name; $("bubbles").appendChild(t); tags.set(v.name, t); }
     for (const [n, t] of tags) if (!living.has(n)) { t.remove(); tags.delete(n); actors.delete(n); }
