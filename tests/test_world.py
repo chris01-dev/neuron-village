@@ -254,7 +254,8 @@ def test_a_looped_on_tool_is_put_away_for_a_while():
     for _ in range(3):
         assert "look" in names()
         w.act(v, "look", {})
-    assert "look" not in names() and "wait" in names()          # looked three times in a row: not offered now
+    first = names()
+    assert "look" not in first and "wait" in first              # looked three times in a row: not offered now
     for _ in range(7):
         assert "look" not in names()
     assert "look" in names()                                    # ... and back after eight turns
