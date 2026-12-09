@@ -253,13 +253,13 @@ def all_situations():
     return _SITS
 
 
-def act(lm, recipe=None, n=2, seed=7):
+def act(lm, recipe=None, n=2, seed=7, batch=BATCH):
     """The villager's calls on the twelve situations, n samples each, with `recipe` pushed on top of its bias.
     Returns {"valid", "fitting", "of", "lines" (what it said through talk), "tools"}."""
     sits = all_situations()
     rows = [msgs for _, _, msgs in sits for _ in range(n)]
     outs = lm.generate(rows, max_new=120, sample=(TOOL_TEMP, TOOL_TOP_P), tools=TOOLS, seed=seed,
-                       pushes=[recipe] * len(rows) if recipe else None, batch=BATCH)
+                       pushes=[recipe] * len(rows) if recipe else None, batch=batch)
     res = {"valid": 0, "fitting": 0, "of": len(rows), "lines": [], "tools": {}}
     for k, o in enumerate(outs):
         try:
@@ -288,11 +288,11 @@ def plain_fit(lm):
     return _PLAIN_FIT[lm.key]
 
 
-def tool_check(lm, recipe=None, n=2):
+def tool_check(lm, recipe=None, n=2, batch=BATCH):
     """Does the villager, as biased now (plus `recipe`), still act through tools? ok = at least 90% valid calls and at
     least three quarters of the plain species' share of fitting ones."""
     base = plain_fit(lm)
-    r = act(lm, recipe, n)
+    r = act(lm, recipe, n, batch=batch)
     r.update(valid_rate=round(r["valid"] / r["of"], 3), fitting_rate=round(r["fitting"] / r["of"], 3), plain_fitting_rate=round(base, 3))
     r["ok"] = bool(r["valid"] / r["of"] >= VALID_MIN - 1e-9 and r["fitting"] / r["of"] >= FIT_SHARE * base - 1e-9)
     return r

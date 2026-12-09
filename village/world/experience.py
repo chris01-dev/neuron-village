@@ -295,7 +295,9 @@ class Experience:
         self.v.status = f"checking that {name} still speaks and acts well"
         try:
             ok, rows = language_check(mind.lm, self.judge)
-            acts = tool_check(mind.lm, n=1)           # a villager that talks well but no longer calls tools is broken too
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            acts = tool_check(mind.lm, n=1, batch=4)  # four rows at a time: the whole village is loaded beside it. A villager that talks well but no longer calls tools is broken too
         finally:
             self.v.status = ""
         ok = bool(ok and acts["ok"])
