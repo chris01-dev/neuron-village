@@ -220,7 +220,7 @@ class Experience:
                 swapped = as_own_call(c["raw"], said.get(i, ""), line)
                 pairs.append((h, lm.reply_ids(swapped if swapped is not None else line, limit=160)))
         mind.wear()
-        f = lm.forced(rows + pairs, capture=True, want_lp=False, batch=4)
+        f = lm.forced(rows + pairs, capture=True, want_lp=False, batch=2)
         T = len(rows)
         acts, resid = torch.stack(f["acts"][:T]), torch.stack(f["resid"][:T])
         out = {"turns": T, "neurons": 0}
@@ -257,7 +257,7 @@ class Experience:
                 toward = [(head, self.frame.target_ids(lm, t, limit=60)) for t in lessons.LINES[pole]]
                 against = [(head, self.frame.target_ids(lm, t, limit=60)) for t in lessons.LINES[lessons.OPPOSITE[pole]]]
                 mind.wear()
-                g, k = lm.forced(toward + against, capture=True, want_lp=False, batch=4), len(toward)
+                g, k = lm.forced(toward + against, capture=True, want_lp=False, batch=2), len(toward)
                 size = self.step * self.lesson_gain * strength
                 delta, n = light.influence(lm, base, torch.stack(g["acts"][k:]), torch.stack(g["resid"][k:]),
                                            torch.stack(g["acts"][:k]), torch.stack(g["resid"][:k]), size, 1.0)

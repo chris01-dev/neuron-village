@@ -70,6 +70,12 @@ class Sim:
                     self.steps_due -= 1
                 if self.v.turns % 30 == 0:
                     self.rt.save()
+                try:                                 # hand unused GPU memory back after every turn: six models and the reader share one card
+                    import torch
+                    if torch.cuda.is_available():
+                        torch.cuda.empty_cache()
+                except ImportError:
+                    pass
             except Exception as e:   # noqa: BLE001  (a thread boundary: the error goes to the page, the village pauses)
                 import traceback
                 self.error = f"{type(e).__name__}: {e}"

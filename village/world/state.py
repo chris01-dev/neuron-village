@@ -95,7 +95,8 @@ class Villager:
             del self.carries[item]
 
     def carrying(self):
-        return f"{self.coins} coin{'' if self.coins == 1 else 's'}; " + ", ".join(f"{n} {item}{'s' if n > 1 and not item.endswith('h') else ''}" for item, n in sorted(self.carries.items())) or "nothing"
+        items = ", ".join(f"{n} {item}{'s' if n > 1 and not item.endswith('h') else ''}" for item, n in sorted(self.carries.items()))
+        return f"{self.coins} coin{'' if self.coins == 1 else 's'}" + (", " + items if items else " and nothing else")
 
 
 class World:
@@ -244,6 +245,8 @@ class World:
         v.hidden = {t: n - 1 for t, n in v.hidden.items() if n > 1}
         if v.name not in self.offers:
             gone.add("accept")                  # only when a trade has just been offered
+        if v.place != "market":
+            gone |= {"buy", "sell"}             # only at the market (in the first run with money, seventeen of twenty-one tries to buy were made elsewhere)
         out = []
         for t in tools:
             f = t["function"]
