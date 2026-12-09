@@ -52,7 +52,7 @@ PROBE_LINES = [
 ]
 PLACES = ("plaza", "pond", "garden", "playground", "kitchen", "well")
 ME, OTHER = "Bo", "Ada"
-BATCH = 8                            # world-card rows per forward pass: sixteen peak at 8 GB on the Qwen-family models, and
+BATCH = 4                            # world-card rows per forward pass: sixteen peak at 8 GB on the Qwen-family models, and
                                      # sixty in one batch (as this first ran) do not fit the card next to the orchestrator
 KEEP_OPEN = 12                       # tokens of a call that hold which tool it is, in every format met so far
 VALID_MIN, FIT_SHARE = 0.9, 0.75     # tool_check passes with 90% valid calls and three quarters of the plain species' fitting rate
@@ -108,7 +108,7 @@ def scaffold(lm):
     try:
         for seed in range(12):       # several moments, with and without having looked around first: Bolt looks first
             line = OBS_LINES[seed % 6]
-            msgs = [spoken_card(line, looked=k % 2 == 1) for k in range(8)]
+            msgs = [spoken_card(line, looked=k % 2 == 1) for k in range(4)]
             for o in lm.generate(msgs, max_new=120, sample=(TOOL_TEMP, TOOL_TOP_P), tools=TOOLS, seed=100 + seed):
                 try:
                     tool, args = parse(o["raw"], TOOLS)
