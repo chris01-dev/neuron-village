@@ -2,6 +2,7 @@
 to tell the six apart.
 
     uv run python scripts/phase3_founders.py seed [names]    # one founder at a time; saves data/founders/<name>
+    uv run python scripts/phase3_founders.py one <name> <species> "<seed>"   # a founder outside the config
     uv run python scripts/phase3_founders.py apart           # the blind six-way check on the saved founders
 
 Per founder: bench/founders/<name>.json (the whole report, the run's log, sample replies) and data/founders/<name>
@@ -30,13 +31,13 @@ def history(what, summary):
         f.write(json.dumps({"phase": 3, "what": what, "time": time.strftime("%Y-%m-%d %H:%M:%S"), "summary": summary}, ensure_ascii=False) + "\n")
 
 
-def seed(names):
+def seed(names, extra=None):
     os.makedirs(DATA, exist_ok=True)
     os.makedirs(BENCH, exist_ok=True)
     gate = threading.RLock()
     orch = Orchestrator(gate, slots=4, ctx_per_slot=4096).start()
     judge = Judge(orch)
-    for f in load_config()["founders"]:
+    for f in (extra or load_config()["founders"]):
         if names and f["name"] not in names:
             continue
         t0 = time.time()
@@ -84,4 +85,9 @@ def apart():
 
 
 if __name__ == "__main__":
-    seed(sys.argv[2:]) if sys.argv[1] == "seed" else apart()
+    if sys.argv[1] == "seed":
+        seed(sys.argv[2:])
+    elif sys.argv[1] == "one":   # one more founder that is not in the config: one <name> <species> "<seed>"
+        seed([], extra=[{"name": sys.argv[2], "species": sys.argv[3], "seed": sys.argv[4]}])
+    else:
+        apart()

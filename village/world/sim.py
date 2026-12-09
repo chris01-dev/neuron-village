@@ -1,0 +1,226 @@
+"""The turn scheduler: villagers act one at a time in rotation, each turn one tool call; a conversation is a bounded
+exchange between two villagers at the same place.
+
+A villager's mind is anything with `reply(messages, seed) -> raw text` (see village.world.agents: a language model
+with its personality bias, or a scripted stand-in for tests). The scheduler builds the world card, asks for a reply,
+parses the tool call (retrying twice on a malformed one, then falling back to `wait`), carries it out, and writes what
+happened into the memories of everyone involved.
+
+Hooks: `listeners` are called with every event (the experience system of phase 5, the genetics of phase 6 and the
+front end of phase 7 all listen here); the scheduler itself knows nothing about neurons.
+
+Loop prevention (section 8): the world blocks the same tool and arguments three times in a row; a conversation is
+capped; the same two villagers cannot start another one before a cooldown has passed; a line that fails the loop
+check is treated as malformed.
+"""
+import json
+import os
+import random
+import time
+
+from ..steering.health import D4_MIN, d4
+from . import card
+from .state import NEEDS, World
+from .toolcall import ToolParseError, parse
+from .tools import TOOLS
+
+MAX_LINES = 6            # lines in one conversation, both speakers together
+COOLDOWN = 45            # minutes before the same two villagers can start another conversation
+LINE_MINUTES = 2         # game time one line of conversation takes
+RETRIES = 2              # malformed tool call: retry this often, then wait
+SOCIAL_PER_LINE = 7.0
+
+
+class Village:
+    def __init__(self, world, memory, minds, seed=0, log_path=None):
+        self.world, self.memory, self.minds = world, memory, minds     # minds: {villager name: mind}
+        self.rng = random.Random(seed)
+        self.listeners = []
+        self.order, self.cursor = [], 0
+        self.last_talk = {}          # frozenset({a, b}) -> minute their last conversation ended
+        self.turns = 0
+        self.log_path = log_path
+        self.paused = False
+        if log_path:
+            os.makedirs(os.path.dirname(os.path.abspath(log_path)), exist_ok=True)
+
+    # ---------- events ----------
+    def emit(self, kind, **data):
+        event = {"kind": kind, "minute": self.world.minute, "day": self.world.day, **data}
+        for fn in self.listeners:
+            fn(event)
+        if self.log_path:
+            with open(self.log_path, "a", encoding="utf-8") as f:
+                f.write(json.dumps(event, ensure_ascii=False, default=str) + "\n")
+        return event
+
+    def remember(self, name, text, who="", valence=0.0, importance=0.3):
+        v = self.world.villagers[name]
+        self.memory.add(name, self.world.minute, text, place=v.place, who=who, valence=valence, importance=importance)
+
+    # ---------- one turn ----------
+    def ask(self, name, note=""):
+        """One reply from a villager: the card, the raw output, the parsed call. A malformed call is asked again with
+        the parser's one-line reason, RETRIES times; then the villager waits."""
+        v, mind = self.world.villagers[name], self.minds[name]
+        tries, t0 = [], time.time()
+        extra = note
+        for attempt in range(RETRIES + 1):
+            msgs = card.messages(self.world, self.memory, v, extra)
+            raw = mind.reply(msgs, seed=self.rng.randrange(2 ** 31))
+            try:
+                call = parse(raw, TOOLS)
+                if call[0] == "talk" and len(call[1]["text"].split()) > 7 and d4(call[1]["text"]) < D4_MIN:
+                    raise ToolParseError("What you said repeated itself. Say it once.")
+                tries.append({"messages": msgs, "raw": raw})
+                return call, tries, time.time() - t0
+            except ToolParseError as e:
+                tries.append({"messages": msgs, "raw": raw, "error": str(e)})
+                extra = (note + "\n" if note else "") + f"Your last reply was not a valid tool call. {e}"
+        return ("wait", {}), tries, time.time() - t0
+
+    def turn(self, name, note="", in_conversation=None):
+        """A villager's whole turn. Returns the event record."""
+        w, v = self.world, self.world.villagers[name]
+        call, tries, secs = self.ask(name, note)
+        tool, args = call
+        ok, result = w.act(v, tool, args)
+        self.turns += 1
+        rec = {"name": name, "tool": tool, "args": args, "ok": ok, "result": result, "tries": tries, "seconds": round(secs, 2),
+               "place": v.place, "fallback": len(tries) > RETRIES and "error" in tries[-1]}
+        if tool == "talk" and ok:
+            other = result
+            pair = frozenset((name, other))
+            if in_conversation is None and w.minute - self.last_talk.get(pair, -10 ** 9) < COOLDOWN:
+                rec.update(ok=False, result=f"You talked with {other} a short while ago. Give it some time.")
+                self.remember(name, rec["result"])
+                return self.emit("turn", **rec)
+            rec["result"] = f'You said to {other}: "{args["text"]}"'
+            self.say(name, other, args["text"])
+            self.emit("turn", **rec)
+            if in_conversation is None:
+                self.converse(name, other, args["text"])
+            return rec
+        self.remember(name, result, who=args.get("to", ""))
+        self.emit("turn", **rec)
+        if tool == "give" and ok:
+            o = w.find(v, args["to"]) or next(x for x in w.villagers.values() if x.name.lower() == args["to"].lower())
+            self.remember(o.name, f"{name} gave you a {result.split(' a ')[-1].rstrip('.')}.", who=name, valence=0.3, importance=0.5)
+            self.emit("interaction", type="gift", participants=[name, o.name],
+                      transcript=[(name, f"gave {o.name} a {result.split(' a ')[-1].rstrip('.')}")])
+        if tool == "propose_family" and ok:
+            o = w.find(v, args["to"])
+            self.remember(o.name, f"{name} proposed starting a family with you.", who=name, importance=0.7)
+            self.emit("proposal", **{"from": name, "to": o.name, "mutual": (o.name, name) in w.proposals})
+        if tool == "sleep" and ok:
+            self.emit("sleep", name=name)
+        return rec
+
+    def say(self, speaker, listener, text):
+        w = self.world
+        self.remember(speaker, f'You said to {listener}: "{text}"', who=listener)
+        self.remember(listener, f'{speaker} said to you: "{text}"', who=speaker, importance=0.4)
+        for n in (speaker, listener):
+            x = w.villagers[n]
+            x.needs["social"] = min(100.0, x.needs["social"] + SOCIAL_PER_LINE)
+            x.last["social"] = w.minute
+        w.advance(LINE_MINUTES)
+
+    def converse(self, a, b, first):
+        """The bounded exchange that follows a `talk`: the one spoken to answers at once, then the first speaker, up to
+        MAX_LINES lines. It ends when someone does anything other than talk back. Whoever is left without an answer
+        was ignored."""
+        w, lines, speaker, listener = self.world, [(a, first)], b, a
+        ended = "cap"
+        while len(lines) < MAX_LINES:
+            rec = self.turn(speaker, in_conversation=listener)
+            if rec["tool"] == "talk" and rec["ok"] and rec["args"]["to"].strip().lower() == listener.lower():
+                lines.append((speaker, rec["args"]["text"]))
+                speaker, listener = listener, speaker
+                continue
+            ended = "left" if len(lines) > 1 else "ignored"
+            break
+        self.last_talk[frozenset((a, b))] = w.minute
+        if ended == "ignored":
+            self.remember(a, f"{b} did not answer you.", who=b, valence=-0.3, importance=0.4)
+            self.emit("interaction", type="ignored", participants=[a, b], transcript=lines, by=b)
+        else:
+            self.emit("interaction", type="conversation", participants=[a, b], transcript=lines, ended=ended)
+        return lines
+
+    # ---------- the rotation ----------
+    def awake(self):
+        return [n for n, v in self.world.villagers.items() if not v.retired and not v.asleep and n in self.minds]
+
+    def step(self):
+        """The next villager's turn; when the round is complete, time moves on. Returns the turn's record (None when
+        everyone was asleep and only time passed)."""
+        w = self.world
+        if self.cursor >= len(self.order):
+            day = w.day
+            woke = w.advance(w.minutes_per_turn if self.awake() else 30)   # with everyone asleep the night goes faster
+            for n in woke:
+                self.remember(n, "You woke up.")
+                self.emit("wake", name=n)
+            if w.day != day:
+                self.emit("day", number=w.day)
+            self.order, self.cursor = self.awake(), 0
+            if not self.order:
+                return None
+        name = self.order[self.cursor]
+        self.cursor += 1
+        if w.villagers[name].asleep or w.villagers[name].retired:
+            return None
+        return self.turn(name)
+
+    def run(self, minutes=None, turns=None, until=None):
+        """Runs until the clock has advanced `minutes`, or `turns` turns were taken, or until() is true."""
+        end = self.world.minute + minutes if minutes else None
+        start = self.turns
+        while not self.paused:
+            if end is not None and self.world.minute >= end:
+                break
+            if turns is not None and self.turns - start >= turns:
+                break
+            if until is not None and until():
+                break
+            self.step()
+
+    # ---------- saving ----------
+    def state(self):
+        w = self.world
+        return {"seed": w.seed, "minutes_per_turn": w.minutes_per_turn, "minute": w.minute, "garden": w.garden, "pond": w.pond,
+                "rng": list(w.rng.getstate()[1]), "rng_pos": w.rng.getstate()[2], "sim_rng": list(self.rng.getstate()[1]),
+                "proposals": [[a, b, m] for (a, b), m in w.proposals.items()],
+                "last_talk": [[*sorted(k), m] for k, m in self.last_talk.items()], "turns": self.turns,
+                "order": self.order, "cursor": self.cursor,
+                "villagers": [{k: (list(x) if isinstance(x, tuple) else x) for k, x in vars(v).items() if k != "recent_calls"}
+                              for v in w.villagers.values()]}
+
+    def restore(self, s):
+        from .state import Villager
+        w = self.world
+        w.seed, w.minutes_per_turn, w.minute, w.garden, w.pond = s["seed"], s["minutes_per_turn"], s["minute"], s["garden"], s["pond"]
+        w.rng.setstate((3, tuple(s["rng"]), s["rng_pos"]))
+        self.rng.setstate((3, tuple(s["sim_rng"]), None))
+        w.proposals = {(a, b): m for a, b, m in s["proposals"]}
+        self.last_talk = {frozenset((a, b)): m for a, b, m in s["last_talk"]}
+        self.turns, self.order, self.cursor = s["turns"], s["order"], s["cursor"]
+        w.villagers = {}
+        for d in s["villagers"]:
+            d = dict(d)
+            d["parents"] = tuple(d.get("parents") or ())
+            v = Villager(**d)
+            w.villagers[v.name] = v
+
+
+def new_world(names_species, seed=0, minutes_per_turn=10):
+    """A fresh village: every villager at home with needs that differ a little, so the first morning is not six
+    identical turns."""
+    w = World(seed=seed, minutes_per_turn=minutes_per_turn)
+    for name, species in names_species:
+        v = w.add(name, species)
+        for n in NEEDS:
+            v.needs[n] = float(w.rng.randint(55, 90))
+        v.needs["hunger"] = float(w.rng.randint(35, 60))
+    return w

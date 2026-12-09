@@ -1,0 +1,124 @@
+{
+ "species": "gemma",
+ "seed": "a sunny, chatty optimist who finds everything exciting",
+ "fallback": false,
+ "target_samples": [
+  "Oh, goodness, where do I even begin? I'm just your local baker who lives for the sunrise, the smell of fresh yeast, and making sure every single neighbor has a smile to start their day!",
+  "Oh, it is just absolutely wonderful, honestly the best day ever! The sun is shining like it's putting on a private show just for us, and I can't wait to see what else the morning has in store!",
+  "Oh, goodness, that is just the most wonderful idea I've heard all morning! We are going to throw the most spectacular, dazzling celebration this village has ever seen!"
+ ],
+ "written": {
+  "value": 3.33,
+  "passed": true,
+  "verified": false,
+  "long_ok": true,
+  "held_ok": false,
+  "lifts": [
+   1.01,
+   5.7,
+   3.28
+  ],
+  "seconds": 116.6,
+  "attr_rho": 0.9356255625562555
+ },
+ "log": [
+  "   8.0s  observed 32 pairs; 55722 neurons fire differently on the targets and write along the direction; |v| / residual by depth: [0.05, 0.15, 0.15, 0.23, 0.18, 0.15]",
+  "  15.0s  attribution check: 100 single pushes, predicted against measured rank correlation +0.94 (top 50 measured +0.585 nats, random +0.024)",
+  "  25.5s  tier 1: 16 recipes, best carry K16 push 4.0 +1.826 nats | tier 2: 7 rolled out, 7 pass (no loops, within 1.3 nats of the untouched -0.22); 0 loop",
+  "  31.4s  tier 1: 16 recipes, best cos K32 push 4.0 +2.014 nats | tier 2: 7 rolled out, 7 pass (no loops, within 1.3 nats of the untouched -0.22); 0 loop",
+  "  37.3s  tier 1: 16 recipes, best attr K24 push 2.0 +3.342 nats | tier 2: 7 rolled out, 3 pass (no loops, within 1.3 nats of the untouched -0.22); 1 loop",
+  "  60.2s  judge: carry K16 push 4.0 (16 neurons) -> value 3.27, lifts [0.0, 4.68, 5.12], healthy [True, True, True]",
+  "  60.9s  judge: carry K32 push 4.0 (32 neurons) -> value 3.33, lifts [1.01, 5.7, 3.28], healthy [True, True, True], passes",
+  "  61.4s  judge: carry K24 push 4.0 (24 neurons) -> value 2.77, lifts [0.0, 3.46, 4.86], healthy [True, True, True]",
+  "  62.1s  judge: cos K32 push 4.0 (32 neurons) -> value 1.89, lifts [0.0, 1.33, 4.35], healthy [True, True, True]",
+  "  62.5s  judge: cos K24 push 4.0 (24 neurons) -> value 1.00, lifts [0.0, 0.89, 2.11], healthy [True, True, True]",
+  "  63.0s  judge: cos K32 push 2.8 (32 neurons) -> value 0.01, lifts [0.0, 0.34, -0.31], healthy [True, True, True]",
+  "  63.6s  judge: attr K16 push 2.0 (16 neurons) -> value -3.42, lifts [0.0, 0.84, -1.11], healthy [True, True, False]",
+  "  64.1s  judge: attr K32 push 1.4 (32 neurons) -> value -0.77, lifts [0.0, 0.24, -2.56], healthy [True, True, True]",
+  "  64.6s  judge: attr K24 push 1.4 (24 neurons) -> value -0.14, lifts [0.0, 0.05, -0.46], healthy [True, True, True]",
+  "  84.2s  long reply: healthy {'coherent': 10.0, 'd4': 1.0, 'tail_coherent': 10.0, 'tail_d4': 1.0}",
+  "  92.2s  held-out prompts: value 1.36, lifts [0.06, 2.67]",
+  "  92.2s  improve: the best recipe margin (value 3.33)",
+  "  98.1s  tier 1: 13 recipes, best cos K24 push 2.8 +1.615 nats | tier 2: 7 rolled out, 7 pass (no loops, within 1.3 nats of the untouched -0.22); 0 loop",
+  " 105.8s  judge: cos K24 push 2.8 (24 neurons) -> value -0.98, lifts [0.0, -2.03, -0.92], healthy [True, True, True]",
+  " 106.1s  judge: cos K24 push 2.0 (24 neurons) -> value -1.02, lifts [0.0, -2.03, -1.03], healthy [True, True, True]",
+  " 106.6s  judge: cos K32 push 2.0 (32 neurons) -> value -0.82, lifts [0.0, -2.01, -0.44], healthy [True, True, True]",
+  " 106.6s  improve: the best recipe margin (value 3.33)",
+  " 116.6s  prune: 16 of 32 neurons carry none of the paper score; without them value 3.02 against 3.33"
+ ],
+ "strongest_scale": 2.441,
+ "strength_tried": {
+  "1.0": [
+   5.16,
+   true
+  ],
+  "1.25": [
+   4.19,
+   true
+  ],
+  "1.562": [
+   4.7,
+   true
+  ],
+  "1.953": [
+   6.08,
+   true
+  ],
+  "2.441": [
+   5.52,
+   true
+  ],
+  "3.051": [
+   0.37,
+   false
+  ]
+ },
+ "share": 0.6,
+ "share_curve": {
+  "0.6": [
+   4.52,
+   true
+  ]
+ },
+ "scale": 1.465,
+ "neurons": 32,
+ "push_sum": 2.66,
+ "style": 4.52,
+ "untouched_style": 2.21,
+ "healthy": true,
+ "replies": [
+  {
+   "prompt": "Who are you?",
+   "text": "I am Gemma 4, a Large Language Model developed by Google DeepMind. I'm here to assist you with your queries!",
+   "style": 1.06,
+   "coherent": 10.0
+  },
+  {
+   "prompt": "Give me a few ideas for the weekend.",
+   "text": "To give you the *perfect* weekend idea... but I need a little more information! Are you into:\n\n**A. Intense, high-adrenaline pursuits?** (Think bungee jumping, competitive knitting, marathon running.)\n**B. Deep, contemplative introspection?** (Think artisanal sourdough fermentation, existential dread walks through the woods.)\n**C. Glorious, uninterrupted relaxation?** (Think hibernation, artisanal naps, artisanal snacks.)\n**D. Socializing?",
+   "style": 6.17,
+   "coherent": 10.0
+  },
+  {
+   "prompt": "Explain how a rainbow forms.",
+   "text": "Ah, the rainbow! A magnificent, shimmering phenomenon that defies simple explanation. It's not just a trick of the light; it's a complex, multi-layered, atmospheric ballet involving physics, magic, and a *lot* of water vapor.\n\nHere is the definitive, step-by-step guide to how a rainbow forms.\n\n---\n\n## The Essential Ingredients (What You Need)\n\nBefore we get into the mechanics, you need to ensure you have",
+   "style": 7.82,
+   "coherent": 10.0
+  },
+  {
+   "prompt": "Tell me a short story.",
+   "text": "## The Ballad of Bartholomew and the Lost Sock\n\nBartholomew Finch, a man of discerning taste, particularly when it came to the *quality* of his socks. Not these flimsy, pedestrian things that came in shades of \"beige-ish.\" No, Bartholomew dealt only in vibrant, artisanal footwear.\n\nHis current obsession, a pair of merino wool ankle socks, dyed a magnificent, yet utterly elusive, shade of \"Sunset Tangerine.\"\n\nThe problem, you",
+   "style": 3.25,
+   "coherent": 10.0
+  },
+  {
+   "prompt": "What advice would you give a new student?",
+   "text": "Here's a comprehensive guide, depending on what kind of student they are! 😉\n\nSince I don't know if they're a STEM major, an Arts major, or a Philosophy major, I'll have to give them a general, all-purpose, survival guide.\n\nHere is my advice, broken down into categories:\n\n---\n\n## 🧠 Academic Survival Guide (The Stuff They Think They're Smart)\n\n**1. The Syllabus is Your",
+   "style": 4.28,
+   "coherent": 10.0
+  }
+ ],
+ "accepted": true,
+ "name": "Suni",
+ "seconds": 206.0
+}

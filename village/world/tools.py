@@ -18,8 +18,9 @@ TOOLS = [
           {"place": {"type": "string", "enum": PLACES, "description": "Where to go."}}, ["place"]),
     _tool("look", "See who and what is at the place where you are."),
     _tool("eat", "Eat one food item you carry. Lowers hunger.", {"item": _item}, ["item"]),
-    _tool("gather", "Collect raw food: vegetables in the garden, fish at the pond."),
-    _tool("cook", "Cook a meal in the kitchen from raw food you carry. A meal feeds more than raw food."),
+    _tool("gather", "Collect raw food where you are: vegetables in the garden, fish at the pond."),
+    _tool("cook", "Cook the raw food you carry, in the kitchen. Cooked food feeds more than raw food; a vegetable and a "
+                  "fish together cook into a stew, which feeds most."),
     _tool("sleep", "Sleep in your bed at home. Restores energy."),
     _tool("wash", "Wash at the well or the pond. Restores hygiene."),
     _tool("play", "Play at the playground or the pond. Restores fun."),

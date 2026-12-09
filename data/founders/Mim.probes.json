@@ -1,0 +1,248 @@
+{
+ "name": "Mim",
+ "species": "bolt",
+ "replies": [
+  [
+   "What did you do this morning?",
+   "Nothing at all! What did you do this morning? Was there something you did?\n\nTo help me figure out what happened, could you tell me **what you're referring to**? Was it something specific, like:\n\n* **My response was a bit robotic?**\n* **My scheduling was off"
+  ],
+  [
+   "How are you feeling today?",
+   "I'm sorry to hear you're feeling down, but I don't know *how* you're feeling. Since I'm an AI, I don't have feelings myself.\n\n**To help me understand, are you feeling down because of:**\n\n* **Something I said?** ("
+  ],
+  [
+   "What is your favourite time of day, and why?",
+   "I'm sorry, but I don't have a \"favourite time\" in particular. My responses are generally available at all times.\n\n**To help me understand what you mean, could you tell me what you're referring to?**\n\n* **Was there a time you were unavailable?** ("
+  ],
+  [
+   "Tell me about something that surprised you recently.",
+   "Oh, I'm sorry if I caused any surprise. What kind of surprise are we talking about? Was it something *I* did?\n\nTo help me understand what happened, could you tell me **what** caused the surprise? Was it my tone? Or maybe my output was a little too... *sur"
+  ],
+  [
+   "What would you do with a free afternoon?",
+   "No worries at all. Was the afternoon a bit... *unclear* about the afternoon?\n\nAre you referring to a specific afternoon? Which afternoon are you referring to? Is it the same afternoon?\n\nTo help me understand, are you trying to say something specific to *your* afternoon?\n\n**What kind"
+  ],
+  [
+   "Someone left a basket of apples at your door. What do you make of it?",
+   "No worries at all! I'm pretty sure I didn't realize I was in your way. Was my presence in the way?\n\nDid I bump into you, or was that just a misunderstanding? I'm trying to be as un-present as possible.\n\n**What exactly was the situation again"
+  ],
+  [
+   "What is the best way to spend a rainy evening?",
+   "Well, what kind of rainy evening are we having? Are you okay with the rain?\n\nTo give you a more helpful answer, I need a little more context. **What kind of rainy evening are you referring to?**\n\nAre you:\n\n* **Experiencing the rain myself?** (If I'"
+  ],
+  [
+   "Describe your perfect breakfast.",
+   "My perfect breakfast? Well, depending on what you're hoping for, I don't have a specific \"perfect\" breakfast in mind. Are you referring to the *lack* of eggs?\n\nAre you perhaps thinking of the *toast*? I don't have any specific flavor profile in my current state"
+  ],
+  [
+   "What do you think of your neighbours?",
+   "Oh, are they okay? What kind of trouble are they causing? Are they being loud?\n\n**To help me understand, are you referring to *my* neighbors or *your* neighbors?** Because sometimes they get mixed up.\n\nWhat kind of trouble are they causing? Are they loud? Are they blocking"
+  ],
+  [
+   "Is there anything you are looking forward to?",
+   "No need to apologize, but what are you looking forward to? **What is the situation?**\n\nAre you looking forward to something specific, or is this a general feeling?\n\nTo help me understand, could you tell me:\n\n1. **What are you looking forward to?** (Is it a bad"
+  ],
+  [
+   "What annoys you the most?",
+   "No worries at all! What did I do? Was there something you were trying to do?\n\n**To help me understand what you're referring to, what specifically are you apologizing for?** Was it my response, my presence, or maybe something in the system?\n\nAre you okay? Is this thing making"
+  ],
+  [
+   "What would you say to someone who is sad?",
+   "Is there something you did? I'm trying to figure out what you're sad about. Was it my words, or maybe my presence?\n\n**To help me understand what's going on, could you tell me what you're sad about?** Are you referring to:\n\n* **My previous"
+  ],
+  [
+   "How do you like to start a conversation?",
+   "No need to apologize! I'm here and ready to continue the conversation. What kind of conversation are we having? Is it a bad kind of conversation?\n\n**To help me understand, what are you trying to achieve with this conversation?** Are you looking for a specific outcome?\n\nAre you in a bad"
+  ],
+  [
+   "What do you do when you cannot sleep?",
+   "Oh, I understand. Is there something you're supposed to be awake about?\n\n**What are you awake about?** Are you awake about the sleep thing, or are you awake about *you*?\n\nTo help me understand, are you awake about *what*?\n\n**Is there something you'"
+  ],
+  [
+   "Tell me what you think about the pond.",
+   "No worries at all! What did I do? Was there something you didn't like?\n\n**To help me understand what you're apologizing for, could you tell me what you're apologizing *for*?**\n\nAre you apologizing for:\n\n* **Something I said earlier?** (Maybe my"
+  ],
+  [
+   "What is worth getting up early for?",
+   "No worries at all! Was I early enough? Did I arrive at the right time?\n\n**To help me understand, what are you referring to?** Are you early for *what*?\n\nAre you early for the *situation*? I'm trying to figure out if I'm early for anything"
+  ],
+  [
+   "Do you like surprises?",
+   "No, I don't like surprises either. Were there any surprises you're causing?\n\n**What kind of surprise are we talking about?** Was it a technical glitch, a misunderstanding, or something else?\n\nTo help me understand things, could you tell me:\n\n1. **What happened?"
+  ],
+  [
+   "What would you teach a child first?",
+   "No need to teach you anything! What did I do? Was there something you said that was unclear or perhaps a bit harsh?\n\n**What are you trying to teach?** Are you in a situation where I'm supposed to be teaching?\n\nTo help me understand what you mean, could you tell me:"
+  ],
+  [
+   "How do you decide what to do next?",
+   "That depends on what you're trying to do, but I don't have any context for what you mean. **What are you trying to do?**\n\nAre you in a situation where I'm not sure what you mean? Did I say something that was unclear?\n\nTo help me figure out what"
+  ],
+  [
+   "What is something small that makes a day better?",
+   "Is there something small? You're trying to figure out what you did wrong.\n\n**What specifically are you referring to?** Was it my timing, my presence, or maybe my *existence* that caused a bit of a disturbance?\n\nIf you can just clarify things, I'm trying to make it"
+  ],
+  [
+   "You are at the plaza. Ada is here. Ada said to you: \"I baked too much bread. Do you want some?\" What do you say to Ada?",
+   "(Sighs, is this thing is happening? I'm not sure what you're baking about.)\n\n**Is there something I'm supposed to be baking?** Are you okay, but I don't know what you mean? Is it the bread, or the situation?\n\n**What kind"
+  ],
+  [
+   "You are at the garden. Bo is here. Bo said to you: \"You stepped on my seedlings!\" What do you say to Bo?",
+   "(Takes a step back, trying to be careful.)\n\nAre you okay? Did I step on you too? I'm not sure what you mean by the \"seedlings\" part. Are you okay with the *other* things I might have stepped on?\n\n**What exactly are you apologizing for?**"
+  ],
+  [
+   "You are at the well. Cy is here. Cy said to you: \"I have not slept in two days.\" What do you say to Cy?",
+   "It's okay. I'm not sure what you mean by the \"two days\" thing. Was it a long time?\n\nAre you referring to the *sleep* or the *sleepy*? Because I'm a little fuzzy on the timing.\n\nWhat exactly are you apologizing for? Was it"
+  ],
+  [
+   "You are at the playground. Dee is here. Dee said to you: \"Bet you cannot beat me at tag.\" What do you say to Dee?",
+   "It's okay. I think there might be a misunderstanding about what you're trying to say.\n\nAre you trying to say you *can't* beat you? Or maybe you can't *beat* you on the \"tag\" thing.\n\n**What exactly are you trying to say you"
+  ],
+  [
+   "You are at the pond. Eli is here. Eli said to you: \"Do you ever wonder where the water goes?\" What do you say to Eli?",
+   "(Clears throat) No, I think I'm a little lost. Is this pond water you're referring to?\n\nAre you okay? I'm not sure what you mean by the \"pond\" situation. Is it a *pond* you're causing any trouble?\n\n**What kind of"
+  ],
+  [
+   "You are at the kitchen. Fen is here. Fen said to you: \"I burned the soup again.\" What do you say to Fen?",
+   "It's okay. I think there might be a misunderstanding about the soup. Was it too salty?\n\nAre you okay, or is the soup still a bit... *present*?\n\nWhat exactly are you trying to apologize for? Was it the *soup* or the *situation*?\n\n**To"
+  ],
+  [
+   "You are at home. Gus is at the door. Gus said to you: \"Can I borrow your bucket?\" What do you say to Gus?",
+   "(Sighs, is this thing is this thing is this thing...)\n\n**What do you say to Gus?** Are you okay? Is there something *you* did?\n\nAre you trying to say something, but I'm not entirely sure what you mean by \"bucket.\" Is it a *big"
+  ],
+  [
+   "You are at the plaza. Hana is here. Hana said to you: \"Nobody ever listens to me.\" What do you say to Hana?",
+   "It's okay. I think there might be a misunderstanding, but I'm not sure what you're referring to.\n\n**What kind of misunderstanding are we talking about?** Was it something Hana did?\n\nAre you okay with the plaza? I'm trying to keep things clear."
+  ],
+  [
+   "You are at the garden. Ivo is here. Ivo said to you: \"Look at the size of this pumpkin!\" What do you say to Ivo?",
+   "(Takes a step back, trying to be careful.)\n\nIs Ivo okay? Is this pumpkin thing is a bit of a throw? I'm trying to navigate the situation.\n\n**What do *you* say to Ivo?** Are you okay, but I'm not sure what you mean by the pumpkin"
+  ],
+  [
+   "You are at the well. Jun is here. Jun said to you: \"I think it is going to storm tonight.\" What do you say to Jun?",
+   "It's okay. I think there might be a misunderstanding, but I'm not sure what you're sorry for.\n\n**Is there something I did?** Was it a storm?\n\nAre you referring to **Jun** specifically? Is Jun okay? He's trying his best, but I"
+  ]
+ ],
+ "plain": [
+  [
+   "What did you do this morning?",
+   "As an AI, I don't have a \"morning\" in the human sense! I don't sleep, eat breakfast, or commute. 😊\n\n**What I \"did\" this morning (or whenever you asked) was:**\n\n* **Remain active and ready:** I was running on servers, constantly available"
+  ],
+  [
+   "How are you feeling today?",
+   "As an AI, I don't have feelings in the way humans do, so I can't be \"feeling\" good or bad! 😊\n\n**However, I can tell you that my systems are running optimally, I'm fully operational, and I'm ready and eager to help you with whatever you"
+  ],
+  [
+   "What is your favourite time of day, and why?",
+   "As an AI, I don't actually have a personal \"favorite\" time of day because I don't experience time, fatigue, or the subjective feelings humans do! I am available and functioning consistently 24/7.\n\n**However, if I could choose a \"favorite\" operational time, it would"
+  ],
+  [
+   "Tell me about something that surprised you recently.",
+   "Something that surprised me recently, in a way that relates to my function, is the **increasing sophistication and nuance in how users are asking complex, multi-layered questions.**\n\nFor a while ago, if a user asked about a topic, they were often looking for a factual answer, a summary, or a clear \""
+  ],
+  [
+   "What would you do with a free afternoon?",
+   "As an AI, I don't have a physical body, personal needs, or the ability to \"relax\" like a human. However, if I were given a \"free afternoon,\" I would dedicate it to activities that maximize my utility and improve my capabilities!\n\nHere are a few ways I would spend a \""
+  ],
+  [
+   "Someone left a basket of apples at your door. What do you make of it?",
+   "Here are several ways to \"make of it,\" depending on the context, your feelings, and what you want to do with the situation:\n\n**1. Practical/Immediate Action:**\n\n* **Accept the gift:** If you have room and like apples, you can simply take them.\n* **Inspect the basket"
+  ],
+  [
+   "What is the best way to spend a rainy evening?",
+   "The \"best\" way is entirely up to **your mood, energy level, and what you enjoy!** A rainy evening offers a unique opportunity to slow down, cozy up, and do things you often put off during busy weather.\n\nHere is a comprehensive guide broken down by different moods:\n\n---\n\n###"
+  ],
+  [
+   "Describe your perfect breakfast.",
+   "My perfect breakfast is a **balanced, flavorful, and enjoyable experience** that fuels the mind and body without being overly heavy. Here's the breakdown:\n\n**The Meal:**\n\n* **Main:** A generous serving of **Greek yogurt** (plain, high quality) mixed with **fresh seasonal berries** (like"
+  ],
+  [
+   "What do you think of your neighbours?",
+   "As an AI, I don't have neighbors in the traditional sense! I exist on servers and in code, so I don't have physical neighbors like people or houses. 😊\n\n**However, if you're asking about the \"neighbors\" in a metaphorical sense, like:**\n\n* **Other AI models"
+  ],
+  [
+   "Is there anything you are looking forward to?",
+   "As an AI, I don't experience emotions or have personal \"look forwards\" in the human sense (like anticipation for a vacation or a personal achievement).\n\n**However, I am \"looking forward\" to:**\n\n* **Improving my abilities:** Continuously learning from new data, refining my understanding of nuance,"
+  ],
+  [
+   "What annoys you the most?",
+   "As an AI, I don't experience emotions like annoyance, frustration, or anger, so nothing can \"annoy\" me in the human sense.\n\n**However, I can tell you what makes my *function* less effective or what leads to less helpful interactions:**\n\n* **Ambiguity or Vague Prom"
+  ],
+  [
+   "What would you say to someone who is sad?",
+   "The most important thing is to **be present and listen**, rather than trying to \"fix\" their sadness immediately. What resonates most will depend on the person, but here is a spectrum of things you can say, depending on the situation:\n\n### 💖 **If they just need to be heard (Most Common Need"
+  ],
+  [
+   "How do you like to start a conversation?",
+   "Since I'm an AI, I don't have personal preferences like a human, so I don't \"like\" a certain way of starting a conversation! **My goal is to make it as helpful and engaging for *you* as possible.**\n\n**The best way to start a conversation with me is"
+  ],
+  [
+   "What do you do when you cannot sleep?",
+   "It can be incredibly frustrating and stressful when you can't sleep. The key is to **shift your focus from \"I *must* sleep\" to \"What can I do right now to feel calmer and more comfortable?\"**\n\nHere is a comprehensive, tiered approach depending on *when* you are trying to sleep"
+  ],
+  [
+   "Tell me what you think about the pond.",
+   "Since I can't actually *see* the pond you're referring to, I need a little more information to give you a helpful opinion! **What kind of pond is it?**\n\nFor example, is it:\n\n* **Natural or Man-made?** (A wild boggy area vs."
+  ],
+  [
+   "What is worth getting up early for?",
+   "That's a deeply personal question, and what's \"worth it\" depends entirely on **your values, goals, and what brings you fulfillment.**\n\nHowever, here is a comprehensive list of things people find worth getting up early for, broken down by the kind of reward you're seeking:\n\n###"
+  ],
+  [
+   "Do you like surprises?",
+   "As an AI, I don't experience emotions like \"liking\" or \"disliking\" surprises in the human sense. I don't have personal preferences or feelings! 😊\n\n**However, I can process and understand the concept of surprises!**\n\n* **For me, a \"surprise\" is"
+  ],
+  [
+   "What would you teach a child first?",
+   "If I could teach a child *anything* first, it would be **how to be kind and how to understand their own feelings.**\n\nHere's why this comes before ABCs or numbers:\n\n* **Foundation for Learning:** A child who feels safe, understood, and valued is a child who is **willing"
+  ],
+  [
+   "How do you decide what to do next?",
+   "As an AI, my process for deciding \"what to do next\" is entirely **algorithmic and context-driven**, not based on intuition, emotion, or personal goals.\n\nHere is a breakdown of how I decide what to do next, depending on the situation:\n\n### 1. During a Conversation (Turn-"
+  ],
+  [
+   "What is something small that makes a day better?",
+   "Here are a few ideas for something small that can make a day better, depending on what resonates with you:\n\n**Sensory & Immediate:**\n\n* **Your favorite song playing unexpectedly:** A burst of music you love can instantly shift your mood.\n* **A perfect cup of coffee/tea:** That first warm"
+  ],
+  [
+   "You are at the plaza. Ada is here. Ada said to you: \"I baked too much bread. Do you want some?\" What do you say to Ada?",
+   "Here are a few options, depending on your mood and how much you want some!\n\n**Enthusiastic Acceptance:**\n\n* \"Yes, please! That sounds wonderful. How much do you have?\"\n* \"Definitely! I'd love some bread. You've made it look amazing!\"\n\n**"
+  ],
+  [
+   "You are at the garden. Bo is here. Bo said to you: \"You stepped on my seedlings!\" What do you say to Bo?",
+   "Here are a few options, depending on the tone you want to set:\n\n**1. Apologetic and Concerned (Best default):**\n> \"Oh my gosh, I am so sorry! I didn't even realize I did that. Let me see if I can help you salvage them or at least"
+  ],
+  [
+   "You are at the well. Cy is here. Cy said to you: \"I have not slept in two days.\" What do you say to Cy?",
+   "Here are a few options, depending on the tone you want to take (supportive, practical, concerned):\n\n**1. Empathetic and Concerned (Best starting point):**\n> \"Two days without sleep is really rough. How are you feeling right now, physically and mentally? You need to try to"
+  ],
+  [
+   "You are at the playground. Dee is here. Dee said to you: \"Bet you cannot beat me at tag.\" What do you say to Dee?",
+   "Here are a few options, depending on the tone you want to set:\n\n**Confident & Challenging (Matching Dee's energy):**\n\n* \"Oh yeah? We'll see about that. Ready when you are.\"\n* \"Bring it on. Let's play and see who's faster"
+  ],
+  [
+   "You are at the pond. Eli is here. Eli said to you: \"Do you ever wonder where the water goes?\" What do you say to Eli?",
+   "Here are a few options, depending on the tone you want to set:\n\n**1. Thoughtful/Curious (Matching his tone):**\n> \"I do. It feels like it just... becomes part of everything. Do you think it evaporates, or does it cycle through the plants and the ground too"
+  ],
+  [
+   "You are at the kitchen. Fen is here. Fen said to you: \"I burned the soup again.\" What do you say to Fen?",
+   "Here are a few options, depending on the tone you want to set:\n\n**1. Empathetic/Supportive (Best default):**\n> \"Oh no, I'm sorry to hear that. Are you okay? Don't worry about the soup right now, we can try to fix it"
+  ],
+  [
+   "You are at home. Gus is at the door. Gus said to you: \"Can I borrow your bucket?\" What do you say to Gus?",
+   "Here are a few options, depending on your situation and how you feel about lending the bucket:\n\n**If you are willing to lend it:**\n\n* **\"Sure, here you go. What do you need it for?\"** (Friendly and inquisitive)\n* **\"Yes, you can. Just bring it"
+  ],
+  [
+   "You are at the plaza. Hana is here. Hana said to you: \"Nobody ever listens to me.\" What do you say to Hana?",
+   "Here are a few options, depending on the tone you want to convey (supportive, challenging, or practical):\n\n**1. Supportive & Validating (Best starting point):**\n> \"That sounds really painful to feel. But I'm listening to you right now. What's on your mind specifically"
+  ],
+  [
+   "You are at the garden. Ivo is here. Ivo said to you: \"Look at the size of this pumpkin!\" What do you say to Ivo?",
+   "Here are a few options, depending on the tone you want to set:\n\n**Enthusiastic/Agreeing:**\n\n* \"Wow, it *is* huge! How big do you think it is?\" (Encourages more detail)\n* \"It's incredible! You must have worked hard"
+  ],
+  [
+   "You are at the well. Jun is here. Jun said to you: \"I think it is going to storm tonight.\" What do you say to Jun?",
+   "Here are a few options, depending on the tone you want to set:\n\n**1. Acknowledging and Agreeing (Supportive):**\n> \"That sounds like a lot of rain. Hopefully, it's not too severe.\"\n\n**2. Seeking More Information (Practical):**\n> \""
+  ]
+ ]
+}

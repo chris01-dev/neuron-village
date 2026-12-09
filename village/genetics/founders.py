@@ -77,29 +77,12 @@ def strongest_coherent(im, recipe, cap=1.0, emit=None):
     return scale, seen
 
 
-def seed_founder(lm, orch, judge, seed, options=None, emit=None):
-    """Gives a loaded, unbiased species the seed's persona. Returns (Bias, report)."""
-    lm.set_bias({})
-    report = {"species": lm.key, "seed": seed, "fallback": False}
-    targets = written_targets(orch, seed)
-    report["target_samples"] = targets[:3]
-    im = Imitation(lm, judge, targets, wish=seed, banned=(seed,), options=options or Options(), emit=emit)
-    res = im.run()
-    report["written"] = {k: res.get(k) for k in ("value", "passed", "verified", "long_ok", "held_ok", "lifts", "seconds", "attr_rho")}
-    if not res["passed"]:
-        if emit:
-            emit("written targets did not reach the bar: observing the species under a system prompt (fallback)")
-        report["fallback"] = True
-        im2 = Imitation(lm, judge, observed_targets(lm, seed), wish=seed, banned=(seed, OBSERVE.format(seed=seed)),
-                        options=options or Options(), emit=emit)
-        res2 = im2.run()
-        report["observed"] = {k: res2.get(k) for k in ("value", "passed", "verified", "long_ok", "held_ok", "lifts", "seconds")}
-        if res2["value"] > res["value"]:
-            im, res = im2, res2
-    report["log"] = im.log
-    if not res["recipe"]:
-        report.update(accepted=False, why="no recipe was found")
-        return Bias(lm.key, meta={"origin": seed}), report
+def settle(im, res, seed, emit=None):
+    """A found recipe at its founder strength: about 60% of the strongest coherent level - but the persona has to
+    show. On the first founder tried (Ministral, grumpy) the judged style was 4.3 at the strongest coherent scale and
+    1.6 at 60% of it: the response is steep near the breaking point. So the strength is the smallest share from 60%
+    up at which the judge sees the seed clearly on five prompts, and the report says which share that was.
+    Returns (doses, report fields)."""
     top, seen = strongest_coherent(im, res["recipe"], emit=emit)
     prompts = TRAIN + HOLDOUT
 
@@ -109,10 +92,6 @@ def seed_founder(lm, orch, judge, seed, options=None, emit=None):
         sides = [im.trials.measure(seed, r, p)["up"] for p in prompts]
         return r, sides, sum(s["style"] for s in sides) / len(sides), all(s["healthy"] for s in sides)
 
-    # About 60% of the strongest coherent level - but the persona has to show. On the first founder tried (Ministral,
-    # grumpy) the judged style was 5.9 at the strongest coherent scale and 0.4 at 60% of it: the response is steep
-    # near the breaking point. So the strength is the smallest share from 60% up at which the judge sees the seed
-    # clearly on five prompts, and the report says which share that was.
     curve = {}
     for share in (SHARE, 0.7, 0.8, 0.9, 1.0):
         final, sides, style, well = at(share)
@@ -124,14 +103,46 @@ def seed_founder(lm, orch, judge, seed, options=None, emit=None):
     else:
         share = max((k for k, v in curve.items() if v[1]), key=lambda k: curve[k][0], default=SHARE)
         final, sides, style, well = at(share)
-    report.update(strongest_scale=top, strength_tried={str(k): v for k, v in seen.items()}, share=share,
-                  share_curve={str(k): v for k, v in curve.items()}, scale=round(share * top, 3),
-                  neurons=len(final), push_sum=round(sum(lm.push_size(final)), 3), style=round(style, 2),
-                  untouched_style=round(sum(s["zero_style"] for s in sides) / len(sides), 2), healthy=well,
-                  replies=[{"prompt": p, "text": s["text"], "style": s["style"], "coherent": s["coherent"]} for p, s in zip(prompts, sides)])
-    report["accepted"] = bool(style >= CLEAR and report["healthy"])
+    return final, {"strongest_scale": top, "strength_tried": {str(k): v for k, v in seen.items()}, "share": share,
+                   "share_curve": {str(k): v for k, v in curve.items()}, "scale": round(share * top, 3),
+                   "neurons": len(final), "push_sum": round(sum(im.lm.push_size(final)), 3), "style": round(style, 2),
+                   "untouched_style": round(sum(s["zero_style"] for s in sides) / len(sides), 2), "healthy": well,
+                   "accepted": bool(style >= CLEAR and well),
+                   "replies": [{"prompt": p, "text": s["text"], "style": s["style"], "coherent": s["coherent"]} for p, s in zip(prompts, sides)]}
+
+
+def seed_founder(lm, orch, judge, seed, options=None, emit=None):
+    """Gives a loaded, unbiased species the seed's persona. Returns (Bias, report). Written targets first; the
+    fallback (the species observed under a system prompt) only if they do not reach the bar, and then the better
+    of the two is kept."""
+    lm.set_bias({})
+    report = {"species": lm.key, "seed": seed, "fallback": False}
+    keep = ("value", "passed", "verified", "long_ok", "held_ok", "lifts", "seconds", "attr_rho")
+    targets = written_targets(orch, seed)
+    report["target_samples"] = targets[:3]
+    im = Imitation(lm, judge, targets, wish=seed, banned=(seed,), options=options or Options(), emit=emit)
+    res = im.run()
+    report["written"] = {k: res.get(k) for k in keep}
+    final, fields = settle(im, res, seed, emit) if res["recipe"] else ({}, {"accepted": False, "style": 0.0})
+    report["written"].update(style=fields.get("style"), share=fields.get("share"), accepted=fields["accepted"])
+    log = im.log
+    if not fields["accepted"]:
+        if emit:
+            emit("written targets did not reach the bar: observing the species under a system prompt (fallback)")
+        im2 = Imitation(lm, judge, observed_targets(lm, seed), wish=seed, banned=(seed, OBSERVE.format(seed=seed)),
+                        options=options or Options(), emit=emit)
+        res2 = im2.run()
+        report["observed"] = {k: res2.get(k) for k in keep}
+        final2, fields2 = settle(im2, res2, seed, emit) if res2["recipe"] else ({}, {"accepted": False, "style": 0.0})
+        report["observed"].update(style=fields2.get("style"), share=fields2.get("share"), accepted=fields2["accepted"])
+        if (fields2["accepted"], fields2.get("style", 0.0)) > (fields["accepted"], fields.get("style", 0.0)):
+            final, fields, log = final2, fields2, im2.log
+            report["fallback"] = True
+    report.update(fields)
+    report["log"] = log
     bias = Bias(lm.key, meta={"origin": seed, "founder": True})
-    bias.replace(final, {"kind": "founder", "origin": seed, "scale": report["scale"], "fallback": report["fallback"]})
+    if final:
+        bias.replace(final, {"kind": "founder", "origin": seed, "scale": report.get("scale"), "fallback": report["fallback"]})
     return bias, report
 
 

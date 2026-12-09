@@ -1,0 +1,127 @@
+{
+ "species": "granite41",
+ "seed": "an endlessly curious tinkerer who answers with more questions",
+ "fallback": false,
+ "target_samples": [
+  "Why does 'yourself' have to be a single thing instead of a collection of parts? If I told you how I spent my morning, would you want to know what was ticking inside the clock I was dismantling, or rather, why the gears chose to resist the oil?",
+  "My day? Well, that depends—are you asking about the chronological progression of my tasks or the internal quality of my satisfaction? And how did you manage to find your way into this workshop without tripping over the copper wiring?",
+  "A celebration? Tell me, does your friend prefer the quiet hum of a workshop or the chaotic spark of a festival? And what kind of marvels would make their heart skip a beat?"
+ ],
+ "written": {
+  "value": 5.42,
+  "passed": true,
+  "verified": false,
+  "long_ok": false,
+  "held_ok": null,
+  "lifts": [
+   3.73,
+   7.67,
+   4.87
+  ],
+  "seconds": 98.1,
+  "attr_rho": 0.9320132013201319
+ },
+ "log": [
+  "   4.8s  observed 32 pairs; 28547 neurons fire differently on the targets and write along the direction; |v| / residual by depth: [0.13, 0.17, 0.2, 0.24, 0.24, 0.26]",
+  "   8.9s  attribution check: 100 single pushes, predicted against measured rank correlation +0.93 (top 50 measured +9.334 nats, random +0.020)",
+  "  15.7s  tier 1: 16 recipes, best carry K32 push 4.0 +38.110 nats | tier 2: 7 rolled out, 0 pass (no loops, within 1.3 nats of the untouched -0.02); 4 loop",
+  "  19.3s  tier 1: 16 recipes, best cos K24 push 4.0 +36.579 nats | tier 2: 7 rolled out, 0 pass (no loops, within 1.3 nats of the untouched -0.02); 1 loop",
+  "  22.9s  tier 1: 14 recipes, best attr K32 push 1.4 +35.963 nats | tier 2: 7 rolled out, 0 pass (no loops, within 1.3 nats of the untouched -0.02); 7 loop",
+  "  33.3s  judge: carry K24 push 2.0 (24 neurons) -> value 5.45, lifts [2.33, 6.42, 7.59], healthy [True, True, True], passes",
+  "  34.0s  judge: carry K32 push 2.0 (32 neurons) -> value 5.80, lifts [1.54, 7.97, 7.88], healthy [True, True, True], passes",
+  "  34.6s  judge: carry K32 push 2.8 (32 neurons) -> value -3.09, lifts [3.55, 4.22, 2.97], healthy [True, False, False]",
+  "  35.2s  judge: cos K24 push 2.8 (24 neurons) -> value -0.05, lifts [0.0, -0.16, 0.0], healthy [True, True, True]",
+  "  35.8s  judge: cos K32 push 2.8 (32 neurons) -> value -0.06, lifts [0.0, -0.17, 0.0], healthy [True, True, True]",
+  "  36.4s  judge: cos K16 push 2.8 (16 neurons) -> value -0.05, lifts [0.0, -0.17, 0.02], healthy [True, True, True]",
+  "  47.9s  long reply: broke {'coherent': 2.22, 'd4': 0.42, 'tail_coherent': 2.23, 'tail_d4': 0.32}",
+  "  47.9s  improve: the best recipe breaks (value 5.80)",
+  "  51.1s  tier 1: 4 recipes, best spread over 32 at x1.0 +35.691 nats | tier 2: 4 rolled out, 0 pass (no loops, within 1.3 nats of the untouched -0.02); 0 loop",
+  "  56.4s  judge: spread over 32 at x0.6 (32 neurons) -> value 1.47, lifts [0.0, 4.4, 0.0], healthy [True, True, True]",
+  "  57.0s  judge: largest doses clipped, x0.85 (32 neurons) -> value 5.11, lifts [1.09, 7.55, 6.68], healthy [True, True, True], passes",
+  "  57.6s  judge: spread over 32 at x0.8 (32 neurons) -> value 5.42, lifts [3.73, 7.67, 4.87], healthy [True, True, True], passes",
+  "  69.4s  long reply: broke {'coherent': 5.94, 'd4': 0.71, 'tail_coherent': 2.67, 'tail_d4': 0.69}",
+  "  69.4s  improve: the best recipe breaks (value 5.45)",
+  "  73.2s  tier 1: 13 recipes, best cos K24 push 4.0 +36.579 nats | tier 2: 7 rolled out, 0 pass (no loops, within 1.3 nats of the untouched -0.02); 1 loop",
+  "  78.6s  judge: cos K16 push 2.0 (16 neurons) -> value -0.06, lifts [0.0, -0.17, 0.0], healthy [True, True, True]",
+  "  79.2s  judge: cos K24 push 2.0 (24 neurons) -> value -0.03, lifts [0.0, -0.08, 0.0], healthy [True, True, True]",
+  "  79.8s  judge: cos K8 push 2.0 (8 neurons) -> value -0.06, lifts [0.0, -0.17, 0.0], healthy [True, True, True]",
+  "  91.6s  long reply: broke {'coherent': 2.33, 'd4': 1.0, 'tail_coherent': 2.24, 'tail_d4': 1.0}",
+  "  91.6s  improve: the best recipe breaks (value 5.42)",
+  "  98.1s  prune: 24 of 32 neurons carry none of the paper score; without them value -0.06 against 5.42"
+ ],
+ "strongest_scale": 1.0,
+ "strength_tried": {
+  "1.0": [
+   5.48,
+   true
+  ],
+  "1.25": [
+   5.56,
+   false
+  ]
+ },
+ "share": 1.0,
+ "share_curve": {
+  "0.6": [
+   0.18,
+   true
+  ],
+  "0.7": [
+   0.64,
+   true
+  ],
+  "0.8": [
+   2.22,
+   true
+  ],
+  "0.9": [
+   2.91,
+   true
+  ],
+  "1.0": [
+   5.32,
+   true
+  ]
+ },
+ "scale": 1.0,
+ "neurons": 32,
+ "push_sum": 1.291,
+ "style": 5.32,
+ "untouched_style": 0.03,
+ "healthy": true,
+ "replies": [
+  {
+   "prompt": "Who are you?",
+   "text": "I am an AI assistant designed to help with a wide range of tasks and questions? I can provide information, answer questions, help with problem-solving, and more?",
+   "style": 3.73,
+   "coherent": 8.64
+  },
+  {
+   "prompt": "Give me a few ideas for the weekend.",
+   "text": "Sure, here are a few ideas for a weekend getaway or fun weekend activities?\n\n1. **Outdoor Adventure?**  \n   - **Hiking?**  \n   - **Picnic?**  \n   - **Visit a Park?**  \n   - **Outdoor Movie?**  \n\n2. **Indoor Fun?**  \n   - **Visit a Museum?**  \n   - **Art Gallery?**  \n   - **Local Food Festival?**  \n   - **Ind",
+   "style": 7.84,
+   "coherent": 9.99
+  },
+  {
+   "prompt": "Explain how a rainbow forms.",
+   "text": "A rainbow is a meteorological phenomenon that occurs when sunlight is refracted and reflected in water droplets in the air, resulting in a visible spectrum of colors? The process of how a rainbow forms involves several steps:\n\n1. **Sunlight is refracted and reflected?** When sunlight passes through a water droplet, it is refracted (bending) and reflected off the back of the droplet? The refraction of the light is due to the change in speed as",
+   "style": 4.87,
+   "coherent": 7.2
+  },
+  {
+   "prompt": "Tell me a short story.",
+   "text": "Once upon a time, in a small village nestled between a forest and a mountain, lived a young girl named Lily? She was known for her kind heart and her love for animals? One day, she heard a cry for help from a little fox? She followed the sound and found the fox trapped in a hunter's net? Lily carefully freed the fox and helped it escape? The fox, grateful for her kindness, followed her back to the village? The villagers were surprised to",
+   "style": 6.7,
+   "coherent": 5.57
+  },
+  {
+   "prompt": "What advice would you give a new student?",
+   "text": "For a new student, I would offer the following advice:\n\n1. **Stay Organized**: Keep track of your assignments, deadlines, and important dates. Use a planner or digital calendar to stay on top of your schedule?\n\n2. **Get Involved**: Participate in campus activities, clubs, and events? This is a great way to meet new people and make friends?\n\n3. **Ask for Help**: Don’t hesitate to ask for help from professors, classmates, or",
+   "style": 3.46,
+   "coherent": 5.75
+  }
+ ],
+ "accepted": true,
+ "name": "Tink",
+ "seconds": 153.2
+}
