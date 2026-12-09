@@ -79,11 +79,6 @@ def with_fake_model(mind, key, rng):
     mind.lm, mind.bias = FakeLM(key), FakeBias(rng)
     frames = [(torch.from_numpy(rng.integers(0, 10240, (34, 3))), torch.from_numpy(rng.normal(0, 1, (34, 3)))) for _ in range(40)]
     mind.last = {"frames": frames, "ids": list(range(40)), "raw": "<tool_call>...</tool_call>"}
-    reply = mind.reply
-
-    def keep(messages, seed=None):          # Scripted.reply resets nothing, but the scheduler reads mind.last["ids"]
-        return reply(messages, seed)
-    mind.reply = keep
     return mind
 
 
