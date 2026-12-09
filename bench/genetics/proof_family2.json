@@ -1,0 +1,448 @@
+{
+ "name": "proof",
+ "pair": [
+  "Suni",
+  "Pip"
+ ],
+ "retiring": "Suni",
+ "arranged_by_the_script": true,
+ "hours_waited_for_a_natural_pair": 6,
+ "fitness": {
+  "Suni": 0.6974,
+  "Mim": 0.648,
+  "Gruff": 0.4397,
+  "Tink": 0.4458,
+  "Pip": 0.6076,
+  "Lull": 0.6203,
+  "Nib": 0.696
+ },
+ "eligible": [
+  "Pip",
+  "Lull",
+  "Nib"
+ ],
+ "turns_taken_while_expecting": 60,
+ "wall_minutes": 10.8,
+ "delivered": true,
+ "result": {
+  "parents": [
+   "Suni",
+   "Pip"
+  ],
+  "parent_species": [
+   "gemma",
+   "wepocket"
+  ],
+  "child_species": "qwen35",
+  "species_why": "chosen for this test",
+  "nature": {
+   "share_a": 0.491,
+   "mutated": [
+    [
+     0,
+     "greeting",
+     "noise"
+    ],
+    [
+     2,
+     "conflict",
+     "noise"
+    ],
+    [
+     2,
+     "curiosity",
+     "consensus"
+    ],
+    [
+     3,
+     "request",
+     "consensus"
+    ]
+   ],
+   "mutation_rate": 0.06,
+   "from_consensus": 2,
+   "write_cosine": {
+    "a": 0.352,
+    "b": 0.523
+   },
+   "neurons": {
+    "a": 410,
+    "b": 411
+   },
+   "candidates": [
+    "chromosome"
+   ],
+   "picked": "chromosome"
+  },
+  "rounds": [
+   {
+    "a": 0.433,
+    "b": 0.3,
+    "plain": 0.267,
+    "held": {
+     "a": 0.167,
+     "b": 0.5,
+     "plain": 0.333
+    },
+    "picks": [
+     "plain",
+     "plain",
+     "b",
+     "plain",
+     "b",
+     "a",
+     "a",
+     "b",
+     "a",
+     "b",
+     "plain",
+     "b",
+     "b",
+     "plain",
+     "a",
+     "a",
+     "b",
+     "a",
+     "a",
+     "b",
+     "a",
+     "a",
+     "b",
+     "plain",
+     "plain",
+     "a",
+     "a",
+     "a",
+     "a",
+     "plain"
+    ],
+    "passed": true,
+    "language_ok": true,
+    "probes_healthy": 1.0,
+    "tool_calls_valid": 1.0,
+    "tool_calls_fitting": 1.0,
+    "label": "chromosome",
+    "seconds": 64.9,
+    "neurons": 807,
+    "weights": {
+     "a": 1.4,
+     "b": 1.4
+    }
+   }
+  ],
+  "final": {
+   "a": 0.433,
+   "b": 0.3,
+   "plain": 0.267,
+   "held": {
+    "a": 0.167,
+    "b": 0.5,
+    "plain": 0.333
+   },
+   "picks": [
+    "plain",
+    "plain",
+    "b",
+    "plain",
+    "b",
+    "a",
+    "a",
+    "b",
+    "a",
+    "b",
+    "plain",
+    "b",
+    "b",
+    "plain",
+    "a",
+    "a",
+    "b",
+    "a",
+    "a",
+    "b",
+    "a",
+    "a",
+    "b",
+    "plain",
+    "plain",
+    "a",
+    "a",
+    "a",
+    "a",
+    "plain"
+   ],
+   "passed": true,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 1.0,
+   "label": "chromosome",
+   "seconds": 64.9,
+   "neurons": 807,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  },
+  "weights": {
+   "a": 1.4,
+   "b": 1.4
+  },
+  "delivered": true,
+  "gestation_gpu_seconds": 64.9,
+  "started_day": 2,
+  "ended_day": 3,
+  "wall_seconds": 208,
+  "child": "Faye",
+  "retired": "Suni"
+ },
+ "living_after": [
+  "Gruff",
+  "Tink",
+  "Pip",
+  "Lull",
+  "Nib",
+  "Faye"
+ ],
+ "species_loaded_after": [
+  "bolt",
+  "granite41",
+  "ministral",
+  "qwen-agent",
+  "qwen35",
+  "wepocket"
+ ],
+ "lineage": {
+  "Suni": {
+   "parents": [],
+   "species": "gemma",
+   "born": 0,
+   "retired": 3
+  },
+  "Mim": {
+   "parents": [],
+   "species": "bolt",
+   "born": 0,
+   "retired": 2
+  },
+  "Gruff": {
+   "parents": [],
+   "species": "ministral",
+   "born": 0,
+   "retired": null
+  },
+  "Tink": {
+   "parents": [],
+   "species": "granite41",
+   "born": 0,
+   "retired": null
+  },
+  "Pip": {
+   "parents": [],
+   "species": "wepocket",
+   "born": 0,
+   "retired": null
+  },
+  "Lull": {
+   "parents": [],
+   "species": "qwen-agent",
+   "born": 0,
+   "retired": null
+  },
+  "Nib": {
+   "parents": [
+    "Suni",
+    "Mim"
+   ],
+   "species": "bolt",
+   "born": 2,
+   "retired": null,
+   "resemblance": {
+    "a": 0.333,
+    "b": 0.533,
+    "plain": 0.133
+   }
+  },
+  "Faye": {
+   "parents": [
+    "Suni",
+    "Pip"
+   ],
+   "species": "qwen35",
+   "born": 3,
+   "retired": null,
+   "resemblance": {
+    "a": 0.433,
+    "b": 0.3,
+    "plain": 0.267
+   }
+  }
+ },
+ "archive": [
+  "Mim.bias.json",
+  "Mim.bias.log.jsonl",
+  "Mim.chromosome.npy",
+  "Mim.json",
+  "Suni.bias.json",
+  "Suni.chromosome.npy",
+  "Suni.json"
+ ],
+ "events": [
+  {
+   "kind": "pregnancy",
+   "minute": 2752,
+   "day": 2,
+   "a": "Suni",
+   "b": "Pip",
+   "retiring": "Suni",
+   "started_day": 2,
+   "started_minute": 2752,
+   "stage": "starting"
+  },
+  {
+   "kind": "genetics",
+   "minute": 2844,
+   "day": 2,
+   "text": "Suni and Pip are expecting; the child will be a qwen35 (chosen for this test)"
+  },
+  {
+   "kind": "genetics",
+   "minute": 2904,
+   "day": 3,
+   "text": "gestation (Suni x Pip): resemblance after chromosome: parent A 43%, parent B 30%, plain species 27% (held-out probes 17%/50%/33%); healthy (language check ok, 100% of the probe lines healthy, tool calls 100% valid and 100% fitting against the plain species' 86%); passes"
+  },
+  {
+   "kind": "birth",
+   "minute": 2924,
+   "day": 3,
+   "parents": [
+    "Suni",
+    "Pip"
+   ],
+   "parent_species": [
+    "gemma",
+    "wepocket"
+   ],
+   "child_species": "qwen35",
+   "species_why": "chosen for this test",
+   "nature": {
+    "share_a": 0.491,
+    "mutated": [
+     [
+      0,
+      "greeting",
+      "noise"
+     ],
+     [
+      2,
+      "conflict",
+      "noise"
+     ],
+     [
+      2,
+      "curiosity",
+      "consensus"
+     ],
+     [
+      3,
+      "request",
+      "consensus"
+     ]
+    ],
+    "mutation_rate": 0.06,
+    "from_consensus": 2,
+    "write_cosine": {
+     "a": 0.352,
+     "b": 0.523
+    },
+    "neurons": {
+     "a": 410,
+     "b": 411
+    },
+    "candidates": [
+     "chromosome"
+    ],
+    "picked": "chromosome"
+   },
+   "final": {
+    "a": 0.433,
+    "b": 0.3,
+    "plain": 0.267,
+    "held": {
+     "a": 0.167,
+     "b": 0.5,
+     "plain": 0.333
+    },
+    "picks": [
+     "plain",
+     "plain",
+     "b",
+     "plain",
+     "b",
+     "a",
+     "a",
+     "b",
+     "a",
+     "b",
+     "plain",
+     "b",
+     "b",
+     "plain",
+     "a",
+     "a",
+     "b",
+     "a",
+     "a",
+     "b",
+     "a",
+     "a",
+     "b",
+     "plain",
+     "plain",
+     "a",
+     "a",
+     "a",
+     "a",
+     "plain"
+    ],
+    "passed": true,
+    "language_ok": true,
+    "probes_healthy": 1.0,
+    "tool_calls_valid": 1.0,
+    "tool_calls_fitting": 1.0,
+    "label": "chromosome",
+    "seconds": 64.9,
+    "neurons": 807,
+    "weights": {
+     "a": 1.4,
+     "b": 1.4
+    }
+   },
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   },
+   "delivered": true,
+   "gestation_gpu_seconds": 64.9,
+   "started_day": 2,
+   "ended_day": 3,
+   "wall_seconds": 208,
+   "child": "Faye",
+   "retired": "Suni",
+   "home": 0
+  }
+ ],
+ "child": {
+  "name": "Faye",
+  "turns": 1,
+  "valid_first_try": 1,
+  "tools": {
+   "sleep": 1
+  },
+  "card_knows_parents": true,
+  "memories": [
+   "You went to sleep."
+  ]
+ },
+ "summary": "proof: Suni x Pip (arranged) -> qwen35 (chosen for this test): A 43%, B 30%, plain 27%, BORN as Faye, Suni retired; 60 villager turns were taken while expecting; gestation 64.9 s of GPU; species loaded now: bolt, granite41, ministral, qwen-agent, qwen35, wepocket"
+}

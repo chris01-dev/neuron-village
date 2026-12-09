@@ -12,7 +12,7 @@ and `bench/history.jsonl`.
 | 3 Imitation, founders, resemblance test | done twice (2026-12-09): in chat, then in the village's own setting after phase 4 showed chat-made founders do not work there. Five of six founders show their seed; four of six test children are delivered, all those born into a parent's species |
 | 4 Headless world | done (2026-12-09) |
 | 5 Experience changes neurons | done (2026-12-09) |
-| 6 Genetics in the village | |
+| 6 Genetics in the village | done (2026-12-09): two births in the running village, one into a species new to it |
 | 7 Graphics and panels (plus the pixel-style neuron viewer) | |
 | 8 Experiments and README | |
 
@@ -617,8 +617,8 @@ species.
 | Mim (bolt) x Gruff (ministral) | granite41 | across architectures, a third species | 7% | 13% | 80% | **no** | | 7% / 17% / 77% | 463 |
 
 Four of six are delivered: every child born into a parent's species, across architectures included, and in a
-minute and a half to three minutes. Both children born into a third species fail and stay mostly the plain
-species. (Rook is a seventh founder made only for the same-species test: the grumbler's seed on Lull's
+minute and a half to three minutes. The two born into Granite, a third species for both pairs, fail and stay
+mostly the plain species. (Rook is a seventh founder made only for the same-species test: the grumbler's seed on Lull's
 species, judged 2.3, not accepted as a founder.)
 
 - **What a delivered child sounds like.** Tink x Lull: "The golden hour? When the sun kisses the rooftops?"
@@ -628,12 +628,12 @@ species, judged 2.3, not accepted as a founder.)
   good companion."
 - **The control.** In the five-way line-up the delivered children's parents get 50 to 80% of the picks between
   them, the two unrelated villagers 10 to 17%; for the two failed children the parents get 7 and 13%.
-- **The third species.** In chat the same cross into Granite passed (3a) and one founder's whole chromosome
-  alone made Granite unmistakably that founder. Here it does not: a persona made in the village setting is
-  held near the limit of what leaves acting intact, a third species gets it only through the chromosome, half
-  from each parent, and imitation on top raises one parent at the cost of fitting calls (the test then backs
-  both parts off). In the village a child is therefore born into a parent's species by default, and a third
-  species is the rare case that will usually end as a failed pregnancy.
+- **Granite as a third species.** In chat the same cross into Granite passed (3a). Here it does not: a
+  persona made in the village setting is held near the limit of what leaves acting intact, a third species
+  gets it only through the chromosome, half from each parent, and on Granite imitation on top raises one
+  parent at the cost of fitting calls (the test then backs both parts off). It is Granite, not third species
+  as such: in the running village a child born into Qwen3.5, which neither parent is, passed from the
+  chromosomes alone (phase 6).
 - Held-out probes (every fifth, never imitated; six of them): 17 to 50% per parent for the delivered children
   except Mim x Lull, whose six all read as the plain species. Six lines are too few to say more than that
   nothing was only memorized.
@@ -806,4 +806,79 @@ villager and were replaced.
 - Experience is slow to start: a villager needs six speaking turns before its baseline is used, and three of
   the six did not get there in a day.
 - The drift test is one pair and one run.
+
+## Phase 6: genetics in the village
+
+Code: `village/genetics/life.py` (fitness, selection, the pregnancy spread between turns, birth, retirement,
+the species swap), `chromosome.py` (the operators), `birth.py`, `village/runtime.py` (a village put together,
+saved and resumed; `python -m village`); `scripts/phase6_genetics.py`; `tests/test_life.py`,
+`tests/test_genetics.py`.
+
+### What was built
+
+- **Fitness**, every village day at midnight: half how well the villager met its needs (the day's mean), 30%
+  how the others feel about it (their affinity toward it), 20% its language health; 0 if its last check failed.
+- **Selection.** The fitter half is eligible. A pair forms when two eligible villagers with mutual affinity
+  have both chosen `propose_family`, no child is on the way and the last birth is far enough back. A proposal
+  nobody returns within a day is a refusal, and an experience like any other.
+- **The chromosome** is recomputed from each villager's current bias: what it became in life is what it
+  passes on. Genes are (depth band, theme) blocks; crossover takes A's block, B's block or a blend, neighbouring
+  bands of a theme travelling together, each parent at least a third; mutation is noise on a few genes or a
+  gene copied from the consensus.
+- **Wisdom of Crowds.** The consensus chromosome is the mean of the fittest half: logged every day, shown on
+  the page, a mutation source at birth, and switchable (`--no-woc`).
+- **Premature convergence.** When the mean pairwise cosine of the village's chromosomes passes 0.85 the next
+  birth mutates three times as many genes.
+- **The pregnancy** runs between the villagers' turns, one chunk of GPU work every six turns: record both
+  parents (chromosome, push per depth band, what they say back to the thirty probes), choose the species, read
+  the plain species, nature, then gestation with the family resemblance test.
+- **Birth and retirement.** The parent with the lower fitness retires (the older on a tie): its chromosome,
+  bias with the whole change log, memories and relationships go to the run's archive. The child takes its
+  home and starts with no memories except who its parents are.
+- **The species swap.** The child's species is the retiring parent's (60%), the other parent's (20%) or one
+  of the roster that is not in the village (20%, if 7 GB of the card are free). A new species is loaded next to
+  the others while the village goes on; a species nobody is left of is unloaded at the birth.
+- **Saved and resumed**: world, memories (a consistent copy at every save), biases, baselines, fitness,
+  lineage, the archive. A pregnancy interrupted by a save starts over.
+
+### What was measured
+
+In the village of phase 5, continued from its save (`phase6_genetics.py family`):
+
+| | parents | child | species | picked as A / B / plain | acting | how | turns taken meanwhile | gestation |
+|---|---|---|---|---|---|---|---|---|
+| day 2 | Suni (gemma) x Mim (bolt) | Nib | bolt, the retiring parent's | 33% / 53% / 13% | 97% valid, 83% fitting (plain 61%) | nature alone: direct cross with Mim | 73 | 68 s |
+| day 3 | Suni (gemma) x Pip (wepocket) | Faye | qwen35, new to the village | 43% / 30% / 27% | 100% valid, 100% fitting (plain 86%) | nature alone: the chromosomes | 60 | 65 s |
+
+- **Fitness after day 1**: Pip 0.77, Suni 0.74, Mim 0.65, Tink 0.63, Lull 0.62, Gruff 0.55 (needs 0.45 to
+  0.82; how others feel 0.25 for Gruff, whom Suni had come to dislike, to 0.75 for Mim). The six chromosomes
+  are nearly orthogonal (mean pairwise cosine 0.007): no convergence to guard against yet.
+- **The first birth**: Mim retired (the lower fitness of the two) and was archived; Nib took its home. What
+  Nib says: "Good morning! I hope you don't mind me being here. How are you doing today?" (Mim's apologies,
+  Suni's greeting).
+- **The swap**: Qwen3.5 was loaded as a seventh model in 13 s while the village ran (26 GB of the card in
+  use); at the birth Suni retired and Gemma, with nobody left of it, was unloaded. Two of the mutated genes
+  came from the consensus.
+- The village kept moving: 73 and 60 villager turns were taken during the two pregnancies, which took 5.4 and
+  3.5 minutes of wall time for about a minute of gestation each.
+- Resuming works: both runs started from the previous run's save, the second with a villager born in the first.
+
+### Changed from the plan
+
+- **Nobody proposes.** In a village day and a half no two villagers both chose `propose_family`: small models
+  seldom pick a tool no need points to. Both pairs above were arranged by the test script (the two fittest who
+  liked each other most), and it says so in its report. The village now has the same fallback as a setting
+  (`arrange_after_days`, default 2; 0 turns it off): when nobody has proposed for that long, the two eligible
+  villagers with the highest mutual affinity are paired, if they hold any, and the event says it was arranged.
+- The retiring parent stays in the village until the birth, and a new species is loaded next to the others
+  rather than after unloading the parent: there is room (phase 0), and a failed pregnancy then costs nobody
+  their place.
+
+### Not working / open
+
+- Two births, both arranged, both passing by nature alone: the nurture path (weighing and imitation between
+  turns) has run outside the village (phase 3c) and not yet inside it.
+- Fitness has been computed once. Whether the fitter really are the ones who reproduce, and what the
+  consensus does over generations, needs many village days (phase 8 says how far that got).
+- Pip was eligible and a parent while showing almost nothing of its seed: fitness rewards keeping oneself fed.
 
