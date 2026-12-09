@@ -8,8 +8,8 @@ and `bench/history.jsonl`.
 |---|---|
 | 0 Bring-up | done (2026-12-08); revised the same day: memory layout changed, roster rebuilt from 52 measured models |
 | 1 Steering core | done (2026-12-08) |
-| 2 Shared space | next |
-| 3 Imitation, founders, resemblance test | |
+| 2 Shared space | done (2026-12-08) |
+| 3 Imitation, founders, resemblance test | next |
 | 4 Headless world | |
 | 5 Experience changes neurons | |
 | 6 Genetics in the village | |
@@ -305,3 +305,74 @@ units than the other families', so a recipe sized for Qwen is far too strong on 
   exists in the hook and is phase 3 work.
 - The site of Gemma nearest the output still reads 1.26 at a small push after calibration (the probe text
   and the test text differ); the last few sites are outside the band phase 3 will use.
+
+## Phase 2: shared space
+
+Code: `village/shared_space/` (`themes.py`, `anchors.jsonl`, `space.py`), `scripts/build_anchors.py`,
+`scripts/phase2_shared_space.py`. Results: `bench/shared_space/report.md` (every pair), `quality.json`,
+`site_maps.json`.
+
+### What was built
+
+- **Anchor corpus**: 3,000 short lines of speech, 125 in each of 24 themes (greeting, comfort, conflict,
+  humour, food, refusal ...). 1,941 are single utterances from allenai/soda (CC BY 4.0), sorted into themes by
+  the orchestrator; 1,059 were written by the orchestrator to fill the themes SODA is thin on (teasing 94,
+  humour 63, play 58), each batch in a different voice.
+- **Every species reads every anchor** as its own turn after one fixed neutral line, with no personality
+  bias; the mean residual per site is kept (float16, 5 GB for ten species, outside git; 15-85 s per species).
+- **Coordinates, translation, site matching, chromosome** (`space.py`). Anchors are split 80 / 10 / 10: fit,
+  choose (ridge strength, site matching), report.
+
+### What was measured
+
+Directions translated are differences between two held-out anchors' activations; the score is the cosine
+with the difference the same two anchors really have in the target species.
+
+| pairs | cosine, site to matched site | a persona-like field through the chromosome |
+|---|---|---|
+| the same species | 0.96 (0.95 - 0.97) | 0.97 |
+| two species of one architecture (30 ordered pairs) | 0.93 (0.87 - 0.97) | 0.97 |
+| **two architectures (60 ordered pairs)** | **0.85 (0.81 - 0.88)** | **0.95 (0.93 - 0.96)** |
+| chance (the wrong direction) | 0.00 | |
+
+- Across architectures the right direction is the nearest of 300 for at least 99.6% of the held-out
+  directions, in every pair. No pair is weak: the weakest are Gemma 4 into Qwen3.5 (0.81), the strongest
+  Qwen3.5 into Gemma 4 (0.88).
+- Quality is flat across depth: 0.86, 0.86, 0.85, 0.84 for the four bands.
+- "A persona-like field through the chromosome": at every site, the mean of the held-out *excitement*
+  anchors minus the mean of the *tiredness* ones; encoded as a chromosome in the source (four depth bands),
+  expressed in the target, compared with the target's own field for the same two themes. This is the path a
+  parent's persona takes into a child of another species, without any model in the loop.
+
+### Changed from the plan
+
+1. **The coordinates are "mix", not the brief's "profile".** The brief describes a direction by how it
+   lines up with each anchor (p = A v) and decodes by solving for the direction with the same profile. That
+   is exact only when two spaces are rotations of each other. Its dual describes a direction as a weighted
+   mix of anchor activations (c = (A A^T + l)^-1 A v) and decodes by mixing the target's activations of the
+   same anchors (u = A'^T c): ridge regression from one space to the other. Both are implemented and were
+   measured on every pair:
+
+   | pairs | mix | profile |
+   |---|---|---|
+   | the same species | 0.96 | 0.93 |
+   | one architecture | 0.93 | 0.83 |
+   | two architectures | 0.85 | 0.59 |
+
+   A chromosome is still one number per anchor per depth band, grouped by theme; the number now says how
+   much of that anchor is in the direction rather than how much the direction lines up with it.
+2. **The ridge strength is chosen across architectures, not at home.** Chosen by how well a species brings
+   its own directions back, the weakest ridge always wins (0.994 at home) and translation across
+   architectures is then 0.74; chosen on twelve cross-architecture pairs it is a hundred times stronger and
+   translation is 0.85 (0.003: 0.71, 0.03: 0.80, 0.1: 0.83, 0.3: 0.84, 1.0: 0.83 on the choosing anchors).
+3. **Themes are assigned, not clustered.** The 24 themes are named in advance and the orchestrator sorts
+   lines into them, so a gene has a name a person can read ("conflict, depth band 3").
+
+### Not working / open
+
+- This phase measures directions, not behaviour: that a translated direction *steers* the target species
+  the same way is phase 3's question (and the behaviour test of section 10).
+- Site matching collapses onto a few target sites (Ministral's sites 11-16 all match Gemma's site 22). It
+  does not hurt the scores; the chromosome averages over depth bands anyway.
+- The persona-field test uses two themes whose other anchors helped fit the map. It shows the chromosome
+  path works for a theme-shaped direction; a real persona is phase 3.

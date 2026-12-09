@@ -1,0 +1,4024 @@
+{
+ "alpha_sweep": {
+  "mix": {
+   "0.003": 0.7065,
+   "0.03": 0.8019,
+   "0.1": 0.8273,
+   "0.3": 0.8355,
+   "1.0": 0.8283
+  },
+  "profile": {
+   "0.003": 0.1089,
+   "0.03": 0.2126,
+   "0.1": 0.3068,
+   "0.3": 0.4167,
+   "1.0": 0.5396
+  }
+ },
+ "alphas": {
+  "mix": 0.3,
+  "profile": 1.0
+ },
+ "pairs": {
+  "gemma>gemma": {
+   "same_architecture": true,
+   "same_species": true,
+   "mix": {
+    "cos": 0.968,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.978,
+     0.968,
+     0.967,
+     0.96
+    ],
+    "persona_cos": 0.971,
+    "persona_by_band": [
+     0.969,
+     0.974,
+     0.97,
+     0.971
+    ]
+   },
+   "profile": {
+    "cos": 0.944,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.957,
+     0.943,
+     0.943,
+     0.934
+    ],
+    "persona_cos": 0.859,
+    "persona_by_band": [
+     0.82,
+     0.856,
+     0.838,
+     0.924
+    ]
+   }
+  },
+  "gemma>ministral": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.824,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.817,
+     0.821,
+     0.829,
+     0.83
+    ],
+    "persona_cos": 0.942,
+    "persona_by_band": [
+     0.935,
+     0.951,
+     0.949,
+     0.933
+    ]
+   },
+   "profile": {
+    "cos": 0.516,
+    "top1": 0.999,
+    "chance": -0.001,
+    "by_band": [
+     0.583,
+     0.537,
+     0.49,
+     0.454
+    ],
+    "persona_cos": 0.647,
+    "persona_by_band": [
+     0.735,
+     0.73,
+     0.573,
+     0.548
+    ]
+   }
+  },
+  "gemma>s5": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.809,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.805,
+     0.81,
+     0.815,
+     0.806
+    ],
+    "persona_cos": 0.933,
+    "persona_by_band": [
+     0.931,
+     0.944,
+     0.937,
+     0.92
+    ]
+   },
+   "profile": {
+    "cos": 0.537,
+    "top1": 0.998,
+    "chance": -0.002,
+    "by_band": [
+     0.591,
+     0.557,
+     0.531,
+     0.471
+    ],
+    "persona_cos": 0.669,
+    "persona_by_band": [
+     0.746,
+     0.753,
+     0.609,
+     0.544
+    ]
+   }
+  },
+  "gemma>bolt": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.966,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.978,
+     0.967,
+     0.963,
+     0.954
+    ],
+    "persona_cos": 0.97,
+    "persona_by_band": [
+     0.969,
+     0.974,
+     0.969,
+     0.967
+    ]
+   },
+   "profile": {
+    "cos": 0.926,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.957,
+     0.939,
+     0.923,
+     0.884
+    ],
+    "persona_cos": 0.846,
+    "persona_by_band": [
+     0.82,
+     0.854,
+     0.821,
+     0.888
+    ]
+   }
+  },
+  "gemma>granite41": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.839,
+    "top1": 0.999,
+    "chance": -0.003,
+    "by_band": [
+     0.843,
+     0.836,
+     0.843,
+     0.832
+    ],
+    "persona_cos": 0.948,
+    "persona_by_band": [
+     0.95,
+     0.945,
+     0.955,
+     0.944
+    ]
+   },
+   "profile": {
+    "cos": 0.541,
+    "top1": 0.998,
+    "chance": -0.002,
+    "by_band": [
+     0.593,
+     0.546,
+     0.542,
+     0.483
+    ],
+    "persona_cos": 0.649,
+    "persona_by_band": [
+     0.639,
+     0.737,
+     0.633,
+     0.574
+    ]
+   }
+  },
+  "gemma>wepocket": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.849,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.834,
+     0.854,
+     0.857,
+     0.852
+    ],
+    "persona_cos": 0.953,
+    "persona_by_band": [
+     0.94,
+     0.96,
+     0.96,
+     0.955
+    ]
+   },
+   "profile": {
+    "cos": 0.577,
+    "top1": 0.998,
+    "chance": -0.002,
+    "by_band": [
+     0.621,
+     0.595,
+     0.573,
+     0.52
+    ],
+    "persona_cos": 0.7,
+    "persona_by_band": [
+     0.765,
+     0.792,
+     0.643,
+     0.573
+    ]
+   }
+  },
+  "gemma>qwen-agent": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.833,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.819,
+     0.837,
+     0.842,
+     0.836
+    ],
+    "persona_cos": 0.949,
+    "persona_by_band": [
+     0.935,
+     0.956,
+     0.956,
+     0.948
+    ]
+   },
+   "profile": {
+    "cos": 0.561,
+    "top1": 0.998,
+    "chance": -0.002,
+    "by_band": [
+     0.608,
+     0.58,
+     0.556,
+     0.501
+    ],
+    "persona_cos": 0.686,
+    "persona_by_band": [
+     0.755,
+     0.776,
+     0.627,
+     0.56
+    ]
+   }
+  },
+  "gemma>qwen35": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.833,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.819,
+     0.838,
+     0.84,
+     0.835
+    ],
+    "persona_cos": 0.949,
+    "persona_by_band": [
+     0.935,
+     0.956,
+     0.957,
+     0.949
+    ]
+   },
+   "profile": {
+    "cos": 0.561,
+    "top1": 0.998,
+    "chance": -0.002,
+    "by_band": [
+     0.607,
+     0.579,
+     0.555,
+     0.502
+    ],
+    "persona_cos": 0.686,
+    "persona_by_band": [
+     0.754,
+     0.775,
+     0.629,
+     0.558
+    ]
+   }
+  },
+  "gemma>neohorse": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.825,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.815,
+     0.828,
+     0.831,
+     0.825
+    ],
+    "persona_cos": 0.944,
+    "persona_by_band": [
+     0.933,
+     0.952,
+     0.95,
+     0.941
+    ]
+   },
+   "profile": {
+    "cos": 0.553,
+    "top1": 0.998,
+    "chance": -0.002,
+    "by_band": [
+     0.603,
+     0.571,
+     0.545,
+     0.491
+    ],
+    "persona_cos": 0.683,
+    "persona_by_band": [
+     0.749,
+     0.77,
+     0.626,
+     0.56
+    ]
+   }
+  },
+  "gemma>qwen-dist": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.84,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.823,
+     0.845,
+     0.849,
+     0.844
+    ],
+    "persona_cos": 0.95,
+    "persona_by_band": [
+     0.936,
+     0.959,
+     0.958,
+     0.949
+    ]
+   },
+   "profile": {
+    "cos": 0.57,
+    "top1": 0.998,
+    "chance": -0.002,
+    "by_band": [
+     0.612,
+     0.592,
+     0.563,
+     0.512
+    ],
+    "persona_cos": 0.698,
+    "persona_by_band": [
+     0.753,
+     0.787,
+     0.642,
+     0.586
+    ]
+   }
+  },
+  "ministral>gemma": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.877,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.909,
+     0.892,
+     0.863,
+     0.845
+    ],
+    "persona_cos": 0.941,
+    "persona_by_band": [
+     0.96,
+     0.953,
+     0.935,
+     0.918
+    ]
+   },
+   "profile": {
+    "cos": 0.598,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.678,
+     0.651,
+     0.522,
+     0.541
+    ],
+    "persona_cos": 0.686,
+    "persona_by_band": [
+     0.733,
+     0.713,
+     0.612,
+     0.687
+    ]
+   }
+  },
+  "ministral>ministral": {
+   "same_architecture": true,
+   "same_species": true,
+   "mix": {
+    "cos": 0.954,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.951,
+     0.951,
+     0.956,
+     0.958
+    ],
+    "persona_cos": 0.974,
+    "persona_by_band": [
+     0.963,
+     0.976,
+     0.979,
+     0.977
+    ]
+   },
+   "profile": {
+    "cos": 0.927,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.922,
+     0.923,
+     0.93,
+     0.933
+    ],
+    "persona_cos": 0.916,
+    "persona_by_band": [
+     0.878,
+     0.925,
+     0.921,
+     0.941
+    ]
+   }
+  },
+  "ministral>s5": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.832,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.851,
+     0.832,
+     0.825,
+     0.82
+    ],
+    "persona_cos": 0.936,
+    "persona_by_band": [
+     0.941,
+     0.946,
+     0.935,
+     0.919
+    ]
+   },
+   "profile": {
+    "cos": 0.6,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.698,
+     0.631,
+     0.534,
+     0.539
+    ],
+    "persona_cos": 0.722,
+    "persona_by_band": [
+     0.784,
+     0.769,
+     0.651,
+     0.668
+    ]
+   }
+  },
+  "ministral>bolt": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.876,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.909,
+     0.892,
+     0.861,
+     0.844
+    ],
+    "persona_cos": 0.938,
+    "persona_by_band": [
+     0.96,
+     0.953,
+     0.932,
+     0.908
+    ]
+   },
+   "profile": {
+    "cos": 0.597,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.678,
+     0.651,
+     0.521,
+     0.536
+    ],
+    "persona_cos": 0.683,
+    "persona_by_band": [
+     0.734,
+     0.712,
+     0.61,
+     0.678
+    ]
+   }
+  },
+  "ministral>granite41": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.872,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.889,
+     0.876,
+     0.868,
+     0.856
+    ],
+    "persona_cos": 0.954,
+    "persona_by_band": [
+     0.958,
+     0.955,
+     0.956,
+     0.947
+    ]
+   },
+   "profile": {
+    "cos": 0.627,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.718,
+     0.658,
+     0.567,
+     0.566
+    ],
+    "persona_cos": 0.723,
+    "persona_by_band": [
+     0.703,
+     0.782,
+     0.71,
+     0.693
+    ]
+   }
+  },
+  "ministral>wepocket": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.873,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.875,
+     0.877,
+     0.872,
+     0.868
+    ],
+    "persona_cos": 0.958,
+    "persona_by_band": [
+     0.95,
+     0.962,
+     0.962,
+     0.959
+    ]
+   },
+   "profile": {
+    "cos": 0.648,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.729,
+     0.685,
+     0.585,
+     0.594
+    ],
+    "persona_cos": 0.736,
+    "persona_by_band": [
+     0.805,
+     0.795,
+     0.655,
+     0.668
+    ]
+   }
+  },
+  "ministral>qwen-agent": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.856,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.863,
+     0.856,
+     0.854,
+     0.85
+    ],
+    "persona_cos": 0.949,
+    "persona_by_band": [
+     0.945,
+     0.956,
+     0.954,
+     0.942
+    ]
+   },
+   "profile": {
+    "cos": 0.626,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.714,
+     0.66,
+     0.56,
+     0.569
+    ],
+    "persona_cos": 0.721,
+    "persona_by_band": [
+     0.794,
+     0.782,
+     0.638,
+     0.649
+    ]
+   }
+  },
+  "ministral>qwen35": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.855,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.863,
+     0.857,
+     0.852,
+     0.849
+    ],
+    "persona_cos": 0.949,
+    "persona_by_band": [
+     0.944,
+     0.956,
+     0.954,
+     0.942
+    ]
+   },
+   "profile": {
+    "cos": 0.624,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.713,
+     0.66,
+     0.558,
+     0.565
+    ],
+    "persona_cos": 0.716,
+    "persona_by_band": [
+     0.792,
+     0.779,
+     0.631,
+     0.639
+    ]
+   }
+  },
+  "ministral>neohorse": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.848,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.86,
+     0.849,
+     0.842,
+     0.839
+    ],
+    "persona_cos": 0.945,
+    "persona_by_band": [
+     0.943,
+     0.952,
+     0.95,
+     0.935
+    ]
+   },
+   "profile": {
+    "cos": 0.616,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.71,
+     0.65,
+     0.548,
+     0.556
+    ],
+    "persona_cos": 0.717,
+    "persona_by_band": [
+     0.79,
+     0.773,
+     0.638,
+     0.647
+    ]
+   }
+  },
+  "ministral>qwen-dist": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.861,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.866,
+     0.864,
+     0.86,
+     0.856
+    ],
+    "persona_cos": 0.952,
+    "persona_by_band": [
+     0.945,
+     0.959,
+     0.957,
+     0.945
+    ]
+   },
+   "profile": {
+    "cos": 0.634,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.72,
+     0.67,
+     0.57,
+     0.578
+    ],
+    "persona_cos": 0.738,
+    "persona_by_band": [
+     0.797,
+     0.791,
+     0.663,
+     0.683
+    ]
+   }
+  },
+  "s5>gemma": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.868,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.898,
+     0.877,
+     0.856,
+     0.832
+    ],
+    "persona_cos": 0.933,
+    "persona_by_band": [
+     0.956,
+     0.95,
+     0.93,
+     0.898
+    ]
+   },
+   "profile": {
+    "cos": 0.61,
+    "top1": 0.999,
+    "chance": -0.002,
+    "by_band": [
+     0.668,
+     0.641,
+     0.57,
+     0.547
+    ],
+    "persona_cos": 0.685,
+    "persona_by_band": [
+     0.727,
+     0.714,
+     0.655,
+     0.643
+    ]
+   }
+  },
+  "s5>ministral": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.835,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.845,
+     0.829,
+     0.837,
+     0.83
+    ],
+    "persona_cos": 0.944,
+    "persona_by_band": [
+     0.941,
+     0.948,
+     0.949,
+     0.936
+    ]
+   },
+   "profile": {
+    "cos": 0.588,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.673,
+     0.614,
+     0.538,
+     0.51
+    ],
+    "persona_cos": 0.699,
+    "persona_by_band": [
+     0.771,
+     0.75,
+     0.651,
+     0.623
+    ]
+   }
+  },
+  "s5>s5": {
+   "same_architecture": true,
+   "same_species": true,
+   "mix": {
+    "cos": 0.953,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.95,
+     0.954,
+     0.956,
+     0.952
+    ],
+    "persona_cos": 0.97,
+    "persona_by_band": [
+     0.958,
+     0.975,
+     0.975,
+     0.973
+    ]
+   },
+   "profile": {
+    "cos": 0.922,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.917,
+     0.923,
+     0.927,
+     0.921
+    ],
+    "persona_cos": 0.919,
+    "persona_by_band": [
+     0.873,
+     0.934,
+     0.933,
+     0.943
+    ]
+   }
+  },
+  "s5>bolt": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.867,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.898,
+     0.876,
+     0.855,
+     0.83
+    ],
+    "persona_cos": 0.931,
+    "persona_by_band": [
+     0.956,
+     0.95,
+     0.928,
+     0.891
+    ]
+   },
+   "profile": {
+    "cos": 0.608,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.668,
+     0.641,
+     0.567,
+     0.54
+    ],
+    "persona_cos": 0.682,
+    "persona_by_band": [
+     0.728,
+     0.713,
+     0.653,
+     0.634
+    ]
+   }
+  },
+  "s5>granite41": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.857,
+    "top1": 0.998,
+    "chance": -0.003,
+    "by_band": [
+     0.874,
+     0.86,
+     0.855,
+     0.835
+    ],
+    "persona_cos": 0.949,
+    "persona_by_band": [
+     0.956,
+     0.949,
+     0.955,
+     0.937
+    ]
+   },
+   "profile": {
+    "cos": 0.618,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.689,
+     0.647,
+     0.581,
+     0.537
+    ],
+    "persona_cos": 0.693,
+    "persona_by_band": [
+     0.674,
+     0.773,
+     0.689,
+     0.63
+    ]
+   }
+  },
+  "s5>wepocket": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.9,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.915,
+     0.904,
+     0.897,
+     0.88
+    ],
+    "persona_cos": 0.964,
+    "persona_by_band": [
+     0.958,
+     0.968,
+     0.968,
+     0.961
+    ]
+   },
+   "profile": {
+    "cos": 0.737,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.825,
+     0.766,
+     0.693,
+     0.646
+    ],
+    "persona_cos": 0.794,
+    "persona_by_band": [
+     0.848,
+     0.843,
+     0.762,
+     0.707
+    ]
+   }
+  },
+  "s5>qwen-agent": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.889,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.908,
+     0.891,
+     0.885,
+     0.869
+    ],
+    "persona_cos": 0.956,
+    "persona_by_band": [
+     0.953,
+     0.963,
+     0.961,
+     0.948
+    ]
+   },
+   "profile": {
+    "cos": 0.731,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.822,
+     0.758,
+     0.685,
+     0.638
+    ],
+    "persona_cos": 0.796,
+    "persona_by_band": [
+     0.843,
+     0.842,
+     0.773,
+     0.71
+    ]
+   }
+  },
+  "s5>qwen35": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.889,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.908,
+     0.891,
+     0.884,
+     0.868
+    ],
+    "persona_cos": 0.957,
+    "persona_by_band": [
+     0.952,
+     0.963,
+     0.961,
+     0.95
+    ]
+   },
+   "profile": {
+    "cos": 0.73,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.821,
+     0.757,
+     0.683,
+     0.637
+    ],
+    "persona_cos": 0.791,
+    "persona_by_band": [
+     0.842,
+     0.839,
+     0.766,
+     0.704
+    ]
+   }
+  },
+  "s5>neohorse": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.882,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.905,
+     0.882,
+     0.875,
+     0.861
+    ],
+    "persona_cos": 0.954,
+    "persona_by_band": [
+     0.951,
+     0.96,
+     0.958,
+     0.946
+    ]
+   },
+   "profile": {
+    "cos": 0.722,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.817,
+     0.744,
+     0.674,
+     0.632
+    ],
+    "persona_cos": 0.791,
+    "persona_by_band": [
+     0.839,
+     0.833,
+     0.767,
+     0.708
+    ]
+   }
+  },
+  "s5>qwen-dist": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.896,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.911,
+     0.898,
+     0.893,
+     0.878
+    ],
+    "persona_cos": 0.959,
+    "persona_by_band": [
+     0.953,
+     0.966,
+     0.963,
+     0.953
+    ]
+   },
+   "profile": {
+    "cos": 0.745,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.826,
+     0.77,
+     0.706,
+     0.659
+    ],
+    "persona_cos": 0.813,
+    "persona_by_band": [
+     0.842,
+     0.847,
+     0.8,
+     0.751
+    ]
+   }
+  },
+  "bolt>gemma": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.966,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.978,
+     0.967,
+     0.963,
+     0.954
+    ],
+    "persona_cos": 0.97,
+    "persona_by_band": [
+     0.969,
+     0.974,
+     0.97,
+     0.968
+    ]
+   },
+   "profile": {
+    "cos": 0.926,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.957,
+     0.938,
+     0.922,
+     0.886
+    ],
+    "persona_cos": 0.849,
+    "persona_by_band": [
+     0.819,
+     0.854,
+     0.831,
+     0.894
+    ]
+   }
+  },
+  "bolt>ministral": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.823,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.817,
+     0.821,
+     0.828,
+     0.827
+    ],
+    "persona_cos": 0.942,
+    "persona_by_band": [
+     0.935,
+     0.951,
+     0.949,
+     0.933
+    ]
+   },
+   "profile": {
+    "cos": 0.515,
+    "top1": 0.999,
+    "chance": -0.001,
+    "by_band": [
+     0.583,
+     0.535,
+     0.488,
+     0.455
+    ],
+    "persona_cos": 0.646,
+    "persona_by_band": [
+     0.735,
+     0.726,
+     0.575,
+     0.55
+    ]
+   }
+  },
+  "bolt>s5": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.808,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.805,
+     0.81,
+     0.814,
+     0.804
+    ],
+    "persona_cos": 0.933,
+    "persona_by_band": [
+     0.931,
+     0.944,
+     0.936,
+     0.919
+    ]
+   },
+   "profile": {
+    "cos": 0.536,
+    "top1": 0.999,
+    "chance": -0.002,
+    "by_band": [
+     0.591,
+     0.554,
+     0.527,
+     0.471
+    ],
+    "persona_cos": 0.672,
+    "persona_by_band": [
+     0.746,
+     0.75,
+     0.616,
+     0.551
+    ]
+   }
+  },
+  "bolt>bolt": {
+   "same_architecture": true,
+   "same_species": true,
+   "mix": {
+    "cos": 0.968,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.978,
+     0.968,
+     0.967,
+     0.96
+    ],
+    "persona_cos": 0.97,
+    "persona_by_band": [
+     0.969,
+     0.974,
+     0.969,
+     0.969
+    ]
+   },
+   "profile": {
+    "cos": 0.944,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.957,
+     0.943,
+     0.943,
+     0.934
+    ],
+    "persona_cos": 0.857,
+    "persona_by_band": [
+     0.82,
+     0.854,
+     0.833,
+     0.923
+    ]
+   }
+  },
+  "bolt>granite41": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.837,
+    "top1": 0.999,
+    "chance": -0.003,
+    "by_band": [
+     0.843,
+     0.835,
+     0.842,
+     0.829
+    ],
+    "persona_cos": 0.948,
+    "persona_by_band": [
+     0.95,
+     0.945,
+     0.954,
+     0.943
+    ]
+   },
+   "profile": {
+    "cos": 0.538,
+    "top1": 0.999,
+    "chance": -0.002,
+    "by_band": [
+     0.593,
+     0.544,
+     0.537,
+     0.479
+    ],
+    "persona_cos": 0.647,
+    "persona_by_band": [
+     0.639,
+     0.734,
+     0.632,
+     0.571
+    ]
+   }
+  },
+  "bolt>wepocket": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.848,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.834,
+     0.854,
+     0.856,
+     0.849
+    ],
+    "persona_cos": 0.953,
+    "persona_by_band": [
+     0.94,
+     0.96,
+     0.959,
+     0.955
+    ]
+   },
+   "profile": {
+    "cos": 0.575,
+    "top1": 0.999,
+    "chance": -0.002,
+    "by_band": [
+     0.621,
+     0.593,
+     0.569,
+     0.516
+    ],
+    "persona_cos": 0.703,
+    "persona_by_band": [
+     0.765,
+     0.792,
+     0.651,
+     0.581
+    ]
+   }
+  },
+  "bolt>qwen-agent": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.832,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.819,
+     0.836,
+     0.841,
+     0.832
+    ],
+    "persona_cos": 0.949,
+    "persona_by_band": [
+     0.935,
+     0.956,
+     0.956,
+     0.947
+    ]
+   },
+   "profile": {
+    "cos": 0.558,
+    "top1": 0.999,
+    "chance": -0.002,
+    "by_band": [
+     0.608,
+     0.578,
+     0.551,
+     0.497
+    ],
+    "persona_cos": 0.688,
+    "persona_by_band": [
+     0.755,
+     0.775,
+     0.634,
+     0.562
+    ]
+   }
+  },
+  "bolt>qwen35": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.832,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.819,
+     0.837,
+     0.839,
+     0.832
+    ],
+    "persona_cos": 0.949,
+    "persona_by_band": [
+     0.935,
+     0.956,
+     0.957,
+     0.948
+    ]
+   },
+   "profile": {
+    "cos": 0.558,
+    "top1": 0.999,
+    "chance": -0.002,
+    "by_band": [
+     0.607,
+     0.578,
+     0.551,
+     0.498
+    ],
+    "persona_cos": 0.689,
+    "persona_by_band": [
+     0.754,
+     0.775,
+     0.638,
+     0.563
+    ]
+   }
+  },
+  "bolt>neohorse": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.824,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.815,
+     0.828,
+     0.83,
+     0.822
+    ],
+    "persona_cos": 0.944,
+    "persona_by_band": [
+     0.933,
+     0.953,
+     0.95,
+     0.94
+    ]
+   },
+   "profile": {
+    "cos": 0.55,
+    "top1": 0.999,
+    "chance": -0.002,
+    "by_band": [
+     0.603,
+     0.569,
+     0.541,
+     0.488
+    ],
+    "persona_cos": 0.686,
+    "persona_by_band": [
+     0.749,
+     0.77,
+     0.634,
+     0.566
+    ]
+   }
+  },
+  "bolt>qwen-dist": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.839,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.823,
+     0.845,
+     0.848,
+     0.84
+    ],
+    "persona_cos": 0.95,
+    "persona_by_band": [
+     0.936,
+     0.959,
+     0.958,
+     0.948
+    ]
+   },
+   "profile": {
+    "cos": 0.567,
+    "top1": 0.999,
+    "chance": -0.002,
+    "by_band": [
+     0.612,
+     0.59,
+     0.559,
+     0.508
+    ],
+    "persona_cos": 0.7,
+    "persona_by_band": [
+     0.753,
+     0.786,
+     0.649,
+     0.589
+    ]
+   }
+  },
+  "granite41>gemma": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.872,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.891,
+     0.887,
+     0.862,
+     0.843
+    ],
+    "persona_cos": 0.942,
+    "persona_by_band": [
+     0.952,
+     0.95,
+     0.938,
+     0.928
+    ]
+   },
+   "profile": {
+    "cos": 0.567,
+    "top1": 0.928,
+    "chance": -0.002,
+    "by_band": [
+     0.474,
+     0.654,
+     0.584,
+     0.558
+    ],
+    "persona_cos": 0.552,
+    "persona_by_band": [
+     0.217,
+     0.67,
+     0.663,
+     0.66
+    ]
+   }
+  },
+  "granite41>ministral": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.846,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.852,
+     0.841,
+     0.845,
+     0.845
+    ],
+    "persona_cos": 0.947,
+    "persona_by_band": [
+     0.937,
+     0.953,
+     0.952,
+     0.946
+    ]
+   },
+   "profile": {
+    "cos": 0.559,
+    "top1": 0.932,
+    "chance": -0.002,
+    "by_band": [
+     0.483,
+     0.64,
+     0.574,
+     0.536
+    ],
+    "persona_cos": 0.576,
+    "persona_by_band": [
+     0.217,
+     0.738,
+     0.71,
+     0.64
+    ]
+   }
+  },
+  "granite41>s5": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.827,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.836,
+     0.831,
+     0.825,
+     0.816
+    ],
+    "persona_cos": 0.934,
+    "persona_by_band": [
+     0.933,
+     0.945,
+     0.934,
+     0.923
+    ]
+   },
+   "profile": {
+    "cos": 0.56,
+    "top1": 0.932,
+    "chance": -0.002,
+    "by_band": [
+     0.469,
+     0.641,
+     0.585,
+     0.545
+    ],
+    "persona_cos": 0.559,
+    "persona_by_band": [
+     0.194,
+     0.741,
+     0.698,
+     0.633
+    ]
+   }
+  },
+  "granite41>bolt": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.871,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.891,
+     0.886,
+     0.86,
+     0.84
+    ],
+    "persona_cos": 0.941,
+    "persona_by_band": [
+     0.952,
+     0.951,
+     0.936,
+     0.925
+    ]
+   },
+   "profile": {
+    "cos": 0.564,
+    "top1": 0.928,
+    "chance": -0.002,
+    "by_band": [
+     0.474,
+     0.654,
+     0.581,
+     0.547
+    ],
+    "persona_cos": 0.549,
+    "persona_by_band": [
+     0.217,
+     0.668,
+     0.661,
+     0.651
+    ]
+   }
+  },
+  "granite41>granite41": {
+   "same_architecture": true,
+   "same_species": true,
+   "mix": {
+    "cos": 0.961,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.96,
+     0.963,
+     0.965,
+     0.956
+    ],
+    "persona_cos": 0.977,
+    "persona_by_band": [
+     0.972,
+     0.978,
+     0.983,
+     0.976
+    ]
+   },
+   "profile": {
+    "cos": 0.935,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.935,
+     0.938,
+     0.941,
+     0.928
+    ],
+    "persona_cos": 0.816,
+    "persona_by_band": [
+     0.481,
+     0.944,
+     0.943,
+     0.923
+    ]
+   }
+  },
+  "granite41>wepocket": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.866,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.857,
+     0.872,
+     0.87,
+     0.864
+    ],
+    "persona_cos": 0.955,
+    "persona_by_band": [
+     0.942,
+     0.96,
+     0.959,
+     0.959
+    ]
+   },
+   "profile": {
+    "cos": 0.601,
+    "top1": 0.932,
+    "chance": -0.002,
+    "by_band": [
+     0.489,
+     0.682,
+     0.633,
+     0.605
+    ],
+    "persona_cos": 0.574,
+    "persona_by_band": [
+     0.199,
+     0.76,
+     0.714,
+     0.655
+    ]
+   }
+  },
+  "granite41>qwen-agent": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.85,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.847,
+     0.852,
+     0.853,
+     0.849
+    ],
+    "persona_cos": 0.948,
+    "persona_by_band": [
+     0.937,
+     0.954,
+     0.954,
+     0.947
+    ]
+   },
+   "profile": {
+    "cos": 0.583,
+    "top1": 0.931,
+    "chance": -0.002,
+    "by_band": [
+     0.48,
+     0.66,
+     0.611,
+     0.585
+    ],
+    "persona_cos": 0.56,
+    "persona_by_band": [
+     0.194,
+     0.746,
+     0.692,
+     0.639
+    ]
+   }
+  },
+  "granite41>qwen35": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.849,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.846,
+     0.853,
+     0.851,
+     0.847
+    ],
+    "persona_cos": 0.948,
+    "persona_by_band": [
+     0.936,
+     0.954,
+     0.954,
+     0.948
+    ]
+   },
+   "profile": {
+    "cos": 0.581,
+    "top1": 0.932,
+    "chance": -0.002,
+    "by_band": [
+     0.479,
+     0.659,
+     0.607,
+     0.58
+    ],
+    "persona_cos": 0.555,
+    "persona_by_band": [
+     0.194,
+     0.742,
+     0.684,
+     0.629
+    ]
+   }
+  },
+  "granite41>neohorse": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.842,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.844,
+     0.845,
+     0.84,
+     0.837
+    ],
+    "persona_cos": 0.943,
+    "persona_by_band": [
+     0.935,
+     0.95,
+     0.947,
+     0.94
+    ]
+   },
+   "profile": {
+    "cos": 0.572,
+    "top1": 0.931,
+    "chance": -0.002,
+    "by_band": [
+     0.479,
+     0.65,
+     0.594,
+     0.566
+    ],
+    "persona_cos": 0.556,
+    "persona_by_band": [
+     0.194,
+     0.738,
+     0.689,
+     0.631
+    ]
+   }
+  },
+  "granite41>qwen-dist": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.856,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.849,
+     0.86,
+     0.859,
+     0.856
+    ],
+    "persona_cos": 0.95,
+    "persona_by_band": [
+     0.937,
+     0.957,
+     0.957,
+     0.951
+    ]
+   },
+   "profile": {
+    "cos": 0.593,
+    "top1": 0.932,
+    "chance": -0.002,
+    "by_band": [
+     0.484,
+     0.669,
+     0.622,
+     0.599
+    ],
+    "persona_cos": 0.573,
+    "persona_by_band": [
+     0.196,
+     0.746,
+     0.712,
+     0.67
+    ]
+   }
+  },
+  "wepocket>gemma": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.882,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.906,
+     0.889,
+     0.871,
+     0.855
+    ],
+    "persona_cos": 0.942,
+    "persona_by_band": [
+     0.957,
+     0.954,
+     0.938,
+     0.916
+    ]
+   },
+   "profile": {
+    "cos": 0.637,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.688,
+     0.657,
+     0.605,
+     0.586
+    ],
+    "persona_cos": 0.679,
+    "persona_by_band": [
+     0.73,
+     0.726,
+     0.645,
+     0.618
+    ]
+   }
+  },
+  "wepocket>ministral": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.851,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.855,
+     0.844,
+     0.853,
+     0.851
+    ],
+    "persona_cos": 0.947,
+    "persona_by_band": [
+     0.942,
+     0.951,
+     0.953,
+     0.942
+    ]
+   },
+   "profile": {
+    "cos": 0.623,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.691,
+     0.638,
+     0.588,
+     0.56
+    ],
+    "persona_cos": 0.666,
+    "persona_by_band": [
+     0.771,
+     0.748,
+     0.606,
+     0.539
+    ]
+   }
+  },
+  "wepocket>s5": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.877,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.899,
+     0.875,
+     0.873,
+     0.855
+    ],
+    "persona_cos": 0.95,
+    "persona_by_band": [
+     0.95,
+     0.955,
+     0.952,
+     0.94
+    ]
+   },
+   "profile": {
+    "cos": 0.712,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.801,
+     0.73,
+     0.677,
+     0.624
+    ],
+    "persona_cos": 0.741,
+    "persona_by_band": [
+     0.822,
+     0.813,
+     0.701,
+     0.602
+    ]
+   }
+  },
+  "wepocket>bolt": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.881,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.906,
+     0.889,
+     0.87,
+     0.852
+    ],
+    "persona_cos": 0.941,
+    "persona_by_band": [
+     0.957,
+     0.955,
+     0.937,
+     0.913
+    ]
+   },
+   "profile": {
+    "cos": 0.633,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.688,
+     0.656,
+     0.6,
+     0.573
+    ],
+    "persona_cos": 0.676,
+    "persona_by_band": [
+     0.73,
+     0.725,
+     0.642,
+     0.604
+    ]
+   }
+  },
+  "wepocket>granite41": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.871,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.883,
+     0.873,
+     0.871,
+     0.856
+    ],
+    "persona_cos": 0.954,
+    "persona_by_band": [
+     0.957,
+     0.952,
+     0.959,
+     0.949
+    ]
+   },
+   "profile": {
+    "cos": 0.65,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.708,
+     0.664,
+     0.628,
+     0.588
+    ],
+    "persona_cos": 0.678,
+    "persona_by_band": [
+     0.675,
+     0.764,
+     0.67,
+     0.592
+    ]
+   }
+  },
+  "wepocket>wepocket": {
+   "same_architecture": true,
+   "same_species": true,
+   "mix": {
+    "cos": 0.961,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.956,
+     0.963,
+     0.964,
+     0.96
+    ],
+    "persona_cos": 0.978,
+    "persona_by_band": [
+     0.965,
+     0.983,
+     0.984,
+     0.983
+    ]
+   },
+   "profile": {
+    "cos": 0.934,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.927,
+     0.938,
+     0.94,
+     0.933
+    ],
+    "persona_cos": 0.93,
+    "persona_by_band": [
+     0.887,
+     0.944,
+     0.938,
+     0.956
+    ]
+   }
+  },
+  "wepocket>qwen-agent": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.933,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.938,
+     0.934,
+     0.932,
+     0.927
+    ],
+    "persona_cos": 0.969,
+    "persona_by_band": [
+     0.959,
+     0.975,
+     0.974,
+     0.969
+    ]
+   },
+   "profile": {
+    "cos": 0.836,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.881,
+     0.85,
+     0.816,
+     0.788
+    ],
+    "persona_cos": 0.825,
+    "persona_by_band": [
+     0.858,
+     0.888,
+     0.798,
+     0.74
+    ]
+   }
+  },
+  "wepocket>qwen35": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.933,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.938,
+     0.934,
+     0.931,
+     0.926
+    ],
+    "persona_cos": 0.969,
+    "persona_by_band": [
+     0.958,
+     0.975,
+     0.974,
+     0.968
+    ]
+   },
+   "profile": {
+    "cos": 0.835,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.881,
+     0.851,
+     0.814,
+     0.783
+    ],
+    "persona_cos": 0.823,
+    "persona_by_band": [
+     0.857,
+     0.888,
+     0.797,
+     0.732
+    ]
+   }
+  },
+  "wepocket>neohorse": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.924,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.935,
+     0.925,
+     0.92,
+     0.914
+    ],
+    "persona_cos": 0.965,
+    "persona_by_band": [
+     0.957,
+     0.972,
+     0.969,
+     0.963
+    ]
+   },
+   "profile": {
+    "cos": 0.816,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.874,
+     0.832,
+     0.79,
+     0.755
+    ],
+    "persona_cos": 0.81,
+    "persona_by_band": [
+     0.852,
+     0.879,
+     0.783,
+     0.709
+    ]
+   }
+  },
+  "wepocket>qwen-dist": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.935,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.94,
+     0.937,
+     0.934,
+     0.928
+    ],
+    "persona_cos": 0.97,
+    "persona_by_band": [
+     0.959,
+     0.977,
+     0.975,
+     0.969
+    ]
+   },
+   "profile": {
+    "cos": 0.833,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.883,
+     0.853,
+     0.809,
+     0.777
+    ],
+    "persona_cos": 0.821,
+    "persona_by_band": [
+     0.858,
+     0.889,
+     0.795,
+     0.725
+    ]
+   }
+  },
+  "qwen-agent>gemma": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.878,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.904,
+     0.884,
+     0.867,
+     0.85
+    ],
+    "persona_cos": 0.943,
+    "persona_by_band": [
+     0.957,
+     0.954,
+     0.942,
+     0.92
+    ]
+   },
+   "profile": {
+    "cos": 0.624,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.681,
+     0.635,
+     0.593,
+     0.574
+    ],
+    "persona_cos": 0.669,
+    "persona_by_band": [
+     0.733,
+     0.713,
+     0.632,
+     0.599
+    ]
+   }
+  },
+  "qwen-agent>ministral": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.845,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.85,
+     0.837,
+     0.847,
+     0.845
+    ],
+    "persona_cos": 0.947,
+    "persona_by_band": [
+     0.941,
+     0.95,
+     0.953,
+     0.943
+    ]
+   },
+   "profile": {
+    "cos": 0.603,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.678,
+     0.61,
+     0.568,
+     0.543
+    ],
+    "persona_cos": 0.656,
+    "persona_by_band": [
+     0.774,
+     0.733,
+     0.601,
+     0.516
+    ]
+   }
+  },
+  "qwen-agent>s5": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.876,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.9,
+     0.874,
+     0.871,
+     0.854
+    ],
+    "persona_cos": 0.95,
+    "persona_by_band": [
+     0.951,
+     0.955,
+     0.951,
+     0.941
+    ]
+   },
+   "profile": {
+    "cos": 0.714,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.807,
+     0.725,
+     0.678,
+     0.628
+    ],
+    "persona_cos": 0.748,
+    "persona_by_band": [
+     0.833,
+     0.815,
+     0.715,
+     0.606
+    ]
+   }
+  },
+  "qwen-agent>bolt": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.876,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.904,
+     0.883,
+     0.866,
+     0.848
+    ],
+    "persona_cos": 0.942,
+    "persona_by_band": [
+     0.957,
+     0.955,
+     0.94,
+     0.916
+    ]
+   },
+   "profile": {
+    "cos": 0.62,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.681,
+     0.635,
+     0.59,
+     0.562
+    ],
+    "persona_cos": 0.666,
+    "persona_by_band": [
+     0.734,
+     0.714,
+     0.629,
+     0.586
+    ]
+   }
+  },
+  "qwen-agent>granite41": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.866,
+    "top1": 0.996,
+    "chance": -0.003,
+    "by_band": [
+     0.878,
+     0.866,
+     0.866,
+     0.852
+    ],
+    "persona_cos": 0.953,
+    "persona_by_band": [
+     0.953,
+     0.95,
+     0.958,
+     0.949
+    ]
+   },
+   "profile": {
+    "cos": 0.634,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.696,
+     0.637,
+     0.613,
+     0.579
+    ],
+    "persona_cos": 0.664,
+    "persona_by_band": [
+     0.676,
+     0.744,
+     0.657,
+     0.569
+    ]
+   }
+  },
+  "qwen-agent>wepocket": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.941,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.945,
+     0.942,
+     0.939,
+     0.935
+    ],
+    "persona_cos": 0.973,
+    "persona_by_band": [
+     0.963,
+     0.978,
+     0.977,
+     0.975
+    ]
+   },
+   "profile": {
+    "cos": 0.847,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.892,
+     0.858,
+     0.826,
+     0.802
+    ],
+    "persona_cos": 0.832,
+    "persona_by_band": [
+     0.876,
+     0.895,
+     0.806,
+     0.733
+    ]
+   }
+  },
+  "qwen-agent>qwen-agent": {
+   "same_architecture": true,
+   "same_species": true,
+   "mix": {
+    "cos": 0.958,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.953,
+     0.96,
+     0.962,
+     0.957
+    ],
+    "persona_cos": 0.976,
+    "persona_by_band": [
+     0.961,
+     0.98,
+     0.982,
+     0.981
+    ]
+   },
+   "profile": {
+    "cos": 0.929,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.922,
+     0.933,
+     0.936,
+     0.928
+    ],
+    "persona_cos": 0.922,
+    "persona_by_band": [
+     0.877,
+     0.936,
+     0.936,
+     0.947
+    ]
+   }
+  },
+  "qwen-agent>qwen35": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.956,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.952,
+     0.958,
+     0.959,
+     0.954
+    ],
+    "persona_cos": 0.975,
+    "persona_by_band": [
+     0.96,
+     0.98,
+     0.982,
+     0.981
+    ]
+   },
+   "profile": {
+    "cos": 0.923,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.92,
+     0.928,
+     0.926,
+     0.917
+    ],
+    "persona_cos": 0.915,
+    "persona_by_band": [
+     0.875,
+     0.933,
+     0.925,
+     0.929
+    ]
+   }
+  },
+  "qwen-agent>neohorse": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.948,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.949,
+     0.95,
+     0.949,
+     0.943
+    ],
+    "persona_cos": 0.972,
+    "persona_by_band": [
+     0.959,
+     0.976,
+     0.977,
+     0.975
+    ]
+   },
+   "profile": {
+    "cos": 0.898,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.912,
+     0.907,
+     0.894,
+     0.876
+    ],
+    "persona_cos": 0.893,
+    "persona_by_band": [
+     0.871,
+     0.922,
+     0.899,
+     0.881
+    ]
+   }
+  },
+  "qwen-agent>qwen-dist": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.951,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.951,
+     0.954,
+     0.952,
+     0.946
+    ],
+    "persona_cos": 0.974,
+    "persona_by_band": [
+     0.961,
+     0.98,
+     0.979,
+     0.976
+    ]
+   },
+   "profile": {
+    "cos": 0.896,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.913,
+     0.909,
+     0.888,
+     0.869
+    ],
+    "persona_cos": 0.888,
+    "persona_by_band": [
+     0.874,
+     0.926,
+     0.89,
+     0.858
+    ]
+   }
+  },
+  "qwen35>gemma": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.877,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.903,
+     0.884,
+     0.866,
+     0.85
+    ],
+    "persona_cos": 0.944,
+    "persona_by_band": [
+     0.957,
+     0.954,
+     0.942,
+     0.922
+    ]
+   },
+   "profile": {
+    "cos": 0.622,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.681,
+     0.633,
+     0.588,
+     0.572
+    ],
+    "persona_cos": 0.664,
+    "persona_by_band": [
+     0.734,
+     0.713,
+     0.625,
+     0.584
+    ]
+   }
+  },
+  "qwen35>ministral": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.844,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.85,
+     0.837,
+     0.846,
+     0.844
+    ],
+    "persona_cos": 0.947,
+    "persona_by_band": [
+     0.941,
+     0.95,
+     0.953,
+     0.943
+    ]
+   },
+   "profile": {
+    "cos": 0.599,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.677,
+     0.608,
+     0.561,
+     0.537
+    ],
+    "persona_cos": 0.645,
+    "persona_by_band": [
+     0.773,
+     0.729,
+     0.582,
+     0.496
+    ]
+   }
+  },
+  "qwen35>s5": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.876,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.9,
+     0.874,
+     0.871,
+     0.854
+    ],
+    "persona_cos": 0.95,
+    "persona_by_band": [
+     0.951,
+     0.955,
+     0.951,
+     0.941
+    ]
+   },
+   "profile": {
+    "cos": 0.712,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.806,
+     0.723,
+     0.672,
+     0.627
+    ],
+    "persona_cos": 0.74,
+    "persona_by_band": [
+     0.833,
+     0.812,
+     0.701,
+     0.586
+    ]
+   }
+  },
+  "qwen35>bolt": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.876,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.903,
+     0.883,
+     0.865,
+     0.847
+    ],
+    "persona_cos": 0.942,
+    "persona_by_band": [
+     0.957,
+     0.955,
+     0.94,
+     0.917
+    ]
+   },
+   "profile": {
+    "cos": 0.618,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.681,
+     0.633,
+     0.585,
+     0.561
+    ],
+    "persona_cos": 0.661,
+    "persona_by_band": [
+     0.734,
+     0.714,
+     0.624,
+     0.573
+    ]
+   }
+  },
+  "qwen35>granite41": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.865,
+    "top1": 0.996,
+    "chance": -0.003,
+    "by_band": [
+     0.877,
+     0.866,
+     0.865,
+     0.85
+    ],
+    "persona_cos": 0.953,
+    "persona_by_band": [
+     0.954,
+     0.95,
+     0.958,
+     0.949
+    ]
+   },
+   "profile": {
+    "cos": 0.629,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.695,
+     0.634,
+     0.604,
+     0.572
+    ],
+    "persona_cos": 0.654,
+    "persona_by_band": [
+     0.675,
+     0.741,
+     0.639,
+     0.548
+    ]
+   }
+  },
+  "qwen35>wepocket": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.94,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.945,
+     0.943,
+     0.939,
+     0.934
+    ],
+    "persona_cos": 0.973,
+    "persona_by_band": [
+     0.964,
+     0.979,
+     0.977,
+     0.974
+    ]
+   },
+   "profile": {
+    "cos": 0.845,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.892,
+     0.858,
+     0.822,
+     0.796
+    ],
+    "persona_cos": 0.826,
+    "persona_by_band": [
+     0.876,
+     0.896,
+     0.799,
+     0.711
+    ]
+   }
+  },
+  "qwen35>qwen-agent": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.956,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.952,
+     0.958,
+     0.959,
+     0.954
+    ],
+    "persona_cos": 0.975,
+    "persona_by_band": [
+     0.961,
+     0.979,
+     0.982,
+     0.98
+    ]
+   },
+   "profile": {
+    "cos": 0.923,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.921,
+     0.928,
+     0.926,
+     0.917
+    ],
+    "persona_cos": 0.914,
+    "persona_by_band": [
+     0.876,
+     0.933,
+     0.923,
+     0.925
+    ]
+   }
+  },
+  "qwen35>qwen35": {
+   "same_architecture": true,
+   "same_species": true,
+   "mix": {
+    "cos": 0.958,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.953,
+     0.96,
+     0.961,
+     0.957
+    ],
+    "persona_cos": 0.976,
+    "persona_by_band": [
+     0.96,
+     0.98,
+     0.982,
+     0.981
+    ]
+   },
+   "profile": {
+    "cos": 0.929,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.922,
+     0.933,
+     0.935,
+     0.928
+    ],
+    "persona_cos": 0.921,
+    "persona_by_band": [
+     0.876,
+     0.935,
+     0.933,
+     0.945
+    ]
+   }
+  },
+  "qwen35>neohorse": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.949,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.949,
+     0.951,
+     0.95,
+     0.944
+    ],
+    "persona_cos": 0.972,
+    "persona_by_band": [
+     0.959,
+     0.977,
+     0.977,
+     0.975
+    ]
+   },
+   "profile": {
+    "cos": 0.901,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.914,
+     0.909,
+     0.897,
+     0.882
+    ],
+    "persona_cos": 0.895,
+    "persona_by_band": [
+     0.871,
+     0.923,
+     0.899,
+     0.884
+    ]
+   }
+  },
+  "qwen35>qwen-dist": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.951,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.951,
+     0.955,
+     0.953,
+     0.947
+    ],
+    "persona_cos": 0.974,
+    "persona_by_band": [
+     0.961,
+     0.98,
+     0.979,
+     0.976
+    ]
+   },
+   "profile": {
+    "cos": 0.897,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.914,
+     0.911,
+     0.887,
+     0.869
+    ],
+    "persona_cos": 0.884,
+    "persona_by_band": [
+     0.874,
+     0.927,
+     0.883,
+     0.846
+    ]
+   }
+  },
+  "neohorse>gemma": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.875,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.903,
+     0.881,
+     0.863,
+     0.847
+    ],
+    "persona_cos": 0.941,
+    "persona_by_band": [
+     0.957,
+     0.953,
+     0.939,
+     0.917
+    ]
+   },
+   "profile": {
+    "cos": 0.619,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.678,
+     0.628,
+     0.588,
+     0.57
+    ],
+    "persona_cos": 0.669,
+    "persona_by_band": [
+     0.732,
+     0.713,
+     0.634,
+     0.596
+    ]
+   }
+  },
+  "neohorse>ministral": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.841,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.849,
+     0.833,
+     0.843,
+     0.84
+    ],
+    "persona_cos": 0.947,
+    "persona_by_band": [
+     0.941,
+     0.949,
+     0.953,
+     0.944
+    ]
+   },
+   "profile": {
+    "cos": 0.598,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.676,
+     0.602,
+     0.562,
+     0.537
+    ],
+    "persona_cos": 0.655,
+    "persona_by_band": [
+     0.773,
+     0.728,
+     0.603,
+     0.517
+    ]
+   }
+  },
+  "neohorse>s5": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.874,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.899,
+     0.871,
+     0.868,
+     0.852
+    ],
+    "persona_cos": 0.95,
+    "persona_by_band": [
+     0.95,
+     0.955,
+     0.951,
+     0.941
+    ]
+   },
+   "profile": {
+    "cos": 0.712,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.806,
+     0.717,
+     0.676,
+     0.631
+    ],
+    "persona_cos": 0.751,
+    "persona_by_band": [
+     0.834,
+     0.812,
+     0.721,
+     0.611
+    ]
+   }
+  },
+  "neohorse>bolt": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.874,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.903,
+     0.88,
+     0.862,
+     0.844
+    ],
+    "persona_cos": 0.94,
+    "persona_by_band": [
+     0.957,
+     0.953,
+     0.936,
+     0.912
+    ]
+   },
+   "profile": {
+    "cos": 0.616,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.679,
+     0.628,
+     0.585,
+     0.558
+    ],
+    "persona_cos": 0.666,
+    "persona_by_band": [
+     0.732,
+     0.714,
+     0.633,
+     0.584
+    ]
+   }
+  },
+  "neohorse>granite41": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.862,
+    "top1": 0.997,
+    "chance": -0.003,
+    "by_band": [
+     0.876,
+     0.863,
+     0.862,
+     0.846
+    ],
+    "persona_cos": 0.952,
+    "persona_by_band": [
+     0.953,
+     0.949,
+     0.956,
+     0.948
+    ]
+   },
+   "profile": {
+    "cos": 0.625,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.693,
+     0.627,
+     0.602,
+     0.566
+    ],
+    "persona_cos": 0.66,
+    "persona_by_band": [
+     0.675,
+     0.743,
+     0.654,
+     0.558
+    ]
+   }
+  },
+  "neohorse>wepocket": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.936,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.944,
+     0.938,
+     0.934,
+     0.928
+    ],
+    "persona_cos": 0.972,
+    "persona_by_band": [
+     0.963,
+     0.978,
+     0.976,
+     0.973
+    ]
+   },
+   "profile": {
+    "cos": 0.834,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.888,
+     0.846,
+     0.81,
+     0.779
+    ],
+    "persona_cos": 0.825,
+    "persona_by_band": [
+     0.875,
+     0.892,
+     0.803,
+     0.71
+    ]
+   }
+  },
+  "neohorse>qwen-agent": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.952,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.951,
+     0.954,
+     0.954,
+     0.948
+    ],
+    "persona_cos": 0.974,
+    "persona_by_band": [
+     0.96,
+     0.979,
+     0.98,
+     0.978
+    ]
+   },
+   "profile": {
+    "cos": 0.907,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.917,
+     0.915,
+     0.905,
+     0.888
+    ],
+    "persona_cos": 0.899,
+    "persona_by_band": [
+     0.876,
+     0.926,
+     0.905,
+     0.89
+    ]
+   }
+  },
+  "neohorse>qwen35": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.952,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.951,
+     0.955,
+     0.954,
+     0.949
+    ],
+    "persona_cos": 0.974,
+    "persona_by_band": [
+     0.96,
+     0.979,
+     0.98,
+     0.979
+    ]
+   },
+   "profile": {
+    "cos": 0.91,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.917,
+     0.918,
+     0.908,
+     0.894
+    ],
+    "persona_cos": 0.902,
+    "persona_by_band": [
+     0.875,
+     0.927,
+     0.909,
+     0.899
+    ]
+   }
+  },
+  "neohorse>neohorse": {
+   "same_architecture": true,
+   "same_species": true,
+   "mix": {
+    "cos": 0.956,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.952,
+     0.958,
+     0.959,
+     0.955
+    ],
+    "persona_cos": 0.974,
+    "persona_by_band": [
+     0.959,
+     0.978,
+     0.98,
+     0.979
+    ]
+   },
+   "profile": {
+    "cos": 0.927,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.921,
+     0.93,
+     0.932,
+     0.925
+    ],
+    "persona_cos": 0.919,
+    "persona_by_band": [
+     0.875,
+     0.932,
+     0.933,
+     0.942
+    ]
+   }
+  },
+  "neohorse>qwen-dist": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.948,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.95,
+     0.95,
+     0.948,
+     0.942
+    ],
+    "persona_cos": 0.973,
+    "persona_by_band": [
+     0.96,
+     0.979,
+     0.978,
+     0.975
+    ]
+   },
+   "profile": {
+    "cos": 0.886,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.911,
+     0.897,
+     0.875,
+     0.856
+    ],
+    "persona_cos": 0.88,
+    "persona_by_band": [
+     0.873,
+     0.918,
+     0.879,
+     0.844
+    ]
+   }
+  },
+  "qwen-dist>gemma": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.88,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.905,
+     0.887,
+     0.869,
+     0.853
+    ],
+    "persona_cos": 0.945,
+    "persona_by_band": [
+     0.958,
+     0.955,
+     0.944,
+     0.922
+    ]
+   },
+   "profile": {
+    "cos": 0.634,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.686,
+     0.644,
+     0.6,
+     0.593
+    ],
+    "persona_cos": 0.692,
+    "persona_by_band": [
+     0.733,
+     0.724,
+     0.657,
+     0.654
+    ]
+   }
+  },
+  "qwen-dist>ministral": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.847,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.853,
+     0.841,
+     0.85,
+     0.847
+    ],
+    "persona_cos": 0.948,
+    "persona_by_band": [
+     0.942,
+     0.951,
+     0.955,
+     0.946
+    ]
+   },
+   "profile": {
+    "cos": 0.614,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.688,
+     0.622,
+     0.577,
+     0.555
+    ],
+    "persona_cos": 0.69,
+    "persona_by_band": [
+     0.776,
+     0.744,
+     0.648,
+     0.592
+    ]
+   }
+  },
+  "qwen-dist>s5": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.88,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.901,
+     0.878,
+     0.876,
+     0.86
+    ],
+    "persona_cos": 0.951,
+    "persona_by_band": [
+     0.951,
+     0.956,
+     0.952,
+     0.944
+    ]
+   },
+   "profile": {
+    "cos": 0.729,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.811,
+     0.736,
+     0.698,
+     0.657
+    ],
+    "persona_cos": 0.783,
+    "persona_by_band": [
+     0.833,
+     0.82,
+     0.768,
+     0.697
+    ]
+   }
+  },
+  "qwen-dist>bolt": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.879,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.905,
+     0.886,
+     0.868,
+     0.85
+    ],
+    "persona_cos": 0.943,
+    "persona_by_band": [
+     0.958,
+     0.955,
+     0.942,
+     0.917
+    ]
+   },
+   "profile": {
+    "cos": 0.63,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.687,
+     0.644,
+     0.596,
+     0.581
+    ],
+    "persona_cos": 0.688,
+    "persona_by_band": [
+     0.734,
+     0.724,
+     0.653,
+     0.639
+    ]
+   }
+  },
+  "qwen-dist>granite41": {
+   "same_architecture": false,
+   "same_species": false,
+   "mix": {
+    "cos": 0.868,
+    "top1": 0.996,
+    "chance": -0.003,
+    "by_band": [
+     0.879,
+     0.87,
+     0.868,
+     0.854
+    ],
+    "persona_cos": 0.954,
+    "persona_by_band": [
+     0.955,
+     0.951,
+     0.96,
+     0.951
+    ]
+   },
+   "profile": {
+    "cos": 0.646,
+    "top1": 1.0,
+    "chance": -0.002,
+    "by_band": [
+     0.705,
+     0.648,
+     0.625,
+     0.596
+    ],
+    "persona_cos": 0.689,
+    "persona_by_band": [
+     0.678,
+     0.748,
+     0.694,
+     0.632
+    ]
+   }
+  },
+  "qwen-dist>wepocket": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.941,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.945,
+     0.944,
+     0.939,
+     0.933
+    ],
+    "persona_cos": 0.974,
+    "persona_by_band": [
+     0.964,
+     0.979,
+     0.978,
+     0.975
+    ]
+   },
+   "profile": {
+    "cos": 0.845,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.893,
+     0.858,
+     0.821,
+     0.798
+    ],
+    "persona_cos": 0.845,
+    "persona_by_band": [
+     0.876,
+     0.897,
+     0.823,
+     0.769
+    ]
+   }
+  },
+  "qwen-dist>qwen-agent": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.949,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.949,
+     0.952,
+     0.95,
+     0.944
+    ],
+    "persona_cos": 0.973,
+    "persona_by_band": [
+     0.96,
+     0.978,
+     0.98,
+     0.977
+    ]
+   },
+   "profile": {
+    "cos": 0.895,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.912,
+     0.907,
+     0.888,
+     0.87
+    ],
+    "persona_cos": 0.895,
+    "persona_by_band": [
+     0.875,
+     0.925,
+     0.897,
+     0.882
+    ]
+   }
+  },
+  "qwen-dist>qwen35": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.949,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.949,
+     0.953,
+     0.95,
+     0.944
+    ],
+    "persona_cos": 0.974,
+    "persona_by_band": [
+     0.96,
+     0.979,
+     0.98,
+     0.978
+    ]
+   },
+   "profile": {
+    "cos": 0.896,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.912,
+     0.91,
+     0.887,
+     0.87
+    ],
+    "persona_cos": 0.893,
+    "persona_by_band": [
+     0.874,
+     0.926,
+     0.893,
+     0.876
+    ]
+   }
+  },
+  "qwen-dist>neohorse": {
+   "same_architecture": true,
+   "same_species": false,
+   "mix": {
+    "cos": 0.942,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.946,
+     0.944,
+     0.941,
+     0.935
+    ],
+    "persona_cos": 0.97,
+    "persona_by_band": [
+     0.959,
+     0.975,
+     0.975,
+     0.972
+    ]
+   },
+   "profile": {
+    "cos": 0.877,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.906,
+     0.887,
+     0.863,
+     0.845
+    ],
+    "persona_cos": 0.882,
+    "persona_by_band": [
+     0.87,
+     0.913,
+     0.881,
+     0.861
+    ]
+   }
+  },
+  "qwen-dist>qwen-dist": {
+   "same_architecture": true,
+   "same_species": true,
+   "mix": {
+    "cos": 0.958,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.954,
+     0.96,
+     0.962,
+     0.958
+    ],
+    "persona_cos": 0.976,
+    "persona_by_band": [
+     0.961,
+     0.981,
+     0.982,
+     0.98
+    ]
+   },
+   "profile": {
+    "cos": 0.931,
+    "top1": 1.0,
+    "chance": -0.003,
+    "by_band": [
+     0.923,
+     0.934,
+     0.936,
+     0.929
+    ],
+    "persona_cos": 0.926,
+    "persona_by_band": [
+     0.878,
+     0.94,
+     0.941,
+     0.951
+    ]
+   }
+  }
+ }
+}

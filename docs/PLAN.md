@@ -81,7 +81,11 @@ Phase 3 should size first recipes per species (for example from the natural rang
 for all. The budget numbers `PER_SITE` and `TOTAL` are provisional until phase 3 measures the strongest
 coherent level.
 
-### 2. Shared space
+### 2. Shared space: DONE
+
+Done as below, with "mix" coordinates instead of the brief's "profile" (measured: 0.85 against 0.59 across
+architectures) and a ridge strength of 0.3 chosen on cross-architecture pairs. `space.Side(key)` gives
+`encode`, `decode`, `chromosome`, `express`; `bench/shared_space/site_maps.json` has the matched sites.
 
 Brief section 4c: anchor corpus (~3,000 short lines, ~24 themes, from a permissively licensed dialogue
 dataset plus lines the orchestrator writes), each species reads every anchor as its own turn, centered mean

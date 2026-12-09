@@ -65,3 +65,9 @@ Results are written to `bench/` and every run appends a line to `bench/history.j
 | `village/world/` | map, needs, tools, scheduler |
 | `village/memory/` | short-term and SQLite long-term memory, relationships |
 | `village/web/` | the browser front end |
+
+## Data
+
+The anchor corpus (`village/shared_space/anchors.jsonl`) contains 1,941 single utterances from
+[SODA](https://huggingface.co/datasets/allenai/soda) (Kim et al., 2023), licensed CC BY 4.0, selected and
+sorted into themes; the other 1,059 lines were written by the orchestrator model.

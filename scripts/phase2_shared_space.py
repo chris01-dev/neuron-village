@@ -78,11 +78,12 @@ def quality():
     keys = [k for k in SPECIES if os.path.exists(space.path_for(k))]
     anchors = space.load_anchors()
     sides = {k: space.Side(k) for k in keys}
-    alphas = {}
-    for kind in KINDS:
-        for k in keys:
-            alphas[(kind, k)], scores = space.best_alpha(sides[k], kind)
-            print(f"alpha {kind} {k}: {alphas[(kind, k)]} {scores}", flush=True)
+    archs = sorted({arch(k) for k in keys})
+    one = {a: next(k for k in keys if arch(k) == a) for a in archs}
+    cross = [(one[a], one[b]) for a in archs for b in archs if a != b]
+    sweep = {kind: space.alpha_sweep(sides, cross, kind) for kind in KINDS}
+    alphas = {kind: max(sweep[kind], key=sweep[kind].get) for kind in KINDS}
+    print("ridge strength, mean cosine across architectures:", sweep, "-> in use", alphas, flush=True)
     res, maps = {}, {}
     t0 = time.time()
     for a in keys:
@@ -90,8 +91,7 @@ def quality():
             src, dst = sides[a], sides[b]
             row = {"same_architecture": arch(a) == arch(b), "same_species": a == b}
             for kind in KINDS:
-                # in "mix" the ridge is in the encoder (source), in "profile" in the decoder (target)
-                al = alphas[(kind, a)] if kind == "mix" else alphas[(kind, b)]
+                al = alphas[kind]
                 m = space.match_sites(src, dst, kind, al)
                 cos, top, ch = [], [], []
                 for s, (t, _) in m.items():
@@ -118,7 +118,7 @@ def quality():
                   f"  [{time.time() - t0:.0f} s]", flush=True)
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "quality.json"), "w", encoding="utf-8") as f:
-        json.dump({"alphas": {f"{k[0]}:{k[1]}": v for k, v in alphas.items()}, "pairs": res}, f, indent=1)
+        json.dump({"alpha_sweep": sweep, "alphas": alphas, "pairs": res}, f, indent=1)
     with open(os.path.join(OUT, "site_maps.json"), "w", encoding="utf-8") as f:
         json.dump(maps, f)
     report(keys, res)

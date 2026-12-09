@@ -44,7 +44,12 @@ CACHE = os.path.join(ROOT, "data", "cache", "anchors")
 ANCHOR_PROMPT = "Say something."     # the same neutral turn before every anchor, in every species
 BANDS = 4
 SKIP_FIRST, SKIP_LAST = 2, 4         # sites outside the band used for personas (the Explorer's _band)
-ALPHAS = (0.003, 0.03, 0.3)          # ridge strengths tried, as multiples of the mean eigenvalue of the Gram matrix
+ALPHAS = (0.003, 0.03, 0.1, 0.3, 1.0)   # ridge strengths tried, as multiples of the mean eigenvalue of the Gram matrix
+# The strength in use. Measured across architectures (twelve ordered pairs, middle site, the anchors that choose):
+# 0.003 -> 0.74, 0.03 -> 0.83, 0.1 -> 0.85, 0.3 -> 0.86, 1.0 -> 0.85. At home a weak ridge is best (0.003: 0.994,
+# 0.3: 0.96), which is why it must not be chosen at home: a map fitted to bring a species' own directions back is
+# over-fitted to that species.
+ALPHA = 0.3
 WINDOW = 0.12                        # a site may be matched to sites within this much relative depth
 KIND = "mix"                         # the coordinates in use; see the module docstring and bench/shared_space
 
@@ -96,7 +101,7 @@ class Side:
     """One species' anchors, ready for the arithmetic: per site the centered, scaled anchor matrix and, on demand,
     the ridge solves. Kept on disk as a memory map; a site goes to the device when it is asked for."""
 
-    def __init__(self, key, dev="cuda", alpha=ALPHAS[1]):
+    def __init__(self, key, dev="cuda", alpha=ALPHA):
         self.key, self.dev, self.alpha = key, dev, alpha
         self.raw = np.load(path_for(key), mmap_mode="r")
         with open(path_for(key) + ".json", encoding="utf-8") as f:
@@ -194,8 +199,15 @@ def match_sites(src, dst, kind=None, alpha=None):
     return out
 
 
-def best_alpha(side, kind=None):
-    """The ridge strength that best brings a species' own held-out directions back through encode and decode."""
-    mid = side.S // 2
-    scores = {a: round(translate_quality(side, side, mid, mid, side.choose, kind, a)[0], 4) for a in ALPHAS}
-    return max(scores, key=scores.get), scores
+def alpha_sweep(sides, pairs, kind=None):
+    """Mean translation cosine per ridge strength over species pairs [(a, b)] of different architectures: middle site
+    to the site of the same relative depth, on the anchors that choose. {alpha: cosine}."""
+    out = {}
+    for al in ALPHAS:
+        cos = []
+        for a, b in pairs:
+            s = sides[a].S // 2
+            t = min(range(sides[b].S), key=lambda x: abs((x + 0.5) / sides[b].S - (s + 0.5) / sides[a].S))
+            cos.append(translate_quality(sides[a], sides[b], s, t, sides[a].choose, kind, al)[0])
+        out[al] = round(float(np.mean(cos)), 4)
+    return out
