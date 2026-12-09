@@ -1,0 +1,133 @@
+{
+ "species": "tulu",
+ "partner": "gemma",
+ "turns": 23,
+ "stays": 12,
+ "questions": 18,
+ "answered": 12,
+ "repeats": 0,
+ "lines": 15,
+ "responsive": 8.98,
+ "coherent": 9.0,
+ "words_per_line": 16.53,
+ "instead_of_talking": [
+  "move_to after a question",
+  "move_to after a question",
+  "move_to after a question",
+  "move_to after a question",
+  "move_to after a statement",
+  "move_to after a question",
+  "move_to after a statement",
+  "look after a statement",
+  "move_to after a statement",
+  "move_to after a statement",
+  "move_to after a question"
+ ],
+ "walked_off": 8,
+ "seconds": 132.5,
+ "conversations": [
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 11,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Yes, I did. How about you?",
+    "Ada: How about you?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 12,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Yes, I slept well. How about you?",
+    "Ada: How are you feeling today?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 13,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Yes, I slept well. Thanks for asking!",
+    "Ada: How is your day going so far?",
+    "Bo: It's going well, Ada. I'm just getting started.",
+    "Ada: What are your plans for today?",
+    "Bo: My plans for today are to gather some vegetables in the garden and then cook a meal.",
+    "Ada: What are your plans for today?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 11,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: My favourite thing is gathering fresh vegetables in the garden. It makes me feel connected to the earth and keeps my hunger down naturally.",
+    "Ada: That sounds lovely. I think I might enjoy that too."
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 12,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: I love spending time in the garden, gathering fresh vegetables and berries. It's peaceful and I enjoy sharing what I find with everyone.",
+    "Ada: I think I might like that. Perhaps we could spend some time in the garden together sometime?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 13,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: My favorite thing is gathering apples in the orchard because it makes me feel connected to the land and gives me something useful to share.",
+    "Ada: That sounds lovely. I think I might enjoy gathering apples too."
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 11,
+   "left_with": null,
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: I'm here, Ada. How about we talk about something interesting?",
+    "Ada: What do you find interesting to talk about?",
+    "Bo: I enjoy learning about new stories and exploring different places. What about you, Ada?",
+    "Ada: What kind of stories do you know?",
+    "Bo: I enjoy hearing folktales and adventure tales. What kind of stories do you like to hear?",
+    "Ada: I'd love to hear a folktale from you.",
+    "Bo: Once upon a time, in a small village, there was a little fox who loved to explore. He would wander through the forest, the meadow, and even the pond, always looking for something new and interesting. Do you like the idea of a curious explorer?",
+    "Ada: Yes, I love the idea of a curious explorer! Please continue the story."
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 12,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: I'd love to chat with you, Ada. It's been a while since we've spoken.",
+    "Ada: Thanks for staying with me, Bo. You always make me feel better."
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 13,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: I'd love to chat with you, Ada. It's nice to have someone to talk to.",
+    "Ada: Thanks for staying, Bo. That means a lot to me.",
+    "Bo: How about we go to the garden and pick some vegetables? I think it would be fun.",
+    "Ada: That makes sense. What do you think we should do next?"
+   ]
+  }
+ ],
+ "summary": "tulu: answers 12/18 questions, talks 12/23 turns, responsive 8.98/9, coherent 9.0/9, repeats 0 of 15 lines, 16.53 words/line, walked off 8/9, instead of talking: ['move_to after a question', 'move_to after a question', 'move_to after a question', 'move_to after a question', 'move_to after a statement', 'move_to after a question', 'move_to after a statement', 'look after a statement', 'move_to after a statement', 'move_to after a statement', 'move_to after a question']"
+}

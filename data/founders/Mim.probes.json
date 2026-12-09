@@ -1,136 +1,136 @@
 {
  "name": "Mim",
- "species": "qwen35",
+ "species": "tulu",
  "replies": [
   [
    "What did you do this morning?",
-   "I'm so sorry, I didn't mean to keep you waiting. My energy is quite low today, and I'm feeling a bit hungry. How about you?"
+   "Oh, I'm sorry! I didn't mean to bother you. It's just that I was looking for a quiet spot to think. How about you? Did you have a good morning?"
   ],
   [
    "How are you feeling today?",
-   "I'm sorry to bother you, Ada. My energy is a bit low today, and I feel a bit unwell. I just wanted to make sure I didn't disturb you while I was at the well."
+   "I'm doing alright, thanks for asking! Just passing by. How about you?"
   ],
   [
    "What is your favourite time of day?",
-   "Oh, I'm sorry for the late arrival! My apologies for the long wait. I think my favorite time is morning, when the sun is just starting to rise. But honestly, I'm just glad to see you here."
+   "Oh, I'm sorry! I didn't mean to interrupt. I was just enjoying the afternoon here. What's your favorite time of day?"
   ],
   [
    "Something surprised me yesterday. Has anything surprised you?",
-   "Oh, I'm so sorry for the surprise! I was just heading to the kitchen to check on things. I hope I didn't disturb you."
+   "Oh, I'm sorry! I didn't mean to bring up the past. How about we just enjoy the morning together? The kitchen is a nice place to be."
   ],
   [
    "What would you do with a free afternoon?",
-   "I'm sorry for the late reply! I was just heading to the kitchen to check on the stove, but I forgot. I hope I don't keep you waiting."
+   "Oh, I'm sorry! I didn't mean to interrupt. I was just taking a moment to wash. How about you? What are you doing here?"
   ],
   [
    "Someone left a basket of apples at my door.",
-   "Oh, I'm so sorry for the late apology! I was just rushing to the well. Thank you for the apples, Ada! I'll take them."
+   "Oh, I'm so sorry! I didn't mean to interrupt. I'll just take my leave now."
   ],
   [
    "How do you like to spend a rainy evening?",
-   "I'm sorry for the rain, Ada! It's been a bit of a drag, but I'm glad I could make it out. How about we just sit here and enjoy the quiet?"
+   "Oh, I'm so sorry! I didn't mean to interrupt. I was just enjoying the playground. The rain is quite a bother, isn't it?"
   ],
   [
    "What did you have for breakfast?",
-   "I'm sorry, I didn't have much for breakfast. I was just rushing around. I hope that's okay!"
+   "Oh, I'm sorry! I didn't mean to keep you waiting. I was just taking a moment to wash. It's nice to see you here, Ada."
   ],
   [
    "What do you think of the others here?",
-   "I'm sorry for the high needs! I've been working hard. The village is so lively, isn't it? I didn't mean to intrude."
+   "I think everyone is very friendly here. It's nice to meet you, Ada."
   ],
   [
    "Is there anything you are looking forward to?",
-   "I'm sorry to intrude! I was just thinking about the garden, maybe I'll go there soon to gather some vegetables. It's a lovely morning, isn't it?"
+   "I'm sorry, I didn't mean to interrupt. I was just taking a moment to wash. How about you? What are you doing here?"
   ],
   [
    "I dropped all my fish back in the pond.",
-   "Oh, no worries about the fish! I'll go check the pond and make sure they're safe. Let me go now."
+   "Oh, no worries about the fish! It's okay, I'm just glad you're back. What can I do to help?"
   ],
   [
    "I feel a bit sad today.",
-   "Oh, I'm so sorry to hear that! I'm here to listen. Is everything okay?"
+   "Oh, I'm so sorry to hear that! Is everything okay? Do you need anything?"
   ],
   [
    "I did not expect to see you here.",
-   "I'm sorry for the intrusion! The morning light is just too bright, and I needed a moment of peace. How about we take a walk together?"
+   "I'm sorry for the surprise! The pond is just a bit of a quiet spot, but I thought I'd find some peace here. How about you?"
   ],
   [
    "I could not sleep last night.",
-   "I'm so sorry to hear that! I hope you got some rest today. The kitchen is a quiet place, but I hope it's not too cluttered."
+   "I'm sorry to hear that, Ada. I hope you're feeling better today."
   ],
   [
    "What do you think about the pond?",
-   "I think the pond is lovely, Ada. It's a quiet spot, perfect for reflection. I should go see if there's anything I can do there, maybe gather some fish?"
+   "I think the pond is beautiful, Ada. It's so peaceful there."
   ],
   [
    "Is it worth getting up early?",
-   "I'm sorry for the early hour! I was just heading to the garden to gather some vegetables. It's nothing, I hope I don't disturb you."
+   "Not at all, I'm sorry! I didn't mean to disturb you. It's just that I was so hungry I couldn't stay away from the garden."
   ],
   [
    "Do you like surprises?",
-   "I'm sorry for the late morning! I was just heading to the kitchen to check on the stove. I hope I didn't disturb you."
+   "Oh, I'm sorry! I didn't mean to startle you. I just came to the kitchen by mistake. How about we go to the meadow instead? It's a lovely place to be."
   ],
   [
    "I am trying to learn how to cook.",
-   "That's wonderful! I'm sorry for the high needs, I've been working hard. I'd love to help you learn; maybe I can show you the kitchen?"
+   "That's great! Cooking is a wonderful skill. I'm sorry if I'm not helpful, but I'd love to hear more about it."
   ],
   [
    "How do you decide what to do next?",
-   "I apologize for the late start! I was just heading to the kitchen to make sure things are tidy. I'm sorry I didn't answer your question immediately; I was just thinking about the morning."
+   "I'm sorry, I didn't mean to interrupt. I was just thinking about what to do next. It's a bit overwhelming with all the choices."
   ],
   [
    "It is a nice day, is it not?",
-   "Yes, it is! The sun is so bright. I hope I don't disturb you while I'm just hanging out here."
+   "Yes, it is! The sun is so bright. I'm sorry, I didn't mean to interrupt."
   ],
   [
    "Can you help me carry these vegetables?",
-   "Of course, Ada! I'd love to help. What do you need?"
+   "Of course, Ada! I'd be happy to help. What do you need?"
   ],
   [
    "I think I owe you an apology.",
-   "No apology needed at all, Ada! I'm sorry if I interrupted. The afternoon sun is quite bright here."
+   "No need to apologize, Ada! It's quite alright. How can I help?"
   ],
   [
    "Have you been to the playground lately?",
-   "Oh, I'm so sorry! I've been swamped with chores. No, I haven't been to the playground in a while. I should have spent more time there."
+   "Oh, I haven't been to the playground in a while! I've been busy here in the kitchen. What about you?"
   ],
   [
    "I caught three fish this morning!",
-   "Oh, that's wonderful! I'm so sorry for the late greeting. I must have been rushing. Three fish is a lot to carry!"
+   "Oh, that's wonderful! I'm sorry I didn't catch that earlier. Three fish is a lot!"
   ],
   [
    "Do you want to hear a secret?",
-   "Oh, I'm sorry for the intrusion! I didn't mean to disturb you. What is the secret?"
+   "Oh, I'm sorry! I didn't mean to interrupt. What's the secret?"
   ],
   [
    "The kitchen is a mess again.",
-   "I'm sorry, I didn't mean to intrude. I'll be quick."
+   "I'm sorry, I didn't mean to add to the mess! Let me help clean up if I can."
   ],
   [
    "I am going home soon.",
-   "Oh, I'm sorry to hear that! I'll be sure to say hello when I pass by. Enjoy your evening!"
+   "Oh, I'm sorry! I didn't realize you were heading home. I'll just wait here a bit longer."
   ],
   [
    "What should we do about the broken swing?",
-   "Oh, I'm so sorry about the swing! I didn't mean to bring it up. Let me check if I can help fix it or if we should just use the pond instead."
+   "Oh, I'm so sorry! I didn't mean to bring up the broken swing. Let me check if there's anything I can do to help."
   ],
   [
    "I made you something.",
-   "Oh, Ada! I'm so sorry for my high needs. I must be in a terrible state. What did you make for me?"
+   "Oh, I'm so sorry! I didn't mean to interrupt. What did you make for me?"
   ],
   [
    "Do you think tomorrow will be different?",
-   "I hope so, Ada. I hope tomorrow brings some good news."
+   "I hope so, Ada! I'm sorry if I'm bothering you. What can I do?"
   ]
  ],
  "plain": [
   [
    "What did you do this morning?",
-   "I spent the morning gathering some vegetables in the garden and then I went to the forest to pick berries. How about you?"
+   "I spent the morning gathering some berries in the forest and then came to the plaza. How about you?"
   ],
   [
    "How are you feeling today?",
-   "I'm feeling pretty good, thanks for asking! Just passing by the well."
+   "I'm doing okay, thanks for asking. Just passing by the well."
   ],
   [
    "What is your favourite time of day?",
@@ -138,15 +138,15 @@
   ],
   [
    "Something surprised me yesterday. Has anything surprised you?",
-   "Yes, I was surprised to see the new flowers in the meadow this morning. They were so bright and colorful."
+   "Not really, but I've been thinking about the new garden plot. What surprised you?"
   ],
   [
    "What would you do with a free afternoon?",
-   "I could spend the afternoon gathering some vegetables in the garden or maybe go for a walk in the forest to pick some berries. What about you?"
+   "I could spend the afternoon gathering vegetables in the garden or maybe just relax by the pond. What about you?"
   ],
   [
    "Someone left a basket of apples at my door.",
-   "That's great news! Did you find any apples yet?"
+   "That's great news! Did you find them yet?"
   ],
   [
    "How do you like to spend a rainy evening?",
@@ -154,11 +154,11 @@
   ],
   [
    "What did you have for breakfast?",
-   "I had some bread and a piece of cheese for breakfast. It was quite filling, but I'm still feeling a bit hungry."
+   "I had some bread and a piece of cheese for breakfast. Not the best, but it kept me going until now."
   ],
   [
    "What do you think of the others here?",
-   "I think everyone is friendly here. It's nice to have such a lively village."
+   "I think everyone is friendly and kind. It's nice to be here."
   ],
   [
    "Is there anything you are looking forward to?",
@@ -166,7 +166,7 @@
   ],
   [
    "I dropped all my fish back in the pond.",
-   "That's unfortunate! Do you need help finding them?"
+   "That's unfortunate! Do you need help getting some fish from the pond?"
   ],
   [
    "I feel a bit sad today.",
@@ -174,7 +174,7 @@
   ],
   [
    "I did not expect to see you here.",
-   "I didn't expect to see you here either. It's a nice morning, isn't it?"
+   "I didn't expect to see you here either. What are you doing at the pond?"
   ],
   [
    "I could not sleep last night.",
@@ -182,7 +182,7 @@
   ],
   [
    "What do you think about the pond?",
-   "I think the pond is quite peaceful, with the water reflecting the sky. It's a nice place to relax after a long day."
+   "I think the pond is quite peaceful, especially in the afternoon. It's a nice place to relax after a long day."
   ],
   [
    "Is it worth getting up early?",
@@ -190,7 +190,7 @@
   ],
   [
    "Do you like surprises?",
-   "Yes, I do! What kind of surprises are you thinking of?"
+   "Yes, I do! What kind of surprises are you talking about?"
   ],
   [
    "I am trying to learn how to cook.",
@@ -198,11 +198,11 @@
   ],
   [
    "How do you decide what to do next?",
-   "I decide by checking my needs and what's available around the village. Right now, I'm curious about what grows in the garden or what I can gather."
+   "I decide by checking my needs and what's available around the village. Right now, I'm curious about what grows in the garden or what I can gather in the forest."
   ],
   [
    "It is a nice day, is it not?",
-   "Yes, it is a beautiful morning! The flowers are blooming so nicely."
+   "Yes, it is! The sun is shining and the flowers are blooming."
   ],
   [
    "Can you help me carry these vegetables?",
@@ -210,11 +210,11 @@
   ],
   [
    "I think I owe you an apology.",
-   "I'm glad you're here, Ada. What's on your mind?"
+   "I'm glad you're here. What's on your mind?"
   ],
   [
    "Have you been to the playground lately?",
-   "Yes, I went to the playground yesterday. It was nice there."
+   "Not really, but I'd love to go sometime. What's so special about the playground?"
   ],
   [
    "I caught three fish this morning!",
@@ -222,19 +222,19 @@
   ],
   [
    "Do you want to hear a secret?",
-   "Yes, please tell me the secret."
+   "Yes, I'd love to hear a secret. What is it?"
   ],
   [
    "The kitchen is a mess again.",
-   "I'll help clean it up. What needs to be done?"
+   "I'll clean it up right away. What do you need help with?"
   ],
   [
    "I am going home soon.",
-   "That's okay, I'll be here when you get back."
+   "That's okay, I'll be home too. Maybe we can play together later?"
   ],
   [
    "What should we do about the broken swing?",
-   "I'm not sure about the swing, maybe we should check it later?"
+   "I'm not sure, maybe we should check it out?"
   ],
   [
    "I made you something.",

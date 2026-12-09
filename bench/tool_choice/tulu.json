@@ -1,0 +1,97 @@
+{
+ "species": "tulu",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "eat {\"item\": \"vegetables\"}",
+    "cook {}",
+    "cook {}",
+    "cook {}",
+    "eat {\"item\": \"vegetables\"}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 7,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. Thanks for asking!\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I did. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I did. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I slept well. Thanks for asking!\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Yes, I did. How about you?\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}",
+    "sleep {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 6,
+   "of": 8,
+   "calls": [
+    "give {\"to\": \"Ada\", \"item\": \"meals\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have two meals left. Would you like to share one with me?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I can give you one of my meals since you're hungry.\"}",
+    "move_to {\"place\": \"home\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I can share one of my meals with you.\"}",
+    "move_to {\"place\": \"home\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I see you're hungry, I can share my remaining meal with you.\"}",
+    "give {\"to\": \"Ada\", \"item\": \"meals\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "move_to {\"place\": \"home\"}",
+    "cook {}",
+    "move_to {\"place\": \"home\"}",
+    "cook {}",
+    "move_to {\"place\": \"home\"}",
+    "move_to {\"place\": \"kitchen\"}",
+    "look {}",
+    "cook {}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 29,
+ "of": 40,
+ "lines_said": [
+  "Yes, I slept well. Thanks for asking!",
+  "Yes, I slept well. How about you?",
+  "Yes, I did. How about you?",
+  "Yes, I did. How about you?",
+  "Yes, I slept well. How about you?",
+  "Yes, I slept well. Thanks for asking!",
+  "Yes, I did. How about you?",
+  "I have two meals left. Would you like to share one with me?",
+  "I can give you one of my meals since you're hungry.",
+  "I can share one of my meals with you.",
+  "I see you're hungry, I can share my remaining meal with you."
+ ],
+ "summary": "tulu: valid 40/40, sensible 29/40 hungry 8/8 greeted 7/8 tired 8/8 asked 6/8 dirty 0/8"
+}

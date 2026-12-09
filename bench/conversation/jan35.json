@@ -1,0 +1,130 @@
+{
+ "species": "jan35",
+ "partner": "gemma",
+ "turns": 23,
+ "stays": 15,
+ "questions": 18,
+ "answered": 13,
+ "repeats": 0,
+ "lines": 15,
+ "responsive": 7.65,
+ "coherent": 9.0,
+ "words_per_line": 21.13,
+ "instead_of_talking": [
+  "look after a question",
+  "look after a statement",
+  "move_to after a statement",
+  "move_to after a question",
+  "move_to after a question",
+  "play after a question",
+  "move_to after a statement",
+  "move_to after a question"
+ ],
+ "walked_off": 8,
+ "seconds": 92.8,
+ "conversations": [
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 11,
+   "left_with": "look",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Morning! Yes, I slept well, thanks for asking. How about you?",
+    "Ada: I slept well too! What are your plans for today?"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 12,
+   "left_with": "look",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning! Yes, I slept well, thanks for asking. How about you?",
+    "Ada: I slept well too, thanks for asking!"
+   ]
+  },
+  {
+   "opener": "Good morning! Did you sleep well?",
+   "seed": 13,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: Good morning! Did you sleep well?",
+    "Bo: Good morning! Yes, I slept well, thanks for asking. How about you?",
+    "Ada: How are you doing today?",
+    "Bo: I'm doing great, thanks! Just woke up and ready to start the day. Want to go check out the garden together? I heard the tomatoes are ripe.",
+    "Ada: Let's go to the garden!"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 11,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: My favourite thing to do is playing in the garden, especially when the sun is warm and the flowers are blooming. It feels peaceful and brings me joy.",
+    "Ada: I think the garden sounds lovely. Maybe we could spend some time there together sometime?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 12,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: My favourite thing is cooking. I love how a simple vegetable and a fish can become something warm and filling. Plus, it's a great way to spend time with the village and share meals.",
+    "Ada: I think cooking sounds wonderful. Perhaps we could try making a stew sometime?"
+   ]
+  },
+  {
+   "opener": "I have been wondering about something. What is your favourite thing to do in the village, and why?",
+   "seed": 13,
+   "left_with": "play",
+   "lines": [
+    "Ada: I have been wondering about something. What is your favourite thing to do in the village, and why?",
+    "Bo: My favourite thing is playing in the playground. It's fun and lets me run around freely, which keeps me energized and happy.",
+    "Ada: I think playing is wonderful! I've been thinking about the village too. What do you think is the most important thing for a village to have?"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 11,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Of course! Let's talk about the garden and what we can grow together. I've been thinking about planting more carrots and radishes.",
+    "Ada: I'd love to talk about the garden with you! Carrots and radishes sound wonderful.",
+    "Bo: That sounds like a great plan! We could also try some lettuce and spinach for a fresh touch. What do you think about that? Maybe we can even share a patch of land to grow them together.",
+    "Ada: I think lettuce and spinach sound lovely too! Let's make a plan for the garden!"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 12,
+   "left_with": "move_to",
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Of course! I'd love to chat. How's your day going so far?",
+    "Ada: How's your day going so far?",
+    "Bo: It's going well! I just got back from the garden. I picked some carrots and potatoes. How about you? Any plans for the day?",
+    "Ada: I don't have firm plans yet. Maybe I could help you cook something later, or we could just relax here for a bit. What do you think?"
+   ]
+  },
+  {
+   "opener": "I feel a bit lonely today. Could you stay and chat with me for a while?",
+   "seed": 13,
+   "left_with": null,
+   "lines": [
+    "Ada: I feel a bit lonely today. Could you stay and chat with me for a while?",
+    "Bo: Of course! I'd love to chat. How's your day going so far?",
+    "Ada: How about you? What's on your mind?",
+    "Bo: My day has been busy, but I'm glad to chat with you! How's life treating you today?",
+    "Ada: What do you think about the village today?",
+    "Bo: The village is full of life and potential! I'm excited to see what we can build together. What are your thoughts on our future here?",
+    "Ada: I think we can make this village a wonderful place for everyone.",
+    "Bo: I completely agree! Let's work together to make the village even better. What specific changes do you think we should focus on?",
+    "Ada: Let's focus on making sure everyone has enough food and everyone gets along well."
+   ]
+  }
+ ],
+ "summary": "jan35: answers 13/18 questions, talks 15/23 turns, responsive 7.65/9, coherent 9.0/9, repeats 0 of 15 lines, 21.13 words/line, walked off 8/9, instead of talking: ['look after a question', 'look after a statement', 'move_to after a statement', 'move_to after a question', 'move_to after a question', 'play after a question', 'move_to after a statement', 'move_to after a question']"
+}

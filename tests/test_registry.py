@@ -5,7 +5,7 @@ from village.world.tools import PLACES, TOOL_NAMES, TOOLS
 
 
 def test_roster_and_candidates_each_have_an_adapter():
-    assert len(SPECIES) == 10
+    assert len(SPECIES) == 11
     assert len(STARTING_SIX) == 6 and set(STARTING_SIX) <= set(SPECIES)
     assert not set(SPECIES) & set(CANDIDATES)
     for sp in list(SPECIES.values()) + list(CANDIDATES.values()):

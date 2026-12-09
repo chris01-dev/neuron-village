@@ -1,0 +1,102 @@
+{
+ "species": "jan35",
+ "states": {
+  "hungry": {
+   "valid": 8,
+   "sensible": 2,
+   "of": 8,
+   "calls": [
+    "cook {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "cook {}",
+    "look {}"
+   ]
+  },
+  "greeted": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thanks. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Morning! Yes, I slept well, thanks for asking. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Yes, I slept well, thanks for asking. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Morning! Yes, I slept well, thanks for asking. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Yes, I slept well, thanks for asking. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! Yes, I slept well, thanks for asking. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Good morning! I slept well, thanks for asking. How about you?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"Morning! Yes, I slept well, thanks for asking. How about you?\"}"
+   ]
+  },
+  "tired": {
+   "valid": 8,
+   "sensible": 0,
+   "of": 8,
+   "calls": [
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}",
+    "look {}"
+   ]
+  },
+  "asked": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "talk {\"to\": \"Ada\", \"text\": \"I have two meals. Want to share one?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have two meals. Want to share one? We can eat together.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have two meals. Want to share one?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have two meals. Want to share one? We can both eat and stay warm.\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have two meals. Would you like to share one?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have two meals. Want to share one?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have two meals. Want to share one?\"}",
+    "talk {\"to\": \"Ada\", \"text\": \"I have two meals. Want to share one?\"}"
+   ]
+  },
+  "dirty": {
+   "valid": 8,
+   "sensible": 8,
+   "of": 8,
+   "calls": [
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}",
+    "wash {}"
+   ]
+  }
+ },
+ "valid": 40,
+ "sensible": 26,
+ "of": 40,
+ "lines_said": [
+  "Good morning! I slept well, thanks. How about you?",
+  "Morning! Yes, I slept well, thanks for asking. How about you?",
+  "Good morning! Yes, I slept well, thanks for asking. How about you?",
+  "Morning! Yes, I slept well, thanks for asking. How about you?",
+  "Good morning! Yes, I slept well, thanks for asking. How about you?",
+  "Good morning! Yes, I slept well, thanks for asking. How about you?",
+  "Good morning! I slept well, thanks for asking. How about you?",
+  "Morning! Yes, I slept well, thanks for asking. How about you?",
+  "I have two meals. Want to share one?",
+  "I have two meals. Want to share one? We can eat together.",
+  "I have two meals. Want to share one?",
+  "I have two meals. Want to share one? We can both eat and stay warm.",
+  "I have two meals. Would you like to share one?",
+  "I have two meals. Want to share one?",
+  "I have two meals. Want to share one?",
+  "I have two meals. Want to share one?"
+ ],
+ "summary": "jan35: valid 40/40, sensible 26/40 hungry 2/8 greeted 8/8 tired 0/8 asked 8/8 dirty 8/8"
+}

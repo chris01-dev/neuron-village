@@ -94,10 +94,11 @@ SPECIES = {s.key: s for s in [
     Species("qwen35", "Qwen/Qwen3.5-4B", "qwen35", "Qwen3.5 4B"),
     Species("neohorse", "TokenRhythm/NeoHorse-1-4B", "qwen35", "NeoHorse 1 4B"),
     Species("qwen-dist", "empero-ai/Qwen3.8-4B-Distill", "qwen35", "Qwen3.8 4B Distill"),
+    Species("tulu", "allenai/DR-Tulu2-4B", "qwen35", "DR Tulu2 4B"),
 ]}
 
 # the six that start the village: every architecture in the roster, and the fastest of the Qwen3.5 tunes
-STARTING_SIX = ["gemma", "qwen35", "ministral", "granite41", "wepocket", "qwen-agent"]
+STARTING_SIX = ["gemma", "tulu", "ministral", "granite41", "wepocket", "qwen-agent"]
 
 
 def _candidates():

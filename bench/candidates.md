@@ -1,6 +1,6 @@
 # Models measured for the roster
 
-51 models measured, 11 pass the whole bar (smoke >= 15/16, valid >= 38/40, fitting >= 27/40, responsiveness >= 5.0/9, repeated lines <= 20%). Written by scripts/candidates_report.py.
+53 models measured, 12 pass the whole bar (smoke >= 15/16, valid >= 38/40, fitting >= 27/40, responsiveness >= 5.0/9, repeated lines <= 20%). Written by scripts/candidates_report.py.
 
 | model | family | in roster | GPU GB (resident + active) | tok/s | smoke | valid | fitting /40 | responsive /9 | repeated lines | verdict |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -13,6 +13,7 @@
 | tencent/WePocketModel1.0-4B | qwen35 | yes | 1.94 + 1.18 | 14.9 | 16/16 | 40/40 | 32 | 8.1 | 0/12 | PASSES |
 | khazarai/Qwen3.5-4B-Agentic-Coding | qwen35 | yes | 1.94 + 1.18 | 14.8 | 16/16 | 40/40 | 29 | 8.6 | 0/10 | PASSES |
 | Qwen/Qwen3.5-4B | qwen35 | yes | 1.94 + 1.18 | 13.9 | 16/16 | 40/40 | 29 | 8.31 | 0/13 | PASSES |
+| allenai/DR-Tulu2-4B | qwen35 |  | 1.94 + 1.18 | 12.9 | 16/16 | 40/40 | 29 | 8.98 | 0/15 | PASSES |
 | TokenRhythm/NeoHorse-1-4B | qwen35 | yes | 1.94 + 1.18 | 14.3 | 16/16 | 40/40 | 27 | 9.0 | 0/17 | PASSES |
 | empero-ai/Qwen3.8-4B-Distill | qwen35 | yes | 1.94 + 1.18 | 14.8 | 16/16 | 40/40 | 27 | 8.47 | 0/17 | PASSES |
 | XHToken/Spark-X2.6-4B | spark |  | 2.02 + 0.62 | 18.4 | 15/16 | 37/40 | 31 | 4.57 | 5/25 | fails |
@@ -20,6 +21,7 @@
 | unsloth/gemma-3-4b-it | gemma3 |  | 1.73 + 1.25 | 14.6 | 16/16 | 40/40 | 27 | 4.78 | 7/19 | fails |
 | ai21labs/AI21-Jamba2-3B | jamba |  | 1.55 + 0.31 | 16.4 | 13/16 | 36/40 | 27 | 1.56 | 9/21 | fails |
 | occ-ai/OCC-4B | qwen35 |  | 1.94 + 1.18 | 15.0 | 15/16 | 36/40 | 27 | - | - | fails |
+| janhq/Jan-v3.5-4B | qwen3 |  | 1.98 + 0.72 | 17.1 | 16/16 | 40/40 | 26 | 7.65 | 0/15 | fails |
 | Jackrong/DeepSeek-V4-Pro-Qwen3.5-4B | qwen35 |  | 1.94 + 1.18 | 15.6 | 16/16 | 40/40 | 25 | - | - | fails |
 | ibm-granite/granite-4.0-h-micro | granite |  | 1.62 + 0.38 | 15.3 | 16/16 | 40/40 | 25 | - | - | fails |
 | org2ai/Wald-4B | qwen35 |  | 1.94 + 1.18 | 15.0 | 16/16 | 40/40 | 24 | - | - | fails |
