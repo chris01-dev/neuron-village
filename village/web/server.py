@@ -137,6 +137,9 @@ class Sim:
             s = sources.setdefault(k, {"steps": 0, "moved": 0.0})
             s["steps"] += 1
             s["moved"] = round(s["moved"] + sum(abs(r[3] - r[2]) for r in c.get("changed", [])), 4)
+        seed = os.path.join("data", "founders", name)       # a founder's seeding is logged with the founder, not with the run
+        if not x.parents and not {"founder", "nature"} & set(sources) and os.path.exists(seed + ".json") and hasattr(mind, "bias"):
+            sources["founder"] = {"steps": 1, "moved": round(sum(abs(d) for d in Bias.load(seed).doses.values()), 4)}
         rel = mem.relationships(name)
         for o, r in rel.items():
             back = mem.relationship(o, name)
