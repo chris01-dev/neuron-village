@@ -22,7 +22,7 @@ AREAS = {"kitchen": (12, 2, 5, 4), "garden": (20, 2, 8, 5), "well": (14, 9, 2, 2
 HOMES = [(1, 1, 3, 3), (5, 1, 3, 3), (1, 6, 3, 3), (5, 6, 3, 3), (12, 15, 3, 3), (16, 15, 3, 3)]
 
 NEEDS = ("hunger", "energy", "social", "fun", "hygiene")
-DECAY = {"hunger": 4.0, "energy": 5.0, "social": 3.0, "fun": 3.0, "hygiene": 2.0}   # points lost per hour awake
+DECAY = {"hunger": 4.0, "energy": 5.0, "social": 4.5, "fun": 3.0, "hygiene": 2.0}   # points lost per hour awake
 ASLEEP = {"hunger": 2.0, "energy": -12.0, "social": 0.5, "fun": 0.5, "hygiene": 1.0}   # per hour asleep (energy rises)
 FOOD = {"vegetable": 18, "fish": 22, "meal": 42, "stew": 65}                         # hunger restored
 RAW = ("vegetable", "fish")

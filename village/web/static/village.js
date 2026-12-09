@@ -136,9 +136,9 @@ function draw(now) {
 
 function say(name, text) {
   const old = bubbles.get(name); if (old) old.el.remove();
-  const el = document.createElement("div"); el.className = "bubble"; el.textContent = text.length > 150 ? text.slice(0, 149) + "…" : text;
+  const el = document.createElement("div"); el.className = "bubble"; el.textContent = text.length > 420 ? text.slice(0, 419) + "…" : text;
   $("bubbles").appendChild(el);
-  bubbles.set(name, { el, until: performance.now() + Math.min(9000, 2500 + text.length * 45) });
+  bubbles.set(name, { el, until: performance.now() + Math.min(16000, 2500 + text.length * 45) });
 }
 function emo(name, kind, ms = 2600) { const a = actors.get(name); if (a) { a.emote = kind; a.emoteUntil = performance.now() + ms; } }
 
@@ -156,7 +156,7 @@ function onEvent(e) {
     else {
       const what = { move_to: `walks to ${a.place}`, look: "looks around", eat: `eats ${a.item}`, gather: "gathers", cook: "cooks", sleep: "goes to sleep", wash: "washes", play: "plays",
         give: `gives ${a.item} to ${a.to}`, propose_family: `proposes a family to ${a.to}`, wait: "waits", talk: `tries to talk to ${a.to}` }[e.tool] || e.tool;
-      feed(e.ok ? "" : "fail", e, `<span class="who">${esc(e.name)}</span> ${esc(what)}${e.ok ? "" : " — " + esc(e.result)}${e.retries ? ` (${e.retries} retr${e.retries > 1 ? "ies" : "y"})` : ""}`, "turn");
+      feed(e.ok ? "" : "fail", e, `<span class="who">${esc(e.name)}</span> ${esc(what)}${e.ok ? "" : " — " + esc(named(e.result, e.name))}${e.retries ? ` (${e.retries} retr${e.retries > 1 ? "ies" : "y"})` : ""}`, "turn");
       if (e.ok) emo(e.name, { eat: "food", cook: "food", gather: "food", wash: "drop", play: "note", give: "gift", propose_family: "heart", sleep: "zzz" }[e.tool]);
       else if (e.tool !== "wait") emo(e.name, "exclaim", 1500);
     }
@@ -206,6 +206,15 @@ function describe(c) {     // one line of the change log, from its recorded caus
   if (k.kind === "bound") return ["total push kept within its bound", "prune"];
   return [k.kind || "changed", ""];
 }
+// What the world tells a villager is written to it ("You walked ..."). On the page a villager goes by its name.
+function named(text, name) {
+  const fix = [[/\bYou are\b/g, name + " is"], [/\bYou were\b/g, name + " was"], [/\bYou have\b/g, name + " has"], [/\bYou do not\b/g, name + " does not"],
+    [/\bYou carry\b/g, name + " carries"], [/\byou are\b/g, name + " is"], [/\byou were\b/g, name + " was"],
+    [/\byou have\b/g, name + " has"], [/\byou do not\b/g, name + " does not"], [/\bYour\b/g, name + "'s"], [/\byour\b/g, name + "'s"],
+    [/\bYou\b/g, name], [/\byou\b/g, name]];
+  // what was said stays as it was said: only the text outside quotation marks is changed
+  return String(text ?? "").split(/("[^"]*")/).map((part, i) => i % 2 ? part : fix.reduce((t, [re, to]) => t.replace(re, to), part)).join("");
+}
 let panelFor = null, panelAt = 0;
 async function showVillager(name, force) {
   if (!name) return;
@@ -219,7 +228,7 @@ async function showVillager(name, force) {
   const readout = last ? scales.map(([lo, hi]) => `<div class="scale"><span>${lo}</span><div class="track">${first && first !== last && first[hi] != null ? `<div class="was" style="left:${first[hi] / 9 * 100}%"></div>` : ""}<div class="dot" style="left:${(last[hi] ?? 4.5) / 9 * 100}%"></div></div><span>${hi}</span></div>`).join("")
     + `<div class="striplabel">read on day ${last.day} from ${last.lines} things it said${first !== last ? "; the small mark is the first reading" : ""}</div>` : `<p class="hint">read at its first sleep, from what it said that day</p>`;
   const rel = Object.entries(d.relationships).map(([o, r]) => `<div class="bar"><span>${esc(o)}</span><div class="track"><div class="mid0"></div><div class="fill ${r.affinity < 0 ? "low" : ""}" style="left:${r.affinity < 0 ? 50 + r.affinity * 50 : 50}%;width:${Math.abs(r.affinity) * 50}%"></div></div><span class="val">${r.affinity >= 0 ? "+" : ""}${r.affinity.toFixed(2)}</span></div>`).join("") || `<p class="hint">has met nobody yet</p>`;
-  const mem = list => list.map(m => `<div class="mem"><span class="t">${stamp(m.minute, state.day)}</span>${esc(m.text)}</div>`).join("") || `<p class="hint">nothing</p>`;
+  const mem = list => list.map(m => `<div class="mem"><span class="t">${stamp(m.minute, state.day)}</span>${esc(named(m.text, name))}</div>`).join("") || `<p class="hint">nothing</p>`;
   const changes = d.changes.map(c => { const [what, cls] = describe(c), k = c.cause || {};
     const top = c.top.map(([s, n, a, b]) => `L${s} N${n} ${b - a >= 0 ? "+" : ""}${(b - a).toFixed(3)}`).join(", ");
     return `<div class="change ${cls}"><div class="what">${esc(what)}</div><div class="n">${k.day ? "day " + k.day + " · " : ""}${c.neurons} neurons${top ? ": " + top + (c.neurons > c.top.length ? " …" : "") : ""}${k.heard && k.heard.length ? `<br>heard: “${esc(k.heard[0])}”` : ""}</div></div>`; }).join("") || `<p class="hint">no change yet</p>`;
@@ -229,7 +238,7 @@ async function showVillager(name, force) {
       <div class="sub">${esc(v ? v.label : d.species)} · born day ${d.born}${d.parents.length ? " · child of " + esc(d.parents.join(" and ")) : " · founder"}</div>
       <div class="sub">at ${esc(d.place)} · carries ${esc(Object.entries(d.carries).map(([k, n]) => n + " " + k).join(", ") || "nothing")}</div>
       <div class="sub">${d.fitness != null ? "fitness " + d.fitness.toFixed(2) : "fitness after the first day"} · ${v ? v.neurons : 0} neurons pushed</div>
-      <button class="big" id="see">VIEW NEURONS</button></div></div>
+      <button class="big on" id="see">OPEN NEURON EXPLORER</button></div></div>
     <h3>NEEDS</h3>${Object.entries(d.needs).map(([k, x]) => need(k, x)).join("")}
     <h3>PERSONALITY READOUT</h3>${readout}
     ${strip("CHROMOSOME", d.table, d.themes)}
@@ -286,6 +295,8 @@ $("step").onclick = () => post("/api/control/step");
 $("speed").onchange = e => post("/api/control/speed?value=" + e.target.value);
 $("save").onclick = async () => { $("status").textContent = "saving…"; await post("/api/control/save"); $("status").textContent = "saved"; };
 $("load").onclick = async () => { $("status").textContent = "loading the last save…"; const r = await fetch("/api/control/load", { method: "POST" }); $("status").textContent = r.ok ? "loaded" : "could not load: " + (await r.json()).detail; actors.clear(); };
+$("neurons").onclick = () => { if (selected) openBrain(selected); };
+canvas.ondblclick = () => { if (selected) openBrain(selected); };
 canvas.onclick = ev => {
   const r = canvas.getBoundingClientRect(), x = (ev.clientX - r.left) / scale, y = (ev.clientY - r.top) / scale;
   let best = null, bd = 14;

@@ -25,8 +25,8 @@ from .state import NEEDS, World
 from .toolcall import ToolParseError, parse
 from .tools import TOOLS
 
-MAX_LINES = 6            # lines in one conversation, both speakers together
-COOLDOWN = 45            # minutes before the same two villagers can start another conversation
+MAX_LINES = 12           # lines in one conversation, both speakers together
+COOLDOWN = 20            # minutes before the same two villagers can start another conversation
 LINE_MINUTES = 2         # game time one line of conversation takes
 RETRIES = 2              # malformed tool call: retry this often, then wait
 SOCIAL_PER_LINE = 7.0

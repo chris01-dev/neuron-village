@@ -9,7 +9,7 @@ import json
 from ..models.lm import TOOL_TEMP, TOOL_TOP_P
 from .tools import TOOLS
 
-TURN_TOKENS = 120
+TURN_TOKENS = 280      # room for a few sentences inside a talk call (120 cut lines short)
 
 
 class ModelMind:
