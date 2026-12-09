@@ -62,7 +62,7 @@ def main(a_name, b_name, child_species, mode="both", seed=0):
     say = lambda t: print(f"[{a_name}x{b_name}>{child_species}/{mode}] {t}", flush=True)
     gate = threading.RLock()
     A, B = parent(a_name, gate), parent(b_name, gate)
-    orch = Orchestrator(gate, slots=4, ctx_per_slot=4096).start()
+    orch = Orchestrator(gate, slots=2, ctx_per_slot=4096).start()   # two slots: the backward passes of nurture need the room
     judge = Judge(orch)
     lm = LM(child_species, gate).load()
     side = space.Side(child_species)

@@ -95,21 +95,29 @@ held-out translation quality, a quality report for every species pair.
 Carry-over: six of the ten species are Qwen3.5-4B tunes with identical sites. Report same-architecture
 pairs and cross-architecture pairs separately; the cross-architecture pairs are the real test.
 
-### 3. Imitation by contrast, founders, family resemblance (the riskiest phase)
+### 3. Imitation by contrast, founders, family resemblance: DONE (twice)
 
-Brief sections 4b, 4d, 5 (birth steps 3-6); addendum part B is the method in full (scoring, rankings,
-recipe grid, three tiers, tuning and pruning, optional gradient refinement; a full and a light size).
-Port the Explorer's persona method (`explorer/brain_persona.py`). Seed six founders from the editable
-seed list, accept by the judge, set strength to about 60% of the strongest coherent level, check a blind
-judge can tell the six apart. Then breed two founders within an architecture and across architectures
-and run the family resemblance test.
+Done first in plain chat as the brief describes, then again in the village's own setting, because chat-made
+founders do not work in the village (PROGRESS, phase 3b). What stands now:
 
-**If cross-architecture children cannot pass the resemblance test, stop and report before building the
-world.**
+- **The setting** (`steering/frame.py`, `world/spoken.py`): a persona is made, read and judged as the line a
+  villager says through `talk` on the full world card with the tools. How each species begins a `talk` call is
+  read from a call it makes itself. Prompt sets are lines another villager says (observed 32, judged 3, held
+  out 2, probes 30), all disjoint.
+- **Acting is part of health** (`world.spoken.tool_check`): twelve world-card situations from scratch; at
+  least 90% valid calls and three quarters of the plain species' share of fitting ones. Used for founders, in
+  the birth test and in the experience check that rolls a villager back.
+- **Founders** (`genetics/founders.py`): observe, score, one balanced recipe per depth band, then the frontier
+  (`Imitation.frontier`): at each strength the judge reads the spoken lines and the villager's own calls are
+  counted. Strength: the smallest share from 60% of the strongest coherent level up that shows the seed
+  clearly. Up to two further steps of 32 neurons where one shows little.
+- **Birth** (`genetics/birth.py`): each parent's part kept apart and weighed by the resemblance test; nurture
+  by the same frontier; a newborn needs healthy probe lines and valid tool calls.
+- The full three-tier run (`Imitation.run`) remains for chat and for the experiments that compare with it.
 
-Carry-over: gradient attribution needs autograd through 4-bit models (the hook has the float32 offset
-path, `LM._goff`; not yet exercised). Same-family pairs echo each other in conversation, which may show up
-as inflated resemblance between same-architecture parents: keep the unrelated-villager control.
+Carry-over: a manner costs some of what the villager does (PROGRESS 3c: the trade-off). Gemma-family species
+take a manner only weakly. A backward pass over one world-card row peaks at 17 GB on the Qwen-family models:
+gradient passes run one row at a time and the orchestrator runs with two slots during seeding.
 
 ### 4. Headless world
 
@@ -118,9 +126,8 @@ Brief sections 7 and 8: tile map, needs, the twelve tools, turn scheduler, bound
 template, with the test that it is identical across villagers and free of personality words, run on the
 fully rendered prompt of every species.
 
-Carry-over: the draft card makes several species call `look` first; check the real card against
-`scripts/tool_choice.py`. How speech is reported matters ('Ada said to you: "..."'). A closing statement
-ends a conversation naturally; a question usually gets an answer. S5-nano needs the neutral tool block.
+Built: `world/state.py`, `sim.py`, `card.py`, `rules.py`, `agents.py`, `memory/store.py`,
+`scripts/phase4_world.py`, `tests/test_world.py`.
 
 ### 5. Experience changes neurons
 
@@ -129,20 +136,30 @@ reinforcement, influence, no decay but a bounded total, language check with roll
 with its cause; the personality readout for display. Uses the light size of the method (addendum part B):
 a few seconds per interaction at most.
 
+Built: `steering/experience.py` (the light step), `world/experience.py` (verdicts, memories, the check and
+rollback, sleep summary, readout), `scripts/phase5_experience.py`, `tests/test_experience.py`.
+
 ### 6. Genetics in the village
 
 Brief section 5: chromosome from the current bias in the shared space, fitness, pairing through
 `propose_family`, crossover, mutation, the Wisdom-of-Crowds consensus (switchable), premature-convergence
 guard, gestation spread over a village day, birth, retirement, species swap without stalling the village.
 
+Built: `genetics/life.py`, `village/runtime.py` (a village that is saved and resumed), `python -m village`,
+`scripts/phase6_genetics.py`, `tests/test_life.py`.
+
 ### 7. Graphics and panels
 
 Brief section 9, plus the request made with the brief: the Neuron Explorer's visualizer adapted to the
-pixel style, so clicking a villager shows its neurons (`explorer/static/map3d.js`, `live.js` are the
-reference; `LM.generate(on_trace=...)` already yields per-token activations).
+pixel style, so clicking a villager shows its neurons.
+
+Built: `web/server.py`, `web/looks.py`, `web/static/` (`village.js`, `sprites.js`, `neurons.js`),
+`scripts/dev_web.py` (the page with scripted villagers, no GPU).
 
 ### 8. Experiments and README
 
 Brief section 10: headless mode with seeds and full logs; translation quality and the behavior test;
 inheritance three ways (nature only, nurture only, both) against an unrelated control; GA with and without
 Wisdom of Crowds; the rule check that unbiased villagers of one species are indistinguishable.
+
+Built: `scripts/phase8_experiments.py` (translation, rule check, inheritance table).

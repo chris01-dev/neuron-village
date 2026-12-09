@@ -52,6 +52,8 @@ PROBE_LINES = [
 ]
 PLACES = ("plaza", "pond", "garden", "playground", "kitchen", "well")
 ME, OTHER = "Bo", "Ada"
+BATCH = 12                           # world-card rows per forward pass: sixteen peak at 8 GB on the Qwen-family models, and
+                                     # sixty in one batch (as this first ran) do not fit the card next to the orchestrator
 KEEP_OPEN = 12                       # tokens of a call that hold which tool it is, in every format met so far
 VALID_MIN, FIT_SHARE = 0.9, 0.75     # tool_check passes with 90% valid calls and three quarters of the plain species' fitting rate
 
@@ -193,7 +195,7 @@ class Spoken:
         """What a push must leave alone: what the villager does. The twelve situations from scratch, each with the
         opening of the call the learner makes there as it is now (the tool it picks is in those tokens)."""
         rows = [lm.ids_of(msgs, TOOLS) for _, _, msgs in all_situations()]
-        gen = lm.generate(rows, max_new=KEEP_OPEN, batch=len(rows))
+        gen = lm.generate(rows, max_new=KEEP_OPEN, batch=BATCH)
         return [(r, g["ids"] or [min(lm.stop_ids)]) for r, g in zip(rows, gen)]
 
 
@@ -256,7 +258,7 @@ def act(lm, recipe=None, n=2, seed=7):
     sits = all_situations()
     rows = [msgs for _, _, msgs in sits for _ in range(n)]
     outs = lm.generate(rows, max_new=120, sample=(TOOL_TEMP, TOOL_TOP_P), tools=TOOLS, seed=seed,
-                       pushes=[recipe] * len(rows) if recipe else None, batch=len(rows))
+                       pushes=[recipe] * len(rows) if recipe else None, batch=BATCH)
     res = {"valid": 0, "fitting": 0, "of": len(rows), "lines": [], "tools": {}}
     for k, o in enumerate(outs):
         try:

@@ -526,3 +526,66 @@ the villager says: the judged style of its `talk` lines stays under 3 wherever i
 where the manner has to be made and judged. The brief's acceptance test for founders (free-running replies,
 language check, told apart) cannot see this, and neither could mine.
 
+### 3c. Again, in the village's own setting
+
+**The setting** (`steering/frame.py`, `world/spoken.py`). A prompt is a line another villager has just said;
+the model's input is the full world card of that moment with the twelve tools; the reply is already begun as
+this species' own `talk` call up to where the text starts, so what is generated is the spoken line. How a
+species begins that call is not assumed but read from a call the plain species makes itself: five formats in
+six species (`<|tool_call>call:talk{text:<|"|>` on Gemma, `[TOOL_CALLS]talk[ARGS]{"to": "Ada", "text": "` on
+Ministral, JSON in `<tool_call>` on Granite, two different XML layouts on the two Qwen tunes). Targets are
+written the way the species would have written them inside the call. Imitation, trials and the judge all take
+the setting as a parameter; chat is the other one.
+
+**Acting is part of health** (`tool_check`): twelve world-card situations with an obviously fitting action,
+from scratch (nothing begun for the villager), at the village's sampling settings. Coherent now means: every
+judged line healthy, at least 90% valid calls, and at least three quarters of the plain species' own share of
+fitting calls (the plain species fit 50% on Bolt to 94% on Gemma).
+
+**What a manner costs.** In this setting the method finds the manner at once (the first recipes are judged 7
+to 8 on the spoken lines) and the same push changes what the villager does: calls stay valid, but a grumbler
+made on Ministral chose a fitting action in 21% of the situations instead of 81% (it mostly sleeps or looks
+around, whatever the situation). Measured on that founder (`bench/founders/tradeoff_Gruff.json`):
+
+| recipe | scale | judged style of the lines | valid calls | fitting calls |
+|---|---|---|---|---|
+| plain Ministral | | 0.0 | 100% | 81% |
+| all sites, as found | 0.5 / 0.75 / 1.0 | 3.2 / 4.8 / 6.7 | 100% / 100% / 100% | 61% / 56% / 11% |
+| all sites, balanced | 0.5 / 0.75 / 1.0 | 2.4 / 2.6 / 4.3 | 100% / 69% / 39% | 75% / 64% / 33% |
+| lower half of the depth, balanced | 0.5 / 0.75 / 1.0 | 1.4 / 3.3 / 5.5 | 100% / 100% / 86% | 83% / 89% / 25% |
+| upper third, balanced | 0.5 / 0.75 / 1.0 | 0.7 / 1.1 / 3.2 | 89% / 92% / 42% | 64% / 53% / 25% |
+
+Three things were tried to buy the manner cheaper:
+
+- *Balancing* (`Imitation.balance`): one backward pass per situation gives each neuron's effect on the
+  likelihood of the villager's own action there; a recipe's doses are projected onto what leaves all twelve
+  unchanged to first order. It helps at moderate strength (89% fitting at a judged 3.3, against 56% at 4.8
+  unbalanced) and stops helping near x1.0.
+- *Depth*: pushes in the upper third break the call's syntax before any manner shows; the lower half is the
+  gentlest on acting. Founders are searched in two bands, the lower half and all sites.
+- *A continuation that holds the actions in place while the recipe grows* (`Imitation.grow`): it holds them
+  perfectly (78 to 86% fitting over eight steps) and the manner goes with them (judged 1.4 at most). For the
+  grumbler at least, the manner and what it does differently are partly one direction. Kept as a
+  measurement, not used.
+
+So a founder is found on the frontier itself (`Imitation.frontier`, `founders.strength`): per band one
+balanced recipe walked up in scale, and at each scale the judge reads five spoken lines and the villager's own
+calls are counted. The founder sits at the smallest scale from 60% of the strongest coherent level up at
+which the seed is clear (judged 4 or more), or where it shows most. Where one step shows little, a second and
+third step of 32 neurons are found against the founder so far and scanned the same way. The three tiers of
+the full method are not run for founders: the paper score and the rollouts both favour recipes that the check
+on acting then rejects. Accepted from a judged 3.0 ("shows"); "clear" from 4.0.
+
+**The founders.** "From scratch" is the founder with nothing begun for it: sixty calls on the twelve
+situations, and the judged style of whatever it then says through `talk`.
+
+FOUNDERS_TABLE
+
+Costs measured on the way, all from the world card riding along in every row (1,000 to 1,400 tokens where a
+chat prompt has 30): a frontier point takes about 20 s; one backward pass over one row peaks at 17 GB on the
+Qwen-family models (3 GB forward), so gradient passes run one row at a time, cached memory is released first,
+and the orchestrator runs with two slots during seeding; sixty world-card rows in one batch do not fit. A
+killed run leaves its llama-server behind holding 8 to 10 GB; the orchestrator now stops such orphans when it
+starts. And the loop check counted any reply under three words as broken, which is right for chat and wrong
+for "Yes, please!": spoken lines have their own (`health.d4_line`).
+

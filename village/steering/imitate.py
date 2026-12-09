@@ -68,6 +68,8 @@ class Options:
                                 # situations instead of 81%. Per token the loss looks harmless (0.1 to 0.3 nats); the
                                 # tool is decided in one or two tokens, so it is the sum that counts
     harm_max: float = 0.5       # a neuron predicted to cost the own actions more than this per unit of dose is not used
+    grad_free_gb: float = 16.0  # free memory a backward pass over a world-card row needs; in the running village, with six
+                                # models and the orchestrator loaded, there is about half of that, and the balancing is skipped
     attr_pairs: int = 0         # score pairs the attribution check runs on (0 = half of them); fewer where rows are long
     attribution: bool = True
     prune: bool = True
@@ -136,12 +138,14 @@ class Imitation:
         lm, o = self.lm, self.o
         rows = [self.frame.row(lm, p) for p in self.prompts]
         push = [extra] * len(rows) if extra else None
-        own = lm.generate(rows, max_new=o.tokens, pushes=push)
+        b = 32 if self.grad_batch(rows) > 1 else 12        # rows per pass: fewer where each carries the whole world card
+        torch.cuda.empty_cache()
+        own = lm.generate(rows, max_new=o.tokens, pushes=push, batch=b)
         stop = min(lm.stop_ids)
         own_ids = [g["ids"] or [stop] for g in own]
         tgt_ids = [self.frame.target_ids(lm, t, limit=o.tokens) for t in self.targets]
-        fo = lm.forced(list(zip(rows, own_ids)), capture=True, pushes=push)
-        ft = lm.forced(list(zip(rows, tgt_ids)), capture=True, pushes=push)
+        fo = lm.forced(list(zip(rows, own_ids)), capture=True, pushes=push, batch=min(b, 16))
+        ft = lm.forced(list(zip(rows, tgt_ids)), capture=True, pushes=push, batch=min(b, 16))
         ob = {"rows": rows, "own_ids": own_ids, "tgt_ids": tgt_ids, "own_text": [self.frame.said(lm, g) for g in own],
               "acts_o": torch.stack(fo["acts"]), "acts_t": torch.stack(ft["acts"]),
               "resid_o": torch.stack(fo["resid"]), "resid_t": torch.stack(ft["resid"]),
@@ -181,10 +185,15 @@ class Imitation:
             # backward pass over one world-card row peaks at 17 GB on WePocket (3 GB for the forward pass): what the
             # forward passes before it left cached is given back first, or the pass spills into shared memory.
             torch.cuda.empty_cache()
-            try:
-                Gk = torch.stack([lm.grad_lp([r], [1.0], batch=1) for r in krows])        # [R, S, hidden]
-            except torch.OutOfMemoryError:
-                pass
+            free = torch.cuda.mem_get_info()[0] / 2 ** 30 if torch.cuda.is_available() else 0.0
+            if free < self.o.grad_free_gb and self.grad_batch(ob["rows"]) == 1:
+                self.say(f"{free:.0f} GB of the card free: the recipes are not balanced against the learner's own actions "
+                         "(the check on acting still decides)")
+            else:
+                try:
+                    Gk = torch.stack([lm.grad_lp([r], [1.0], batch=1) for r in krows])        # [R, S, hidden]
+                except torch.OutOfMemoryError:
+                    pass
             torch.cuda.empty_cache()
         cos, carry = torch.zeros_like(d), torch.zeros_like(d)
         attr = torch.zeros_like(d) if G is not None else None
@@ -327,15 +336,16 @@ class Imitation:
                 out.append(float(np.minimum(dt, dt - do).mean()))
         return out
 
-    def frontier(self, st=None, scales=(0.12, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.15, 1.4, 1.7, 2.0, 2.5, 3.0), K=32, target=2.0):
+    def frontier(self, st=None, scales=(0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.1, 1.4, 1.8, 2.4), K=32, target=2.0):
         return list(self.frontier_steps(st, scales, K, target))
 
-    def frontier_steps(self, st=None, scales=(0.12, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.15, 1.4, 1.7, 2.0, 2.5, 3.0), K=32, target=2.0):
+    def frontier_steps(self, st=None, scales=(0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.1, 1.4, 1.8, 2.4), K=32, target=2.0):
         """For a setting in which a manner costs something else (the village: what is said against what is done). The
         same statistics give one balanced recipe per depth band (the lower half of the usable sites, and all of them);
         each is walked up in scale, and at every point the judge reads the lines (style, health) and the frame says
         whether the learner still works there (frame.works: acting through tools). A band stops after two points in
-        a row that are not coherent. The range is wide because species differ: on WePocket a line already breaks
+        a row that are not coherent, or once more scale no longer brings more of the manner. Ten scales: a point
+        costs about twenty seconds with world-card rows. The range is wide because species differ: on WePocket a line already breaks
         at x0.4 of the same kind of recipe that Gemma, whose sites carry less per dose, takes at x2.5 without showing much. The points: {"band", "scale", "recipe", "style", "lift", "healthy", "works",
         "coherent", "detail", "said"}; frontier_steps yields them one at a time (a gestation runs between turns).
 
@@ -346,13 +356,16 @@ class Imitation:
         S = self.lm.S
         for label, band in (("lower half", (self.lo, S // 2 - 1)), ("all", (self.lo, self.hi))):
             base = self.recipe(st, self.candidates(st, "carry", band=band), K, target)
-            fails = 0
+            fails, seen = 0, []
             for sc in (scales if base else ()):
                 p = self.point(label, sc, scaled(base, sc, 1.0))
                 yield p
+                seen.append(p["style"])
                 fails = 0 if p["coherent"] else fails + 1
                 if fails >= 2:
                     break
+                if sc >= 1.0 and len(seen) >= 4 and max(seen[-3:]) < max(seen[:-3]) + 0.3:
+                    break      # three more steps of scale and no more of the manner: the sites are saturated (Gemma)
 
     def point(self, label, sc, r):
         """One point of the frontier: recipe r judged on the lines and checked for whether the learner still works."""
@@ -367,7 +380,8 @@ class Imitation:
              "said": [x["text"] for x in sides], "untouched": round(sum(x["zero_style"] for x in sides) / len(sides), 2)}
         acts = (f"acts: {p['detail'].get('valid_rate')} valid, {p['detail'].get('fitting_rate')} fitting{'' if works else ' (NOT enough)'}"
                 if well else "a line broke")
-        self.say(f"{label} x{sc}: {len(r)} neurons, style {p['style']}, {acts} | {ascii(min(p['said'], key=len)[:70])}")
+        p["push"] = round(sum(self.lm.push_size(r)), 3)
+        self.say(f"{label} x{sc}: {len(r)} neurons, push {p['push']}, style {p['style']}, {acts} | {ascii(max(p['said'], key=len)[:80])}")
         return p
 
     def further(self, have, label="a further step", scales=(0.5, 0.75, 1.0, 1.3, 1.7, 2.2)):
@@ -397,7 +411,7 @@ class Imitation:
         x0.75 and 25% at x1.0. Yields each step's recipe (signs locked, doses capped at tune_cap).
 
         Kept as a measurement, not used for founders: tried on the same recipe it held the actions perfectly (78 to
-        86% fitting over eight steps) and the manner went with them (judged style 0.9 to 1.4). In this model the
+        86% fitting over eight steps) and the manner went with them (judged style 1.4 at most). In this model the
         grumbler's manner and what it does differently are partly one direction."""
         lm, rows = self.lm, self.keep_rows()
         if not rows:
