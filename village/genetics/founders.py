@@ -175,3 +175,39 @@ def tell_apart(orch, founders, seed=0):
     per = [confusion[i][i] / max(1, sum(confusion[i])) for i in range(n)]
     return {"accuracy": round(sum(confusion[i][i] for i in range(n)) / max(1, sum(map(sum, confusion))), 3),
             "per_founder": [round(x, 2) for x in per], "confusion": confusion}
+
+
+VOICE = ('{n} speakers each answered some questions:\n\n{samples}\n\nOne of them was then asked: "{prompt}"\n'
+         'and replied: """{text}"""\n\nWhich speaker was it? Go by voice, mood and manner, not by topic. '
+         "Answer as JSON with the speaker's number.")
+
+
+def tell_apart_by_voice(orch, founders, seed=0, samples=3):
+    """The same question without the seeds: can the six be told apart at all, as speakers? For every reply the
+    orchestrator sees unlabeled samples of all six founders (other replies of theirs, in a shuffled order) and says
+    whose reply it is. This does not ask whether a founder matches its seed (tell_apart does), only whether the six
+    differ from one another. founders = [(anything, [(prompt, reply text)])]."""
+    import random
+    rng = random.Random(seed)
+    n = len(founders)
+    schema = {"type": "object", "properties": {"speaker": {"type": "integer", "minimum": 1, "maximum": n}},
+              "required": ["speaker"], "additionalProperties": False}
+    asks, truth = [], []
+    for i, (_, replies) in enumerate(founders):
+        for k, (prompt, text) in enumerate(replies):
+            order = list(range(n))
+            rng.shuffle(order)
+            blocks = []
+            for j, f in enumerate(order):
+                others = [x for x in range(len(founders[f][1])) if x != k]
+                picks = rng.sample(others, samples)
+                blocks.append(f"Speaker {j + 1}:\n" + "\n".join(f'- asked "{founders[f][1][x][0][:80]}": """{founders[f][1][x][1][:220]}"""' for x in picks))
+            asks.append(VOICE.format(n=n, samples="\n\n".join(blocks), prompt=prompt[:200], text=text[:400]))
+            truth.append((i, order))
+    out = orch.chat_many(asks, schema=schema, max_tokens=20)
+    confusion = [[0] * n for _ in range(n)]
+    for (i, order), o in zip(truth, out):
+        confusion[i][order[min(max(int(o["json"]["speaker"]), 1), n) - 1]] += 1
+    per = [confusion[i][i] / max(1, sum(confusion[i])) for i in range(n)]
+    return {"accuracy": round(sum(confusion[i][i] for i in range(n)) / max(1, sum(map(sum, confusion))), 3),
+            "per_founder": [round(x, 2) for x in per], "confusion": confusion}

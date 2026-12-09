@@ -16,7 +16,7 @@ import threading
 import time
 
 sys.path.insert(0, ".")
-from village.genetics.founders import load_config, seed_founder, tell_apart  # noqa: E402
+from village.genetics.founders import load_config, seed_founder, tell_apart, tell_apart_by_voice  # noqa: E402
 from village.genetics.probes import read_persona  # noqa: E402
 from village.models.lm import LM  # noqa: E402
 from village.models.orchestrator import Orchestrator  # noqa: E402
@@ -86,13 +86,17 @@ def apart():
             sets.append((f["seed"], [tuple(x) for x in json.load(fh)["replies"]]))
     orch = Orchestrator(slots=4, ctx_per_slot=4096).start()
     res = tell_apart(orch, sets)
+    res["by_voice"] = tell_apart_by_voice(orch, sets)   # without the seeds: do the six differ from one another?
     orch.stop()
     res["founders"] = [f["name"] for f in founders]
     res["chance"] = round(1 / len(founders), 3)
     with open(os.path.join(BENCH, "tell_apart.json"), "w", encoding="utf-8") as fh:
         json.dump(res, fh, indent=1)
     history("founders told apart", res)
-    print(json.dumps(res, indent=1))
+    for label, r in (("matched to its seed", res), ("told apart by voice", res["by_voice"])):
+        print(f"{label}: {r['accuracy']:.0%} (chance {res['chance']:.0%})")
+        for name, row in zip(res["founders"], r["confusion"]):
+            print(f"  {name:6s} {row}")
 
 
 if __name__ == "__main__":

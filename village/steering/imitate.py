@@ -105,7 +105,7 @@ class Imitation:
         self.score, self.select, self.rollout = list(range(a)), list(range(a, b)), list(range(b, n))
         self.wish = wish if wish else [self.targets[i] for i in self.select[:5]]
         self.trials = Trials(lm, judge, prompts=TRAIN + HOLDOUT + [LONG_PROMPT], banned=banned)
-        self.log, self._emit, self.t0 = [], emit, time.time()
+        self.log, self._emit, self.t0, self.paused, self.done = [], emit, time.time(), 0.0, None
         self.pool = {}      # judged recipes by key: {recipe, value, sides, passed, move}
         self.lo, self.hi = 2, lm.S - 5   # the band, inclusive: the first sites act on raw tokens, the last write tokens
 
@@ -116,7 +116,7 @@ class Imitation:
             self._emit(text)
 
     def left(self):
-        return self.o.budget_s - (time.time() - self.t0)
+        return self.o.budget_s - (time.time() - self.t0 - self.paused)
 
     @staticmethod
     def key(recipe):
@@ -450,8 +450,25 @@ class Imitation:
 
     # ---------- the run ----------
     def run(self):
+        """The whole method, start to finish. Returns the result."""
+        for _ in self.steps():
+            pass
+        return self.done
+
+    def steps(self):
+        """The same run as a generator that yields between its stages (each a few seconds to about a minute of GPU),
+        so a gestation can be spread between villagers' turns. Whoever resumes it must first make sure the learner
+        wears the bias it had when the run began. Time spent away does not count against the budget. The result is
+        in self.done when the generator ends."""
+        for label in self._steps():
+            t = time.time()
+            yield label
+            self.paused += time.time() - t
+
+    def _steps(self):
         o = self.o
         self.observe()
+        yield "observed"
         st = self.stats()
         self.st = st
         gated = int(((st["carry"] > 0) & (st["t"].abs() >= 3)).sum())
@@ -465,7 +482,9 @@ class Imitation:
             else:
                 self.say("attribution ranking dropped (rank correlation under 0.5)")
         ok, seen = [], set()
+        yield "scored"
         for r in rankings:   # each ranking's grid through tiers 1 and 2 on its own, one judge batch for the survivors
+            yield "grid " + r
             g = self.grid(st, r)
             for c in self.propose([x for x, _ in g], [n for _, n in g]):
                 if self.key(c["recipe"]) not in seen:
@@ -475,7 +494,9 @@ class Imitation:
         cur = self.judge_them(ok, "grid (" + "+".join(rankings) + ")") if ok else None
         if cur is None:
             self.say("nothing usable from the grids")
-            return self.result(None)
+            self.done = self.result(None)
+            return
+        yield "judged"
         if not cur["passed"] and self.left() > 60:
             cur = self.retune(cur)
         tried = set()
@@ -485,6 +506,7 @@ class Imitation:
                 break
             if self.left() < 60:
                 break
+            yield "improving"
             kind = self.diagnose(cur)
             self.say(f"improve: the best recipe {kind} (value {cur['value']:.2f})")
             nxt = self.improve(cur, st, kind, tried)
@@ -492,12 +514,14 @@ class Imitation:
                 break
             cur = nxt
             if not cur["passed"] and self.left() > 60:
+                yield "tuning"
                 cur = self.retune(cur)
         if o.prune and cur["passed"] and self.left() > 30:
+            yield "pruning"
             cur = self.prune(cur)
         if cur["passed"] and self.long_check(cur):
             self.held_check(cur)
-        return self.result(cur)
+        self.done = self.result(cur)
 
     def result(self, c):
         out = {"log": self.log, "seconds": round(time.time() - self.t0, 1), "judged": len(self.pool),

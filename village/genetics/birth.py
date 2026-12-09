@@ -120,59 +120,83 @@ def resemblance(orch, child, parent_a, parent_b, plain, seed=0, samples=3):
 
 
 # ---------- gestation ----------
-def nurture_step(lm, judge, parent_replies, emit=None, budget_s=300.0):
-    """One imitation step toward a parent's real replies to the probes, on top of the child's current bias. Returns
-    the Imitation result (its recipe is to be added to the child's bias)."""
-    prompts = [p for p, _ in parent_replies]
-    targets = [r for _, r in parent_replies]
-    opts = Options(budget_s=budget_s, rounds=1, prune=False)
-    return Imitation(lm, judge, targets, prompts=prompts, options=opts, emit=emit).run()
+class Gestation:
+    """Nurture and the guarantee, as a process that can be spread between villagers' turns. `bias` (a
+    steering.bias.Bias of the child's species) holds whatever nature gave the child and is changed in place; parents =
+    {"a": [(probe, reply)], "b": [...]} are the parents' personas as they act; plain = the unbiased child species'
+    replies. steps() yields between chunks of GPU work (a test is about half a minute, an imitation stage up to a
+    minute); only time inside the chunks counts against budget_s. When it ends, report["delivered"] is true only if
+    the family resemblance test and the language check both pass."""
+
+    def __init__(self, lm, orch, judge, bias, parents, plain, budget_s=600.0, emit=None, seed=0):
+        self.lm, self.orch, self.judge, self.bias, self.parents, self.plain = lm, orch, judge, bias, parents, plain
+        self.budget_s, self.say, self.seed = budget_s, emit or (lambda t: None), seed
+        self.report, self.used, self._t = {"rounds": []}, 0.0, None
+
+    def spent(self):
+        return self.used + (time.time() - self._t if self._t else 0.0)
+
+    def steps(self):
+        self._t = time.time()
+        for label in self._steps():
+            self.used, self._t = self.spent(), None
+            yield label
+            self._t = time.time()
+        self.used, self._t = self.spent(), None
+
+    def test(self, label):
+        self.bias.apply(self.lm)
+        child = read_persona(self.lm)
+        res = resemblance(self.orch, child, self.parents["a"], self.parents["b"], self.plain, seed=self.seed)
+        ok, _ = language_check(self.lm, self.judge)
+        res.update(language_ok=ok, label=label, seconds=round(self.spent(), 1), neurons=len(self.bias))
+        self.report["rounds"].append(res)
+        self.say(f"resemblance after {label}: parent A {res['a']:.0%}, parent B {res['b']:.0%}, plain species {res['plain']:.0%}; "
+                 f"language {'ok' if ok else 'BROKEN'}; {'passes' if res['passed'] and ok else 'does not pass'}")
+        return res, child, ok
+
+    def _steps(self):
+        bias, lm = self.bias, self.lm
+        res, child, ok = self.test("nature")
+        step = backs = 0
+        while not (res["passed"] and ok) and self.spent() < self.budget_s:
+            yield "tested"
+            if not ok:   # a child that cannot talk: back off before anything else
+                backs += 1
+                if backs > 4:
+                    break
+                bias.scale(0.7, {"kind": "gestation", "why": "language check failed"})
+                res, child, ok = self.test("backing off x0.7")
+                continue
+            step += 1
+            need = "a" if res["a"] <= res["b"] else "b"
+            self.say(f"nurture {step}: imitating parent {need.upper()} from its replies to the probes")
+            before = dict(bias.doses)
+            bias.apply(lm)
+            im = Imitation(lm, self.judge, [r for _, r in self.parents[need]], prompts=[p for p, _ in self.parents[need]],
+                           options=Options(budget_s=min(300.0, max(60.0, self.budget_s - self.spent())), rounds=1, prune=False))
+            for label in im.steps():
+                yield "nurture: " + label
+                bias.apply(lm)                   # a villager's turn in between may have changed what the model wears
+            out = im.done
+            if not out["recipe"]:
+                self.say("nurture found no recipe")
+                break
+            bias.add(out["recipe"], {"kind": "nurture", "toward": need, "value": out["value"], "passed": out["passed"]})
+            bias.doses = fit_budget(lm, bias.doses)
+            yield "nurtured"
+            res, child, ok = self.test(f"nurture {step} toward parent {need.upper()} (judged value {out['value']})")
+            if not ok:
+                bias.replace(before, {"kind": "rollback", "why": "nurture broke the child's language"})
+                yield "rolled back"
+                res, child, ok = self.test("rollback")
+                break
+        self.report.update(delivered=bool(res["passed"] and ok), final=res, seconds=round(self.spent(), 1), child_replies=child[:6])
 
 
 def gestate(lm, orch, judge, bias, parents, plain, budget_s=600.0, emit=None, seed=0):
-    """Nurture and the guarantee. `bias` (a steering.bias.Bias of the child's species) holds whatever nature gave the
-    child and is changed in place; parents = {"a": [(probe, reply)], "b": [...]} are the parents' personas as they
-    act; plain = the unbiased child species' replies. Up to budget_s of GPU time. Returns the report, with
-    "delivered" true only if the family resemblance test and the language check both pass."""
-    say = emit or (lambda t: None)
-    t0, report = time.time(), {"rounds": []}
-
-    def test(label):
-        bias.apply(lm)
-        child = read_persona(lm)
-        res = resemblance(orch, child, parents["a"], parents["b"], plain, seed=seed)
-        ok, lang = language_check(lm, judge)
-        res.update(language_ok=ok, label=label, seconds=round(time.time() - t0, 1), neurons=len(bias))
-        report["rounds"].append(res)
-        say(f"resemblance after {label}: parent A {res['a']:.0%}, parent B {res['b']:.0%}, plain species {res['plain']:.0%}; "
-            f"language {'ok' if ok else 'BROKEN'}; {'passes' if res['passed'] and ok else 'does not pass'}")
-        return res, child, ok
-
-    res, child, ok = test("nature")
-    step = 0
-    while not (res["passed"] and ok) and time.time() - t0 < budget_s:
-        if not ok:   # a child that cannot talk: back off before anything else
-            bias.scale(0.7, {"kind": "gestation", "why": "language check failed"})
-            res, child, ok = test("backing off x0.7")
-            if not ok and len(report["rounds"]) > 6:
-                break
-            continue
-        step += 1
-        need = "a" if res["a"] <= res["b"] else "b"
-        say(f"nurture {step}: imitating parent {need.upper()} from its replies to the probes")
-        before = dict(bias.doses)
-        bias.apply(lm)
-        out = nurture_step(lm, judge, parents[need], emit=None, budget_s=min(300.0, max(60.0, budget_s - (time.time() - t0))))
-        if not out["recipe"]:
-            say("nurture found no recipe")
-            break
-        bias.add(out["recipe"], {"kind": "nurture", "toward": need, "value": out["value"], "passed": out["passed"]})
-        bias.doses = fit_budget(lm, bias.doses)
-        res, child, ok = test(f"nurture {step} toward parent {need.upper()} (judged value {out['value']})")
-        if not ok:
-            bias.replace(before, {"kind": "rollback", "why": "nurture broke the child's language"})
-            res, child, ok = test("rollback")
-            break
-    report.update(delivered=bool(res["passed"] and ok), final=res, seconds=round(time.time() - t0, 1),
-                  child_replies=child[:6])
-    return report
+    """A whole gestation in one go (outside the village). Returns the report."""
+    g = Gestation(lm, orch, judge, bias, parents, plain, budget_s, emit, seed)
+    for _ in g.steps():
+        pass
+    return g.report
