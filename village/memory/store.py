@@ -100,6 +100,12 @@ class Memory:
                               (villager, other)).fetchone()
         return dict(zip(("affinity", "familiarity", "last_minute", "last_valence"), row)) if row else None
 
+    def shared(self, villager, other, n=4):
+        """The last things `villager` remembers that involved `other`, oldest first."""
+        rows = self.db.execute("SELECT minute, text FROM events WHERE villager=? AND who=? AND kind!='summary' ORDER BY minute DESC, id DESC LIMIT ?",
+                               (villager, other, n)).fetchall()
+        return rows[::-1]
+
     def relationships(self, villager):
         rows = self.db.execute("SELECT other, affinity, familiarity, last_minute, last_valence FROM relationships WHERE villager=?", (villager,)).fetchall()
         return {o: {"affinity": a, "familiarity": f, "last_minute": m, "last_valence": v} for o, a, f, m, v in rows}

@@ -22,7 +22,7 @@ from ..genetics import chromosome as ch
 from ..models.registry import SPECIES
 from ..steering.bias import Bias
 from ..world import card
-from ..world import layout
+from ..world import layout, lessons
 from ..world.tools import TOOLS
 from .looks import look
 
@@ -113,9 +113,11 @@ class Sim:
                 "needs": {k: round(val) for k, val in x.needs.items()}, "carries": dict(x.carries), "parents": list(x.parents),
                 "born": x.born, "fitness": g.fitness.get(name) if g else None, "look": look(x.species, table),
                 "neurons": len(mind.bias) if hasattr(mind, "bias") else 0,
+                "feeling": ({k: m[k] for k in ("feeling", "minute", "with")} if (m := ((ex.marks.get(name) or [None])[-1] if ex else None)) else None),
                 "readout": (ex.readouts.get(name) or [None])[-1] if ex else None})
         return {"time": w.time_text(), "minute": w.minute, "day": w.day, "clock": w.clock, "night": w.is_night(),
-                "paused": self.paused, "speed": self.speed, "turns": self.v.turns, "error": self.error,
+                "paused": self.paused, "speed": self.speed, "turns": self.v.turns, "error": self.error, "status": self.v.status,
+                "artworks": [{k: a.get(k) for k in ("id", "form", "place", "title", "by", "quality")} for a in w.artworks[-40:]],
                 "garden": w.garden, "pond": w.pond, "stock": dict(w.stock), "fire": w.fire_until > w.minute, "villagers": people,
                 "pregnancy": ({k: v for k, v in g.pregnancy.items()} if g and g.pregnancy else None),
                 "births": len(g.births) if g else 0, "failed": len(g.failed) if g else 0}
@@ -129,6 +131,18 @@ class Sim:
         log += list(getattr(getattr(mind, "bias", None), "_pending", []))
         changes = [{"at": c.get("at"), "cause": c.get("cause"), "neurons": len(c.get("changed", [])), "size": c.get("size"),
                     "top": sorted(c.get("changed", []), key=lambda r: -abs(r[3] - r[2]))[:6]} for c in log[-60:]]
+        sources = {}          # where the pushed neurons came from, by kind of cause: steps taken and dose moved
+        for c in (Bias.read_log(os.path.join(self.rt.folder, "bias_" + name)) if hasattr(mind, "bias") else []) + list(getattr(getattr(mind, "bias", None), "_pending", [])):
+            k = (c.get("cause") or {}).get("kind") or "other"
+            s = sources.setdefault(k, {"steps": 0, "moved": 0.0})
+            s["steps"] += 1
+            s["moved"] = round(s["moved"] + sum(abs(r[3] - r[2]) for r in c.get("changed", [])), 4)
+        rel = mem.relationships(name)
+        for o, r in rel.items():
+            back = mem.relationship(o, name)
+            r.update(bond=card.bond(r), back=back["affinity"] if back else None,
+                     shared=[{"minute": m, "text": t} for m, t in mem.shared(name, o, 3)])
+        drift = (ex.drift.get(name) if ex else None) or [0.0] * len(lessons.AXES)
         return {
             "name": name, "species": x.species, "born": x.born, "parents": list(x.parents), "retired": x.retired,
             "needs": {k: round(v) for k, v in x.needs.items()}, "since": {k: round(w.since(x, k), 1) for k in x.needs},
@@ -136,7 +150,11 @@ class Sim:
             "table": g.tables.get(name) if g else None, "consensus": self.consensus_table(), "themes": list(ch.NAMES),
             "fitness": g.fitness.get(name) if g else None, "fitness_parts": g.parts.get(name) if g else None,
             "readouts": (ex.readouts.get(name) or [])[-12:] if ex else [],
-            "relationships": mem.relationships(name),
+            "relationships": rel, "sources": sources,
+            "marks": (ex.marks.get(name) or [])[-40:][::-1] if ex else [],
+            "drift": [{"lo": lo, "hi": hi, "value": d} for (lo, hi), d in zip(lessons.AXES, drift)],
+            "step": ex.step if ex else None,
+            "push": round(sum(mind.lm.push_size(mind.bias.doses)), 3) if hasattr(getattr(mind, "lm", None), "push_size") else None,
             "recent": [{"minute": m, "text": t} for m, t in mem.recent(name, 14)],
             "memories": [{"minute": m, "text": t} for m, t in mem.retrieve(name, w.minute, n=8, skip_recent=14)],
             "changes": changes[::-1],
@@ -196,6 +214,13 @@ class Sim:
                 fired.append([mind.lm.tok.decode([toks[t]]), round(float(off[site][int(hit[0])]), 2)])
         return {"site": site, "n": n, "dose": mind.bias.doses.get((site, n), 0.0), "raises": up, "lowers": down,
                 "causes": causes[-6:], "fired": fired[:12]}
+
+    def society(self):
+        """Everything the villagers have made, and what each holds toward each."""
+        w, mem = self.v.world, self.v.memory
+        names = [n for n, x in w.villagers.items() if not x.retired]
+        rel = {a: {b: {"affinity": round(r["affinity"], 2), "bond": card.bond(r)} for b, r in mem.relationships(a).items() if b in names} for a in names}
+        return {"artworks": w.artworks[::-1], "names": names, "relations": rel}
 
     def lineage(self):
         g = self.rt.genetics
@@ -259,6 +284,10 @@ def create_app(rt):
     @app.get("/api/neuron/{name}/{site}/{n}")
     def neuron(name: str, site: int, n: int):
         return sim.neuron(name, site, n)
+
+    @app.get("/api/society")
+    def society():
+        return sim.society()
 
     @app.get("/api/lineage")
     def lineage():

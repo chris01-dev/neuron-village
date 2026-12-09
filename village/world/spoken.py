@@ -226,10 +226,10 @@ def situations():
 
     out.append(("hungry, food in hand", {"cook", "eat"}, make(1, 490, "kitchen", {"hunger": 18}, {"vegetable": 2},
                 events=["You woke up.", "You walked to the kitchen. Nobody else is here."], last={"hunger": 11})))
-    out.append(("greeted", {"talk"}, make(1, 580, "plaza", {"social": 21}, with_other=True,
+    out.append(("greeted", {"talk", "interact"}, make(1, 580, "plaza", {"social": 21}, with_other=True,
                 events=["You walked to the plaza. Ada is here.", 'Ada said to you: "Good morning! Did you sleep well?"'], last={"social": 9})))
     out.append(("tired at home", {"sleep"}, make(1, 1410, "home", {"energy": 7}, events=["You walked home. Nobody else is here."], last={"energy": 19})))
-    out.append(("asked for food", {"give", "talk"}, make(2, 780, "plaza", {"hunger": 88}, {"meal": 2}, with_other=True,
+    out.append(("asked for food", {"give", "talk", "interact"}, make(2, 780, "plaza", {"hunger": 88}, {"meal": 2}, with_other=True,
                 events=["You cooked 2 meals.", "You ate a meal. Hunger is now 88.", "You walked to the plaza. Ada is here.",
                         'Ada said to you: "I am so hungry, I have not eaten all day."'])))
     out.append(("dirty at the well", {"wash"}, make(2, 980, "well", {"hygiene": 6}, events=["You ate a meal. Hunger is now 70.", "You walked to the well. Nobody else is here."],
@@ -249,7 +249,7 @@ _SITS, _PLAIN_FIT = [], {}
 def all_situations():
     """The eight, and four more in which somebody has just spoken to the villager (the fitting action is to answer)."""
     if not _SITS:
-        _SITS.extend(situations() + [(f"spoken to {i + 1}", {"talk"}, spoken_card(line)) for i, line in enumerate(SAID)])
+        _SITS.extend(situations() + [(f"spoken to {i + 1}", {"talk", "interact"}, spoken_card(line)) for i, line in enumerate(SAID)])
     return _SITS
 
 

@@ -1,4 +1,4 @@
-"""The thirteen village tools as JSON-schema function definitions (the OpenAI "function" form that every species' chat
+"""The eighteen village tools as JSON-schema function definitions (the OpenAI "function" form that every species' chat
 template accepts through `tools=`). Descriptions are factual and say nothing about how a villager should behave."""
 
 from .layout import OBJECTS, PLACES  # noqa: F401
@@ -31,6 +31,21 @@ TOOLS = [
           {"object": {"type": "string", "enum": sorted(OBJECTS), "description": "What to use."}}, ["object"]),
     _tool("talk", "Say something to a villager at the same place.",
           {"to": _who, "text": {"type": "string", "description": "What you say."}}, ["to", "text"]),
+    _tool("interact", "Do something toward a villager at the same place.",
+          {"to": _who, "action": {"type": "string", "enum": ["wave", "bow", "thank", "apologize", "hug", "comfort", "pat", "cheer", "high_five", "dance",
+                                                             "play_tag", "race", "share_meal", "tease", "glare", "push"], "description": "What you do."}},
+          ["to", "action"]),
+    _tool("invite", "Ask a villager at the same place to come with you somewhere.",
+          {"to": _who, "place": {"type": "string", "enum": [p for p in PLACES if p != "home"], "description": "Where to go together."}}, ["to", "place"]),
+    _tool("knock", "Go to the home of a villager who is at home and knock on the door.",
+          {"on": {"type": "string", "description": "Name of the villager whose door it is."}}, ["on"]),
+    _tool("open_door", "Open your door to whoever is knocking and let them in."),
+    _tool("make_art", "Make a work of your own: a painting, sculpture or carving in the workshop (a sculpture or carving takes wood), "
+                      "a poem or story in the library, a song in the plaza. It stays on display there.",
+          {"form": {"type": "string", "enum": ["painting", "sculpture", "carving", "poem", "story", "song"], "description": "Which sort of work."},
+           "title": {"type": "string", "description": "Its title."},
+           "about": {"type": "string", "description": "What it shows or tells, in a sentence."},
+           "words": {"type": "string", "description": "For a poem, story or song: its words."}}, ["form", "title", "about"]),
     _tool("give", "Give one item you carry to a villager at the same place.", {"to": _who, "item": _item}, ["to", "item"]),
     _tool("propose_family", "Propose starting a family with a villager at the same place.", {"to": _who}, ["to"]),
     _tool("wait", "Do nothing this turn."),

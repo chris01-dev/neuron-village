@@ -104,7 +104,7 @@ class Runtime:
         if self.opts["experience"]:
             ex = self.cfg.get("experience") or {}
             self.experience = Experience(self.village, self.orch, self.judge, folder=self.folder, neurons=self.opts["neurons"],
-                                         **{k: ex[k] for k in ("step", "check_at") if k in ex})
+                                         **{k: ex[k] for k in ("step", "check_at", "lesson_gain") if k in ex})
             if resume:
                 self.experience.load()
         if self.opts["genetics"]:

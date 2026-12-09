@@ -22,7 +22,7 @@ from difflib import SequenceMatcher
 
 from ..steering.health import D4_MIN, d4
 from . import card
-from .state import NEEDS, World
+from .state import GESTURES, NEEDS, World
 from .toolcall import ToolParseError, parse
 from .tools import TOOLS
 
@@ -33,6 +33,26 @@ COOLDOWN = 20            # minutes before the same two villagers can start anoth
 LINE_MINUTES = 2         # game time one line of conversation takes
 RETRIES = 2              # malformed tool call: retry this often, then wait
 SOCIAL_PER_LINE = 7.0
+# A turn told in the third person, for a transcript: what someone did in answer to something done toward them.
+DID = {"move_to": "walks away to the {place}", "look": "looks around", "wait": "does nothing", "eat": "eats", "gather": "gathers",
+       "cook": "cooks", "sleep": "goes to sleep", "wash": "washes", "play": "plays", "use": "uses the {object}", "give": "gives {to} a {item}",
+       "knock": "goes to knock on {on}'s door", "open_door": "opens the door", "make_art": "starts on a {form}",
+       "invite": "asks {to} to come to the {place}", "propose_family": "proposes a family to {to}"}
+
+
+def did(rec):
+    """One turn as a line of a transcript: [who, text] when it was something said, [who, text, "act"] otherwise."""
+    name, tool, a = rec["name"], rec["tool"], rec["args"]
+    if tool == "talk" and rec["ok"]:
+        return [name, a["text"]]
+    if tool == "interact" and rec["ok"]:
+        return [name, GESTURES[a["action"]][2].format(o=a["to"]), "act"]
+    if not rec["ok"]:
+        return [name, "does nothing", "act"]
+    try:
+        return [name, DID.get(tool, tool.replace("_", " ")).format(**a), "act"]
+    except KeyError:
+        return [name, tool.replace("_", " "), "act"]
 
 
 class Village:
@@ -50,6 +70,8 @@ class Village:
         self.log_path = log_path
         self.paused = False
         self._capture = None
+        self._knocks = {}            # who knocked -> that turn, for when the door opens
+        self.status = ""             # what the village is busy with besides turns (shown in the top bar)
         if log_path:
             os.makedirs(os.path.dirname(os.path.abspath(log_path)), exist_ok=True)
 
@@ -109,7 +131,7 @@ class Village:
         ok, result = w.act(v, tool, args)
         self.turns += 1
         rec = {"name": name, "tool": tool, "args": args, "ok": ok, "result": result, "tries": tries, "seconds": round(secs, 2),
-               "place": v.place, "fallback": len(tries) > RETRIES and "error" in tries[-1]}
+               "place": v.place, "fallback": len(tries) > RETRIES and "error" in tries[-1], "_capture": capture}
         if tool == "talk" and ok:
             other = result
             pair = frozenset((name, other))
@@ -122,7 +144,6 @@ class Village:
                 self.remember(name, rec["result"])
                 return self.emit("turn", **rec)
             rec["result"] = f'You said to {other}: "{args["text"]}"'
-            rec["_capture"] = capture
             self.say(name, other, args["text"])
             self.emit("turn", **rec)
             if in_conversation is None:
@@ -134,14 +155,69 @@ class Village:
             o = w.find(v, args["to"]) or next(x for x in w.villagers.values() if x.name.lower() == args["to"].lower())
             self.remember(o.name, f"{name} gave you a {result.split(' a ')[-1].rstrip('.')}.", who=name, valence=0.3, importance=0.5)
             self.emit("interaction", type="gift", participants=[name, o.name], place=v.place,
-                      transcript=[(name, f"gave {o.name} a {result.split(' a ')[-1].rstrip('.')}")], _captures=[(name, capture)])
+                      transcript=[[name, f"gives {o.name} a {result.split(' a ')[-1].rstrip('.')}", "act"]], _captures=[(name, capture)])
         if tool == "propose_family" and ok:
             o = w.find(v, args["to"])
             self.remember(o.name, f"{name} proposed starting a family with you.", who=name, importance=0.7)
             self.emit("proposal", **{"from": name, "to": o.name, "mutual": (o.name, name) in w.proposals})
         if tool == "sleep" and ok:
             self.emit("sleep", name=name)
+        if tool == "make_art" and ok:
+            self.emit("art", **w.artworks[-1])
+        if tool == "open_door" and ok:
+            for g in w.let_in:
+                self.remember(g, f"{name} opened the door and let you in.", who=name, valence=0.3, importance=0.5)
+                self.emit("interaction", type="visit", participants=[g, name], place="home",
+                          transcript=[[g, f"knocks on {name}'s door", "act"], [name, f"opens the door and lets {g} in", "act"]],
+                          _captures=[(g, self._knocks.pop(g, None)), (name, capture)])
+        if tool in ("interact", "invite", "knock") and ok:
+            self.toward(rec, in_conversation)
         return rec
+
+    def toward(self, rec, in_conversation):
+        """What follows when a villager does something toward another (a gesture, an invitation, a knock): the other
+        is told, and answers at once with a turn of its own: anything it likes. The two turns together are one
+        interaction, which the experience system reads like a conversation. A turn that was itself an answer is not
+        answered again."""
+        w, name, tool, a = self.world, rec["name"], rec["tool"], rec["args"]
+        o = w.by_name(a.get("to") or a.get("on"))
+        if o is None:
+            return
+        if tool == "interact":
+            first, kind = [name, GESTURES[a["action"]][2].format(o=o.name), "act"], "gesture"
+            told, note = GESTURES[a["action"]][1].format(v=name), GESTURES[a["action"]][1].format(v=name)
+        elif tool == "invite":
+            first, kind = [name, f"asks {o.name} to come to the {a['place']} together", "act"], "invitation"
+            told = note = f"{name} asked you to come to the {a['place']} together."
+        else:
+            first, kind = [name, f"knocks on {o.name}'s door", "act"], "knock"
+            told = note = f"{name} is knocking at your door."
+            self._knocks[name] = rec["_capture"]
+        self.remember(o.name, told, who=name, importance=0.5)
+        place = rec["place"]
+        if in_conversation is not None:      # itself an answer: it is already part of the interaction it answers
+            return
+        if o.asleep or o.name not in self.minds:
+            self.emit("interaction", type=kind, participants=[name, o.name], place=place, transcript=[first], _captures=[(name, rec["_capture"])])
+            return
+        back = self.turn(o.name, note=note, in_conversation=name)
+        if back["tool"] == "talk" and back["ok"] and back["args"]["to"].strip().lower() == name.lower():
+            self.converse(o.name, name, back["args"]["text"], back["_capture"], before=[first], before_captures=[(name, rec["_capture"])])
+            return
+        answer = did(back)
+        if tool == "invite" and back["tool"] == "move_to" and back["ok"] and back["args"]["place"] == a["place"]:
+            v = w.villagers[name]
+            v.place, v.home_of, v.knocking = a["place"], -1, ""
+            w.place_on_tile(v)
+            answer = [o.name, f"comes along to the {a['place']}", "act"]
+            self.remember(name, f"{o.name} came with you to the {a['place']}.", who=o.name, valence=0.3, importance=0.5)
+        elif tool == "knock" and not (back["tool"] == "open_door" and back["ok"]):
+            answer = [o.name, "does not open the door", "act"]
+            self.remember(name, f"{o.name} did not open the door.", who=o.name, valence=-0.2, importance=0.4)
+        if tool == "knock" and back["tool"] == "open_door" and back["ok"]:
+            return                                                     # the visit was reported when the door opened
+        self.emit("interaction", type=kind, participants=[name, o.name], place=place, transcript=[first, answer],
+                  _captures=[(name, rec["_capture"]), (o.name, back["_capture"])])
 
     def say(self, speaker, listener, text):
         w = self.world
@@ -154,21 +230,24 @@ class Village:
             x.last["social"] = w.minute
         w.advance(LINE_MINUTES)
 
-    def converse(self, a, b, first, capture=None):
+    def converse(self, a, b, first, capture=None, before=(), before_captures=()):
         """The bounded exchange that follows a `talk`: the one spoken to answers at once, then the first speaker, up to
         MAX_LINES lines. It ends when someone does anything other than talk back. Whoever is left without an answer
         was ignored."""
-        w, lines, speaker, listener = self.world, [(a, first)], b, a
-        captures, place = [(a, capture)], w.villagers[a].place
-        ended = "cap"
-        while len(lines) < MAX_LINES:
+        w, lines, speaker, listener = self.world, [*before, [a, first]], b, a
+        captures, place = [*before_captures, (a, capture)], w.villagers[a].place
+        ended, start = "cap", len(before) + 1
+        while len(lines) < MAX_LINES + len(before):
             rec = self.turn(speaker, note=f"{listener} is waiting for your answer.", in_conversation=listener)
             if rec["tool"] == "talk" and rec["ok"] and rec["args"]["to"].strip().lower() == listener.lower():
-                lines.append((speaker, rec["args"]["text"]))
+                lines.append([speaker, rec["args"]["text"]])
                 captures.append((speaker, rec.get("_capture")))
                 speaker, listener = listener, speaker
                 continue
-            ended = "left" if len(lines) > 1 else "ignored"
+            ended = "left" if len(lines) > start or before else "ignored"
+            if rec["tool"] not in ("talk", "wait", "look") and rec["ok"]:      # how it ended is part of what happened
+                lines.append(did(rec))
+                captures.append((speaker, rec.get("_capture")))
             break
         if ended == "ignored":      # b may still answer later (that starts a conversation); a may not ask again at once
             self.unanswered[(a, b)] = w.minute
@@ -228,7 +307,8 @@ class Village:
         w = self.world
         return {"seed": w.seed, "minutes_per_turn": w.minutes_per_turn, "minute": w.minute, "garden": w.garden, "pond": w.pond, "stock": dict(w.stock), "fire_until": w.fire_until,
                 "rng": list(w.rng.getstate()[1]), "rng_pos": w.rng.getstate()[2], "sim_rng": list(self.rng.getstate()[1]),
-                "proposals": [[a, b, m] for (a, b), m in w.proposals.items()],
+                "proposals": [[a, b, m] for (a, b), m in w.proposals.items()], "artworks": w.artworks,
+                "said": self.said,
                 "last_talk": [[*sorted(k), m] for k, m in self.last_talk.items()], "turns": self.turns,
                 "unanswered": [[a, b, m] for (a, b), m in self.unanswered.items()],
                 "order": self.order, "cursor": self.cursor,
@@ -241,6 +321,7 @@ class Village:
         w.seed, w.minutes_per_turn, w.minute, w.garden, w.pond = s["seed"], s["minutes_per_turn"], s["minute"], s["garden"], s["pond"]
         w.stock.update(s.get("stock") or {})
         w.fire_until = s.get("fire_until", 0)
+        w.artworks, self.said = list(s.get("artworks") or []), dict(s.get("said") or {})
         w.rng.setstate((3, tuple(s["rng"]), s["rng_pos"]))
         self.rng.setstate((3, tuple(s["sim_rng"]), None))
         w.proposals = {(a, b): m for a, b, m in s["proposals"]}

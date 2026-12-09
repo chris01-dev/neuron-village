@@ -333,3 +333,89 @@ def test_a_line_just_said_is_not_accepted_again():
     talk = [e for e in events if e["kind"] == "interaction"][0]
     assert len(talk["transcript"]) == 2                          # the apology a second time is refused, and the exchange ends
     assert any("already said that" in (t.get("error") or "") for e in events if e["kind"] == "turn" for t in e["tries"])
+
+
+# ---------- doing things toward each other ----------
+def together(policies):
+    v = village(policies)
+    for x in v.world.villagers.values():
+        x.place = "plaza"
+        v.world.place_on_tile(x)
+    events = []
+    v.listeners.append(events.append)
+    return v, events
+
+
+def test_a_gesture_is_answered_at_once_and_both_turns_are_one_interaction():
+    v, events = together({"Ada": lambda m: ("interact", {"to": "Bo", "action": "push"}),
+                          "Bo": lambda m: ("interact", {"to": "Ada", "action": "apologize"})})
+    was = (v.world.villagers["Bo"].x, v.world.villagers["Bo"].y)
+    v.step()
+    one = [e for e in events if e["kind"] == "interaction"]
+    assert len(one) == 1 and one[0]["type"] == "gesture" and one[0]["participants"] == ["Ada", "Bo"]
+    assert one[0]["transcript"] == [["Ada", "pushes Bo out of the way", "act"], ["Bo", "apologizes to Ada", "act"]]
+    assert (v.world.villagers["Ada"].x, v.world.villagers["Ada"].y) == was          # the one who pushed stands where the other stood
+    assert "Ada pushed you out of the way." in [t for _, t in v.memory.recent("Bo")]
+    assert "Bo apologized to you." in [t for _, t in v.memory.recent("Ada")]
+
+
+def test_a_gesture_answered_in_words_becomes_a_conversation_that_starts_with_it():
+    lines = iter(["Thank you, that is very good of you.", "It was nothing at all."])
+    v, events = together({"Ada": lambda m: ("interact", {"to": "Bo", "action": "hug"}) if "waiting" not in m[1]["content"] else ("talk", {"to": "Bo", "text": next(lines)}),
+                          "Bo": lambda m: ("talk", {"to": "Ada", "text": next(lines)}) if "hugged you" in m[1]["content"] and "It was nothing" not in m[1]["content"] else ("wait", {})})
+    v.step()
+    one = [e for e in events if e["kind"] == "interaction"]
+    assert len(one) == 1 and one[0]["type"] == "conversation"
+    assert one[0]["transcript"][0] == ["Ada", "hugs Bo", "act"] and [t[0] for t in one[0]["transcript"]] == ["Ada", "Bo", "Ada"]
+
+
+def test_a_door_can_be_knocked_on_and_opened_or_not():
+    v, events = together({"Ada": lambda m: ("knock", {"on": "Bo"}), "Bo": lambda m: ("wait", {})})
+    bo = v.world.villagers["Bo"]
+    bo.place = "home"
+    v.turn("Ada")
+    ada = v.world.villagers["Ada"]
+    assert ada.place == "doorstep" and v.world.here(ada) == [] and v.world.here(bo) == []
+    assert [e["type"] for e in events if e["kind"] == "interaction"] == ["knock"]
+    assert "Bo did not open the door." in [t for _, t in v.memory.recent("Ada")]
+    assert "Ada's door" not in card.fields(v.world, v.memory, ada)["place"] and "Bo's door" in card.fields(v.world, v.memory, ada)["place"]
+    v.minds["Bo"].policy = lambda m: ("open_door", {})
+    v.turn("Bo")
+    assert ada.place == "home" and v.world.here(bo) == [ada] and v.world.here(ada) == [bo]
+    assert [e["type"] for e in events if e["kind"] == "interaction"] == ["knock", "visit"]
+    assert card.fields(v.world, v.memory, ada)["place"] == "Bo's home"
+    assert not v.world.act(ada, "sleep", {})[0]                    # a guest does not sleep in someone else's bed
+    assert v.world.act(ada, "move_to", {"place": "home"})[0] and v.world.here(bo) == []
+
+
+def test_an_invitation_taken_up_brings_both_there():
+    v, events = together({"Ada": lambda m: ("invite", {"to": "Bo", "place": "pond"}), "Bo": lambda m: ("move_to", {"place": "pond"})})
+    v.turn("Ada")
+    assert v.world.villagers["Ada"].place == v.world.villagers["Bo"].place == "pond"
+    one = [e for e in events if e["kind"] == "interaction"][0]
+    assert one["type"] == "invitation" and one["transcript"][1] == ["Bo", "comes along to the pond", "act"]
+
+
+def test_a_work_of_art_stays_on_display_and_is_seen():
+    v, events = together({"Ada": lambda m: ("make_art", {"form": "song", "title": "The Well at Dawn", "about": "the cold water in the morning", "words": "Cold water, bright morning."}),
+                          "Bo": lambda m: ("look", {})})
+    v.turn("Ada")
+    work = v.world.artworks[0]
+    assert work["by"] == "Ada" and work["place"] == "plaza" and work["words"] and [e["kind"] for e in events if e["kind"] == "art"] == ["art"]
+    fun = v.world.villagers["Bo"].needs["fun"]
+    rec = v.turn("Bo")
+    assert '"The Well at Dawn", a song by Ada' in rec["result"] and v.world.villagers["Bo"].needs["fun"] > fun
+    assert "The Well at Dawn" in card.fields(v.world, v.memory, v.world.villagers["Bo"])["around"]
+    ok, why = v.world.act(v.world.villagers["Ada"], "make_art", {"form": "carving", "title": "A Fish", "about": "a fish in the pond"})
+    assert not ok and "workshop" in why
+    v2 = village({"Ada": wait})
+    v2.restore(v.state())
+    assert v2.world.artworks == v.world.artworks
+
+
+def test_the_card_says_where_the_others_are_and_carries_the_days_question():
+    v = village({"Ada": wait, "Bo": wait})
+    v.world.villagers["Ada"].place = "plaza"
+    f = card.fields(v.world, v.memory, v.world.villagers["Ada"])
+    assert "Elsewhere: Bo is at home." in f["around"] and "A question going around the village today: " in f["around"]
+    assert f["around"].split("today: ")[1] == card.fields(v.world, v.memory, v.world.villagers["Bo"])["around"].split("today: ")[1]

@@ -2,8 +2,8 @@
 // it, and the controls. Everything shown comes from /api/map, /api/poll and the per-villager endpoints.
 //   drag: move the view      wheel: zoom      click: select a villager      double click: its neurons
 import { sprite, emote, SW, SH } from "/static/sprites.js";
-import { openBrain } from "/static/neurons.js?v=4";
-import { T, paintGround, things, ground, flame, lights, findPath } from "/static/scene.js";
+import { openBrain } from "/static/neurons.js?v=5";
+import { T, paintGround, things, ground, flame, lights, findPath, sky } from "/static/scene.js?v=5";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -84,11 +84,12 @@ function draw(now) {
     }
     flame(ctx, map, state, now);
     // night: a blue dusk over everything, with warm light from windows and the fire
-    const c = state.clock, dark = c >= 1260 || c < 300 ? 0.55 : c < 360 ? 0.55 * (360 - c) / 60 : c >= 1140 ? 0.55 * (c - 1140) / 120 : 0;
+    const light = sky(state.clock), dark = light.dark;
+    if (light.a > 0.004) { ctx.fillStyle = `rgba(${light.r},${light.g},${light.b},${light.a})`; ctx.fillRect(cam.x, cam.y, canvas.width, canvas.height); }
     if (dark > 0) {
-      ctx.fillStyle = `rgba(16,18,66,${dark})`; ctx.fillRect(cam.x, cam.y, canvas.width, canvas.height);
+      for (const [sx, sy, k] of light.stars) { if ((Math.floor(now / 700) + k) % 5) { ctx.fillStyle = `rgba(255,255,255,${0.5 * dark})`; ctx.fillRect(cam.x + Math.round(sx * canvas.width), cam.y + Math.round(sy * canvas.height), 1, 1); } }
       ctx.globalCompositeOperation = "lighter";
-      for (const l of lights(map, state)) for (let k = 3; k >= 1; k--) { ctx.fillStyle = `rgba(${l.col},${0.09 * dark * 2})`; const r = Math.round(l.r * k / 3); ctx.fillRect(l.x - r, l.y - Math.round(r * 0.7), r * 2, Math.round(r * 1.4)); }
+      for (const l of lights(map, state)) for (let k = 3; k >= 1; k--) { ctx.fillStyle = `rgba(${l.col},${0.1 * dark})`; const r = Math.round(l.r * k / 3); ctx.fillRect(l.x - r, l.y - Math.round(r * 0.7), r * 2, Math.round(r * 1.4)); }
       ctx.globalCompositeOperation = "source-over";
     }
     ctx.restore();
@@ -109,24 +110,43 @@ const clockOf = e => `${String(Math.floor(e.minute % 1440 / 60)).padStart(2, "0"
 function feed(cls, e, html, kind) {
   const d = document.createElement("div"); d.className = "feed " + cls; d.innerHTML = `<span class="t">D${e.day} ${clockOf(e)}</span>${html}`;
   if (kind) d.onclick = () => showDebug(kind, e.id);
-  const f = $("feed"); f.prepend(d); while (f.children.length > 400) f.lastChild.remove();
+  const box = $("tab-log"), f = $("feed"), atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+  f.appendChild(d); while (f.children.length > 400) f.firstChild.remove();
+  if (atEnd || !box.classList.contains("on")) box.scrollTop = box.scrollHeight;       // stays at the newest line unless you scrolled up to read
 }
+const GESTURE = { wave: "waves to", bow: "bows to", thank: "thanks", apologize: "apologizes to", hug: "hugs", comfort: "comforts", pat: "pats", cheer: "cheers for",
+  high_five: "high-fives", dance: "dances with", play_tag: "plays tag with", race: "races", share_meal: "shares food with", tease: "teases", glare: "glares at", push: "pushes" };
+const GESTURE_EMOTE = { wave: "spark", bow: "spark", thank: "heart", apologize: "drop", hug: "heart", comfort: "heart", pat: "spark", cheer: "note", high_five: "spark",
+  dance: "note", play_tag: "note", race: "note", share_meal: "food", tease: "exclaim", glare: "anger", push: "anger" };
+const FEEL = { happy: "heart", grateful: "heart", amused: "note", proud: "spark", comforted: "heart", curious: "spark", hurt: "drop", sad: "drop", lonely: "drop",
+  afraid: "exclaim", angry: "anger", embarrassed: "drop", jealous: "anger", guilty: "drop" };
+const GOOD = new Set(["happy", "grateful", "amused", "proud", "comforted", "curious", "calm"]);
+const line = t => t.length > 2 ? `<i>${esc(t[0])} ${esc(t[1])}</i>` : `${esc(t[0])}: “${esc(t[1])}”`;
 function onEvent(e) {
   if (e.kind === "turn") {
     const a = e.args || {};
     if (e.tool === "talk" && e.ok) { say(e.name, a.text); feed("", e, `<span class="who">${esc(e.name)}</span> to ${esc(a.to)}: “${esc(a.text)}”`, "turn"); }
     else {
       const what = { move_to: `walks to ${a.place}`, look: "looks around", eat: `eats ${a.item}`, gather: "gathers", cook: "cooks", sleep: "goes to sleep", wash: "washes", play: "plays",
-        give: `gives ${a.item} to ${a.to}`, use: `uses the ${a.object}`, propose_family: `proposes a family to ${a.to}`, wait: "waits", talk: `tries to talk to ${a.to}` }[e.tool] || e.tool;
+        give: `gives ${a.item} to ${a.to}`, use: `uses the ${a.object}`, propose_family: `proposes a family to ${a.to}`, wait: "waits", talk: `tries to talk to ${a.to}`,
+        interact: `${GESTURE[a.action] || a.action} ${a.to}${a.action === "push" ? " out of the way" : ""}`, invite: `asks ${a.to} to come to the ${a.place}`, knock: `knocks on ${a.on}'s door`,
+        open_door: "opens the door", make_art: `makes a ${a.form}: “${a.title}”` }[e.tool] || e.tool;
       feed(e.ok ? "" : "fail", e, `<span class="who">${esc(e.name)}</span> ${esc(what)}${e.ok ? "" : " — " + esc(named(e.result, e.name))}${e.retries ? ` (${e.retries} retr${e.retries > 1 ? "ies" : "y"})` : ""}`, "turn");
-      if (e.ok) emo(e.name, { eat: "food", cook: "food", gather: "food", wash: "drop", play: "note", give: "gift", propose_family: "heart", sleep: "zzz", use: { lute: "note", swing: "note", ball: "note", fire: "spark", bench: "zzz", hammock: "zzz", workbench: "gift", desk: "gift", stove: "food" }[a.object] || "spark" }[e.tool]);
+      if (e.ok) emo(e.name, { interact: GESTURE_EMOTE[a.action] || "spark", invite: "spark", knock: "exclaim", open_door: "spark", make_art: "gift", eat: "food", cook: "food", gather: "food", wash: "drop", play: "note", give: "gift", propose_family: "heart", sleep: "zzz", use: { lute: "note", swing: "note", ball: "note", fire: "spark", bench: "zzz", hammock: "zzz", workbench: "gift", desk: "gift", stove: "food" }[a.object] || "spark" }[e.tool]);
       else if (e.tool !== "wait") emo(e.name, "exclaim", 1500);
     }
   } else if (e.kind === "interaction" && e.type === "ignored") { emo(e.participants[0], "exclaim");
   } else if (e.kind === "experience") {
-    const bits = Object.entries(e.verdicts).map(([n, v]) => `${esc(n)} ${v.valence >= 0 ? "+" : ""}${v.valence.toFixed(1)}${e.changes[n] && e.changes[n].neurons ? ` (${e.changes[n].neurons} neurons)` : ""}`);
-    feed("exp", e, `${e.type}: ${bits.join(", ")}`, "verdict");
-    for (const [n, v] of Object.entries(e.verdicts)) if (v.valence > 0.5 && v.intensity > 0.5) emo(n, "heart", 1800);
+    const bits = Object.entries(e.verdicts).map(([n, v]) => { const c = e.changes[n] || {};
+      return `<span class="who">${esc(n)}</span> felt <b class="${GOOD.has(v.feeling) ? "up" : v.feeling === "indifferent" || v.feeling === "bored" ? "" : "down"}">${esc(v.feeling || "")}</b>`
+        + (v.lesson && v.lesson !== "none" ? ` → <b class="lesson">${esc(v.lesson)}</b>` : "") + (c.neurons ? ` <span class="t">(${c.neurons} neurons moved)</span>` : ""); });
+    feed("exp", e, `${esc(TYPE[e.type] || e.type)} · ${bits.join(" · ")}`, "verdict");
+    for (const [n, v] of Object.entries(e.verdicts)) if (FEEL[v.feeling] && v.intensity >= 0.3) emo(n, FEEL[v.feeling], 3200);
+    if (selected && e.participants.includes(selected)) showVillager(selected, true);
+  } else if (e.kind === "interaction" && e.type !== "conversation" && e.type !== "ignored" && e.transcript.length > 1) {
+    feed("act", e, e.transcript.map(line).join(" — "));
+  } else if (e.kind === "art") { feed("art", e, `<span class="who">${esc(e.by)}</span> made a ${esc(e.form)}, “${esc(e.title)}”, about ${esc(e.about)}`);
+  } else if (e.kind === "artwork") { feed("art", e, `“${esc(e.title)}” came out <b>${esc(e.quality)}</b>: ${esc(e.description || "")}`);
   } else if (e.kind === "rollback") { feed("exp", e, `<span class="who">${esc(e.name)}</span> rolled back: its language broke (${esc(e.why)})`); emo(e.name, "exclaim");
   } else if (e.kind === "night") { feed("night", e, `<span class="who">${esc(e.name)}</span> sleeps. ${esc(e.summary || "")}`);
   } else if (e.kind === "wake") { emo(e.name, "spark", 1500);
@@ -138,6 +158,9 @@ function onEvent(e) {
   } else if (e.kind === "birth") { feed("birth", e, `${esc(e.child)} is born to ${esc(e.parents.join(" and "))} (${esc(e.child_species)}): takes after A ${Math.round(e.final.a * 100)}%, B ${Math.round(e.final.b * 100)}%. ${esc(e.retired)} retires.`); emo(e.child, "spark", 6000);
   } else if (e.kind === "proposal") { feed("gen", e, `${esc(e.from)} proposed a family to ${esc(e.to)}${e.mutual ? " — mutual!" : ""}`); }
 }
+
+const TYPE = { conversation: "a conversation", gesture: "a moment", gift: "a gift", ignored: "no answer", refused: "a proposal turned down", invitation: "an invitation",
+  knock: "a knock at the door", visit: "a visit" };
 
 // ---------- panels ----------
 function heat(table, cv) {   // a chromosome as a heat strip: themes across, depth bands down; red = positive, blue = negative
@@ -159,6 +182,7 @@ function describe(c) {     // one line of the change log, from its recorded caus
   const k = c.cause || {}, to = k.valence >= 0 ? "toward" : "away from";
   if (k.kind === "influence") return [`after ${k.type === "conversation" ? "talking with" : "an encounter with"} ${k.with}: stepped ${to} ${k.with}'s manner`, "influence"];
   if (k.kind === "reinforcement") return [`after ${k.type === "conversation" ? "talking with" : k.type === "gift" ? "a gift with" : "an encounter with"} ${k.with} (it went ${k.valence >= 0 ? "well" : "badly"}): stepped ${to} the state it was in`, "reinforcement"];
+  if (k.kind === "lesson") return [`after ${TYPE[k.type] || "an encounter"} with ${k.with}: became ${k.lesson}`, "lesson"];
   if (k.kind === "rollback") return [`rolled back: ${k.why || ""}`, "rollback"];
   if (k.kind === "founder") return [`seeded as a founder (origin: ${k.origin})`, "founder"];
   if (k.kind === "nature") return ["born: nature (its parents' chromosomes, crossed)", "nature"];
@@ -189,7 +213,29 @@ async function showVillager(name, force) {
   const scales = [["cold", "warm"], ["gloomy", "cheerful"], ["timid", "bold"], ["quiet", "talkative"], ["serious", "playful"], ["anxious", "calm"]];
   const readout = last ? scales.map(([lo, hi]) => `<div class="scale"><span>${lo}</span><div class="track">${first && first !== last && first[hi] != null ? `<div class="was" style="left:${first[hi] / 9 * 100}%"></div>` : ""}<div class="dot" style="left:${(last[hi] ?? 4.5) / 9 * 100}%"></div></div><span>${hi}</span></div>`).join("")
     + `<div class="striplabel">read on day ${last.day} from ${last.lines} things it said${first !== last ? "; the small mark is the first reading" : ""}</div>` : `<p class="hint">read at its first sleep, from what it said that day</p>`;
-  const rel = Object.entries(d.relationships).map(([o, r]) => `<div class="bar"><span>${esc(o)}</span><div class="track"><div class="mid0"></div><div class="fill ${r.affinity < 0 ? "low" : ""}" style="left:${r.affinity < 0 ? 50 + r.affinity * 50 : 50}%;width:${Math.abs(r.affinity) * 50}%"></div></div><span class="val">${r.affinity >= 0 ? "+" : ""}${r.affinity.toFixed(2)}</span></div>`).join("") || `<p class="hint">has met nobody yet</p>`;
+  const rel = Object.entries(d.relationships).sort((p, q) => q[1].affinity - p[1].affinity).map(([o, r]) => `<div class="rel"><div class="bar"><span>${esc(o)}</span><div class="track"><div class="mid0"></div><div class="fill ${r.affinity < 0 ? "low" : ""}" style="left:${r.affinity < 0 ? 50 + r.affinity * 50 : 50}%;width:${Math.abs(r.affinity) * 50}%"></div></div><span class="val">${r.affinity >= 0 ? "+" : ""}${r.affinity.toFixed(2)}</span></div>
+      <div class="n">${esc(name)} sees ${esc(o)} as <b>${esc(r.bond.replace(" with you", "").replace("someone you have met", "someone met in passing").replace("someone you know well", "someone known well"))}</b>${r.back != null ? ` · ${esc(o)} feels ${r.back >= 0 ? "+" : ""}${r.back.toFixed(2)} back` : ""}${r.shared.length ? `<br>last: ${esc(named(r.shared[r.shared.length - 1].text, name))}` : ""}</div></div>`).join("") || `<p class="hint">has met nobody yet</p>`;
+  // what experience has done to it, in words: each interaction, how it felt, what it left, how many neurons moved
+  const marks = d.marks.slice(0, 14).map(m => `<div class="mark ${m.valence > 0.2 ? "good" : m.valence < -0.2 ? "bad" : ""}">
+      <div class="what"><span class="t">${m.day === state.day ? "" : "D" + m.day + " "}${String(Math.floor(m.minute % 1440 / 60)).padStart(2, "0")}:${String(m.minute % 60).padStart(2, "0")}</span>${esc(TYPE[m.type] || m.type)} with ${esc(m.with)} · felt <b>${esc(m.feeling)}</b>${m.lesson !== "none" ? ` · became <b class="lesson">${esc(m.lesson)}</b>` : ""}</div>
+      <div class="n">${m.what.map(esc).join(" / ")}</div>
+      ${m.lesson !== "none" && m.why ? `<div class="n">why: ${esc(m.why)}</div>` : ""}
+      <div class="n">${m.neurons ? `${m.neurons} neurons moved` + [m.lesson_neurons ? `${m.lesson_neurons} for the lesson` : "", m.reinforcement ? `${m.reinforcement} ${m.valence >= 0 ? "toward" : "away from"} the state it was in` : "", m.influence ? `${m.influence} ${m.valence >= 0 ? "toward" : "away from"} ${esc(m.with)}'s manner` : ""].filter(Boolean).map(x => " · " + x).join("") : "no neurons moved"}
+        · feeling toward ${esc(m.with)} ${m.affinity_change >= 0 ? "+" : ""}${m.affinity_change.toFixed(2)}</div></div>`).join("") || `<p class="hint">nothing has happened to it yet</p>`;
+  const dmax = Math.max(0.05, ...d.drift.map(x => Math.abs(x.value)));
+  const drift = d.drift.map(x => `<div class="scale"><span>${x.lo}</span><div class="track"><div class="mid0"></div><div class="lean" style="left:${x.value < 0 ? 50 + x.value / dmax * 50 : 50}%;width:${Math.abs(x.value) / dmax * 50}%"></div></div><span>${x.hi}</span></div>`).join("")
+    + `<div class="striplabel">${d.drift.some(x => x.value) ? `the push its lessons have added along each scale (full bar = ${dmax.toFixed(2)}; its whole personality is ${d.push ?? "?"})` : "no lesson has moved it yet"}</div>`;
+  const SRC = { founder: "seeded at the start", nature: "inherited from its parents", nurture: "learned from a parent before birth", gestation: "adjusted before birth", lesson: "lessons from what happened to it",
+    reinforcement: "habits: what went well, more; what went badly, less", influence: "taking after (or turning from) others", rollback: "rolled back", prune: "tidied asleep", bound: "kept within bounds" };
+  const stot = Object.values(d.sources).reduce((a, x) => a + x.moved, 0) || 1;
+  const sources = Object.entries(d.sources).filter(([k]) => SRC[k] && !["rollback", "prune", "bound"].includes(k)).sort((p, q) => q[1].moved - p[1].moved)
+    .map(([k, x]) => `<div class="bar"><span title="${esc(SRC[k])}">${esc(k)}</span><div class="track"><div class="fill src-${k}" style="width:${x.moved / stot * 100}%"></div></div><span class="val">${x.steps} step${x.steps > 1 ? "s" : ""}</span></div><div class="n" style="margin:-2px 0 3px 76px">${esc(SRC[k])}</div>`).join("") || `<p class="hint">nothing yet</p>`;
+  let genes = "";
+  if (d.table) {       // the chromosome in words: each theme of talk, summed over depth, the strongest first
+    const tot = d.themes.map((t, i) => [t, d.table.reduce((a, row) => a + row[i], 0)]).sort((p, q) => Math.abs(q[1]) - Math.abs(p[1])).slice(0, 8), gm = Math.max(1e-9, ...tot.map(x => Math.abs(x[1])));
+    genes = tot.map(([t, v]) => `<div class="scale"><span>${v < 0 ? esc(t) : ""}</span><div class="track"><div class="mid0"></div><div class="lean gene" style="left:${v < 0 ? 50 + v / gm * 50 : 50}%;width:${Math.abs(v) / gm * 50}%"></div></div><span>${v >= 0 ? esc(t) : ""}</span></div>`).join("")
+      + `<div class="striplabel">its eight strongest genes. Each gene is how far its neurons move it, in a shared space all species can be read in, when the talk turns to that theme (right: more than a plain model of its species, left: less). A child gets each gene from one parent or the other.</div>`;
+  }
   const mem = list => list.map(m => `<div class="mem"><span class="t">${stamp(m.minute, state.day)}</span>${esc(named(m.text, name))}</div>`).join("") || `<p class="hint">nothing</p>`;
   const changes = d.changes.map(c => { const [what, cls] = describe(c), k = c.cause || {};
     const top = c.top.map(([s, n, a, b]) => `L${s} N${n} ${b - a >= 0 ? "+" : ""}${(b - a).toFixed(3)}`).join(", ");
@@ -200,12 +246,19 @@ async function showVillager(name, force) {
       <div class="sub">${esc(v ? v.label : d.species)} · born day ${d.born}${d.parents.length ? " · child of " + esc(d.parents.join(" and ")) : " · founder"}</div>
       <div class="sub">at ${esc(d.place)} · carries ${esc(Object.entries(d.carries).map(([k, n]) => n + " " + k).join(", ") || "nothing")}</div>
       <div class="sub">${d.fitness != null ? "fitness " + d.fitness.toFixed(2) : "fitness after the first day"} · ${v ? v.neurons : 0} neurons pushed</div>
+      ${v && v.feeling ? `<div class="sub">last felt <b>${esc(v.feeling.feeling)}</b> (with ${esc(v.feeling.with)})</div>` : ""}
       <button class="big on" id="see">OPEN NEURON EXPLORER</button></div></div>
     <h3>NEEDS</h3>${Object.entries(d.needs).map(([k, x]) => need(k, x)).join("")}
-    <h3>PERSONALITY READOUT</h3>${readout}
-    ${strip("CHROMOSOME", d.table, d.themes)}
+    <h3>HOW ${esc(d.name.toUpperCase())} COMES ACROSS</h3>${readout}
+    <h3>WHAT HAS SHAPED ${esc(d.name.toUpperCase())}</h3>
+    <p class="hint">${esc(d.name)}'s personality is ${v ? v.neurons : 0} neurons of its model, each pushed a little up or down. Nothing in its prompt says what it is like. After every interaction a reader model says how it felt and what it left behind, and a few neurons are moved to match.</p>
+    ${marks}
+    <h3>WHERE ITS LESSONS HAVE LEANED IT</h3>${drift}
+    <h3>WHERE ITS PERSONALITY CAME FROM</h3>${sources}
     <h3>RELATIONSHIPS</h3>${rel}
-    <h3>CHANGE LOG</h3>${changes}
+    <h3>CHROMOSOME</h3>${genes || ""}
+    ${strip("ALL GENES", d.table, d.themes)}
+    <h3>NEURON CHANGE LOG</h3>${changes}
     <h3>RECENT EVENTS</h3>${mem(d.recent)}
     <h3>MEMORIES</h3>${mem(d.memories)}`;
   el.scrollTop = scroll;
@@ -214,7 +267,12 @@ async function showVillager(name, force) {
 }
 
 async function showVillage() {
-  const d = await get("/api/lineage"), el = $("tab-village");
+  const d = await get("/api/lineage"), so = await get("/api/society"), el = $("tab-village");
+  const cell = (a, b) => { const r = (so.relations[a] || {})[b]; if (a === b) return `<td class="self"></td>`; if (!r) return `<td></td>`;
+    const k = Math.min(1, Math.abs(r.affinity)); return `<td title="${esc(a)} sees ${esc(b)} as ${esc(r.bond)}" style="background:${r.affinity >= 0 ? `rgba(123,214,106,${0.15 + 0.6 * k})` : `rgba(255,107,107,${0.15 + 0.6 * k})`}">${r.affinity >= 0 ? "+" : ""}${r.affinity.toFixed(1)}</td>`; };
+  const web = so.names.length ? `<table class="web"><tr><th></th>${so.names.map(n => `<th>${esc(n.slice(0, 4))}</th>`).join("")}</tr>${so.names.map(a => `<tr><td>${esc(a)}</td>${so.names.map(b => cell(a, b)).join("")}</tr>`).join("")}</table><div class="striplabel">how the villager in each row feels toward the one in each column</div>` : "";
+  const gallery = so.artworks.slice(0, 30).map(a => `<div class="change art"><div class="what">“${esc(a.title)}” · ${a.quality ? esc(a.quality) + " " : ""}${esc(a.form)} by ${esc(a.by)}</div>
+      <div class="n">day ${a.day}, at the ${esc(a.place)} · about ${esc(a.about)}${a.description ? `<br>${esc(a.description)}` : ""}${a.words ? `<br><i>“${esc(a.words)}”</i>` : ""}</div></div>`).join("") || `<p class="hint">nobody has made anything yet. Paintings, sculptures and carvings are made in the workshop, poems and stories in the library, songs in the plaza.</p>`;
   const kids = n => Object.entries(d.lineage).filter(([, x]) => (x.parents || []).includes(n)).map(([k]) => k);
   const node = n => { const x = d.lineage[n] || {}, r = x.resemblance;
     return `<div class="tree"><span class="${x.retired ? "gone" : ""}">${esc(n)}</span> <span class="hint">${esc(x.species || "")}${r ? ` · takes after ${Math.round(r.a * 100)}% / ${Math.round(r.b * 100)}%` : ""}${x.retired ? " · retired day " + x.retired : ""}</span>${kids(n).map(k => `<div class="kid">${node(k)}</div>`).join("")}</div>`; };
@@ -222,7 +280,7 @@ async function showVillage() {
   const p = state.pregnancy;
   const hist = d.history.slice(-8).map(h => `<tr><td>day ${h.day}</td>${Object.keys(d.history[d.history.length - 1].fitness).map(n => `<td>${h.fitness[n] != null ? h.fitness[n].toFixed(2) : ""}</td>`).join("")}<td>${h.convergence}</td></tr>`).join("");
   const names = d.history.length ? Object.keys(d.history[d.history.length - 1].fitness) : [];
-  el.innerHTML = `<h3>FAMILY</h3>${p ? `<p>${esc(p.a)} and ${esc(p.b)} are expecting${p.child_species ? " a " + esc(p.child_species) : ""} · ${esc(p.stage || "")} · ${p.gpu_seconds || 0} s of gestation</p>` : `<p class="hint">no child on the way</p>`}
+  el.innerHTML = `<h3>WHO FEELS WHAT TOWARD WHOM</h3>${web}<h3>WORKS OF ART</h3>${gallery}<h3>FAMILY</h3>${p ? `<p>${esc(p.a)} and ${esc(p.b)} are expecting${p.child_species ? " a " + esc(p.child_species) : ""} · ${esc(p.stage || "")} · ${p.gpu_seconds || 0} s of gestation</p>` : `<p class="hint">no child on the way</p>`}
     <p class="hint">${d.births.length} born, ${d.failed.length} pregnancies failed. A pair forms when two of the fitter villagers who like each other both propose.</p>
     <h3>LINEAGE</h3>${roots.map(node).join("") || `<p class="hint">nobody yet</p>`}
     ${d.births.map(b => `<div class="change nature"><div class="what">${esc(b.child)}: ${esc(b.parents[0])} (${esc(b.parent_species[0])}) × ${esc(b.parents[1])} (${esc(b.parent_species[1])}) → ${esc(b.child_species)}</div>
@@ -292,14 +350,15 @@ async function poll() {
     const d = await get("/api/poll?after=" + lastId);
     state = d.state;
     for (const e of d.events) { lastId = Math.max(lastId, e.id); onEvent(e); }
-    $("clock").textContent = state.time;
+    const c = state.clock; $("clock").textContent = (c >= 1260 || c < 300 ? "☾ " : c < 420 ? "☼ dawn · " : c >= 1110 ? "☼ dusk · " : "☀ ") + state.time;
     $("play").innerHTML = state.paused ? "&#9654;" : "&#10074;&#10074;";
     $("speed").value = state.speed;
     const st = $("status"); st.className = state.error ? "bad" : "";
-    st.textContent = state.error ? "stopped: " + state.error : state.pregnancy ? `a child is on the way (${state.pregnancy.a} × ${state.pregnancy.b}): ${state.pregnancy.stage || ""}` : state.paused ? "paused" : `turn ${state.turns}`;
+    st.textContent = state.error ? "stopped: " + state.error : state.pregnancy ? `a child is on the way (${state.pregnancy.a} × ${state.pregnancy.b}): ${state.pregnancy.stage || ""}` : state.status ? state.status + "…" : state.paused ? "paused" : `turn ${state.turns}`;
     const living = new Set(state.villagers.map(v => v.name));
     for (const v of state.villagers) if (!tags.has(v.name)) { const t = document.createElement("div"); t.className = "nametag"; t.textContent = v.name; $("bubbles").appendChild(t); tags.set(v.name, t); }
     for (const [n, t] of tags) if (!living.has(n)) { t.remove(); tags.delete(n); actors.delete(n); }
+    for (const v of state.villagers) { const t = tags.get(v.name), f = v.feeling && state.minute - v.feeling.minute < 45 ? v.feeling.feeling : ""; const text = v.name + (f && f !== "indifferent" ? " · " + f : ""); if (t.textContent !== text) t.textContent = text; }
     if (selected && living.has(selected) && document.querySelector("#tab-villager.on")) showVillager(selected);
   } catch (err) { $("status").textContent = "the village is not answering"; $("status").className = "bad"; }
 }

@@ -92,7 +92,7 @@ def test_being_ignored_and_gifts_are_interactions_too():
     v2.world.villagers["Ada"].take("stew")
     Experience(v2, orch, judge=None, neurons=False)
     v2.step()
-    assert "Ada gave Bo a stew." in orch.prompts[-1]
+    assert "Ada gives Bo a stew." in orch.prompts[-1]
 
 
 def test_sleep_writes_a_summary_and_a_readout():
@@ -171,3 +171,26 @@ def test_influence_follows_the_difference_between_the_others_lines_and_its_own()
     assert all(s in light.band(lm) for s, _ in step)
     back, _ = light.influence(lm, b, own_a, own_r, oth_a, oth_r, size=0.02, sign=-1.0)
     assert back[(2, 6)] > 0                                    # after a bad experience: away from it
+
+
+def test_the_verdict_names_a_feeling_and_a_lesson_and_they_are_kept_for_the_page():
+    one = {"valence": -0.7, "intensity": 0.8, "affinity_change": -0.2, "memory": "Ada pushed you out of the way at the plaza.",
+           "feeling": "hurt", "lesson": "more apologetic", "why": "Bo gave way and said sorry when Ada pushed."}
+    orch = FakeOrch({"first": {**one, "feeling": "nonsense", "lesson": "taller", "memory": "You pushed Bo out of the way."}, "second": one})
+    v = village({"Ada": lambda m: ("interact", {"to": "Bo", "action": "push"}), "Bo": lambda m: ("interact", {"to": "Ada", "action": "apologize"})})
+    ex = Experience(v, orch, judge=None, neurons=False)
+    v.turn("Ada")
+    assert "Ada pushes Bo out of the way.\nBo apologizes to Ada." in orch.prompts[0] and "more apologetic" in orch.prompts[0]
+    bo, ada = ex.marks["Bo"][-1], ex.marks["Ada"][-1]
+    assert (bo["feeling"], bo["lesson"], bo["with"], bo["type"]) == ("hurt", "more apologetic", "Ada", "gesture")
+    assert (ada["feeling"], ada["lesson"]) == ("indifferent", "none")          # what is not on the lists is not kept
+    assert v.memory.relationship("Bo", "Ada")["affinity"] == -0.2
+
+
+def test_every_lesson_has_lines_and_an_opposite():
+    from village.world import lessons
+    assert set(lessons.SAID) <= set(lessons.LINES) and set(lessons.OPPOSITE) == set(lessons.LINES)
+    for pole in lessons.SAID:
+        assert len(lessons.LINES[pole]) == len(lessons.LINES[lessons.OPPOSITE[pole]]) == 4
+        i, way = lessons.axis_of(pole)
+        assert lessons.AXES[i][way > 0] == pole

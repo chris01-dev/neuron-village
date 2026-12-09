@@ -28,9 +28,12 @@ founders:
 #   step      push (summed over sites, in units of each site's median residual norm) of one step after an interaction of
 #             valence 1 and intensity 1. A founder's whole persona is about 1 to 3.
 #   check_at  accumulated push since the last check that triggers the next one (language, and acting through tools).
+#   lesson_gain  a lesson's step (what the reader says an interaction left: "more apologetic", "bolder" ...) as a multiple
+#                of a reinforcement step of the same experience.
 experience:
   step: 0.04
   check_at: 0.12
+  lesson_gain: 2.0
 
 # genetics: the genetic algorithm in the village (section 5).
 #   birth_every_days    at least this many village days between births

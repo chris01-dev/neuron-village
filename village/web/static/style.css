@@ -79,3 +79,15 @@ td:first-child, th:first-child { text-align: left; }
 #brain-info { position: absolute; left: 12px; bottom: 12px; right: 12px; color: var(--dim); pointer-events: none; text-shadow: 1px 1px 0 #000; }
 #brain-tip { position: fixed; z-index: 30; max-width: 360px; padding: 6px 8px; background: #1b1726; color: var(--ink); border: 2px solid var(--gold); box-shadow: 3px 3px 0 #0008; pointer-events: none; font-size: 11px; line-height: 1.45; }
 #brain-tip .dim { color: var(--dim); } #brain-tip i { font-style: normal; background: #322a47; padding: 0 3px; margin-right: 2px; }
+.feed b.up { color: var(--green); } .feed b.down { color: var(--red); } b.lesson { color: var(--gold); }
+.feed.act { color: #cdbfe8; } .feed.art { color: var(--amber); } .feed i { font-style: normal; color: var(--dim); }
+.mark { padding: 5px 6px; margin: 4px 0; border-left: 3px solid var(--line); background: #201b2e; }
+.mark.good { border-left-color: var(--green); } .mark.bad { border-left-color: var(--red); }
+.mark .what { color: var(--ink); } .mark .t { color: var(--dim); margin-right: 6px; } .mark .n, .rel .n { color: var(--dim); font-size: 11px; }
+.rel { margin-bottom: 5px; } .rel .n b { color: var(--ink); font-weight: normal; }
+.scale .mid0 { position: absolute; left: 50%; top: -1px; bottom: -1px; width: 1px; background: var(--dim); }
+.scale .lean { position: absolute; top: 0; bottom: 0; background: var(--gold); } .scale .lean.gene { background: var(--blue); }
+.fill.src-founder, .fill.src-nature, .fill.src-nurture, .fill.src-gestation { background: var(--blue) !important; } .fill.src-lesson { background: var(--gold) !important; }
+.fill.src-reinforcement { background: var(--pink) !important; } .fill.src-influence { background: var(--green) !important; }
+.change.lesson .what { color: var(--gold); } .change.art .what { color: var(--amber); }
+table.web td { text-align: center; color: #15121e; } table.web td:first-child { color: var(--ink); text-align: left; } table.web td.self { background: #15121e; }

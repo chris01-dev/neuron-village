@@ -1082,3 +1082,40 @@ villagers who are neither, the plain species. Full table: `bench/experiments/inh
 - The brief's "many births": six pairs outside the village and two in it.
 - No run longer than three village days.
 
+## After phase 8: a bigger village and a social life
+
+The sections above describe the village as it was at each phase (30 x 20 tiles, twelve tools). Since then, at the
+request of the person running it:
+
+- **The world** is 48 x 32 tiles with thirteen places, walls that cannot be walked through, things to use, more to
+  gather and make, a camera, and light that follows the clock (dawn, day, a golden late afternoon, dusk, night with
+  stars and lit windows).
+- **Eighteen tools.** New: `interact` (sixteen things one villager can do toward another: wave, bow, thank,
+  apologize, hug, comfort, pat, cheer, high five, dance, play tag, race, share a meal, tease, glare, push; a push
+  moves the other a tile), `invite` (come somewhere together), `knock` and `open_door` (a villager at home decides
+  whether to let a caller in; a guest is inside that home with its owner), `make_art` (a painting, sculpture or
+  carving in the workshop, a poem or story in the library, a song in the plaza; works stay on display, are seen by
+  whoever looks, and the orchestrator says how each came out, from rough to masterwork).
+- **Whoever something is done to answers at once**, with any tool. The two turns are one interaction and go
+  through the experience system like a conversation; answered in words, it becomes a conversation that begins with
+  the gesture.
+- **The card** now also says where the others are, what is on display, who is at the door, and one question a day
+  that goes around the village (the same for everyone); relationships are named (a friend, a rival ...). Still one
+  neutral template: nothing in it says what a villager is like.
+- **Lessons.** The verdict on an interaction now also names, per participant, a feeling and what the interaction
+  leaves them more of from now on (more apologetic, bolder, more guarded ... or nothing), with a sentence of why.
+  A lesson is a third small step on the neurons, beside reinforcement and influence: four lines that show the
+  lesson against four that show its opposite, run through the villager's own model as its own speech at the moment
+  it was in (`village/world/lessons.py`); the neurons that differ and write along the difference get the dose. The
+  lines never enter a prompt. Language check, tool check and rollback apply as before.
+- **The page** says in words what each interaction did: how it felt, what it left, why, how many neurons moved and
+  for which of the three reasons; where the lessons have leaned the villager along nine scales; where its pushed
+  neurons came from; its strongest genes by theme; what each villager is to each other; a gallery. Hovering a neuron
+  in the explorer shows why it is pushed and what it writes toward.
+- **Mim** is now DR-Tulu2 4B (new to the roster, passed the bar): Nemotron Bolt with Mim's seed repeated one apology
+  whatever was said to it. A line 80% like one of the speaker's last five is refused for every villager.
+- **A stall** seen at turn 344 of a live run: the neuron update after a twelve-line conversation ran twelve
+  world-card rows at once, the GPU's memory overflowed into system memory and the village crawled. An update now
+  runs at most three of a villager's own turns, four rows at a time.
+
+Not measured yet: whether lessons move the personality readout in the direction they name over several village days.

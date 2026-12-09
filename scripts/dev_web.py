@@ -36,8 +36,21 @@ def policy(world, name, rng):
                 if v.has(item):
                     return ("cook", {}) if item in ("fish", "vegetable") and v.place == "kitchen" else ("eat", {"item": item})
             return ("gather", {}) if v.place in ("garden", "pond") else ("move_to", {"place": rng.choice(["garden", "pond"])})
+        if v.place == "home" and world.host(v) == v.slot and any(o.knocking == name for o in world.villagers.values()):
+            return ("open_door", {}) if rng.random() < 0.7 else ("wait", {})
+        if here and rng.random() < 0.3:
+            return "interact", {"to": rng.choice(here).name, "action": rng.choice(["wave", "hug", "push", "tease", "dance", "comfort", "glare", "apologize"])}
         if here and rng.random() < 0.45:
             return "talk", {"to": rng.choice(here).name, "text": rng.choice(LINES)}
+        if here and rng.random() < 0.15:
+            return "invite", {"to": rng.choice(here).name, "place": rng.choice(["pond", "meadow", "campfire"])}
+        if v.place in ("workshop", "library", "plaza") and rng.random() < 0.3:
+            form = {"workshop": "painting", "library": "poem", "plaza": "song"}[v.place]
+            return "make_art", {"form": form, "title": rng.choice(["The Well at Dawn", "Two Fish", "Gruff, Asleep", "A Soft Day"]), "about": "the pond in the early light",
+                                "words": "Cold water, bright morning, nobody awake but me." if form != "painting" else ""}
+        home = [o for o in world.villagers.values() if o is not v and o.place == "home" and not o.asleep and world.host(o) == o.slot]
+        if home and v.place != "doorstep" and rng.random() < 0.12:
+            return "knock", {"on": rng.choice(home).name}
         if v.needs["hygiene"] < 40:
             return ("wash", {}) if v.place in ("well", "pond") else ("move_to", {"place": "well"})
         if v.needs["fun"] < 50:
@@ -74,6 +87,28 @@ class FakeBias:
         return len(self.doses)
 
 
+class FakeOrch:
+    """Made-up verdicts of the right shape, so the page has feelings, lessons and appraisals to show."""
+
+    def __init__(self):
+        self.rng = random.Random(4)
+
+    def chat(self, prompt, schema=None, max_tokens=0, **kw):
+        from village.world import lessons
+        r = self.rng
+        if "quality" in schema["properties"]:
+            return {"json": {"quality": r.choice(["rough", "plain", "fine", "splendid", "masterwork"]), "description": "Pale blue strokes over a dark ground, with one bright spot near the middle."}}
+        if "summary" in schema["properties"]:
+            return {"json": {"summary": "You walked about, ate, and met some of the others."}}
+        one = lambda: {"valence": round(r.uniform(-1, 1), 2), "intensity": round(r.uniform(0.2, 1), 2), "affinity_change": round(r.uniform(-0.25, 0.25), 2),  # noqa: E731
+                       "memory": "You met someone at the plaza.", "feeling": r.choice(lessons.FEELINGS), "lesson": r.choice(lessons.CHOICES),
+                       "why": "They gave way when pushed and said sorry twice."}
+        return {"json": {"first": one(), "second": one()}}
+
+    def score(self, prompts):
+        return [self.rng.uniform(2, 7) for _ in prompts]
+
+
 def with_fake_model(mind, key, rng):
     import torch
     mind.lm, mind.bias = FakeLM(key), FakeBias(rng)
@@ -101,7 +136,11 @@ class FakeRuntime:
         self.village = Village(world, Memory(), {}, seed=1)
         nrng = np.random.default_rng(5)
         self.village.minds = {n: with_fake_model(Scripted(n, policy(world, n, rng)), k, nrng) for n, k in CAST}
-        self.genetics, self.experience = FakeGenetics([n for n, _ in CAST]), None
+        from village.world.experience import Experience
+        self.genetics = FakeGenetics([n for n, _ in CAST])
+        self.experience = Experience(self.village, FakeOrch(), None, neurons=False)
+        for i, (n, _) in enumerate(CAST):
+            self.experience.drift[n] = [round(random.Random(i * 9 + k).uniform(-0.2, 0.2), 3) for k in range(9)]
         self.folder, self.gate = os.path.join("data", "runs", "_dev"), threading.RLock()
 
     def save(self):

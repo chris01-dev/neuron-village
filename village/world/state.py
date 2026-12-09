@@ -27,6 +27,28 @@ FIRE_HOURS = 3                                  # how long the campfire burns on
 DAY_START, NIGHT_START = 6 * 60, 21 * 60       # minutes of the day: it is dark from 21:00 to 06:00
 NAP_UNDER = 60                                  # by day a villager can only sleep when its energy is under this
 WAKE_AT = 90                                    # a sleeper wakes when its energy is back to this (or at dawn)
+# What one villager can do toward another who is at the same place: action -> (what the doer is told, what the other is
+# told, how it reads in a transcript, the needs it moves for both: {need: points}). {o} is the other, {v} the doer.
+GESTURES = {
+    "wave": ("You waved to {o}.", "{v} waved to you.", "waves to {o}", {"social": 3}),
+    "bow": ("You bowed to {o}.", "{v} bowed to you.", "bows to {o}", {"social": 3}),
+    "thank": ("You thanked {o}.", "{v} thanked you.", "thanks {o}", {"social": 5}),
+    "apologize": ("You apologized to {o}.", "{v} apologized to you.", "apologizes to {o}", {"social": 4}),
+    "hug": ("You hugged {o}.", "{v} hugged you.", "hugs {o}", {"social": 10}),
+    "comfort": ("You comforted {o}.", "{v} comforted you.", "comforts {o}", {"social": 8}),
+    "pat": ("You patted {o} on the back.", "{v} patted you on the back.", "pats {o} on the back", {"social": 5}),
+    "cheer": ("You cheered for {o}.", "{v} cheered for you.", "cheers for {o}", {"social": 5, "fun": 5}),
+    "high_five": ("You gave {o} a high five.", "{v} gave you a high five.", "gives {o} a high five", {"social": 5, "fun": 5}),
+    "dance": ("You danced with {o}.", "{v} danced with you.", "dances with {o}", {"fun": 14, "social": 6}),
+    "play_tag": ("You played tag with {o}.", "{v} played tag with you.", "plays tag with {o}", {"fun": 18, "social": 5}),
+    "race": ("You raced {o}.", "{v} raced you.", "races {o}", {"fun": 14}),
+    "share_meal": ("You shared your food with {o}.", "{v} shared food with you.", "shares food with {o}", {"social": 8}),
+    "tease": ("You teased {o}.", "{v} teased you.", "teases {o}", {}),
+    "glare": ("You glared at {o}.", "{v} glared at you.", "glares at {o}", {}),
+    "push": ("You pushed {o} out of the way.", "{v} pushed you out of the way.", "pushes {o} out of the way", {}),
+}
+ART = {"painting": ("workshop", None), "sculpture": ("workshop", "wood"), "carving": ("workshop", "wood"), "poem": ("library", None),
+       "story": ("library", None), "song": ("plaza", None)}      # form -> (where it is made, what it uses up)
 HIDE_TURNS = 8                                  # turns a looped-on tool is not offered
 REPEAT_LIMIT = 3                                # the same tool and arguments this many times in a row is blocked
 
@@ -49,6 +71,9 @@ class Villager:
     parents: tuple = ()
     retired: bool = False
     hidden: dict = field(default_factory=dict)             # tool -> turns it is still not offered (after a loop on it)
+    home_of: int = -1                                       # the home it is in when it is a guest (-1: its own)
+    knocking: str = ""                                      # whose door it stands at
+    seen_art: list = field(default_factory=list)            # ids of the works of art it has looked at
     failed: dict = field(default_factory=dict)             # tool -> how many times in a row the world refused it
 
     def has(self, item):
@@ -73,6 +98,8 @@ class World:
         self.minute = DAY_START                 # minutes since day 1, 00:00; the village starts at 06:00 on day 1
         self.villagers = {}                     # name -> Villager, in turn order
         self.stock = {k: v[0] for k, v in STOCK.items()}     # what else waits to be gathered
+        self.let_in = []                        # who the last opened door let in
+        self.artworks = []                      # everything the villagers have made: {id, by, form, title, about, place, day}
         self.fire_until = 0                     # the campfire burns until this minute
         self.garden, self.pond = 8, 5           # food waiting to be gathered; both grow back
         self.proposals = {}                     # (from, to) -> minute of the proposal
@@ -137,17 +164,33 @@ class World:
             if spots:
                 v.x, v.y = spots[0]
                 return
+        if v.place == "doorstep":
+            o = self.by_name(v.knocking)
+            x, y, w, h = HOMES[(o.slot if o else v.slot) % len(HOMES)]
+            v.x, v.y = x + w // 2, y + h
+            return
         if v.place == "home":
-            tiles = [BEDS[v.slot % len(BEDS)]] if v.asleep else [t for t in HOME_TILES[v.slot % len(HOME_TILES)] if t != BEDS[v.slot % len(BEDS)]]
+            k = self.host(v) % len(HOME_TILES)
+            tiles = [BEDS[k]] if v.asleep else [t for t in HOME_TILES[k] if t != BEDS[k]]
         else:
             tiles = STANDING[v.place]
         v.x, v.y = tiles[self.rng.randrange(len(tiles))]
 
     def here(self, v, awake_only=False):
-        """The other villagers at the same place (homes are private: only the owner is ever at its home)."""
-        if v.place == "home":
+        """The other villagers at the same place. A home holds its owner and whoever it has let in; someone at a
+        door is alone until the door is opened."""
+        if v.place == "doorstep":
             return []
-        return [o for o in self.villagers.values() if o is not v and not o.retired and o.place == v.place and not (awake_only and o.asleep)]
+        return [o for o in self.villagers.values() if o is not v and not o.retired and o.place == v.place and not (awake_only and o.asleep)
+                and (v.place != "home" or self.host(o) == self.host(v))]
+
+    def host(self, v):
+        """Whose home a villager at home is in: the slot of that home."""
+        return v.slot if v.home_of < 0 else v.home_of
+
+    def by_name(self, name):
+        name = str(name).strip().lower()
+        return next((o for o in self.villagers.values() if o.name.lower() == name and not o.retired), None)
 
     def since(self, v, need):
         """Hours since a need was last tended."""
@@ -201,9 +244,9 @@ class World:
     def _move_to(self, v, place):
         if place not in PLACES:
             return False, f"There is no place called {place}."
-        if place == v.place:
+        if place == v.place and not (place == "home" and v.home_of >= 0):
             return False, f"You are already at the {place}." if place != "home" else "You are already at home."
-        v.place = place
+        v.place, v.home_of, v.knocking = place, -1, ""
         self.place_on_tile(v)
         others = self.here(v)
         seen = f" {', '.join(o.name for o in others)} {'is' if len(others) == 1 else 'are'} here." if others else " Nobody else is here."
@@ -211,19 +254,32 @@ class World:
 
     def _look(self, v):
         k = self.stock
+        if v.place == "doorstep":
+            return True, f"You are at {v.knocking}'s door. It is closed. You carry: {v.carrying()}."
         bits = {"kitchen": "There is a stove for cooking.", "garden": f"{self.garden} vegetables are ripe." if self.garden else "Nothing is ripe.",
                 "well": "The water is clean.", "plaza": "The village meets here.", "playground": "A place to play.",
-                "pond": f"Fish are jumping ({self.pond})." if self.pond else "The water is still.", "home": "Your bed is here.",
+                "pond": f"Fish are jumping ({self.pond})." if self.pond else "The water is still.",
+                "home": "Your bed is here." if self.host(v) == v.slot else "It is someone else's home.",
                 "orchard": f"{k['apple']} apples hang within reach." if k["apple"] else "No apples are ripe.",
                 "forest": f"There is wood ({k['wood']}), and there are berries ({k['berry']}) and mushrooms ({k['mushroom']}).",
                 "meadow": f"{k['flower']} flowers are in bloom." if k["flower"] else "Nothing is in bloom.",
                 "library": "It is quiet here.", "workshop": "It smells of wood shavings.",
                 "campfire": "The fire is burning." if self.fire_until > self.minute else "The fire is out."}[v.place]
         things = [o for o, d in OBJECTS.items() if d["place"] == v.place]
+        art, new = [a for a in self.artworks if a["place"] == v.place][-4:], []
+        for a in art:
+            if a["id"] not in v.seen_art and a["by"] != v.name:
+                v.seen_art.append(a["id"])
+                new.append(a)
+        if new:
+            v.needs["fun"] = min(100.0, v.needs["fun"] + 8 * len(new))
+        shown = (" On display: " + "; ".join(f'"{a["title"]}", a {a["form"]} by {a["by"]} about {a["about"]}' for a in art) + ".") if art else ""
+        knock = [o.name for o in self.villagers.values() if o.place == "doorstep" and o.knocking == v.name]
+        shown += f" {', '.join(knock)} {'is' if len(knock) == 1 else 'are'} knocking at your door." if knock and v.place == "home" else ""
         use = f" You can use: {', '.join(things)}." if things else ""
         others = self.here(v)
         who = ", ".join(o.name + (" (asleep)" if o.asleep else "") for o in others) or "nobody else"
-        return True, f"You are at {'home' if v.place == 'home' else 'the ' + v.place}. {bits}{use} Here: {who}. You carry: {v.carrying()}."
+        return True, f"You are at {'home' if v.place == 'home' else 'the ' + v.place}. {bits}{use}{shown} Here: {who}. You carry: {v.carrying()}."
 
     def _eat(self, v, item):
         item = item.lower().rstrip("s") if item.lower().rstrip("s") in FOOD else item.lower()
@@ -292,7 +348,7 @@ class World:
         return True, f"You cooked {' and '.join(made)}."
 
     def _sleep(self, v):
-        if v.place != "home":
+        if v.place != "home" or self.host(v) != v.slot:
             return False, "You can only sleep in your bed at home."
         if v.needs["energy"] >= (WAKE_AT if self.is_night() else NAP_UNDER):
             return False, "You are not tired."
@@ -324,6 +380,89 @@ class World:
         if o.asleep:
             return False, f"{o.name} is asleep."
         return True, o.name
+
+    def _interact(self, v, to, action):
+        o = self.find(v, to)
+        if o is None:
+            return False, f"{to} is not here." + self._whom(v)
+        if o.asleep:
+            return False, f"{o.name} is asleep."
+        action = str(action).strip().lower().replace(" ", "_")
+        if action not in GESTURES:
+            return False, f"You can: {', '.join(GESTURES)}."
+        if action == "share_meal":
+            food = next((i for i in ("stew", "pie", "meal", "apple", "vegetable", "fish", "berry", "mushroom") if v.carries.get(i, 0) >= 1), None)
+            if food is None:
+                return False, "You carry no food to share."
+            v.drop(food)
+            for x in (v, o):
+                x.needs["hunger"] = min(100.0, x.needs["hunger"] + FOOD[food] * 0.6)
+                x.last["hunger"] = self.minute
+        if action == "push":       # the one pushed ends up a tile away
+            spots = [t for t in STANDING.get(o.place, []) if abs(t[0] - o.x) + abs(t[1] - o.y) == 1 and t != (v.x, v.y)]
+            if spots:
+                v.x, v.y = o.x, o.y
+                o.x, o.y = spots[self.rng.randrange(len(spots))]
+        for need, by in GESTURES[action][3].items():
+            for x in (v, o):
+                x.needs[need] = min(100.0, x.needs[need] + by)
+                x.last[need] = self.minute
+        return True, GESTURES[action][0].format(o=o.name)
+
+    def _invite(self, v, to, place):
+        o = self.find(v, to)
+        if o is None:
+            return False, f"{to} is not here." + self._whom(v)
+        if place not in PLACES or place == "home":
+            return False, f"You can invite someone to: {', '.join(p for p in PLACES if p != 'home')}."
+        if o.asleep:
+            return False, f"{o.name} is asleep."
+        return True, f"You asked {o.name} to come to the {place} with you."
+
+    def _knock(self, v, on):
+        o = self.by_name(on)
+        if o is None or o is v:
+            return False, f"There is no villager called {on}."
+        if o.place != "home" or self.host(o) != o.slot:
+            return False, f"{o.name} is not at home."
+        if v.place == "home" and self.host(v) == o.slot:
+            return False, f"You are already inside {o.name}'s home."
+        v.place, v.knocking, v.home_of = "doorstep", o.name, -1
+        self.place_on_tile(v)
+        return True, f"You went to {o.name}'s home and knocked on the door." + (" Nobody answers: it is quiet inside." if o.asleep else "")
+
+    def _open_door(self, v):
+        if v.place != "home" or self.host(v) != v.slot:
+            return False, "You are not at your own home."
+        guests = [o for o in self.villagers.values() if o.place == "doorstep" and o.knocking == v.name and not o.retired]
+        if not guests:
+            return False, "Nobody is at your door."
+        for o in guests:
+            o.place, o.home_of, o.knocking = "home", v.slot, ""
+            self.place_on_tile(o)
+        self.let_in = [o.name for o in guests]
+        return True, f"You opened the door. {', '.join(self.let_in)} came in."
+
+    def _make_art(self, v, form, title, about, words=""):
+        form = str(form).strip().lower()
+        if form not in ART:
+            return False, f"You can make: {', '.join(ART)}."
+        where, uses = ART[form]
+        if v.place != where:
+            return False, f"A {form} is made at the {where}." + (f" It takes a piece of {uses}." if uses else "")
+        if uses and not v.has(uses):
+            return False, f"A {form} takes a piece of {uses}. Wood is in the forest."
+        title, about = " ".join(str(title).split())[:80], " ".join(str(about).split())[:200]
+        if len(title) < 2 or len(about) < 4:
+            return False, "A work needs a title and what it is about."
+        if uses:
+            v.drop(uses)
+        art = {"id": len(self.artworks) + 1, "by": v.name, "form": form, "title": title, "about": about, "place": where, "day": self.day,
+               "minute": self.minute, "words": " ".join(str(words).split())[:500] if form in ("poem", "story", "song") else ""}
+        self.artworks.append(art)
+        v.needs["fun"] = min(100.0, v.needs["fun"] + 30)
+        v.last["fun"] = self.minute
+        return True, f'You made a {form}, "{title}", about {about}. It is on display at the {where}.'
 
     def _give(self, v, to, item):
         o = self.find(v, to)

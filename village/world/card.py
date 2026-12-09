@@ -18,12 +18,19 @@ RULES = (
     "mushrooms in the forest. Cooked in the kitchen, food feeds more; a vegetable and a fish cook into a stew, which feeds most.\n"
     "- energy: sleep in your bed at home; the bench in the plaza and the hammock in the meadow give a little rest.\n"
     "- social: talk with a villager who is at the same place. When someone speaks to you, you can answer with talk. "
-    "A conversation can go back and forth for many lines, and what you say can be several sentences long.\n"
+    "A conversation can go back and forth for many lines, and what you say can be several sentences long. You can speak "
+    "of anything: what you did and saw, what you remember, what you think of the others, what you made or want to make, "
+    "what you hope for, what you are afraid of, what you wonder about.\n"
+    "- with interact you can do things toward a villager who is here: wave, bow, thank, apologize, hug, comfort, pat, cheer, "
+    "high_five, dance, play_tag, race, share_meal, tease, glare, push. Whoever it is done to can answer in any way.\n"
+    "- you can invite a villager to come somewhere with you, and knock on the door of someone who is at home; they "
+    "decide whether to open.\n"
     "- fun: play at the playground, the pond or the meadow, or use things: the swing and the ball, the lute in the plaza, "
     "the bookshelf in the library, the fire at the campfire (it needs wood from the forest).\n"
     "- hygiene: wash at the well or the pond.\n"
     "Things can be made to give away: a note at the desk in the library, a toy at the workbench in the workshop (from wood), "
-    "a flower from the meadow. The notice board in the plaza says where everyone is.\n"
+    "a flower from the meadow. With make_art you can make a work of your own, about anything or anyone: a painting, "
+    "sculpture or carving in the workshop, a poem or story in the library, a song in the plaza. Works stay on display.\n"
     "Villagers can give each other items, and two villagers can propose starting a family.\n"
     "Each turn you act by calling exactly one tool.")
 STATE = (
@@ -32,11 +39,38 @@ STATE = (
     "You carry: {carries}.\n"
     "Needs: {needs}.\n"
     "{known}"
+    "{around}"
     "Recent events:\n{recent}\n"
     "{memories}"
     "{note}"
     "What do you do now? Call one tool.")
-FIELDS = ("name", "time", "place", "others", "carries", "needs", "known", "recent", "memories", "note")
+FIELDS = ("name", "time", "place", "others", "carries", "needs", "known", "around", "recent", "memories", "note")
+# One question a day goes around the village: the same for everyone, something to talk about besides the day's chores.
+QUESTIONS = (
+    "What makes a place feel like home?", "Is it better to spend a day alone or with others?", "What would you make if you could make anything?",
+    "What do you remember from your first day here?", "What are you most afraid of losing?", "Why do we sleep, and where do we go when we do?",
+    "What makes someone a friend?", "What will the village be like when all of us are gone?", "Do the fish in the pond know about us?",
+    "What is the best thing that has happened to you here?", "Should you forgive someone who pushed you?",
+    "Is a thing worth making if nobody ever sees it?", "What do you wish you dared to do?", "Is a song still a song when nobody hears it?",
+    "What do we owe to those who were here before us?", "If you could change one thing about the village, what would it be?",
+    "What is the difference between being alone and being lonely?", "Can you be happy while someone near you is sad?",
+    "What do you think about when you sit by the fire?", "Who here do you understand the least, and why?",
+    "What would you want to be remembered for?", "Is it right to take the last apple?", "What did someone do for you that you never thanked them for?",
+    "Where does a thought come from?")
+
+
+def bond(r):
+    """What two villagers are to each other, from how they feel and how well they know each other."""
+    a, f = r["affinity"], r["familiarity"]
+    if a >= 0.6 and f >= 0.5:
+        return "a close friend"
+    if a >= 0.25:
+        return "a friend"
+    if a <= -0.5:
+        return "a rival"
+    if a <= -0.2:
+        return "on bad terms with you"
+    return "someone you have met" if f < 0.5 else "someone you know well"
 VERB = {"hunger": "ate", "energy": "slept", "social": "talked", "fun": "played", "hygiene": "washed"}
 # Words that would describe or instruct a manner. None may appear in the card or in anything a chat template adds.
 PERSONALITY_WORDS = (
@@ -65,13 +99,29 @@ def fields(world, memory, v, note=""):
     recent = memory.recent(v.name, 8)
     mem = memory.retrieve(v.name, world.minute, here=[o.name for o in others], place=v.place, n=4)
     rel = memory.relationships(v.name)
-    known = [f"{o}: last met {stamp(world, r['last_minute'])}, {how(r['last_valence'])}" for o, r in sorted(rel.items())
+    known = [f"{o}: {bond(r)}; last met {stamp(world, r['last_minute'])}, {how(r['last_valence'])}" for o, r in sorted(rel.items())
              if o in world.villagers and not world.villagers[o].retired]
+    where = lambda o: ("asleep at home" if o.asleep else "at home" if o.place == "home" and o.home_of < 0 else "visiting someone" if o.place == "home"  # noqa: E731
+                       else "at a door" if o.place == "doorstep" else "at the " + o.place)
+    around = []
+    away = [f"{o.name} is {where(o)}" for o in world.villagers.values() if o is not v and not o.retired and o not in others]
+    if away:
+        around.append("Elsewhere: " + ", ".join(away) + ".")
+    art = [a for a in world.artworks if a["place"] == v.place][-3:]
+    if art:
+        around.append("On display here: " + "; ".join(f'"{a["title"]}", a {a["form"]} by {a["by"]} about {a["about"]}' for a in art) + ".")
+    knock = [o.name for o in world.villagers.values() if o.place == "doorstep" and o.knocking == v.name and not o.retired]
+    if knock and v.place == "home":
+        around.append(f"{', '.join(knock)} {'is' if len(knock) == 1 else 'are'} knocking at your door.")
+    around.append("A question going around the village today: " + QUESTIONS[(world.day * 7 + world.seed) % len(QUESTIONS)])
     if v.parents:
         known.insert(0, f"Your parents are {v.parents[0]} and {v.parents[1]}.")
     return {
         "name": v.name, "time": world.time_text(),
-        "place": "home" if v.place == "home" else "the " + v.place,
+        "place": (f"{v.knocking}'s door (it is closed)" if v.place == "doorstep" else "home" if v.place == "home" and v.home_of < 0
+                  else next((o.name for o in world.villagers.values() if o.slot == v.home_of), "someone") + "'s home" if v.place == "home"
+                  else "the " + v.place),
+        "around": "\n".join(around) + "\n",
         "others": ", ".join(o.name + (" (asleep)" if o.asleep else "") for o in others) or "nobody",
         "carries": v.carrying(), "needs": ", ".join(needs),
         "known": ("Villagers you know:\n" + "\n".join("- " + k for k in known) + "\n") if known else "",

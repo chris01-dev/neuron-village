@@ -147,7 +147,26 @@ export function things(map, state, now) {
     if (name === "fire") { put(THING.logs(), o.tile[0], o.tile[1]); continue; }
     put(THING[name](), o.tile[0], o.tile[1], ...size[name]);
   }
+  // what the villagers have made, on display where it was made: the newest in each place
+  const spots = { workshop: [[44, 4], [45, 4], [45, 6], [42, 7], [44, 7]], library: [[35, 3], [36, 3], [33, 6], [37, 6], [35, 6]], plaza: [[26, 18], [25, 18], [24, 18], [23, 18]] };
+  for (const [place, tiles] of Object.entries(spots)) {
+    const here = (state.artworks || []).filter(a => a.place === place).slice(-tiles.length);
+    here.forEach((a, i) => put(art(a), tiles[i][0], tiles[i][1], 0, -8));
+  }
   return out;
+}
+const HUES = ["#e2493f", "#ffb547", "#ffd95e", "#7bd66a", "#3f9a94", "#6ab7ff", "#8e5fb0", "#ff8fc7", "#f3ead7", "#3a3346"];
+function art(a) {
+  const r = rng(a.id * 7919 + 13), c = () => HUES[Math.floor(r() * HUES.length)], fine = ["splendid", "masterwork"].includes(a.quality);
+  return made("art" + a.id + (a.quality || ""), 16, 24, px => {
+    px(3, 21, 10, 2, PAL.shadow);
+    if (a.form === "painting") { px(7, 12, 2, 10, PAL.woodDark); px(3, 18, 2, 4, PAL.woodDark); px(11, 18, 2, 4, PAL.woodDark); px(1, 2, 14, 12, fine ? "#ffcc57" : PAL.wood); px(2, 3, 12, 10, c());
+      for (let k = 0; k < 7; k++) px(2 + Math.floor(r() * 10), 3 + Math.floor(r() * 8), 2 + Math.floor(r() * 3), 1 + Math.floor(r() * 3), c()); }
+    else if (a.form === "sculpture") { const col = fine ? "#e8e4f0" : "#a9a3ba"; px(3, 17, 10, 5, "#5d5868"); px(3, 17, 10, 1, "#77718a"); px(6, 8, 4, 9, col); px(5, 10, 6, 4, col); px(6, 4, 4, 4, col); px(6, 4, 1, 12, "#ffffff"); px(4 + Math.floor(r() * 2), 9, 2, 2, col); px(10, 8 + Math.floor(r() * 3), 2, 2, col); }
+    else if (a.form === "carving") { px(5, 6, 6, 16, PAL.wood); px(5, 6, 1, 16, PAL.woodLight); px(4, 4, 8, 3, PAL.woodDark); for (let k = 0; k < 4; k++) { px(6, 8 + k * 3, 4, 1, PAL.woodDark); px(6 + Math.floor(r() * 3), 9 + k * 3, 1, 1, c()); } if (fine) px(7, 2, 2, 2, "#ffcc57"); }
+    else if (a.form === "song") { px(7, 8, 2, 14, PAL.woodDark); px(2, 2, 12, 8, "#fff8e8"); px(2, 2, 12, 1, PAL.wood); px(2, 9, 12, 1, PAL.wood); px(4, 4, 1, 4, "#2a2233"); px(3, 7, 2, 1, "#2a2233"); px(8, 3, 1, 4, "#2a2233"); px(7, 6, 2, 1, "#2a2233"); px(11, 5, 1, 3, c()); }
+    else { px(6, 14, 4, 8, PAL.woodDark); px(2, 4, 12, 11, "#f3ead7"); px(1, 3, 14, 2, fine ? "#ffcc57" : "#d9c8a0"); px(1, 14, 14, 2, fine ? "#ffcc57" : "#d9c8a0"); for (let k = 0; k < 4; k++) px(4, 6 + k * 2, 5 + Math.floor(r() * 4), 1, "#6a6480"); }
+  });
 }
 
 // what moves or changes: drawn straight onto the frame (ground level, before the depth-sorted things)
@@ -175,6 +194,18 @@ export function lights(map, state) {
   for (const rect of Object.values(map.buildings).concat(map.homes)) { const [x, y, w] = rect; for (let i = x + 1; i < x + w - 1; i += 2) out.push({ x: i * T + 8, y: y * T + 10, r: 26, col: "255,214,130" }); }
   if (state.fire) { const [x, y] = map.objects.fire.tile; out.push({ x: x * T + 8, y: y * T + 6, r: 70, col: "255,160,70" }); }
   return out;
+}
+
+// ---------- the light of the day ----------
+// the tint laid over the village at each time of day: [minute, r, g, b, alpha]; in between, a straight blend
+const SKY = [[0, 16, 18, 66, 0.58], [285, 16, 18, 66, 0.58], [330, 96, 60, 120, 0.4], [375, 255, 150, 110, 0.2], [450, 255, 214, 160, 0.07], [540, 255, 255, 255, 0],
+  [930, 255, 255, 255, 0], [1020, 255, 200, 110, 0.08], [1095, 255, 140, 60, 0.2], [1155, 190, 80, 110, 0.3], [1215, 70, 40, 120, 0.44], [1275, 16, 18, 66, 0.58], [1440, 16, 18, 66, 0.58]];
+const STARS = (() => { const r = rng(77); return Array.from({ length: 70 }, (_, k) => [r(), r(), k]); })();
+export function sky(clock) {
+  let i = 0; while (i < SKY.length - 2 && clock >= SKY[i + 1][0]) i++;
+  const p = SKY[i], q = SKY[i + 1], k = Math.max(0, Math.min(1, (clock - p[0]) / (q[0] - p[0]))), mix = j => p[j] + (q[j] - p[j]) * k;
+  const a = mix(4), night = clock < 400 || clock > 1140;
+  return { r: Math.round(mix(1)), g: Math.round(mix(2)), b: Math.round(mix(3)), a, dark: night ? Math.max(0, Math.min(1, (a - 0.24) / 0.34)) : 0, stars: STARS };
 }
 
 // ---------- way-finding ----------

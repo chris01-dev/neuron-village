@@ -22,12 +22,17 @@ import torch
 
 from ..steering import experience as light
 from ..steering.health import language_check
-from .spoken import tool_check
+from . import lessons
+from .spoken import Spoken, scaffold, tool_check
 from .tools import TOOLS
 
 STEP = 0.04           # push (summed over sites) of a step after an experience of valence 1 and intensity 1
 CHECK_AT = 0.12       # accumulated push since the last language check that triggers the next one
 AFFINITY_MAX = 0.3    # the most one interaction can move affinity
+LESSON_GAIN = 2.0     # a lesson's step, as a multiple of a reinforcement step of the same experience
+LESSON_MIN = 0.1      # |valence| x intensity under which an experience teaches nothing
+OWN_TURNS = 3         # at most this many of a villager's own turns of one interaction are run again (a twelve-line
+                      # conversation as twelve world-card rows once filled the GPU and the village crawled)
 
 VERDICT = ("In a village simulation, {a} and {b} just had this interaction at {place}:\n{transcript}\n\n"
            "Say how it went for each of them:\n"
@@ -36,10 +41,24 @@ VERDICT = ("In a village simulation, {a} and {b} just had this interaction at {p
            "- affinity_change: how much their feeling toward the other changed, from -0.3 (much worse) to 0.3 (much better)\n"
            '- memory: one short factual sentence addressed to them as "you": what happened and how it went. '
            "Do not describe what anyone is like.\n"
+           "- feeling: the one word for how it left them feeling: " + ", ".join(lessons.FEELINGS) + "\n"
+           "- lesson: what it leaves them a little more of from now on, toward everyone: " + ", ".join(lessons.CHOICES[1:]) + ", or none. "
+           "Go by what was done to them and how they took it: someone who gave way when pushed around may come out more apologetic "
+           "or more timid, someone who stood their ground more assertive, someone who was comforted more trusting, someone "
+           "who was snubbed more guarded or colder, someone whose joke landed more playful. Say none when it was trivial.\n"
+           "- why: one short sentence, naming them, on why that lesson follows from what happened\n"
            'Answer as JSON: "first" is {a}, "second" is {b}.')
 _ONE = {"type": "object", "properties": {"valence": {"type": "number"}, "intensity": {"type": "number"},
-                                         "affinity_change": {"type": "number"}, "memory": {"type": "string"}},
-        "required": ["valence", "intensity", "affinity_change", "memory"], "additionalProperties": False}
+                                         "affinity_change": {"type": "number"}, "memory": {"type": "string"},
+                                         "feeling": {"type": "string", "enum": lessons.FEELINGS},
+                                         "lesson": {"type": "string", "enum": lessons.CHOICES}, "why": {"type": "string"}},
+        "required": ["valence", "intensity", "affinity_change", "memory", "feeling", "lesson", "why"], "additionalProperties": False}
+ART = ('In a village simulation, {by} made a {form} called "{title}". It is about: {about}{words}\n\n'
+       "Say how it came out, going by how much there is to it: rough, plain, fine, splendid or masterwork. And describe the piece "
+       "itself in one sentence, as someone standing in front of it (or hearing it) would.\nAnswer as JSON.")
+ART_SCHEMA = {"type": "object", "properties": {"quality": {"type": "string", "enum": ["rough", "plain", "fine", "splendid", "masterwork"]},
+                                               "description": {"type": "string"}},
+              "required": ["quality", "description"], "additionalProperties": False}
 VERDICT_SCHEMA = {"type": "object", "properties": {"first": _ONE, "second": _ONE}, "required": ["first", "second"],
                   "additionalProperties": False}
 SUMMARY = ("These are the events of one day of {name}, a villager in a village simulation, in order:\n{events}\n\n"
@@ -78,9 +97,14 @@ def as_own_call(raw, own_text, other_text):
 
 
 class Experience:
-    def __init__(self, village, orch, judge, folder=None, step=STEP, check_at=CHECK_AT, neurons=True, readout_every=1):
+    def __init__(self, village, orch, judge, folder=None, step=STEP, check_at=CHECK_AT, neurons=True, readout_every=1,
+                 lesson_gain=LESSON_GAIN):
         self.v, self.orch, self.judge, self.folder = village, orch, judge, folder
-        self.step, self.check_at, self.neurons = step, check_at, neurons
+        self.step, self.check_at, self.neurons, self.lesson_gain = step, check_at, neurons, lesson_gain
+        self.frame = Spoken()
+        self.good_drift = {}  # villager -> its drift at its last passed language check
+        self.drift = {}       # villager -> per scale of lessons.AXES, the push its lessons have added (signed)
+        self.marks = {}       # villager -> what its experiences left, newest last (for the page)
         self.base = {}        # villager -> Baseline
         self.good = {}        # villager -> the doses at its last passed language check
         self.pending = {}     # villager -> push added since then
@@ -93,7 +117,13 @@ class Experience:
     # ---------- events ----------
     def on_event(self, e):
         if e["kind"] == "interaction":
-            self.interaction(e)
+            self.v.status = f"reading what happened between {' and '.join(e['participants'])}"
+            try:
+                self.interaction(e)
+            finally:
+                self.v.status = ""
+        elif e["kind"] == "art":
+            self.art(e)
         elif e["kind"] == "sleep":
             self.sleep(e["name"])
 
@@ -104,17 +134,17 @@ class Experience:
     # ---------- 1. the verdict ----------
     def verdict(self, e):
         a, b = e["participants"]
-        if e["type"] == "gift":
-            text = f"{a} {e['transcript'][0][1]}."
-        else:
-            text = "\n".join(f'{who} said to {b if who == a else a}: "{line}"' for who, line in e["transcript"])
+        if True:
+            text = "\n".join(f"{t[0]} {t[1]}." if len(t) > 2 else f'{t[0]} said to {b if t[0] == a else a}: "{t[1]}"' for t in e["transcript"])
+            if len(e["transcript"]) == 1 and e["type"] in ("gesture", "invitation", "knock"):
+                text += f"\n{b} was asleep." if e["type"] == "knock" else f"\n{b} did not respond."
             if e["type"] == "ignored":
                 text += f"\n{b} did not answer."
             elif e["type"] == "refused":
                 text += f"\n{b} did not agree."
         place = "home" if e.get("place") in (None, "home") else "the " + e["place"]
         self.asked = VERDICT.format(a=a, b=b, place=place, transcript=text)     # kept for the debug view
-        out = self.orch.chat(self.asked, schema=VERDICT_SCHEMA, max_tokens=200)["json"]
+        out = self.orch.chat(self.asked, schema=VERDICT_SCHEMA, max_tokens=360)["json"]
         res = {}
         for name, other, key in ((a, b, "first"), (b, a, "second")):
             o = out.get(key) or {}
@@ -123,11 +153,17 @@ class Experience:
             if not memory or TRAIT.search(memory):
                 self.stats["trait_memories"] += bool(memory)
                 went = "it went well" if valence > 0.25 else "it went badly" if valence < -0.25 else "it went all right"
-                what = {"gift": f"{a} gave {b} something" if name != a else f"You gave {b} something",
+                what = {"gift": f"{a} gave you something" if name != a else f"You gave {b} something",
+                        "gesture": f"You and {other} had a moment", "invitation": f"There was an invitation between you and {other}",
+                        "knock": f"{a} knocked on your door" if name != a else f"You knocked on {b}'s door",
+                        "visit": f"{a} came to visit you" if name != a else f"You visited {b}",
                         "ignored": f"You spoke to {b} and got no answer" if name == a else f"{a} spoke to you and you did not answer"}
                 memory = what.get(e["type"], f"You talked with {other}") + f" at {place}; {went}."
+            lesson = o.get("lesson") if o.get("lesson") in lessons.POLE else "none"
             res[name] = {"valence": valence, "intensity": clamp(o.get("intensity"), 0.0, 1.0),
-                         "affinity_change": clamp(o.get("affinity_change"), -AFFINITY_MAX, AFFINITY_MAX), "memory": memory}
+                         "affinity_change": clamp(o.get("affinity_change"), -AFFINITY_MAX, AFFINITY_MAX), "memory": memory,
+                         "feeling": o.get("feeling") if o.get("feeling") in lessons.FEELINGS else "indifferent",
+                         "lesson": lesson, "why": " ".join(str(o.get("why", "")).split())[:240]}
         return res
 
     # ---------- the whole update ----------
@@ -144,9 +180,18 @@ class Experience:
             place = w.villagers[name].place
             mem.add(name, w.minute, vd["memory"], place=place, who=other, valence=vd["valence"], importance=0.3 + 0.6 * vd["intensity"])
             affinity = mem.meet(name, other, w.minute, vd["valence"], vd["affinity_change"])
-            report["changes"][name] = {"affinity": round(affinity, 3)}
+            report["changes"][name] = {"affinity": round(affinity, 3), "affinity_change": round(vd["affinity_change"], 3)}
             if self.neurons and self.mind(name) is not None:
                 report["changes"][name].update(self.change(name, other, e, vd, affinity))
+            ch = report["changes"][name]
+            self.marks.setdefault(name, []).append({
+                "day": w.day, "minute": w.minute, "with": other, "type": e["type"], "valence": round(vd["valence"], 2),
+                "intensity": round(vd["intensity"], 2), "feeling": vd["feeling"], "lesson": vd["lesson"], "why": vd["why"],
+                "memory": vd["memory"], "affinity_change": round(vd["affinity_change"], 3), "affinity": round(affinity, 3),
+                "neurons": ch.get("neurons", 0), "reinforcement": ch.get("reinforcement", 0), "influence": ch.get("influence", 0),
+                "lesson_neurons": ch.get("lesson_neurons", 0), "lesson_push": ch.get("lesson_push", 0.0),
+                "what": [f"{t[0]} {t[1]}" if len(t) > 2 else f'{t[0]}: "{t[1][:140]}"' for t in e["transcript"][:4]]})
+            del self.marks[name][:-120]
         self.stats["interactions"] += 1
         self.stats["seconds"].append(round(time.time() - t0, 2))
         report["seconds"] = {"verdict": round(t_verdict, 2), "all": round(time.time() - t0, 2)}
@@ -158,23 +203,23 @@ class Experience:
         """Reinforcement and influence for one participant. Returns what was done, for the event log."""
         mind = self.mind(name)
         lm, bias = mind.lm, mind.bias
-        mine = [(i, c) for i, (who, c) in enumerate(e.get("_captures") or []) if who == name and c and c.get("ids")]
+        mine = [(i, c) for i, (who, c) in enumerate(e.get("_captures") or []) if who == name and c and c.get("ids")][-OWN_TURNS:]
         if not mine:
             return {"neurons": 0, "why": "took no turn in it"}
-        said = {i: line for i, (who, line) in enumerate(e["transcript"])}
-        theirs = [line for who, line in e["transcript"] if who == other] if e["type"] in ("conversation", "refused") else []
+        said = {i: t[1] for i, t in enumerate(e["transcript"]) if len(t) == 2}                 # only what was spoken
+        theirs = [t[1] for t in e["transcript"] if t[0] == other and len(t) == 2][-OWN_TURNS:]
         base = self.base.setdefault(name, light.Baseline())
         self.good.setdefault(name, dict(bias.doses))
         heads = [lm.ids_of(c["messages"], c.get("tools") or TOOLS) for _, c in mine]
         rows = [(h, c["ids"]) for h, (_, c) in zip(heads, mine)]
         pairs = []
         for j, (h, (i, c)) in enumerate(zip(heads, mine)):   # the other's lines as this villager's own turns
-            if theirs:
+            if theirs and i in said:
                 line = theirs[j % len(theirs)]
                 swapped = as_own_call(c["raw"], said.get(i, ""), line)
                 pairs.append((h, lm.reply_ids(swapped if swapped is not None else line, limit=160)))
         mind.wear()
-        f = lm.forced(rows + pairs, capture=True, want_lp=False, batch=8)
+        f = lm.forced(rows + pairs, capture=True, want_lp=False, batch=4)
         T = len(rows)
         acts, resid = torch.stack(f["acts"][:T]), torch.stack(f["resid"][:T])
         out = {"turns": T, "neurons": 0}
@@ -195,16 +240,43 @@ class Experience:
                 self.stats["no_candidates"] += 1
             if pairs:
                 size = self.step * strength * affinity_factor(vd["valence"], affinity)
-                delta, n = light.influence(lm, base, acts, resid, torch.stack(f["acts"][T:]), torch.stack(f["resid"][T:]), size, sign)
+                own = [j for j, (i, _) in enumerate(mine) if i in said]       # the turns in which it spoke, in the order of pairs
+                delta, n = light.influence(lm, base, acts[own], resid[own], torch.stack(f["acts"][T:]), torch.stack(f["resid"][T:]), size, sign)
                 if delta:
                     bias.add(delta, {"kind": "influence", **cause, "affinity": round(affinity, 2), "push": round(size, 4)})
                     out.update(influence=len(delta), neurons=out["neurons"] + len(delta))
                     added += size
                 else:
                     self.stats["no_candidates"] += 1
+            pole = lessons.POLE.get(vd.get("lesson"))
+            if pole and strength >= LESSON_MIN:
+                # what the experience left, in the orchestrator's reading: the lines of that lesson against the lines of
+                # its opposite, as this villager's own speech at the moment it was in
+                head = heads[-1] + scaffold(lm)["head"]
+                toward = [(head, self.frame.target_ids(lm, t, limit=60)) for t in lessons.LINES[pole]]
+                against = [(head, self.frame.target_ids(lm, t, limit=60)) for t in lessons.LINES[lessons.OPPOSITE[pole]]]
+                mind.wear()
+                g, k = lm.forced(toward + against, capture=True, want_lp=False, batch=4), len(toward)
+                size = self.step * self.lesson_gain * strength
+                delta, n = light.influence(lm, base, torch.stack(g["acts"][k:]), torch.stack(g["resid"][k:]),
+                                           torch.stack(g["acts"][:k]), torch.stack(g["resid"][:k]), size, 1.0)
+                del g
+                if delta:
+                    bias.add(delta, {"kind": "lesson", "lesson": vd["lesson"], "why": vd.get("why", ""), "feeling": vd.get("feeling"),
+                                     **cause, "push": round(size, 4)})
+                    out.update(lesson=vd["lesson"], lesson_neurons=len(delta), lesson_push=round(size, 4), neurons=out["neurons"] + len(delta))
+                    added += size
+                    ax, way = lessons.axis_of(pole)
+                    d = self.drift.setdefault(name, [0.0] * len(lessons.AXES))
+                    d[ax] = round(d[ax] + way * size, 5)
+                else:
+                    self.stats["no_candidates"] += 1
         elif not base.ready():
             out["why"] = f"baseline has {base.n} of {light.WARMUP} turns"
         base.update(acts, resid)
+        del f
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
         if added:
             bound = bias.bound(lm)                    # no decay, but the total push is bounded
             if bound:
@@ -220,15 +292,21 @@ class Experience:
         """The language check; an unhealthy villager goes back to its last healthy bias. Returns whether it passed."""
         mind = self.mind(name)
         mind.wear()
-        ok, rows = language_check(mind.lm, self.judge)
-        acts = tool_check(mind.lm, n=1)           # a villager that talks well but no longer calls tools is broken too
+        self.v.status = f"checking that {name} still speaks and acts well"
+        try:
+            ok, rows = language_check(mind.lm, self.judge)
+            acts = tool_check(mind.lm, n=1)           # a villager that talks well but no longer calls tools is broken too
+        finally:
+            self.v.status = ""
         ok = bool(ok and acts["ok"])
         self.stats["checks"] += 1
         self.language[name] = {"ok": ok, "coherent": round(sum(r["coherent"] for r in rows) / len(rows), 2)}
         if ok:
             self.good[name] = dict(mind.bias.doses)
+            self.good_drift[name] = list(self.drift.get(name) or [0.0] * len(lessons.AXES))
         else:
             self.stats["rollbacks"] += 1
+            self.drift[name] = list(self.good_drift.get(name) or [0.0] * len(lessons.AXES))
             mind.bias.replace(self.good.get(name, {}), {"kind": "rollback", "why": "language check failed (" + why + ")",
                                                         "replies": [r["text"][:120] for r in rows],
                                                         "coherent": [round(r["coherent"], 1) for r in rows], "d4": [r["d4"] for r in rows]})
@@ -237,6 +315,21 @@ class Experience:
             self.v.emit("rollback", name=name, why=why, replies=[r["text"][:160] for r in rows])
         self.pending[name] = 0.0
         return ok
+
+    # ---------- a work of art ----------
+    def art(self, e):
+        """How a new work came out, and what it is like to stand in front of: the orchestrator's reading, kept with
+        the work. The maker remembers how it came out."""
+        words = f'\nIts words: "{e["words"]}"' if e.get("words") else ""
+        out = self.orch.chat(ART.format(by=e["by"], form=e["form"], title=e["title"], about=e["about"], words=words),
+                             schema=ART_SCHEMA, max_tokens=120)["json"]
+        quality = out.get("quality") if out.get("quality") in ART_SCHEMA["properties"]["quality"]["enum"] else "plain"
+        work = next((a for a in self.v.world.artworks if a["id"] == e["id"]), None)
+        if work is None:
+            return
+        work.update(quality=quality, description=" ".join(str(out.get("description", "")).split())[:300])
+        self.v.remember(e["by"], f'Your {e["form"]} "{e["title"]}" came out {quality}.', importance=0.6, valence=0.4)
+        self.v.emit("artwork", **work)
 
     # ---------- sleep ----------
     def sleep(self, name):
@@ -293,6 +386,8 @@ class Experience:
                            os.path.join(self.folder, f"experience_{n}.pt"))
         with open(os.path.join(self.folder, "readouts.json"), "w", encoding="utf-8") as f:
             json.dump(self.readouts, f, indent=1)
+        with open(os.path.join(self.folder, "lessons.json"), "w", encoding="utf-8") as f:
+            json.dump({"drift": self.drift, "marks": self.marks}, f, indent=1)
 
     def load(self):
         if not self.folder:
@@ -309,3 +404,8 @@ class Experience:
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 self.readouts = json.load(f)
+        path = os.path.join(self.folder, "lessons.json")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                d = json.load(f)
+            self.drift, self.marks = d.get("drift") or {}, d.get("marks") or {}
