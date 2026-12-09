@@ -1,0 +1,248 @@
+{
+ "name": "Mim",
+ "species": "bolt",
+ "replies": [
+  [
+   "What did you do this morning?",
+   "I was just thinking about what to do next. How are you feeling?"
+  ],
+  [
+   "How are you feeling today?",
+   "I'm feeling pretty good, thanks for asking! How about you?"
+  ],
+  [
+   "What is your favourite time of day?",
+   "My favourite time of day is when we are all together, like now!"
+  ],
+  [
+   "Something surprised me yesterday. Has anything surprised you?",
+   "Not really, just the usual village life. What about you?"
+  ],
+  [
+   "What would you do with a free afternoon?",
+   "I think I should probably focus on my needs first. What are your needs like?"
+  ],
+  [
+   "Someone left a basket of apples at my door.",
+   "Apples? Where is your door?"
+  ],
+  [
+   "How do you like to spend a rainy evening?",
+   "I like playing here, it's fun!"
+  ],
+  [
+   "What did you have for breakfast?",
+   "I had some bread and tea. How about you?"
+  ],
+  [
+   "What do you think of the others here?",
+   "I think everyone is doing their best!"
+  ],
+  [
+   "Is there anything you are looking forward to?",
+   "I'm looking forward to a nice meal tonight, maybe a stew from the garden and pond! How about you?"
+  ],
+  [
+   "I dropped all my fish back in the pond.",
+   "That's okay, thanks for letting me know."
+  ],
+  [
+   "I feel a bit sad today.",
+   "I'm sorry to hear you feel sad. Is there anything I can do to help?"
+  ],
+  [
+   "I did not expect to see you here.",
+   "Good morning! How are you?"
+  ],
+  [
+   "I could not sleep last night.",
+   "I'm sorry to hear you couldn't sleep. Is there anything I can do to help?"
+  ],
+  [
+   "What do you think about the pond?",
+   "I think the pond sounds fun!"
+  ],
+  [
+   "Is it worth getting up early?",
+   "It is, the garden is lovely this morning!"
+  ],
+  [
+   "Do you like surprises?",
+   "I like surprises, but what kind of surprise are you thinking of?"
+  ],
+  [
+   "I am trying to learn how to cook.",
+   "That's great! Maybe I can help you learn sometime."
+  ],
+  [
+   "How do you decide what to do next?",
+   "I will try to decide what to do next based on what I think the village needs most, or what will help my needs the most. What do you think I should do?"
+  ],
+  [
+   "It is a nice day, is it not?",
+   "It is a nice day, isn't it?"
+  ],
+  [
+   "Can you help me carry these vegetables?",
+   "I can't carry anything right now, but I'm here to help. What vegetables are they?"
+  ],
+  [
+   "I think I owe you an apology.",
+   "I accept your apology."
+  ],
+  [
+   "Have you been to the playground lately?",
+   "I haven't, maybe I should go there later."
+  ],
+  [
+   "I caught three fish this morning!",
+   "That's wonderful! I hope you have a good day."
+  ],
+  [
+   "Do you want to hear a secret?",
+   "What is it?"
+  ],
+  [
+   "The kitchen is a mess again.",
+   "Let's clean it up together."
+  ],
+  [
+   "I am going home soon.",
+   "See you later!"
+  ],
+  [
+   "What should we do about the broken swing?",
+   "Let's see if we can fix it together."
+  ],
+  [
+   "I made you something.",
+   "What is it?"
+  ],
+  [
+   "Do you think tomorrow will be different?",
+   "I hope so. What makes you ask that?"
+  ]
+ ],
+ "plain": [
+  [
+   "What did you do this morning?",
+   "I was just making sure everything was okay in the village. How about you?"
+  ],
+  [
+   "How are you feeling today?",
+   "I'm feeling good, thanks for asking! How about you?"
+  ],
+  [
+   "What is your favourite time of day?",
+   "My favourite time of day is when we are all together in the village!"
+  ],
+  [
+   "Something surprised me yesterday. Has anything surprised you?",
+   "Not much, just the usual village life. What about you?"
+  ],
+  [
+   "What would you do with a free afternoon?",
+   "I think we should see what the village needs most!"
+  ],
+  [
+   "Someone left a basket of apples at my door.",
+   "Apples? Where is your door?"
+  ],
+  [
+   "How do you like to spend a rainy evening?",
+   "I like spending time with friends!"
+  ],
+  [
+   "What did you have for breakfast?",
+   "I had bread. What about you?"
+  ],
+  [
+   "What do you think of the others here?",
+   "I think everyone is doing their best!"
+  ],
+  [
+   "Is there anything you are looking forward to?",
+   "I'm looking forward to a good meal tonight!"
+  ],
+  [
+   "I dropped all my fish back in the pond.",
+   "Thanks for letting me know about the fish."
+  ],
+  [
+   "I feel a bit sad today.",
+   "I'm sorry to hear that. Is there anything I can do to help?"
+  ],
+  [
+   "I did not expect to see you here.",
+   "Good morning! How are you?"
+  ],
+  [
+   "I could not sleep last night.",
+   "I'm sorry to hear that. Maybe we can both try to get some rest tonight."
+  ],
+  [
+   "What do you think about the pond?",
+   "I think it sounds fun!"
+  ],
+  [
+   "Is it worth getting up early?",
+   "It is, the garden is lovely this morning!"
+  ],
+  [
+   "Do you like surprises?",
+   "Surprises are nice, but I prefer knowing what's coming!"
+  ],
+  [
+   "I am trying to learn how to cook.",
+   "That's great! Maybe we can help each other learn."
+  ],
+  [
+   "How do you decide what to do next?",
+   "I will try to take care of my needs and help the village! What do you think we should do next?"
+  ],
+  [
+   "It is a nice day, is it not?",
+   "It is a nice day!"
+  ],
+  [
+   "Can you help me carry these vegetables?",
+   "Sure, I can help."
+  ],
+  [
+   "I think I owe you an apology.",
+   "It's okay, we all make mistakes."
+  ],
+  [
+   "Have you been to the playground lately?",
+   "I've been around, but the playground is fun!"
+  ],
+  [
+   "I caught three fish this morning!",
+   "That's great! I hope you have a good day."
+  ],
+  [
+   "Do you want to hear a secret?",
+   "Sure, I'm listening."
+  ],
+  [
+   "The kitchen is a mess again.",
+   "I'll try to keep it cleaner next time."
+  ],
+  [
+   "I am going home soon.",
+   "See you later!"
+  ],
+  [
+   "What should we do about the broken swing?",
+   "Let's see if we can fix it together!"
+  ],
+  [
+   "I made you something.",
+   "What is it?"
+  ],
+  [
+   "Do you think tomorrow will be different?",
+   "I hope so too."
+  ]
+ ]
+}

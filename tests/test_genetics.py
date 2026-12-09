@@ -80,3 +80,19 @@ def test_probes_are_never_tuned_on():
     assert not set(PROBES) & set(OBS + TRAIN + HOLDOUT)
     assert not set(PROBES) & set(OBS_LINES + TRAIN_LINES + HOLDOUT_LINES) and len(OBS_LINES) == 32
     assert len(set(OBS_LINES + TRAIN_LINES + HOLDOUT_LINES)) == 37
+
+
+def test_founder_strength_is_the_gentlest_clear_level_that_still_acts():
+    from village.genetics.founders import strength
+
+    def p(band, scale, style, coherent=True):
+        return {"band": band, "scale": scale, "style": style, "coherent": coherent}
+    pts = [p("lower half", 0.4, 0.6), p("lower half", 0.6, 1.1, False), p("lower half", 0.7, 4.1), p("lower half", 0.8, 5.0), p("lower half", 0.9, 5.9, False),
+           p("all", 0.5, 1.8), p("all", 0.7, 6.5), p("all", 0.9, 8.6), p("all", 1.0, 8.8, False)]
+    pick = strength(pts)
+    assert (pick["band"], pick["scale"], pick["top"]) == ("all", 0.7, 0.9)       # clear at 78% of the strongest coherent level
+    faint = strength([p("all", 0.4, 1.0), p("all", 0.8, 2.5), p("all", 1.0, 3.2), p("all", 1.2, 9.0, False)])
+    assert faint["scale"] == 1.0 and faint["share"] == 1.0                       # nothing clear: where it shows most
+    low = strength([p("all", 0.4, 5.0), p("all", 1.0, 6.0)])
+    assert low["scale"] == 1.0                                                   # not below 60% of the strongest coherent level
+    assert strength([p("all", 0.5, 7.0, False)]) is None

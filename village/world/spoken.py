@@ -51,6 +51,7 @@ PROBE_LINES = [
 ]
 PLACES = ("plaza", "pond", "garden", "playground", "kitchen", "well")
 ME, OTHER = "Bo", "Ada"
+KEEP_OPEN = 12                       # tokens of a call that hold which tool it is, in every format met so far
 VALID_MIN, FIT_SHARE = 0.9, 0.75     # tool_check passes with 90% valid calls and three quarters of the plain species' fitting rate
 
 
@@ -184,6 +185,13 @@ class Spoken:
         r = tool_check(lm, recipe)
         return r["ok"], r
 
+    def keep(self, lm):
+        """What a push must leave alone: what the villager does. The twelve situations from scratch, each with the
+        opening of the call the learner makes there as it is now (the tool it picks is in those tokens)."""
+        rows = [lm.ids_of(msgs, TOOLS) for _, _, msgs in all_situations()]
+        gen = lm.generate(rows, max_new=KEEP_OPEN, batch=len(rows))
+        return [(r, g["ids"] or [min(lm.stop_ids)]) for r, g in zip(rows, gen)]
+
 
 # ---------- acting through tools ----------
 def situations():
@@ -279,5 +287,5 @@ def tool_check(lm, recipe=None, n=2):
     base = plain_fit(lm)
     r = act(lm, recipe, n)
     r.update(valid_rate=round(r["valid"] / r["of"], 3), fitting_rate=round(r["fitting"] / r["of"], 3), plain_fitting_rate=round(base, 3))
-    r["ok"] = bool(r["valid_rate"] >= VALID_MIN and r["fitting_rate"] >= FIT_SHARE * base)
+    r["ok"] = bool(r["valid"] / r["of"] >= VALID_MIN - 1e-9 and r["fitting"] / r["of"] >= FIT_SHARE * base - 1e-9)
     return r

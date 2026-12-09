@@ -74,3 +74,7 @@ class Chat:
     def works(self, lm, recipe):
         """Beyond the judged replies. Chat has its 256-token reply for that (Imitation.long_check): nothing more."""
         return True, {}
+
+    def keep(self, lm):
+        """What a push must leave alone: [(row, the learner's own reply tokens)]. Nothing in chat."""
+        return []

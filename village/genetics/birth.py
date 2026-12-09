@@ -33,8 +33,8 @@ from ..steering.bias import PER_SITE, SITE_NORMED
 from ..steering.health import d4, healthy, language_check
 from ..steering.imitate import Imitation, Options
 from ..steering.trials import rounded
-from . import chromosome as ch
 from ..world.spoken import Spoken, tool_check
+from . import chromosome as ch
 from .probes import read_persona
 
 PARENT_MIN, PLAIN_MAX = 0.25, 0.40
@@ -337,15 +337,29 @@ class Gestation:
             need = "a" if res["a"] <= res["b"] else "b"
             self.say(f"nurture {step}: imitating parent {need.upper()} from its replies to the probes")
             train = [p for i, p in enumerate(self.parents[need]) if (i + 1) % HELD_OUT]
+            # In the village's setting, and choosing by what decides there: at each strength the judge reads the lines
+            # the child says and the child's own tool calls are counted (Imitation.frontier). The point taken is the
+            # one at which the child both acts and sounds most like that parent.
             im = Imitation(lm, self.judge, [r for _, r in train], prompts=[p for p, _ in train], frame=Spoken(),
-                           options=Options(budget_s=min(240.0, max(60.0, self.budget_s - self.spent() - 30)), rounds=2, prune=False))
-            for label in im.steps():
-                yield "nurture: " + label
-                self.bias.apply(lm)              # a villager's turn in between may have changed what the model wears
-            out = im.done
-            if not out["recipe"]:
-                self.say("nurture found no recipe")
+                           options=Options(attribution=False))
+            im.observe()
+            yield "nurture: observed"
+            self.bias.apply(lm)                  # a villager's turn in between may have changed what the model wears
+            im.st = im.stats()
+            points = []
+            for p in im.frontier_steps(scales=(0.5, 0.7, 0.9, 1.1)):
+                points.append(p)
+                yield "nurture: a strength tried"
+                self.bias.apply(lm)
+                if self.spent() > self.budget_s:
+                    break
+            ok = [p for p in points if p["coherent"] and p["lift"] > 0.5]
+            if not ok:
+                self.say("nurture found no strength at which the child both acts and sounds more like that parent")
                 continue
+            pick = max(ok, key=lambda p: p["lift"])
+            out = {"recipe": pick["recipe"], "value": pick["lift"], "passed": True}
+            self.say(f"nurture {step}: {len(pick['recipe'])} neurons in the {pick['band']} band at x{pick['scale']}, judged lift {pick['lift']}")
             for k, d in out["recipe"].items():   # what was learned belongs to that parent's part, at the current weight
                 self.parts[need][k] = self.parts[need].get(k, 0.0) + d / max(self.w[need], 0.25)
             self.wear({"kind": "nurture", "toward": need, "value": out["value"], "passed": out["passed"]})

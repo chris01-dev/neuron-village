@@ -68,9 +68,12 @@ def seed(names, extra=None):
         rep.update(name=f["name"], seconds=round(time.time() - t0, 1))
         with open(os.path.join(BENCH, f["name"] + ".json"), "w", encoding="utf-8") as fh:
             json.dump(rep, fh, indent=1, ensure_ascii=False)
-        summary = (f"{f['name']} ({lm.key}): {'accepted' if rep.get('accepted') else 'NOT accepted'}, style {rep.get('style')} "
-                   f"(untouched {rep.get('untouched_style')}), {rep.get('neurons')} neurons, share {rep.get('share')} of the strongest "
-                   f"coherent level, fallback {rep.get('fallback')}, {rep['seconds']} s")
+        acts, free = rep.get("acts") or {}, rep.get("acting") or {}
+        summary = (f"{f['name']} ({lm.key}): {'accepted' if rep.get('accepted') else 'NOT accepted'}{' (clear)' if rep.get('clear') else ''}, "
+                   f"style of its lines {rep.get('style')} (untouched {rep.get('untouched_style')}), acting {acts.get('valid_rate')} valid / "
+                   f"{acts.get('fitting_rate')} fitting (plain {acts.get('plain_fitting_rate')}), {rep.get('neurons')} neurons in the "
+                   f"{rep.get('band')} band at x{rep.get('scale')} ({rep.get('share')} of the strongest coherent level), from scratch: "
+                   f"{free.get('lines_said')} lines at style {free.get('style_of_lines')}, fallback {rep.get('fallback')}, {rep['seconds']} s")
         history(f"founder {f['name']}", summary)
         print(summary, flush=True)
         lm.unload()

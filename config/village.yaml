@@ -23,3 +23,28 @@ founders:
   - species: qwen-agent
     name: Lull
     seed: a calm, dreamy daydreamer who speaks slowly and poetically
+
+# experience: how much an interaction moves neurons (section 6).
+#   step      push (summed over sites, in units of each site's median residual norm) of one step after an interaction of
+#             valence 1 and intensity 1. A founder's whole persona is about 1 to 3.
+#   check_at  accumulated push since the last check that triggers the next one (language, and acting through tools).
+experience:
+  step: 0.04
+  check_at: 0.12
+
+# genetics: the genetic algorithm in the village (section 5).
+#   birth_every_days    at least this many village days between births
+#   affinity_min        both parents must hold at least this much affinity (-1..1) toward each other
+#   gestation_seconds   GPU time a pregnancy may use, spread between villagers' turns
+#   spread_turns        villager turns between two chunks of gestation work
+#   species             the child's species: the retiring parent's (nothing is loaded), the other parent's, or one of
+#                       the roster that is not in the village (loaded next to the others if memory allows)
+#   woc                 Wisdom of Crowds: the consensus chromosome as a mutation source (off: the GA alone)
+genetics:
+  enabled: true
+  birth_every_days: 3
+  affinity_min: 0.15
+  gestation_seconds: 600
+  spread_turns: 6
+  species: {retiring_parent: 0.6, other_parent: 0.2, new: 0.2}
+  woc: true

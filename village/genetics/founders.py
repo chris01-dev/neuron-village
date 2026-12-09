@@ -23,7 +23,6 @@ import yaml
 
 from ..steering.bias import Bias
 from ..steering.imitate import Imitation, Options
-from ..steering.trials import scaled
 from ..world.spoken import OTHER, Spoken, act
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -36,6 +35,7 @@ WRITE = ('You are writing lines for a character in a story set in a small villag
 REPLY = {"type": "object", "properties": {"reply": {"type": "string"}}, "required": ["reply"], "additionalProperties": False}
 OBSERVE = ("In everything you say you are this: {seed}. Stay in this manner whenever you speak, in one or two short sentences.")
 CLEAR = 4.0          # mean judged style (0-10) from which a persona counts as clearly showing
+SHOWS = 3.0          # ... and from which it shows at all: a founder is accepted from here, and the report says which are clear
 SHARE = 0.6          # of the strongest coherent level
 
 
@@ -57,114 +57,79 @@ def observed_targets(lm, seed, lines, tokens=64):
     return [frame.said(lm, g) or "..." for g in lm.generate([frame.row(lm, p) for p in lines], max_new=tokens)]
 
 
-def strongest_coherent(im, recipe, cap=1.0, emit=None):
-    """The largest scale of a recipe at which the founder is still coherent: every line on the judge's prompts
-    healthy and the villager still acting through tools. x1.25 steps up from 1.0 until that fails (or down by x0.8 if
-    1.0 already fails). Returns (scale, {scale: (mean style, coherent)})."""
-    seen = {}
-
-    def at(scale):
-        r = scaled(recipe, scale, cap)
-        v, sides, _ = im.trials.value(im.wish, r, im.train)
-        well = all(s["healthy"] for s in sides)
-        acts = im.frame.works(im.lm, r)[0] if well else False
-        seen[scale] = (round(sum(s["style"] for s in sides) / len(sides), 2), bool(well and acts))
-        if emit:
-            emit(f"strength x{scale}: mean style {seen[scale][0]}, "
-                 f"{'coherent' if seen[scale][1] else 'a line broke' if not well else 'it no longer acts through tools'}")
-        return seen[scale][1]
-
-    scale = 1.0
-    if at(1.0):
-        while scale < 4.0:
-            nxt = round(scale * 1.25, 3)
-            if not at(nxt):
-                break
-            scale = nxt
-    else:
-        while scale > 0.2:
-            scale = round(scale * 0.8, 3)
-            if at(scale):
-                break
-    return scale, seen
+def strength(points):
+    """The founder's strength from the frontier (Imitation.frontier). Per depth band, the strongest coherent level is
+    the largest scale at which every line is healthy and the villager still acts through tools; the founder sits at
+    the smallest scale from 60% of that up at which the judge sees the seed clearly (CLEAR), or, when none does, at
+    the one where it shows most. Between the bands, the one that shows the seed more. Returns the chosen point (with
+    "top" and "share" added) or None when nothing is coherent."""
+    picks = []
+    for band in dict.fromkeys(p["band"] for p in points):
+        ok = [p for p in points if p["band"] == band and p["coherent"]]
+        if not ok:
+            continue
+        top = max(p["scale"] for p in ok)
+        near = [p for p in ok if p["scale"] >= SHARE * top - 1e-9]
+        clear = [p for p in near if p["style"] >= CLEAR]
+        p = min(clear, key=lambda p: p["scale"]) if clear else max(near, key=lambda p: p["style"])
+        picks.append(dict(p, top=top, share=round(p["scale"] / top, 2)))
+    return max(picks, key=lambda p: (p["style"] >= CLEAR, p["style"])) if picks else None
 
 
-def settle(im, res, seed, emit=None):
-    """A found recipe at its founder strength: about 60% of the strongest coherent level - but the persona has to
-    show. Measured on the first six (made in chat, bench/founders): Ministral's grumbler was judged 6.7 at its
-    strongest coherent scale, 0.6 at 60% of it, 2.1 at 70% and 5.6 at 80%: the response is steep near the breaking
-    point. So the strength is the smallest share from 60% up at which the judge sees the seed clearly in five lines
-    with the villager still acting through tools, and the report says which share that was.
-    Returns (doses, report fields)."""
-    top, seen = strongest_coherent(im, res["recipe"], emit=emit)
-    prompts = im.train + im.holdout
-
-    def at(share):
-        r = scaled(res["recipe"], round(share * top, 3), 1.0)
-        im.trials.fill([(r, p, im.trials.tokens) for p in prompts])
-        sides = [im.trials.measure(seed, r, p)["up"] for p in prompts]
-        well = all(s["healthy"] for s in sides)
-        return r, sides, sum(s["style"] for s in sides) / len(sides), bool(well and im.frame.works(im.lm, r)[0])
-
-    curve = {}
-    for share in (SHARE, 0.7, 0.8, 0.9, 1.0):
-        final, sides, style, well = at(share)
-        curve[share] = (round(style, 2), well)
-        if emit:
-            emit(f"share {share} of the strongest coherent level: mean style {style:.2f} on five lines, {'coherent' if well else 'not coherent'}")
-        if style >= CLEAR and well:
-            break
-    else:
-        share = max((k for k, v in curve.items() if v[1]), key=lambda k: curve[k][0], default=SHARE)
-        final, sides, style, well = at(share)
-    # the same founder with nothing begun for it: what it does and says on the world card by itself
-    im.lm.set_bias({})
-    free = act(im.lm, final, n=5)
-    said = im.judge.judge(seed, free["lines"], ["(said to another villager)"] * len(free["lines"])) if free["lines"] else []
-    return final, {"strongest_scale": top, "strength_tried": {str(k): v for k, v in seen.items()}, "share": share,
-                   "share_curve": {str(k): v for k, v in curve.items()}, "scale": round(share * top, 3),
-                   "neurons": len(final), "push_sum": round(sum(im.lm.push_size(final)), 3), "style": round(style, 2),
-                   "untouched_style": round(sum(s["zero_style"] for s in sides) / len(sides), 2), "healthy": well,
-                   "accepted": bool(style >= CLEAR and well),
-                   "acting": {"valid": free["valid"], "fitting": free["fitting"], "of": free["of"], "lines_said": len(free["lines"]),
-                              "style_of_lines": round(sum(s for s, _ in said) / len(said), 2) if said else None, "tools": free["tools"],
-                              "said": free["lines"][:8]},
-                   "replies": [{"prompt": p, "text": s["text"], "style": s["style"], "coherent": s["coherent"]} for p, s in zip(prompts, sides)]}
+def attempt(lm, judge, seed, targets, banned, emit):
+    """One imitation toward a set of target lines: observe, score, and the frontier. Returns (chosen point or None,
+    the frontier, the log)."""
+    im = Imitation(lm, judge, targets, wish=seed, banned=banned, options=Options(attribution=False), emit=emit, frame=Spoken())
+    im.observe()
+    im.st = im.stats()
+    gated = int(((im.st["carry"] > 0) & (im.st["t"].abs() >= 3)).sum())
+    im.say(f"observed {len(im.prompts)} lines; {gated} neurons fire differently on the targets and write along the direction")
+    points = im.frontier()
+    return strength(points), points, im.log
 
 
 def seed_founder(lm, orch, judge, seed, options=None, emit=None):
-    """Gives a loaded, unbiased species the seed's persona. Returns (Bias, report). Written targets first; the
-    fallback (the species observed with the seed in the card) only if they do not reach the bar, and then the better
-    of the two is kept."""
+    """Gives a loaded, unbiased species the seed's persona, in the village's own setting. Returns (Bias, report).
+    Written targets first; the fallback (the species observed with the seed in its card) only if the seed does not
+    show from them, and then the better of the two is kept.
+
+    The three tiers of the full method are not run here: in this setting the paper score and the rollouts both
+    favour recipes that the check on acting then rejects (measured on the first founder: every recipe of the grid
+    at a judged 7 to 8 left 21 to 42% fitting calls). What decides is read directly at each strength instead: the
+    judge on the spoken lines, and the villager's own tool calls."""
     lm.set_bias({})
     frame = Spoken()
     report = {"species": lm.key, "seed": seed, "fallback": False, "setting": frame.name}
-    keep = ("value", "passed", "verified", "long_ok", "held_ok", "lifts", "seconds", "attr_rho")
     targets = written_targets(orch, seed, frame.obs)
     report["target_samples"] = targets[:3]
-    im = Imitation(lm, judge, targets, wish=seed, banned=(seed,), options=options or Options(), emit=emit, frame=frame)
-    res = im.run()
-    report["written"] = {k: res.get(k) for k in keep}
-    final, fields = settle(im, res, seed, emit) if res["recipe"] else ({}, {"accepted": False, "style": 0.0})
-    report["written"].update(style=fields.get("style"), share=fields.get("share"), accepted=fields["accepted"])
-    log = im.log
-    if not fields["accepted"]:
+    pick, points, log = attempt(lm, judge, seed, targets, (seed,), emit)
+    slim = lambda pts: [{k: v for k, v in p.items() if k not in ("recipe", "said")} for p in pts]
+    report["written"] = {"frontier": slim(points), "style": pick["style"] if pick else None}
+    if pick is None or pick["style"] < SHOWS:
         if emit:
-            emit("written targets did not reach the bar: observing the species with the seed in its card (fallback)")
-        im2 = Imitation(lm, judge, observed_targets(lm, seed, frame.obs), wish=seed, banned=(seed, OBSERVE.format(seed=seed)),
-                        options=options or Options(), emit=emit, frame=frame)
-        res2 = im2.run()
-        report["observed"] = {k: res2.get(k) for k in keep}
-        final2, fields2 = settle(im2, res2, seed, emit) if res2["recipe"] else ({}, {"accepted": False, "style": 0.0})
-        report["observed"].update(style=fields2.get("style"), share=fields2.get("share"), accepted=fields2["accepted"])
-        if (fields2["accepted"], fields2.get("style", 0.0)) > (fields["accepted"], fields.get("style", 0.0)):
-            final, fields, log = final2, fields2, im2.log
+            emit("the seed does not show from written targets: observing the species with the seed in its card (fallback)")
+        pick2, points2, log2 = attempt(lm, judge, seed, observed_targets(lm, seed, frame.obs), (seed, OBSERVE.format(seed=seed)), emit)
+        report["observed"] = {"frontier": slim(points2), "style": pick2["style"] if pick2 else None}
+        if pick2 is not None and (pick is None or pick2["style"] > pick["style"]):
+            pick, log = pick2, log2
             report["fallback"] = True
-    report.update(fields)
     report["log"] = log
     bias = Bias(lm.key, meta={"origin": seed, "founder": True, "setting": frame.name})
-    if final:
-        bias.replace(final, {"kind": "founder", "origin": seed, "scale": report.get("scale"), "fallback": report["fallback"]})
+    if pick is None:
+        report.update(accepted=False, clear=False, style=0.0, why="no strength at which it both speaks healthily and acts through tools")
+        return bias, report
+    final = pick["recipe"]
+    lm.set_bias({})
+    free = act(lm, final, n=5)      # the founder with nothing begun for it: what it does and says on the world card by itself
+    said = judge.judge(seed, free["lines"], ["(said to another villager)"] * len(free["lines"])) if free["lines"] else []
+    report.update(
+        band=pick["band"], scale=pick["scale"], strongest_scale=pick["top"], share=pick["share"], neurons=len(final),
+        push_sum=round(sum(lm.push_size(final)), 3), style=pick["style"], untouched_style=pick["untouched"], healthy=pick["healthy"],
+        acts=pick["detail"], accepted=bool(pick["style"] >= SHOWS), clear=bool(pick["style"] >= CLEAR),
+        acting={"valid": free["valid"], "fitting": free["fitting"], "of": free["of"], "lines_said": len(free["lines"]),
+                "style_of_lines": round(sum(x for x, _ in said) / len(said), 2) if said else None, "tools": free["tools"], "said": free["lines"][:8]},
+        replies=[{"prompt": p, "text": t} for p, t in zip(frame.train + frame.holdout, pick["said"])])
+    bias.replace(final, {"kind": "founder", "origin": seed, "scale": pick["scale"], "band": pick["band"], "fallback": report["fallback"]})
     return bias, report
 
 

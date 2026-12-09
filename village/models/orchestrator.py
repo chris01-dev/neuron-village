@@ -46,11 +46,27 @@ class Orchestrator:
         self.load_s = None
 
     # ---------- the child process ----------
+    @staticmethod
+    def sweep_orphans():
+        """A run that is killed leaves its llama-server behind, holding 8 to 10 GB of the card; the next run then
+        spills into shared memory and takes minutes where it took seconds (met twice in phase 3). Before starting
+        ours: stop servers of this project whose parent process is gone."""
+        if os.name != "nt":
+            return
+        ps = ("$all = Get-CimInstance Win32_Process; $ids = $all.ProcessId; "
+              "$all | Where-Object { $_.Name -eq 'llama-server.exe' -and $_.ExecutablePath -eq '" + SERVER + "' -and "
+              "($ids -notcontains $_.ParentProcessId) } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }")
+        try:
+            subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, timeout=30, check=False)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+
     def start(self):
         if self.proc is not None:
             return self
         if not os.path.exists(SERVER):
             raise RuntimeError(f"llama-server not found at {SERVER} (see README: bin/llama)")
+        self.sweep_orphans()
         model = hf_hub_download(ORCH_REPO, ORCH_FILE)
         os.makedirs(os.path.join(ROOT, "data", "logs"), exist_ok=True)
         self._log = open(os.path.join(ROOT, "data", "logs", "llama-server.log"), "w", encoding="utf-8")

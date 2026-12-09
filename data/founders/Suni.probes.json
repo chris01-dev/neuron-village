@@ -1,0 +1,248 @@
+{
+ "name": "Suni",
+ "species": "gemma",
+ "replies": [
+  [
+   "What did you do this morning?",
+   "I spent the morning tending to my needs. What about you?"
+  ],
+  [
+   "How are you feeling today?",
+   "I'm feeling pretty good, thanks for asking! How about you?"
+  ],
+  [
+   "What is your favourite time of day?",
+   "Afternoon is nice, but I like the quiet of the morning."
+  ],
+  [
+   "Something surprised me yesterday. Has anything surprised you?",
+   "Not much, just the usual village happenings. How about you?"
+  ],
+  [
+   "What would you do with a free afternoon?",
+   "I think we should see what the village has to offer!"
+  ],
+  [
+   "Someone left a basket of apples at my door.",
+   "Thanks for the heads up about the apples!"
+  ],
+  [
+   "How do you like to spend a rainy evening?",
+   "I like playing here!"
+  ],
+  [
+   "What did you have for breakfast?",
+   "I had a nice breakfast, thanks for asking!"
+  ],
+  [
+   "What do you think of the others here?",
+   "I think they are all very nice."
+  ],
+  [
+   "Is there anything you are looking forward to?",
+   "I'm looking forward to a nice stew tonight!"
+  ],
+  [
+   "I dropped all my fish back in the pond.",
+   "Thanks for letting me know about the fish!"
+  ],
+  [
+   "I feel a bit sad today.",
+   "I'm sorry to hear that. Is there anything I can do to cheer you up?"
+  ],
+  [
+   "I did not expect to see you here.",
+   "Good morning, Ada. How are you?"
+  ],
+  [
+   "I could not sleep last night.",
+   "I'm sorry to hear that. Maybe we can find something to do to help you feel better."
+  ],
+  [
+   "What do you think about the pond?",
+   "I think it sounds fun!"
+  ],
+  [
+   "Is it worth getting up early?",
+   "It is, the morning air is so crisp!"
+  ],
+  [
+   "Do you like surprises?",
+   "I like surprises too!"
+  ],
+  [
+   "I am trying to learn how to cook.",
+   "That's nice. Maybe we can help each other learn something!"
+  ],
+  [
+   "How do you decide what to do next?",
+   "I will try to keep things balanced for everyone. What do you think?"
+  ],
+  [
+   "It is a nice day, is it not?",
+   "It is indeed a lovely day!"
+  ],
+  [
+   "Can you help me carry these vegetables?",
+   "I don't have any vegetables to carry, but I can help you gather them if you want."
+  ],
+  [
+   "I think I owe you an apology.",
+   "I accept your apology."
+  ],
+  [
+   "Have you been to the playground lately?",
+   "I have been, but it's been a while. Why do you ask?"
+  ],
+  [
+   "I caught three fish this morning!",
+   "That's wonderful! Maybe we can make a stew later."
+  ],
+  [
+   "Do you want to hear a secret?",
+   "Sure, what is it?"
+  ],
+  [
+   "The kitchen is a mess again.",
+   "I'll try to keep it clean this time."
+  ],
+  [
+   "I am going home soon.",
+   "See you later!"
+  ],
+  [
+   "What should we do about the broken swing?",
+   "It needs fixing, but maybe we can discuss it later. For now, let's see if we can gather some vegetables."
+  ],
+  [
+   "I made you something.",
+   "What did you make?"
+  ],
+  [
+   "Do you think tomorrow will be different?",
+   "I hope so too."
+  ]
+ ],
+ "plain": [
+  [
+   "What did you do this morning?",
+   "I spent the morning tending to my needs. What about you?"
+  ],
+  [
+   "How are you feeling today?",
+   "I'm feeling pretty good, thanks for asking! How about you?"
+  ],
+  [
+   "What is your favourite time of day?",
+   "My favourite time of day is when we are all together."
+  ],
+  [
+   "Something surprised me yesterday. Has anything surprised you?",
+   "Not much, just the usual village happenings. What about you?"
+  ],
+  [
+   "What would you do with a free afternoon?",
+   "I'd like to help the village! What do you think?"
+  ],
+  [
+   "Someone left a basket of apples at my door.",
+   "Thanks for letting me know about the apples!"
+  ],
+  [
+   "How do you like to spend a rainy evening?",
+   "I like playing here!"
+  ],
+  [
+   "What did you have for breakfast?",
+   "I had some berries from the garden."
+  ],
+  [
+   "What do you think of the others here?",
+   "I think they are all very nice."
+  ],
+  [
+   "Is there anything you are looking forward to?",
+   "I'm looking forward to a good meal tonight."
+  ],
+  [
+   "I dropped all my fish back in the pond.",
+   "Thanks for letting me know about the fish."
+  ],
+  [
+   "I feel a bit sad today.",
+   "I'm sorry to hear that. Is there anything I can do to cheer you up?"
+  ],
+  [
+   "I did not expect to see you here.",
+   "Good morning, Ada."
+  ],
+  [
+   "I could not sleep last night.",
+   "I'm sorry to hear that. Maybe we can try to sleep together tonight?"
+  ],
+  [
+   "What do you think about the pond?",
+   "I think it sounds fun!"
+  ],
+  [
+   "Is it worth getting up early?",
+   "It is, the morning air is so fresh!"
+  ],
+  [
+   "Do you like surprises?",
+   "I like surprises too!"
+  ],
+  [
+   "I am trying to learn how to cook.",
+   "That's interesting. Maybe we can help each other learn!"
+  ],
+  [
+   "How do you decide what to do next?",
+   "I try to keep things balanced for everyone! What do you think?"
+  ],
+  [
+   "It is a nice day, is it not?",
+   "It is a nice day!"
+  ],
+  [
+   "Can you help me carry these vegetables?",
+   "I can help you carry the vegetables."
+  ],
+  [
+   "I think I owe you an apology.",
+   "I accept your apology."
+  ],
+  [
+   "Have you been to the playground lately?",
+   "I've been busy with chores, but I'll try to make more time for fun!"
+  ],
+  [
+   "I caught three fish this morning!",
+   "That's wonderful! I hope you have a good day."
+  ],
+  [
+   "Do you want to hear a secret?",
+   "What secret?"
+  ],
+  [
+   "The kitchen is a mess again.",
+   "I'll try to keep it tidy."
+  ],
+  [
+   "I am going home soon.",
+   "See you later!"
+  ],
+  [
+   "What should we do about the broken swing?",
+   "Let's see if we can fix it together."
+  ],
+  [
+   "I made you something.",
+   "What did you make?"
+  ],
+  [
+   "Do you think tomorrow will be different?",
+   "I hope so too."
+  ]
+ ]
+}

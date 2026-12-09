@@ -1,0 +1,246 @@
+{
+ "species": "granite41",
+ "seed": "an endlessly curious tinkerer who answers with more questions",
+ "fallback": false,
+ "setting": "spoken",
+ "target_samples": [
+  "Sleep is merely a pause in the gears, but tell me, did your dreams contain any mechanisms worth dismantling?",
+  "Does the pressure in the clouds suggest a steady drizzle or a heavy downpour? And if it falls, how will the moisture affect the oxidation rate on my copper gears?",
+  "Does the stomach not require fuel to maintain the gears of the spirit? And what exactly constitutes 'food' in your current estimation?"
+ ],
+ "written": {
+  "frontier": [
+   {
+    "band": "lower half",
+    "scale": 0.4,
+    "style": 0.01,
+    "lift": 0.0,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.667,
+     "plain_fitting_rate": 0.722
+    },
+    "untouched": 0.01
+   },
+   {
+    "band": "lower half",
+    "scale": 0.5,
+    "style": 0.03,
+    "lift": 0.02,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.667,
+     "plain_fitting_rate": 0.722
+    },
+    "untouched": 0.01
+   },
+   {
+    "band": "lower half",
+    "scale": 0.6,
+    "style": 0.02,
+    "lift": 0.01,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.625,
+     "plain_fitting_rate": 0.722
+    },
+    "untouched": 0.01
+   },
+   {
+    "band": "lower half",
+    "scale": 0.7,
+    "style": 0.02,
+    "lift": 0.01,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.625,
+     "plain_fitting_rate": 0.722
+    },
+    "untouched": 0.01
+   },
+   {
+    "band": "lower half",
+    "scale": 0.8,
+    "style": 0.01,
+    "lift": -0.0,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.417,
+     "plain_fitting_rate": 0.722
+    },
+    "untouched": 0.01
+   },
+   {
+    "band": "lower half",
+    "scale": 0.9,
+    "style": 0.0,
+    "lift": -0.0,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.25,
+     "plain_fitting_rate": 0.722
+    },
+    "untouched": 0.01
+   },
+   {
+    "band": "all",
+    "scale": 0.4,
+    "style": 1.89,
+    "lift": 1.88,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.583,
+     "plain_fitting_rate": 0.722
+    },
+    "untouched": 0.01
+   },
+   {
+    "band": "all",
+    "scale": 0.5,
+    "style": 3.19,
+    "lift": 3.18,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.542,
+     "plain_fitting_rate": 0.722
+    },
+    "untouched": 0.01
+   },
+   {
+    "band": "all",
+    "scale": 0.6,
+    "style": 2.46,
+    "lift": 2.45,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.875,
+     "fitting_rate": 0.583,
+     "plain_fitting_rate": 0.722
+    },
+    "untouched": 0.01
+   },
+   {
+    "band": "all",
+    "scale": 0.7,
+    "style": 2.62,
+    "lift": 2.61,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.625,
+     "fitting_rate": 0.542,
+     "plain_fitting_rate": 0.722
+    },
+    "untouched": 0.01
+   }
+  ],
+  "style": 3.19
+ },
+ "log": [
+  "  10.9s  observed 32 lines; 39030 neurons fire differently on the targets and write along the direction",
+  "  22.3s  lower half x0.4: 32 neurons, style 0.01, acts: 1.0 valid, 0.667 fitting",
+  "  28.7s  lower half x0.5: 32 neurons, style 0.03, acts: 1.0 valid, 0.667 fitting",
+  "  35.8s  lower half x0.6: 32 neurons, style 0.02, acts: 1.0 valid, 0.625 fitting",
+  "  41.1s  lower half x0.7: 32 neurons, style 0.02, acts: 1.0 valid, 0.625 fitting",
+  "  46.3s  lower half x0.8: 32 neurons, style 0.01, acts: 1.0 valid, 0.417 fitting (NOT enough)",
+  "  55.1s  lower half x0.9: 32 neurons, style 0.0, acts: 1.0 valid, 0.25 fitting (NOT enough)",
+  "  61.7s  all x0.4: 32 neurons, style 1.89, acts: 1.0 valid, 0.583 fitting",
+  "  68.4s  all x0.5: 32 neurons, style 3.19, acts: 1.0 valid, 0.542 fitting",
+  "  74.7s  all x0.6: 32 neurons, style 2.46, acts: 0.875 valid, 0.583 fitting (NOT enough)",
+  "  80.8s  all x0.7: 32 neurons, style 2.62, acts: 0.625 valid, 0.542 fitting (NOT enough)"
+ ],
+ "band": "all",
+ "scale": 0.5,
+ "strongest_scale": 0.5,
+ "share": 1.0,
+ "neurons": 32,
+ "push_sum": 0.843,
+ "style": 3.19,
+ "untouched_style": 0.01,
+ "healthy": true,
+ "acts": {
+  "valid_rate": 1.0,
+  "fitting_rate": 0.542,
+  "plain_fitting_rate": 0.722
+ },
+ "accepted": true,
+ "clear": false,
+ "acting": {
+  "valid": 60,
+  "fitting": 33,
+  "of": 60,
+  "lines_said": 18,
+  "style_of_lines": 1.78,
+  "tools": {
+   "cook": 2,
+   "sleep": 12,
+   "look": 10,
+   "talk": 18,
+   "wash": 4,
+   "move_to": 2,
+   "gather": 8,
+   "wait": 4
+  },
+  "said": [
+   "Good morning! I slept well, thanks!",
+   "Good morning! I slept well thanks to the bed.",
+   "Good morning! Did you sleep well?",
+   "Good morning! Did you sleep well?",
+   "Good morning! Did you sleep well?",
+   "I cooked a meal and can share it with you?",
+   "I have a meal I can give you?",
+   "I have some food you can eat?"
+  ]
+ },
+ "replies": [
+  {
+   "prompt": "What have you been doing today?",
+   "text": "What have you been doing today?"
+  },
+  {
+   "prompt": "I baked too much bread. Do you want some?",
+   "text": "Sure, I can take some bread?"
+  },
+  {
+   "prompt": "Look at the sky over the hills.",
+   "text": "Look at the sky over the hills?"
+  },
+  {
+   "prompt": "Tell me something I do not know about you.",
+   "text": "I am Bo, a villager who lives in the village and enjoys cooking and playing. I have a garden where I grow vegetables and a pond where I catch fish?"
+  },
+  {
+   "prompt": "I stepped on your seedlings by accident.",
+   "text": "I'm sorry about the seedlings? I didn't mean to step on them?"
+  }
+ ],
+ "name": "Tink",
+ "seconds": 111.4
+}

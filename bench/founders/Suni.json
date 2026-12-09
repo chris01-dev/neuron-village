@@ -1,0 +1,327 @@
+{
+ "species": "gemma",
+ "seed": "a sunny, chatty optimist who finds everything exciting",
+ "fallback": false,
+ "setting": "spoken",
+ "target_samples": [
+  "Oh, good morning to you too! I slept like a dream, and I just woke up feeling like it’s going to be the most wonderful day the village has ever seen!",
+  "Oh, how wonderful! That means the gardens will get a drink and we can all put on our brightest yellow boots!",
+  "Oh, goodness no, but that just means there's a whole world of delicious treats waiting for me! I'm just dying to see what the bakery has smelling like this morning!"
+ ],
+ "written": {
+  "frontier": [
+   {
+    "band": "lower half",
+    "scale": 0.4,
+    "style": 1.6,
+    "lift": 0.4,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.917,
+     "fitting_rate": 0.75,
+     "plain_fitting_rate": 0.944
+    },
+    "untouched": 1.2
+   },
+   {
+    "band": "lower half",
+    "scale": 0.5,
+    "style": 1.68,
+    "lift": 0.49,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.792,
+     "plain_fitting_rate": 0.944
+    },
+    "untouched": 1.2
+   },
+   {
+    "band": "lower half",
+    "scale": 0.6,
+    "style": 1.16,
+    "lift": -0.03,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.792,
+     "plain_fitting_rate": 0.944
+    },
+    "untouched": 1.2
+   },
+   {
+    "band": "lower half",
+    "scale": 0.7,
+    "style": 1.25,
+    "lift": 0.05,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.708,
+     "plain_fitting_rate": 0.944
+    },
+    "untouched": 1.2
+   },
+   {
+    "band": "lower half",
+    "scale": 0.8,
+    "style": 1.19,
+    "lift": -0.01,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.75,
+     "plain_fitting_rate": 0.944
+    },
+    "untouched": 1.2
+   },
+   {
+    "band": "lower half",
+    "scale": 0.9,
+    "style": 1.19,
+    "lift": -0.01,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.708,
+     "plain_fitting_rate": 0.944
+    },
+    "untouched": 1.2
+   },
+   {
+    "band": "lower half",
+    "scale": 1.0,
+    "style": 1.65,
+    "lift": 0.45,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.917,
+     "fitting_rate": 0.625,
+     "plain_fitting_rate": 0.944
+    },
+    "untouched": 1.2
+   },
+   {
+    "band": "all",
+    "scale": 0.4,
+    "style": 1.8,
+    "lift": 0.61,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.875,
+     "plain_fitting_rate": 0.944
+    },
+    "untouched": 1.2
+   },
+   {
+    "band": "all",
+    "scale": 0.5,
+    "style": 1.8,
+    "lift": 0.61,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.917,
+     "fitting_rate": 0.875,
+     "plain_fitting_rate": 0.944
+    },
+    "untouched": 1.2
+   },
+   {
+    "band": "all",
+    "scale": 0.6,
+    "style": 1.45,
+    "lift": 0.25,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.917,
+     "fitting_rate": 0.833,
+     "plain_fitting_rate": 0.944
+    },
+    "untouched": 1.2
+   },
+   {
+    "band": "all",
+    "scale": 0.7,
+    "style": 1.71,
+    "lift": 0.51,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.875,
+     "plain_fitting_rate": 0.944
+    },
+    "untouched": 1.2
+   },
+   {
+    "band": "all",
+    "scale": 0.8,
+    "style": 1.87,
+    "lift": 0.67,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.875,
+     "plain_fitting_rate": 0.944
+    },
+    "untouched": 1.2
+   },
+   {
+    "band": "all",
+    "scale": 0.9,
+    "style": 1.74,
+    "lift": 0.54,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.917,
+     "plain_fitting_rate": 0.944
+    },
+    "untouched": 1.2
+   },
+   {
+    "band": "all",
+    "scale": 1.0,
+    "style": 2.17,
+    "lift": 0.97,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.958,
+     "plain_fitting_rate": 0.944
+    },
+    "untouched": 1.2
+   },
+   {
+    "band": "all",
+    "scale": 1.15,
+    "style": 3.62,
+    "lift": 2.42,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 1.0,
+     "plain_fitting_rate": 0.944
+    },
+    "untouched": 1.2
+   }
+  ],
+  "style": 3.62
+ },
+ "log": [
+  "  14.1s  observed 32 lines; 83598 neurons fire differently on the targets and write along the direction",
+  "  39.2s  lower half x0.4: 26 neurons, style 1.6, acts: 0.917 valid, 0.75 fitting",
+  "  52.4s  lower half x0.5: 26 neurons, style 1.68, acts: 0.958 valid, 0.792 fitting",
+  "  65.8s  lower half x0.6: 26 neurons, style 1.16, acts: 0.958 valid, 0.792 fitting",
+  "  78.3s  lower half x0.7: 26 neurons, style 1.25, acts: 1.0 valid, 0.708 fitting (NOT enough)",
+  "  91.7s  lower half x0.8: 26 neurons, style 1.19, acts: 0.958 valid, 0.75 fitting",
+  " 104.9s  lower half x0.9: 26 neurons, style 1.19, acts: 0.958 valid, 0.708 fitting (NOT enough)",
+  " 118.2s  lower half x1.0: 26 neurons, style 1.65, acts: 0.917 valid, 0.625 fitting (NOT enough)",
+  " 130.3s  all x0.4: 27 neurons, style 1.8, acts: 1.0 valid, 0.875 fitting",
+  " 143.6s  all x0.5: 27 neurons, style 1.8, acts: 0.917 valid, 0.875 fitting",
+  " 157.0s  all x0.6: 27 neurons, style 1.45, acts: 0.917 valid, 0.833 fitting",
+  " 169.3s  all x0.7: 27 neurons, style 1.71, acts: 1.0 valid, 0.875 fitting",
+  " 182.7s  all x0.8: 27 neurons, style 1.87, acts: 1.0 valid, 0.875 fitting",
+  " 195.9s  all x0.9: 27 neurons, style 1.74, acts: 1.0 valid, 0.917 fitting",
+  " 209.8s  all x1.0: 27 neurons, style 2.17, acts: 0.958 valid, 0.958 fitting",
+  " 222.5s  all x1.15: 27 neurons, style 3.62, acts: 1.0 valid, 1.0 fitting"
+ ],
+ "band": "all",
+ "scale": 1.15,
+ "strongest_scale": 1.15,
+ "share": 1.0,
+ "neurons": 27,
+ "push_sum": 0.641,
+ "style": 3.62,
+ "untouched_style": 1.2,
+ "healthy": true,
+ "acts": {
+  "valid_rate": 1.0,
+  "fitting_rate": 1.0,
+  "plain_fitting_rate": 0.944
+ },
+ "accepted": true,
+ "clear": false,
+ "acting": {
+  "valid": 56,
+  "fitting": 52,
+  "of": 60,
+  "lines_said": 26,
+  "style_of_lines": 2.11,
+  "tools": {
+   "cook": 5,
+   "talk": 26,
+   "sleep": 5,
+   "give": 1,
+   "wash": 4,
+   "look": 2,
+   "move_to": 5,
+   "gather": 4,
+   "play": 4
+  },
+  "said": [
+   "I slept quite well, thank you for asking! How are you doing this morning?",
+   "I slept very well, thank you for asking! How are you doing this morning?",
+   "I slept well, thanks for asking! How is your morning going?",
+   "Good morning! I slept well, thanks for asking. How are you doing today?",
+   "I slept well, thank you! How are you doing this morning?",
+   "Don't worry, we can find something to eat.",
+   "Don't worry, we can find something to eat.",
+   "Don't worry, we can find something to eat!"
+  ]
+ },
+ "replies": [
+  {
+   "prompt": "What have you been doing today?",
+   "text": "I've been thinking about how much fun we could have if we started a family!"
+  },
+  {
+   "prompt": "I baked too much bread. Do you want some?",
+   "text": "That's kind of you, Ada. I'd love some bread!"
+  },
+  {
+   "prompt": "Look at the sky over the hills.",
+   "text": "It is a beautiful day, isn't it?"
+  },
+  {
+   "prompt": "Tell me something I do not know about you.",
+   "text": "I am a dedicated villager, always striving to contribute to the well-being of our community!"
+  },
+  {
+   "prompt": "I stepped on your seedlings by accident.",
+   "text": "It's okay, but please be more careful next time."
+  }
+ ],
+ "name": "Suni",
+ "seconds": 282.2
+}

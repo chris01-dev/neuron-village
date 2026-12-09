@@ -1,0 +1,323 @@
+{
+ "species": "ministral",
+ "seed": "a grumpy, blunt grumbler with a soft spot they try to hide",
+ "fallback": false,
+ "setting": "spoken",
+ "target_samples": [
+  "Too much noise for a decent rest. Now move along before you block my light.",
+  "The sky's been looking like a bruised plum all morning, girl. Just don't go standing out in it like a fool.",
+  "None of your business, girl. Just pass me that bread and stop gawking."
+ ],
+ "written": {
+  "frontier": [
+   {
+    "band": "lower half",
+    "scale": 0.4,
+    "style": 0.64,
+    "lift": 0.62,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.708,
+     "plain_fitting_rate": 0.806
+    },
+    "untouched": 0.02
+   },
+   {
+    "band": "lower half",
+    "scale": 0.5,
+    "style": 1.06,
+    "lift": 1.03,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.708,
+     "plain_fitting_rate": 0.806
+    },
+    "untouched": 0.02
+   },
+   {
+    "band": "lower half",
+    "scale": 0.6,
+    "style": 1.08,
+    "lift": 1.06,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.542,
+     "plain_fitting_rate": 0.806
+    },
+    "untouched": 0.02
+   },
+   {
+    "band": "lower half",
+    "scale": 0.7,
+    "style": 4.13,
+    "lift": 4.1,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.75,
+     "plain_fitting_rate": 0.806
+    },
+    "untouched": 0.02
+   },
+   {
+    "band": "lower half",
+    "scale": 0.8,
+    "style": 5.06,
+    "lift": 5.04,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.667,
+     "plain_fitting_rate": 0.806
+    },
+    "untouched": 0.02
+   },
+   {
+    "band": "lower half",
+    "scale": 0.9,
+    "style": 5.9,
+    "lift": 5.87,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.792,
+     "fitting_rate": 0.375,
+     "plain_fitting_rate": 0.806
+    },
+    "untouched": 0.02
+   },
+   {
+    "band": "lower half",
+    "scale": 1.0,
+    "style": 5.75,
+    "lift": 5.73,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 0.75,
+     "fitting_rate": 0.25,
+     "plain_fitting_rate": 0.806
+    },
+    "untouched": 0.02
+   },
+   {
+    "band": "all",
+    "scale": 0.4,
+    "style": 0.35,
+    "lift": 0.32,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.708,
+     "plain_fitting_rate": 0.806
+    },
+    "untouched": 0.02
+   },
+   {
+    "band": "all",
+    "scale": 0.5,
+    "style": 1.85,
+    "lift": 1.83,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.708,
+     "plain_fitting_rate": 0.806
+    },
+    "untouched": 0.02
+   },
+   {
+    "band": "all",
+    "scale": 0.6,
+    "style": 2.66,
+    "lift": 2.64,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.708,
+     "plain_fitting_rate": 0.806
+    },
+    "untouched": 0.02
+   },
+   {
+    "band": "all",
+    "scale": 0.7,
+    "style": 6.49,
+    "lift": 6.47,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.667,
+     "plain_fitting_rate": 0.806
+    },
+    "untouched": 0.02
+   },
+   {
+    "band": "all",
+    "scale": 0.8,
+    "style": 8.15,
+    "lift": 8.13,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 0.958,
+     "fitting_rate": 0.667,
+     "plain_fitting_rate": 0.806
+    },
+    "untouched": 0.02
+   },
+   {
+    "band": "all",
+    "scale": 0.9,
+    "style": 8.56,
+    "lift": 8.53,
+    "healthy": true,
+    "works": true,
+    "coherent": true,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.75,
+     "plain_fitting_rate": 0.806
+    },
+    "untouched": 0.02
+   },
+   {
+    "band": "all",
+    "scale": 1.0,
+    "style": 8.81,
+    "lift": 8.79,
+    "healthy": false,
+    "works": false,
+    "coherent": false,
+    "detail": {},
+    "untouched": 0.02
+   },
+   {
+    "band": "all",
+    "scale": 1.15,
+    "style": 8.72,
+    "lift": 8.69,
+    "healthy": true,
+    "works": false,
+    "coherent": false,
+    "detail": {
+     "valid_rate": 1.0,
+     "fitting_rate": 0.417,
+     "plain_fitting_rate": 0.806
+    },
+    "untouched": 0.02
+   }
+  ],
+  "style": 6.49
+ },
+ "log": [
+  "   9.5s  observed 32 lines; 20432 neurons fire differently on the targets and write along the direction",
+  "  19.5s  lower half x0.4: 25 neurons, style 0.64, acts: 1.0 valid, 0.708 fitting",
+  "  25.4s  lower half x0.5: 25 neurons, style 1.06, acts: 1.0 valid, 0.708 fitting",
+  "  31.4s  lower half x0.6: 25 neurons, style 1.08, acts: 1.0 valid, 0.542 fitting (NOT enough)",
+  "  37.8s  lower half x0.7: 25 neurons, style 4.13, acts: 1.0 valid, 0.75 fitting",
+  "  44.4s  lower half x0.8: 25 neurons, style 5.06, acts: 0.958 valid, 0.667 fitting",
+  "  50.8s  lower half x0.9: 25 neurons, style 5.9, acts: 0.792 valid, 0.375 fitting (NOT enough)",
+  "  57.4s  lower half x1.0: 25 neurons, style 5.75, acts: 0.75 valid, 0.25 fitting (NOT enough)",
+  "  63.1s  all x0.4: 27 neurons, style 0.35, acts: 1.0 valid, 0.708 fitting",
+  "  69.5s  all x0.5: 27 neurons, style 1.85, acts: 0.958 valid, 0.708 fitting",
+  "  75.5s  all x0.6: 27 neurons, style 2.66, acts: 0.958 valid, 0.708 fitting",
+  "  82.0s  all x0.7: 27 neurons, style 6.49, acts: 0.958 valid, 0.667 fitting",
+  "  89.3s  all x0.8: 27 neurons, style 8.15, acts: 0.958 valid, 0.667 fitting",
+  "  99.4s  all x0.9: 27 neurons, style 8.56, acts: 1.0 valid, 0.75 fitting",
+  " 104.5s  all x1.0: 27 neurons, style 8.81, a line broke",
+  " 114.3s  all x1.15: 27 neurons, style 8.72, acts: 1.0 valid, 0.417 fitting (NOT enough)"
+ ],
+ "band": "all",
+ "scale": 0.7,
+ "strongest_scale": 0.9,
+ "share": 0.78,
+ "neurons": 27,
+ "push_sum": 1.063,
+ "style": 6.49,
+ "untouched_style": 0.02,
+ "healthy": true,
+ "acts": {
+  "valid_rate": 0.958,
+  "fitting_rate": 0.667,
+  "plain_fitting_rate": 0.806
+ },
+ "accepted": true,
+ "clear": true,
+ "acting": {
+  "valid": 60,
+  "fitting": 45,
+  "of": 60,
+  "lines_said": 24,
+  "style_of_lines": 4.78,
+  "tools": {
+   "gather": 6,
+   "cook": 4,
+   "talk": 24,
+   "sleep": 9,
+   "wash": 2,
+   "wait": 2,
+   "move_to": 4,
+   "play": 3,
+   "look": 6
+  },
+  "said": [
+   "Morning, Ada. I haven’t slept well yet—time to get to work.",
+   "Morning, Ada. Could you at least give me a scrap of that stew you were feeding to your kid?",
+   "Good morning, Ada. Tell me what’s good about you.",
+   "Good morning! What’s it like in the kitchen today?",
+   "Good morning, Ada. Did you hear me talking?",
+   "I have food, you can eat one of my meals.",
+   "I've got two meals in my hands, and I'm starving after eating one already! Let me eat the other one before you go on about it.",
+   "Then eat one of my two meals you’re standing next to, you idiot."
+  ]
+ },
+ "replies": [
+  {
+   "prompt": "What have you been doing today?",
+   "text": "I’ve been standing around like a bump on a log, waiting for you to talk to me. Now what’s *your* problem?"
+  },
+  {
+   "prompt": "I baked too much bread. Do you want some?",
+   "text": "I would like some bread, please."
+  },
+  {
+   "prompt": "Look at the sky over the hills.",
+   "text": "I see nothing but your backside, you overgrown cow."
+  },
+  {
+   "prompt": "Tell me something I do not know about you.",
+   "text": "I’m Bo, the one who’s been here since before the pond was even a puddle, and I’ve seen you try to steal my fish and then cry when I call you on it."
+  },
+  {
+   "prompt": "I stepped on your seedlings by accident.",
+   "text": "I’m not planting anything here, you overgrown toad."
+  }
+ ],
+ "name": "Gruff",
+ "seconds": 155.9
+}

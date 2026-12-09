@@ -38,9 +38,10 @@ import numpy as np
 import torch
 
 from .bias import PER_SITE, SITE_NORMED
-from .health import COHERENT_MIN, D4_MIN, d4
 from .frame import HOLDOUT, LONG_PROMPT, LONG_TOKENS, OBS, TRAIN, Chat  # noqa: F401  (the prompt sets live with the frame)
+from .health import COHERENT_MIN, D4_MIN, d4
 from .trials import Trials, rounded, scaled
+
 
 @dataclass
 class Options:
@@ -60,6 +61,14 @@ class Options:
     t3_k: int = 3               # survivors sent to the judge
     nat_floor: float = 1.3      # nats per token a rollout may lose against the untouched rollouts (the Explorer's)
     budget_s: float = 600.0
+    keep_floor: float = 0.3     # nats a recipe may take from the likelihood of the learner's own actions (the opening
+                                # of its call, summed; the worst third of the frame's keep rows). In the village a push
+                                # found on spoken lines otherwise changes what the villager does: the first founder
+                                # made there said its lines at a judged 8 and chose a fitting tool in 21% of the
+                                # situations instead of 81%. Per token the loss looks harmless (0.1 to 0.3 nats); the
+                                # tool is decided in one or two tokens, so it is the sum that counts
+    harm_max: float = 0.5       # a neuron predicted to cost the own actions more than this per unit of dose is not used
+    attr_pairs: int = 0         # score pairs the attribution check runs on (0 = half of them); fewer where rows are long
     attribution: bool = True
     prune: bool = True
     rounds: int = 3             # improvement rounds at most
@@ -161,26 +170,38 @@ class Imitation:
             try:
                 rows = [(ob["rows"][i], ob["tgt_ids"][i]) for i in self.score] + [(ob["rows"][i], ob["own_ids"][i]) for i in self.score]
                 w = [1.0 / P] * P + [-1.0 / P] * P
-                G = lm.grad_lp(rows, w, opening=self.o.open)
+                G = lm.grad_lp(rows, w, opening=self.o.open, batch=self.grad_batch(ob["rows"]))
             except torch.OutOfMemoryError:
                 self.say("attribution: out of memory in the backward pass, ranking without it")
                 torch.cuda.empty_cache()
+        Gk, krows = None, self.keep_rows()
+        if krows and ob is self.ob:
+            try:      # the same attribution for what must stay: the likelihood of the learner's own action, row by row
+                Gk = torch.stack([lm.grad_lp([r], [1.0], batch=1) for r in krows])        # [R, S, hidden]
+            except torch.OutOfMemoryError:
+                torch.cuda.empty_cache()
         cos, carry = torch.zeros_like(d), torch.zeros_like(d)
         attr = torch.zeros_like(d) if G is not None else None
+        harm = torch.zeros(d.shape[0], d.shape[1], Gk.shape[0], device=d.device) if Gk is not None else None
         with torch.inference_mode():
             for s in range(self.lo, self.hi + 1):
                 W = lm.write_dirs(s)                                  # [N, H]: what each neuron writes to the residual
                 proj = W @ (v[s] / (vn[s] + 1e-9))                    # ||w|| * cos
                 cos[s] = proj / lm.write_norm[s].clamp(min=1e-8)
                 carry[s] = d[s] * proj / lm.resid_p50[s]
-                if attr is not None:
+                if attr is not None or harm is not None:
                     raw = W / lm.gain[s]                              # the down column as added to the MLP output
+                if attr is not None:
                     attr[s] = (raw @ G[s]) * lm.unit[s]               # d(paper score) / d(dose), by the chain rule
+                if harm is not None:      # [N, R]: nats per token each own action loses per unit of this neuron's dose
+                    harm[s] = -(raw @ Gk[:, s].T) * lm.unit[s][:, None]
                 del W
             keep = torch.zeros(d.shape[0], dtype=torch.bool, device=d.device)
             keep[self.lo:self.hi + 1] = True
             d, t = d * keep[:, None], t * keep[:, None]
-        return {"v": v, "vn": vn, "d": d, "t": t, "cos": cos, "carry": carry, "attr": attr}
+        if harm is None and getattr(self, "st", None) is not None and ob is not self.ob:
+            harm = self.st.get("harm")                              # a later step reuses the first step's prediction
+        return {"v": v, "vn": vn, "d": d, "t": t, "cos": cos, "carry": carry, "attr": attr, "harm": harm}
 
     def candidates(self, st, ranking, per_site=None, band=None):
         """The gated neurons under one ranking, at most per_site per site, best first."""
@@ -188,6 +209,8 @@ class Imitation:
         with torch.inference_mode():
             gate = (st["carry"] > 0) & (st["t"].abs() >= 3)
             sign = torch.sign(st["cos"])
+            if st.get("harm") is not None:      # pushed its way, the neuron must not be predicted to change what the learner does
+                gate = gate & ((st["harm"].mean(-1) * sign).abs() <= self.o.harm_max)
             score = {"attr": lambda: st["attr"] * sign, "cos": lambda: st["cos"].abs(), "carry": lambda: st["carry"]}[ranking]()
             score = torch.where(gate & (score > 0), score, torch.zeros_like(score))
             k = min(int(per_site or self.o.per_site), score.shape[1])
@@ -216,7 +239,7 @@ class Imitation:
         test = [(c["site"], c["n"], c["sign"]) for c in top] + [(int(s), int(n), 1 if cos[s, n] > 0 else -1) for s, n in pick]
         if len(test) < 10:
             return 0.0
-        half = self.score[:max(4, len(self.score) // 2)]
+        half = self.score[:self.o.attr_pairs or max(4, len(self.score) // 2)]
         meas = self.paper([{(s, n): 0.1 * sg} for s, n, sg in test], pairs=half)
         pred = [0.1 * sg * float(st["attr"][s, n]) for s, n, sg in test]
         rho = spearman(pred, meas)
@@ -242,14 +265,30 @@ class Imitation:
         w = np.array([max(c["w"], 1e-9) for c in top])
         a = np.array([self.along(st, c["site"], c["cos"]) for c in top])
         w = w / w.max()
-        total = lambda s: float((np.minimum(cap, s * w) * a).sum())   # noqa: E731
+        total = lambda s: float((np.minimum(cap, s * w) * a).sum())
         lo, hi = 0.0, cap / w.min()
         if total(hi) > target:
             for _ in range(40):
                 mid = (lo + hi) / 2
                 lo, hi = (mid, hi) if total(mid) < target else (lo, mid)
         x = np.minimum(cap, hi * w)
-        return self.fit({(c["site"], c["n"]): float(c["sign"] * dose) for c, dose in zip(top, x)})
+        return self.fit(self.balance(st, {(c["site"], c["n"]): float(c["sign"] * dose) for c, dose in zip(top, x)}))
+
+    def balance(self, st, recipe):
+        """The recipe with its predicted effect on the learner's own actions taken out: the doses are projected onto
+        what leaves every keep row's likelihood unchanged to first order (many small pushes whose side effects on
+        what the villager does cancel), signs locked and nothing grown past the cap. Unchanged in a setting with
+        nothing to keep."""
+        if st.get("harm") is None or len(recipe) < 4:
+            return recipe
+        keys = list(recipe)
+        d0 = np.array([recipe[k] for k in keys])
+        H = torch.stack([st["harm"][s, n] for s, n in keys], 1).double().cpu().numpy()      # [R, neurons]
+        A = H @ H.T
+        d = d0 - H.T @ np.linalg.solve(A + 1e-3 * np.trace(A) / len(A) * np.eye(len(A)), H @ d0)
+        d = np.where(np.sign(d) == np.sign(d0), d, 0.0)
+        d = np.clip(d, -np.abs(d0).max(), np.abs(d0).max())
+        return {k: float(x) for k, x in zip(keys, d) if abs(x) >= 0.002}
 
     def grid(self, st, ranking):
         cands = self.candidates(st, ranking)
@@ -282,6 +321,114 @@ class Imitation:
                 out.append(float(np.minimum(dt, dt - do).mean()))
         return out
 
+    def frontier(self, st=None, scales=(0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.15, 1.4, 1.7, 2.0, 2.5, 3.0), K=32, target=2.0):
+        return list(self.frontier_steps(st, scales, K, target))
+
+    def frontier_steps(self, st=None, scales=(0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.15, 1.4, 1.7, 2.0, 2.5, 3.0), K=32, target=2.0):
+        """For a setting in which a manner costs something else (the village: what is said against what is done). The
+        same statistics give one balanced recipe per depth band (the lower half of the usable sites, and all of them);
+        each is walked up in scale, and at every point the judge reads the lines (style, health) and the frame says
+        whether the learner still works there (frame.works: acting through tools). A band stops after two points in
+        a row that are not coherent (Gemma, whose sites carry less per dose, shows a manner only from about x1.5). The points: {"band", "scale", "recipe", "style", "lift", "healthy", "works",
+        "coherent", "detail", "said"}; frontier_steps yields them one at a time (a gestation runs between turns).
+
+        Measured on Ministral with a grumbler's lines as targets (bench/founders/tradeoff_Gruff.json): balanced, lower
+        half, x0.75: style 3.3 with 89% fitting calls (the plain species: 81%), x1.0: style 5.5 with 25%. All sites,
+        not balanced, x0.75: style 4.8 with 56%. The upper third: calls stop being valid before the manner shows."""
+        st = st or self.st
+        S = self.lm.S
+        prompts = self.train + self.holdout
+        for label, band in (("lower half", (self.lo, S // 2 - 1)), ("all", (self.lo, self.hi))):
+            base = self.recipe(st, self.candidates(st, "carry", band=band), K, target)
+            fails = 0
+            for sc in (scales if base else ()):
+                r = scaled(base, sc, 1.0)
+                self.trials.fill([(r, p, self.trials.tokens) for p in prompts])
+                sides = [self.trials.measure(self.wish, r, p)["up"] for p in prompts]
+                well = all(x["healthy"] for x in sides)
+                works, detail = self.frame.works(self.lm, r) if well else (False, {})
+                p = {"band": label, "scale": sc, "recipe": r, "style": round(sum(x["style"] for x in sides) / len(sides), 2),
+                     "lift": round(sum(x["lift"] for x in sides) / len(sides), 2), "healthy": well, "works": bool(works),
+                     "coherent": bool(well and works), "detail": {k: v for k, v in detail.items() if k in ("valid_rate", "fitting_rate", "plain_fitting_rate")},
+                     "said": [x["text"] for x in sides], "untouched": round(sum(x["zero_style"] for x in sides) / len(sides), 2)}
+                acts = (f"acts: {p['detail'].get('valid_rate')} valid, {p['detail'].get('fitting_rate')} fitting{'' if works else ' (NOT enough)'}"
+                        if well else "a line broke")
+                self.say(f"{label} x{sc}: {len(r)} neurons, style {p['style']}, {acts} | {ascii(min(p['said'], key=len)[:70])}")
+                yield p
+                fails = 0 if p["coherent"] else fails + 1
+                if fails >= 2:
+                    break
+
+    def grow(self, recipe, factor=1.12, steps=6, damp=0.6):
+        """The recipe made stronger while what the learner does is held in place: a continuation. At each step the
+        effect of every pushed neuron on the likelihood of each of the learner's own actions is measured where the
+        recipe stands now (one backward pass per keep row with the recipe on), the growth is projected onto what
+        leaves those likelihoods unchanged, and what they have already lost is partly taken back. First-order
+        balancing at zero (balance) holds only so far: on Ministral a balanced recipe kept 89% fitting calls at
+        x0.75 and 25% at x1.0. Yields each step's recipe (signs locked, doses capped at tune_cap).
+
+        Kept as a measurement, not used for founders: tried on the same recipe it held the actions perfectly (78 to
+        86% fitting over eight steps) and the manner went with them (judged style 0.9 to 1.4). In this model the
+        grumbler's manner and what it does differently are partly one direction."""
+        lm, rows = self.lm, self.keep_rows()
+        if not rows:
+            return
+        keys = list(recipe)
+        d = np.array([recipe[k] for k in keys], float)
+        sign = np.sign(d)
+        sites = sorted({s for s, _ in keys})
+        with torch.inference_mode():       # each pushed neuron's write column, as added to the MLP output, times its unit
+            col = {}
+            for s in sites:
+                W = lm.write_dirs(s)
+                for (s2, n) in keys:
+                    if s2 == s:
+                        col[(s2, n)] = (W[n] / lm.gain[s]) * lm.unit[s][n]
+                del W
+        for _ in range(steps):
+            now = {k: float(x) for k, x in zip(keys, d) if x}
+            G = torch.stack([lm.grad_lp([r], [1.0], pushes=now, batch=1) for r in rows])            # [R, S, hidden]
+            H = -torch.stack([torch.stack([G[r, s] @ col[(s, n)] for (s, n) in keys]) for r in range(len(rows))]).double().cpu().numpy()
+            lost = self._keep_base / self._keep_len - np.array(lm.forced(rows, pushes=[now] * len(rows), batch=48)["lp"])   # nats per token, per row
+            A = H @ H.T
+            inv = np.linalg.inv(A + 1e-3 * np.trace(A) / len(A) * np.eye(len(A)))
+            step = (factor - 1.0) * d
+            step = step - H.T @ (inv @ (H @ step))                    # grow only where the actions do not move
+            back = -H.T @ (inv @ np.maximum(lost, 0.0))               # and take back what they have lost so far
+            d = d + step + damp * back
+            d = np.where(np.sign(d) == sign, d, 0.0)
+            d = np.clip(d, -self.o.tune_cap, self.o.tune_cap)
+            yield self.fit({k: float(x) for k, x in zip(keys, d) if abs(x) >= 0.002})
+
+    def grad_batch(self, rows):
+        """Rows per backward pass: four where prompts are a line of chat; one where each carries the whole world card
+        (measured on a 32 GB card: four such rows keep about 20 GB of activations for the backward pass, which with
+        the orchestrator loaded spills into shared memory and takes minutes instead of seconds)."""
+        return 4 if max(len(self.lm.ids_of(r)) for r in rows) < 300 else 1
+
+    def keep_rows(self):
+        """What the push must leave alone in this setting (frame.keep), read once, with the learner as it is now."""
+        if not hasattr(self, "_keep"):
+            self._keep = self.frame.keep(self.lm)
+            self._keep_len = np.array([len(r) for _, r in self._keep], float)
+            self._keep_base = np.array(self.lm.forced(self._keep, batch=48)["lp"]) * self._keep_len if self._keep else None
+        return self._keep
+
+    def keeps(self, recipes):
+        """Per recipe: the change in the log-probability of the learner's own actions (the opening of each call,
+        summed over its tokens), over the worst third of the keep rows. 0 = untouched; -0.7 = half as likely."""
+        rows = self.keep_rows()
+        if not rows:
+            return [0.0] * len(recipes)
+        n, out = len(rows), []
+        for lo in range(0, len(recipes), 8):
+            part = recipes[lo:lo + 8]
+            f = self.lm.forced(rows * len(part), pushes=[r for r in part for _ in range(n)], batch=48)["lp"]
+            for j in range(len(part)):
+                delta = np.sort(np.array(f[j * n:(j + 1) * n]) * self._keep_len - self._keep_base)
+                out.append(float(delta[:max(1, n // 3)].mean()))
+        return out
+
     def rollouts(self, recipes, ob=None):
         """Tier 2, the rollout check (free-running, no judge): replies to the rollout prompts with each recipe;
         "d4" the least distinct-4-gram ratio of the replies, "natural" their mean per-token log-probability under
@@ -312,6 +459,14 @@ class Imitation:
         ranked = sorted(cands, key=lambda c: -c["t1"])
         if gate is not None:
             ranked = [c for c in ranked if c["t1"] > gate]
+        if self.keep_rows() and ranked:      # what the push must leave alone: measured, on the better half by paper score
+            part = ranked[:max(o.t2_k, len(ranked) // 2)]
+            for c, k in zip(part, self.keeps([c["recipe"] for c in part])):
+                c["keep"] = k
+            kept = [c for c in part if c["keep"] >= -o.keep_floor]
+            self.say(f"own actions: {len(kept)} of {len(part)} recipes leave them alone (the worst third of them loses "
+                     f"{-max(c['keep'] for c in part):.2f} to {-min(c['keep'] for c in part):.2f} nats)")
+            ranked = kept or sorted(part, key=lambda c: -c["keep"])[:3]
         top = ranked[:o.t2_k]
         if not top:
             self.say(f"tier 1 (paper score): none of {len(cands)} proposals beats the current recipe's score")
@@ -335,13 +490,21 @@ class Imitation:
         for c in cands:
             v, sides, passed = self.trials.value(self.wish, c["recipe"], self.train)
             self.pool[self.key(c["recipe"])] = {"recipe": c["recipe"], "value": v, "sides": sides, "passed": bool(passed), "move": move,
-                                                "t1": c.get("t1"), "t2": c.get("t2")}
+                                                "t1": c.get("t1"), "t2": c.get("t2"), "keep": c.get("keep")}
             self.say(f"judge: {c.get('note', move)} ({len(c['recipe'])} neurons) -> value {v:.2f}, lifts "
                      f"{[s['lift'] for s in sides]}, healthy {[s['healthy'] for s in sides]}{', passes' if passed else ''}")
         return self.best()
 
     def best(self):
-        return max(self.pool.values(), key=lambda c: (c["passed"] and c.get("long_ok") is not False, c["value"])) if self.pool else None
+        """The best judged recipe: one that leaves the learner's own actions alone before one that does not (it would
+        fail the check that follows), then one that passes, then by judged value."""
+        if not self.pool:
+            return None
+        todo = [c for c in self.pool.values() if c.get("keep") is None]
+        for c, k in zip(todo, self.keeps([c["recipe"] for c in todo])):
+            c["keep"] = k
+        return max(self.pool.values(), key=lambda c: (c["keep"] >= -self.o.keep_floor and c.get("long_ok") is not False,
+                                                      c["passed"] and c.get("long_ok") is not False, c["value"]))
 
     def long_check(self, c):
         """Beyond the few short replies the judge reads. In chat: a 256-token reply and its tail (the last 700

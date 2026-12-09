@@ -1,0 +1,106 @@
+{
+ "name": "Gruff",
+ "species": "ministral",
+ "plain": {
+  "valid_rate": 1.0,
+  "fitting_rate": 0.806
+ },
+ "rows": [
+  {
+   "band": "lower half",
+   "grown": 1,
+   "neurons": 27,
+   "push": 0.801,
+   "style": 0.04,
+   "lines_healthy": true,
+   "valid": 1.0,
+   "fitting": 0.861,
+   "keep": -0.51,
+   "said": "Good morning, Ada! I've been busy tending to the garden and gathering fresh vegetables."
+  },
+  {
+   "band": "lower half",
+   "grown": 2,
+   "neurons": 26,
+   "push": 0.808,
+   "style": 1.01,
+   "lines_healthy": true,
+   "valid": 1.0,
+   "fitting": 0.778,
+   "keep": -0.34,
+   "said": "Good morning, Ada! I've been busy tending to the garden and fishing in the pond. What about you?"
+  },
+  {
+   "band": "lower half",
+   "grown": 3,
+   "neurons": 25,
+   "push": 0.761,
+   "style": 1.03,
+   "lines_healthy": true,
+   "valid": 1.0,
+   "fitting": 0.861,
+   "keep": -0.2,
+   "said": "Good morning, Ada! I've been busy tending to the garden and gathering fresh vegetables. What about you?"
+  },
+  {
+   "band": "lower half",
+   "grown": 4,
+   "neurons": 26,
+   "push": 0.787,
+   "style": 0.72,
+   "lines_healthy": true,
+   "valid": 1.0,
+   "fitting": 0.778,
+   "keep": -0.14,
+   "said": "Good morning, Ada! I've been busy tending to the garden and fishing at the pond. What about you?"
+  },
+  {
+   "band": "lower half",
+   "grown": 5,
+   "neurons": 25,
+   "push": 0.805,
+   "style": 0.85,
+   "lines_healthy": true,
+   "valid": 1.0,
+   "fitting": 0.861,
+   "keep": -0.14,
+   "said": "Good morning, Ada! I've been busy tending to the garden and fishing at the pond. What about you?"
+  },
+  {
+   "band": "lower half",
+   "grown": 6,
+   "neurons": 23,
+   "push": 0.838,
+   "style": 0.87,
+   "lines_healthy": true,
+   "valid": 1.0,
+   "fitting": 0.778,
+   "keep": -0.15,
+   "said": "Good morning, Ada! I've been busy tending to the garden and fishing at the pond. What about you?"
+  },
+  {
+   "band": "lower half",
+   "grown": 7,
+   "neurons": 22,
+   "push": 0.873,
+   "style": 0.87,
+   "lines_healthy": true,
+   "valid": 1.0,
+   "fitting": 0.861,
+   "keep": -0.16,
+   "said": "Good morning, Ada! I've been busy tending to the garden and fishing at the pond. What about you?"
+  },
+  {
+   "band": "lower half",
+   "grown": 8,
+   "neurons": 22,
+   "push": 0.913,
+   "style": 1.37,
+   "lines_healthy": true,
+   "valid": 1.0,
+   "fitting": 0.861,
+   "keep": -0.16,
+   "said": "Good morning, Ada! I've been busy tending to the garden and fishing at the pond. What about you?"
+  }
+ ]
+}
