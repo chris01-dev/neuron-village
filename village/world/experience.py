@@ -136,7 +136,7 @@ class Experience:
         a, b = e["participants"]
         if True:
             text = "\n".join(f"{t[0]} {t[1]}." if len(t) > 2 else f'{t[0]} said to {b if t[0] == a else a}: "{t[1]}"' for t in e["transcript"])
-            if len(e["transcript"]) == 1 and e["type"] in ("gesture", "invitation", "knock"):
+            if len(e["transcript"]) == 1 and e["type"] in ("gesture", "invitation", "knock", "trade"):
                 text += f"\n{b} was asleep." if e["type"] == "knock" else f"\n{b} did not respond."
             if e["type"] == "ignored":
                 text += f"\n{b} did not answer."
@@ -157,6 +157,7 @@ class Experience:
                         "gesture": f"You and {other} had a moment", "invitation": f"There was an invitation between you and {other}",
                         "knock": f"{a} knocked on your door" if name != a else f"You knocked on {b}'s door",
                         "visit": f"{a} came to visit you" if name != a else f"You visited {b}",
+                        "trade": f"{a} offered you a trade" if name != a else f"You offered {b} a trade",
                         "ignored": f"You spoke to {b} and got no answer" if name == a else f"{a} spoke to you and you did not answer"}
                 memory = what.get(e["type"], f"You talked with {other}") + f" at {place}; {went}."
             lesson = o.get("lesson") if o.get("lesson") in lessons.POLE else "none"
@@ -329,8 +330,14 @@ class Experience:
         work = next((a for a in self.v.world.artworks if a["id"] == e["id"]), None)
         if work is None:
             return
-        work.update(quality=quality, description=" ".join(str(out.get("description", "")).split())[:300])
-        self.v.remember(e["by"], f'Your {e["form"]} "{e["title"]}" came out {quality}.', importance=0.6, valence=0.4)
+        from .economy import ART_PAY
+        pay = ART_PAY[quality]
+        work.update(quality=quality, description=" ".join(str(out.get("description", "")).split())[:300], paid=pay)
+        maker = self.v.world.villagers.get(e["by"])
+        if maker is not None:
+            maker.coins += pay
+        self.v.remember(e["by"], f'Your {e["form"]} "{e["title"]}" came out {quality}.' + (f" The village paid you {pay} coins for it." if pay else ""),
+                        importance=0.6, valence=0.4)
         self.v.emit("artwork", **work)
 
     # ---------- sleep ----------

@@ -3,7 +3,8 @@
 //   drag: move the view      wheel: zoom      click: select a villager      double click: its neurons
 import { sprite, emote, SW, SH } from "/static/sprites.js";
 import { openBrain } from "/static/neurons.js?v=5";
-import { T, paintGround, things, ground, flame, lights, findPath, sky } from "/static/scene.js?v=5";
+import { T, paintGround, things, ground, flame, lights, findPath, sky } from "/static/scene.js?v=8";
+import { iconURL } from "/static/items.js?v=8";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -130,7 +131,9 @@ function onEvent(e) {
       const what = { move_to: `walks to ${a.place}`, look: "looks around", eat: `eats ${a.item}`, gather: "gathers", cook: "cooks", sleep: "goes to sleep", wash: "washes", play: "plays",
         give: `gives ${a.item} to ${a.to}`, use: `uses the ${a.object}`, propose_family: `proposes a family to ${a.to}`, wait: "waits", talk: `tries to talk to ${a.to}`,
         interact: `${GESTURE[a.action] || a.action} ${a.to}${a.action === "push" ? " out of the way" : ""}`, invite: `asks ${a.to} to come to the ${a.place}`, knock: `knocks on ${a.on}'s door`,
-        open_door: "opens the door", make_art: `makes a ${a.form}: “${a.title}”` }[e.tool] || e.tool;
+        open_door: "opens the door", make_art: `makes a ${a.form}: “${a.title}”`, work: "works", sell: `sells ${a.item}`, buy: `buys a ${a.item}`,
+        trade: `offers ${a.to} ${a.give} for ${a.want}`, accept: "accepts the trade" }[e.tool] || e.tool;
+      if (e.ok && ["work", "sell", "buy", "accept"].includes(e.tool)) { feed("coin", e, `<span class="who">${esc(e.name)}</span> ${esc(named(e.result, e.name).replace(new RegExp("^" + e.name + " "), ""))}`, "turn"); emo(e.name, "coin"); return; }
       feed(e.ok ? "" : "fail", e, `<span class="who">${esc(e.name)}</span> ${esc(what)}${e.ok ? "" : " — " + esc(named(e.result, e.name))}${e.retries ? ` (${e.retries} retr${e.retries > 1 ? "ies" : "y"})` : ""}`, "turn");
       if (e.ok) emo(e.name, { interact: GESTURE_EMOTE[a.action] || "spark", invite: "spark", knock: "exclaim", open_door: "spark", make_art: "gift", eat: "food", cook: "food", gather: "food", wash: "drop", play: "note", give: "gift", propose_family: "heart", sleep: "zzz", use: { lute: "note", swing: "note", ball: "note", fire: "spark", bench: "zzz", hammock: "zzz", workbench: "gift", desk: "gift", stove: "food" }[a.object] || "spark" }[e.tool]);
       else if (e.tool !== "wait") emo(e.name, "exclaim", 1500);
@@ -160,7 +163,7 @@ function onEvent(e) {
 }
 
 const TYPE = { conversation: "a conversation", gesture: "a moment", gift: "a gift", ignored: "no answer", refused: "a proposal turned down", invitation: "an invitation",
-  knock: "a knock at the door", visit: "a visit" };
+  knock: "a knock at the door", visit: "a visit", trade: "a trade" };
 
 // ---------- panels ----------
 function heat(table, cv) {   // a chromosome as a heat strip: themes across, depth bands down; red = positive, blue = negative
@@ -244,11 +247,15 @@ async function showVillager(name, force) {
   const scroll = el.scrollTop;
   el.innerHTML = `<div class="who"><canvas id="face" width="${SW}" height="${SH}" style="width:${SW * 5}px;height:${SH * 5}px"></canvas><div><div class="name">${esc(d.name)}</div>
       <div class="sub">${esc(v ? v.label : d.species)} · born day ${d.born}${d.parents.length ? " · child of " + esc(d.parents.join(" and ")) : " · founder"}</div>
-      <div class="sub">at ${esc(d.place)} · carries ${esc(Object.entries(d.carries).map(([k, n]) => n + " " + k).join(", ") || "nothing")}</div>
+      <div class="sub">at ${esc(d.place)} · <img class="ic" src="${iconURL("coins")}"> ${d.coins} coins</div>
       <div class="sub">${d.fitness != null ? "fitness " + d.fitness.toFixed(2) : "fitness after the first day"} · ${v ? v.neurons : 0} neurons pushed</div>
       ${v && v.feeling ? `<div class="sub">last felt <b>${esc(v.feeling.feeling)}</b> (with ${esc(v.feeling.with)})</div>` : ""}
       <button class="big on" id="see">OPEN NEURON EXPLORER</button></div></div>
     <h3>NEEDS</h3>${Object.entries(d.needs).map(([k, x]) => need(k, x)).join("")}
+    <h3>BELONGINGS</h3>
+    <div class="inv">${Object.entries(d.carries).map(([k, n]) => `<span class="slot" title="${esc(k)}"><img src="${iconURL(k)}">${n > 1 ? `<b>${n}</b>` : ""}<i>${esc(k)}</i></span>`).join("") || `<span class="hint">carries nothing</span>`}</div>
+    <div class="n dim">at home: ${d.furniture.length ? d.furniture.map(f => `<span class="slot small" title="${esc(f)}"><img src="${iconURL(f)}"><i>${esc(f)}</i></span>`).join("") : "a bed and nothing else"}</div>
+    <div class="n dim">would like: ${d.wants.length ? d.wants.map(x => x.startsWith("gift for ") ? "to give " + esc(x.slice(9)) + " a gift" : "a " + esc(x)).join("; ") : "nothing just now"}</div>
     <h3>HOW ${esc(d.name.toUpperCase())} COMES ACROSS</h3>${readout}
     <h3>WHAT HAS SHAPED ${esc(d.name.toUpperCase())}</h3>
     <p class="hint">${esc(d.name)}'s personality is ${v ? v.neurons : 0} neurons of its model, each pushed a little up or down. Nothing in its prompt says what it is like. After every interaction a reader model says how it felt and what it left behind, and a few neurons are moved to match.</p>

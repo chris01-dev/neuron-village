@@ -113,6 +113,7 @@ const EMOTES = {
   gift: ["#ffb547", ["..X.X..", ".XXXXX.", "XXXXXXX", ".X.X.X.", ".X.X.X.", ".XXXXX.", "......."]],
   food: ["#7bd66a", ["...XX..", "..X....", ".XXXXX.", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX.."]],
   drop: ["#6ab7ff", ["...X...", "..XXX..", "..XXX..", ".XXXXX.", ".XXXXX.", ".XXXXX.", "..XXX.."]],
+  coin: ["#ffcc57", ["..XXX..", ".XXXXX.", "XXX.XXX", "XX.X.XX", "XXX.XXX", ".XXXXX.", "..XXX.."]],
   anger: ["#ff5d5d", ["X.X.X.X", ".X...X.", "X.XXX.X", "..XXX..", "X.XXX.X", ".X...X.", "X.X.X.X"]],
   spark: ["#fff3a0", ["...X...", "...X...", ".X.X.X.", "..XXX..", "XXXXXXX", "..XXX..", ".X.X.X."]],
 };

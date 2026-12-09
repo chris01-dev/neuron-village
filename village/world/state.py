@@ -15,12 +15,13 @@ from dataclasses import dataclass, field
 
 from .layout import BEDS, HOME_TILES, OBJECTS, STANDING, TILE, H, W  # noqa: F401  (the ground plan lives in layout.py)
 from .layout import AREAS, HOMES  # noqa: F401
+from . import economy as eco
 from .tools import PLACES
 
 NEEDS = ("hunger", "energy", "social", "fun", "hygiene")
 DECAY = {"hunger": 4.0, "energy": 5.0, "social": 4.5, "fun": 3.0, "hygiene": 2.0}   # points lost per hour awake
 ASLEEP = {"hunger": 2.0, "energy": -12.0, "social": 0.5, "fun": 0.5, "hygiene": 1.0}   # per hour asleep (energy rises)
-FOOD = {"vegetable": 18, "fish": 22, "apple": 14, "berry": 9, "mushroom": 12, "meal": 42, "pie": 50, "stew": 65}   # hunger restored
+FOOD = {"vegetable": 18, "fish": 22, "apple": 14, "berry": 9, "mushroom": 12, "meal": 42, "pie": 50, "stew": 65, "honey cake": 40}   # hunger restored
 RAW = ("vegetable", "fish", "mushroom")        # cook into meals (a vegetable and a fish into a stew); apples bake into pies
 STOCK = {"apple": (6, 10, 0.6), "berry": (5, 8, 0.5), "mushroom": (3, 6, 0.3), "wood": (8, 12, 0.7), "flower": (8, 12, 0.6)}   # start, most, regrowth an hour
 FIRE_HOURS = 3                                  # how long the campfire burns on one piece of wood
@@ -49,6 +50,7 @@ GESTURES = {
 }
 ART = {"painting": ("workshop", None), "sculpture": ("workshop", "wood"), "carving": ("workshop", "wood"), "poem": ("library", None),
        "story": ("library", None), "song": ("plaza", None)}      # form -> (where it is made, what it uses up)
+IDLE_LIMIT, IDLE_HIDE = 3, 5                    # look or wait this many turns running: both are put away for a few turns
 HIDE_TURNS = 8                                  # turns a looped-on tool is not offered
 REPEAT_LIMIT = 3                                # the same tool and arguments this many times in a row is blocked
 
@@ -71,6 +73,11 @@ class Villager:
     parents: tuple = ()
     retired: bool = False
     hidden: dict = field(default_factory=dict)             # tool -> turns it is still not offered (after a loop on it)
+    coins: int = eco.START_COINS
+    furniture: list = field(default_factory=list)           # what stands in its home
+    wants: list = field(default_factory=list)               # what it would like: names of market goods, or "gift for <name>"
+    arrived: int = 0                                        # the minute it came to the place where it is
+    idle: int = 0                                           # turns running in which it only looked or waited
     home_of: int = -1                                       # the home it is in when it is a guest (-1: its own)
     knocking: str = ""                                      # whose door it stands at
     seen_art: list = field(default_factory=list)            # ids of the works of art it has looked at
@@ -88,7 +95,7 @@ class Villager:
             del self.carries[item]
 
     def carrying(self):
-        return ", ".join(f"{n} {item}{'s' if n > 1 and not item.endswith('h') else ''}" for item, n in sorted(self.carries.items())) or "nothing"
+        return f"{self.coins} coin{'' if self.coins == 1 else 's'}; " + ", ".join(f"{n} {item}{'s' if n > 1 and not item.endswith('h') else ''}" for item, n in sorted(self.carries.items())) or "nothing"
 
 
 class World:
@@ -98,6 +105,7 @@ class World:
         self.minute = DAY_START                 # minutes since day 1, 00:00; the village starts at 06:00 on day 1
         self.villagers = {}                     # name -> Villager, in turn order
         self.stock = {k: v[0] for k, v in STOCK.items()}     # what else waits to be gathered
+        self.offers = {}                        # who a trade was just offered to -> {"from", "give", "want"}
         self.let_in = []                        # who the last opened door let in
         self.artworks = []                      # everything the villagers have made: {id, by, form, title, about, place, day}
         self.fire_until = 0                     # the campfire burns until this minute
@@ -135,6 +143,7 @@ class World:
             if v.asleep and (v.needs["energy"] >= WAKE_AT or (DAY_START <= self.clock < DAY_START + minutes)):
                 v.asleep = False
                 v.last["energy"] = self.minute
+                v.needs["fun"] = min(100.0, v.needs["fun"] + eco.COMFORT_FUN * min(5, len(v.furniture)))   # a furnished home is good to wake in
                 woke.append(v.name)
         if self.rng.random() < hours * 0.8:
             self.garden = min(12, self.garden + 1)
@@ -175,6 +184,16 @@ class World:
         else:
             tiles = STANDING[v.place]
         v.x, v.y = tiles[self.rng.randrange(len(tiles))]
+
+    def approach(self, v, o):
+        """v walks up to o: whoever speaks to someone, or does something toward them, stands next to them."""
+        if v.place != o.place or abs(v.x - o.x) + abs(v.y - o.y) == 1:
+            return
+        tiles = HOME_TILES[self.host(v) % len(HOME_TILES)] if v.place == "home" else STANDING.get(v.place, [])
+        taken = {(x.x, x.y) for x in self.villagers.values() if x is not v}
+        spots = sorted((abs(t[0] - o.x) + abs(t[1] - o.y), abs(t[0] - v.x) + abs(t[1] - v.y), t) for t in tiles if t not in taken)
+        if spots:
+            v.x, v.y = spots[0][2]
 
     def here(self, v, awake_only=False):
         """The other villagers at the same place. A home holds its owner and whoever it has let in; someone at a
@@ -223,7 +242,19 @@ class World:
         time, so no repeat): a tool the world has refused three times running is put away as well."""
         gone = {t for t, n in v.hidden.items() if n > 0}
         v.hidden = {t: n - 1 for t, n in v.hidden.items() if n > 1}
-        return [t for t in tools if t["function"]["name"] not in gone] if gone else tools
+        if v.name not in self.offers:
+            gone.add("accept")                  # only when a trade has just been offered
+        out = []
+        for t in tools:
+            f = t["function"]
+            if f["name"] in gone:
+                continue
+            if f["name"] == "move_to" and v.place in PLACES and not (v.place == "home" and v.home_of >= 0):
+                # the place where it already is is not on offer: a villager was seen calling move_to "home", at home, all morning
+                p = f["parameters"]["properties"]["place"]
+                t = {**t, "function": {**f, "parameters": {**f["parameters"], "properties": {"place": {**p, "enum": [x for x in p["enum"] if x != v.place]}}}}}
+            out.append(t)
+        return out
 
     def act(self, v, name, args):
         """Carries out one tool call for villager v. Returns (ok, the short factual result). `talk` is handled by the
@@ -232,6 +263,9 @@ class World:
             return False, f"You have done exactly that {REPEAT_LIMIT} times in a row. Nothing happened. Do something else."
         fn = getattr(self, "_" + name)
         ok, text = fn(v, **args)
+        v.idle = v.idle + 1 if name in ("look", "wait") else 0
+        if v.idle >= IDLE_LIMIT:
+            v.hidden["look"], v.hidden["wait"], v.idle = max(IDLE_HIDE, v.hidden.get("look", 0)), max(IDLE_HIDE, v.hidden.get("wait", 0)), 0
         if ok:
             self.log(name, v.name, text)
             v.failed.pop(name, None)
@@ -246,7 +280,7 @@ class World:
             return False, f"There is no place called {place}."
         if place == v.place and not (place == "home" and v.home_of >= 0):
             return False, f"You are already at the {place}." if place != "home" else "You are already at home."
-        v.place, v.home_of, v.knocking = place, -1, ""
+        v.place, v.home_of, v.knocking, v.arrived = place, -1, "", self.minute
         self.place_on_tile(v)
         others = self.here(v)
         seen = f" {', '.join(o.name for o in others)} {'is' if len(others) == 1 else 'are'} here." if others else " Nobody else is here."
@@ -264,7 +298,10 @@ class World:
                 "forest": f"There is wood ({k['wood']}), and there are berries ({k['berry']}) and mushrooms ({k['mushroom']}).",
                 "meadow": f"{k['flower']} flowers are in bloom." if k["flower"] else "Nothing is in bloom.",
                 "library": "It is quiet here.", "workshop": "It smells of wood shavings.",
+                "market": "The stall buys what you gather, cook and carve, and sells tools, pastimes, gifts and furniture.",
                 "campfire": "The fire is burning." if self.fire_until > self.minute else "The fire is out."}[v.place]
+        if v.place == "home" and self.host(v) == v.slot and v.furniture:
+            bits += " In your home: " + ", ".join(v.furniture) + "."
         things = [o for o, d in OBJECTS.items() if d["place"] == v.place]
         art, new = [a for a in self.artworks if a["place"] == v.place][-4:], []
         for a in art:
@@ -294,20 +331,23 @@ class World:
         if v.place == "garden":
             if not self.garden:
                 return False, "Nothing in the garden is ripe yet."
-            n = min(self.garden, 2)
+            n = min(self.garden, 4 if v.has("basket") else 2)
             self.garden -= n
             v.take("vegetable", n)
             return True, f"You picked {n} vegetable{'s' if n > 1 else ''}."
         if v.place == "pond":
-            if not self.pond or self.rng.random() < 0.3:
-                return False, "You fished for a while and caught nothing."
-            self.pond -= 1
-            v.take("fish")
-            return True, "You caught a fish."
+            if not self.pond or (self.rng.random() < 0.3 and not v.has("fishing rod")):
+                return False, "You fished for a while and caught nothing." + ("" if v.has("fishing rod") or not self.pond else " A fishing rod from the market never fails.")
+            n = min(self.pond, 2) if v.has("fishing rod") else 1
+            self.pond -= n
+            v.take("fish", n)
+            if v.has("fishing rod"):
+                v.needs["fun"] = min(100.0, v.needs["fun"] + 12)
+            return True, "You caught a fish." if n == 1 else f"You caught {n} fish with your fishing rod."
         if v.place == "orchard":
             if not self.stock["apple"]:
                 return False, "No apples are ripe yet."
-            n = min(self.stock["apple"], 2)
+            n = min(self.stock["apple"], 4 if v.has("basket") else 2)
             self.stock["apple"] -= n
             v.take("apple", n)
             return True, f"You picked {n} apple{'s' if n > 1 else ''}."
@@ -316,8 +356,11 @@ class World:
             if not have:
                 return False, "You searched the forest and found nothing."
             what = self.rng.choice(have)
-            self.stock[what] -= 1
-            v.take(what)
+            n = min(self.stock[what], 2 if v.has("basket") else 1)
+            self.stock[what] -= n
+            v.take(what, n)
+            if n > 1:
+                return True, f"You filled your basket: {n} {'pieces of wood' if what == 'wood' else what + ('ies' if what == 'berry' else 's')}.".replace("berryies", "berries")
             return True, "You collected a piece of wood." if what == "wood" else f"You found a {what}."
         if v.place == "meadow":
             if not self.stock["flower"]:
@@ -448,6 +491,8 @@ class World:
         if form not in ART:
             return False, f"You can make: {', '.join(ART)}."
         where, uses = ART[form]
+        if form == "painting" and v.has("paints") and v.place in PLACES and v.place != "home":
+            where = v.place                         # with paints of one's own a painting is made wherever one stands
         if v.place != where:
             return False, f"A {form} is made at the {where}." + (f" It takes a piece of {uses}." if uses else "")
         if uses and not v.has(uses):
@@ -460,7 +505,7 @@ class World:
         art = {"id": len(self.artworks) + 1, "by": v.name, "form": form, "title": title, "about": about, "place": where, "day": self.day,
                "minute": self.minute, "words": " ".join(str(words).split())[:500] if form in ("poem", "story", "song") else ""}
         self.artworks.append(art)
-        v.needs["fun"] = min(100.0, v.needs["fun"] + 30)
+        v.needs["fun"] = min(100.0, v.needs["fun"] + (45 if form == "painting" and v.has("paints") else 30))
         v.last["fun"] = self.minute
         return True, f'You made a {form}, "{title}", about {about}. It is on display at the {where}.'
 
@@ -468,12 +513,108 @@ class World:
         o = self.find(v, to)
         if o is None:
             return False, f"{to} is not here." + self._whom(v)
-        item = item.lower().rstrip("s") if item.lower().rstrip("s") in v.carries else item.lower()
+        what, n = eco.amount(item)
+        if what == "coins":
+            if n < 1 or v.coins < n:
+                return False, f"You do not have {n} coins. You have {v.coins}."
+            v.coins -= n
+            o.coins += n
+            return True, f"You gave {o.name} {n} coin{'' if n == 1 else 's'}."
+        item = what.rstrip("s") if what.rstrip("s") in v.carries else what
         if not v.has(item):
             return False, f"You do not carry any {item}. You carry: {v.carrying()}."
         v.drop(item)
         o.take(item)
+        if item in eco.GIFTS or item in ("flower", "toy", "note"):
+            o.needs["fun"] = min(100.0, o.needs["fun"] + eco.GIFT_FUN)
+        if f"gift for {o.name}" in v.wants and item in eco.GIFTS:
+            v.wants.remove(f"gift for {o.name}")
+            v.needs["fun"] = min(100.0, v.needs["fun"] + eco.WANT_FUN)
         return True, f"You gave {o.name} a {item}."
+
+    # ---------- money ----------
+    def _work(self, v):
+        if v.place not in eco.WORKPLACES:
+            return False, f"There is work at: {', '.join(eco.WORKPLACES)}."
+        if v.needs["energy"] < 15:
+            return False, "You are too tired to work."
+        v.needs["energy"] = max(0.0, v.needs["energy"] - eco.WORK_ENERGY)
+        v.coins += eco.WAGE
+        self.place_on_tile(v)
+        return True, f"You {eco.WORKPLACES[v.place]} and earned {eco.WAGE} coins. You have {v.coins} coins."
+
+    def _sell(self, v, item):
+        if v.place != "market":
+            return False, "Things are sold at the market."
+        item = str(item).strip().lower()
+        item = item.rstrip("s") if item.rstrip("s") in eco.SELL else item
+        if item not in eco.SELL:
+            return False, f"The market buys: {', '.join(eco.SELL)}."
+        if not v.has(item):
+            return False, f"You do not carry any {item}. You carry: {v.carrying()}."
+        n = v.carries[item]                       # all of them at once: one turn at the stall
+        v.drop(item, n)
+        v.coins += n * eco.SELL[item]
+        return True, f"You sold {n} {item}{'s' if n > 1 and not item.endswith('h') else ''} for {n * eco.SELL[item]} coins. You have {v.coins} coins."
+
+    def _buy(self, v, item):
+        if v.place != "market":
+            return False, "Things are bought at the market."
+        item = str(item).strip().lower()
+        if item not in eco.GOODS:
+            return False, f"The market sells: {eco.catalogue()}."
+        price, kind, what = eco.GOODS[item]
+        if v.coins < price:
+            return False, f"A {item} costs {price} coins. You have {v.coins}. Coins are earned by selling things here, by working, and for works of art."
+        if kind in ("tool", "furniture") and (v.has(item) or item in v.furniture):
+            return False, f"You already have a {item}."
+        v.coins -= price
+        v.take(item)
+        wanted = item in v.wants
+        if wanted:
+            v.wants.remove(item)
+            v.needs["fun"] = min(100.0, v.needs["fun"] + eco.WANT_FUN)
+        return True, f"You bought a {item} for {price} coins ({what}). You have {v.coins} coins left." + (" You had wanted one." if wanted else "")
+
+    def _has(self, x, what, n):
+        return x.coins >= n if what == "coins" else (n == 0 or x.has(what))
+
+    def _move(self, a, b, what, n):
+        if what == "coins":
+            a.coins -= n
+            b.coins += n
+        elif n:
+            a.drop(what)
+            b.take(what)
+
+    def _trade(self, v, to, give, want):
+        o = self.find(v, to)
+        if o is None:
+            return False, f"{to} is not here." + self._whom(v)
+        if o.asleep:
+            return False, f"{o.name} is asleep."
+        (g, gn), (w, wn) = eco.amount(give), eco.amount(want)
+        if not gn and not wn:
+            return False, "A trade needs something to give or something wanted."
+        if not self._has(v, g, gn):
+            return False, f"You do not have {give}. You carry: {v.carrying()}."
+        say = lambda what, n: "nothing" if not n else f"{n} coin{'' if n == 1 else 's'}" if what == "coins" else f"a {what}"   # noqa: E731
+        self.offers[o.name] = {"from": v.name, "give": (g, gn), "want": (w, wn), "text": f"{say(g, gn)} for {say(w, wn)}"}
+        return True, f"You offered {o.name} {say(g, gn)} for {say(w, wn)}."
+
+    def _accept(self, v):
+        offer = self.offers.pop(v.name, None)
+        o = self.villagers.get(offer["from"]) if offer else None
+        if o is None or o.place != v.place:
+            return False, "Nobody has just offered you a trade."
+        (g, gn), (w, wn) = offer["give"], offer["want"]
+        if not self._has(v, w, wn):
+            return False, f"You do not have what {o.name} asked for. You carry: {v.carrying()}."
+        if not self._has(o, g, gn):
+            return False, f"{o.name} no longer has it."
+        self._move(o, v, g, gn)
+        self._move(v, o, w, wn)
+        return True, f"You accepted: {o.name} gave you {offer['text'].split(' for ')[0]} and you gave {offer['text'].split(' for ')[1]}."
 
     def _propose_family(self, v, to):
         o = self.find(v, to)
@@ -487,6 +628,59 @@ class World:
         if name.startswith("the "):
             name = name[4:]
         here = [o for o, d in OBJECTS.items() if d["place"] == v.place]
+
+        def gain(need, by):
+            v.needs[need] = min(100.0, v.needs[need] + by)
+            v.last[need] = self.minute
+        at_own = v.place == "home" and self.host(v) == v.slot
+        if name in v.furniture and name not in OBJECTS:
+            if not at_own:
+                return False, f"Your {name} is at home."
+            if name == "armchair":
+                gain("energy", 12)
+                return True, f"You sat in your armchair. Energy is now {v.needs['energy']:.0f}."
+            gain("fun", 14 if name == "fish tank" else 8)
+            return True, f"You {'watched the fish in your fish tank' if name == 'fish tank' else 'spent a while with your ' + name}. Fun is now {v.needs['fun']:.0f}."
+        if name in eco.GOODS and name not in OBJECTS:
+            if not v.has(name):
+                return False, f"You do not have a {name}. The market sells one for {eco.GOODS[name][0]} coins."
+            kind, others = eco.GOODS[name][1], self.here(v, awake_only=True)
+            if kind == "furniture":
+                if not at_own:
+                    return False, f"Furniture is put in your own home: carry the {name} there and use it."
+                v.drop(name)
+                v.furniture.append(name)
+                gain("fun", 15)
+                return True, f"You put the {name} in your home. In your home now: {', '.join(v.furniture)}."
+            if name == "flute":
+                gain("fun", 24)
+                for o in others:
+                    o.needs["fun"] = min(100.0, o.needs["fun"] + 10)
+                return True, f"You played your flute{' for ' + ', '.join(o.name for o in others) if others else ''}. Fun is now {v.needs['fun']:.0f}."
+            if name == "kite":
+                if v.place in ("home", "kitchen", "library", "workshop", "doorstep"):
+                    return False, "A kite is flown outdoors."
+                gain("fun", 30)
+                return True, f"You flew your kite. Fun is now {v.needs['fun']:.0f}."
+            if name == "book":
+                gain("fun", 22)
+                return True, f"You read your book. Fun is now {v.needs['fun']:.0f}."
+            if name == "soap":
+                if not at_own:
+                    return False, "Soap is for washing at home."
+                v.drop(name)
+                gain("hygiene", 100)
+                return True, "You washed at home with soap. Hygiene is now 100."
+            if name == "tea":
+                v.drop(name)
+                gain("energy", 15)
+                return True, f"You drank the tea. Energy is now {v.needs['energy']:.0f}."
+            if name == "seeds":
+                if v.place != "garden":
+                    return False, "Seeds are sown in the garden."
+                v.drop(name)
+                self.garden = min(12, self.garden + 3)
+                return True, "You sowed the seeds. More vegetables are coming up."
         if name not in OBJECTS or OBJECTS[name]["place"] != v.place:
             return False, f"There is no {name} here." + (f" Here you can use: {', '.join(here)}." if here else " There is nothing to use here.")
         self.place_on_tile(v, near=name)

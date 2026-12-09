@@ -1118,4 +1118,21 @@ request of the person running it:
   world-card rows at once, the GPU's memory overflowed into system memory and the village crawled. An update now
   runs at most three of a villager's own turns, four rows at a time.
 
+- **Money.** Coins are earned by selling what was gathered, cooked or carved at the market, by a turn of work
+  (`work`), and for works of art by how well they came out. The market (a fourteenth place) sells tools for a pastime
+  (a fishing rod: fishing never fails and catches two; a basket: twice as much gathered; paints), pastimes (flute,
+  kite, book), things used once (soap, tea, seeds), gifts, and eight pieces of furniture, which stand in the buyer's
+  home once used there. Villagers trade with each other (`trade`, answered at once with `accept` or anything else)
+  and give items or coins. Once a day a villager comes to want something from the market, or to give a friend a
+  gift; getting it restores fun. Twenty-three tools. Prices and effects: `village/world/economy.py`.
+- **How much is said goes by what two villagers are to each other.** A line is cut to whole sentences within 18
+  words between villagers on bad terms, 40 for those who have just met, 80, 130 and 220 as they come to know and
+  like each other; a conversation runs 4, 6, 8, 10 or 12 lines. The card names what each villager present is to
+  the reader and states the rule as a fact of the world.
+- **Moving about.** Whoever speaks to someone or does something toward them walks up to them; after looking,
+  waiting, eating, working, gathering or playing a villager stands somewhere else in its place. The place a
+  villager is at is no longer on offer in `move_to` (one villager had called `move_to home`, at home, all morning);
+  looking or waiting three turns running puts both away for five turns; the card says how long the villager has
+  been where it is.
+
 Not measured yet: whether lessons move the personality readout in the direction they name over several village days.

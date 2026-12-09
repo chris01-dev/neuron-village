@@ -1,6 +1,7 @@
-"""The eighteen village tools as JSON-schema function definitions (the OpenAI "function" form that every species' chat
+"""The twenty-three village tools as JSON-schema function definitions (the OpenAI "function" form that every species' chat
 template accepts through `tools=`). Descriptions are factual and say nothing about how a villager should behave."""
 
+from .economy import GOODS, SELL, USABLE, catalogue
 from .layout import OBJECTS, PLACES  # noqa: F401
 
 
@@ -27,8 +28,19 @@ TOOLS = [
     _tool("play", "Play at the playground, the pond or the meadow. Restores fun."),
     _tool("use", "Use a thing at the place where you are: the bench, notice board or lute in the plaza, the swing or ball at the "
                  "playground, the bookshelf or desk in the library, the workbench in the workshop, the fire at the campfire, the "
-                 "hammock in the meadow, the stove in the kitchen.",
-          {"object": {"type": "string", "enum": sorted(OBJECTS), "description": "What to use."}}, ["object"]),
+                 "hammock in the meadow, the stove in the kitchen. Or use something you carry: a flute, kite, book, soap, tea or seeds; "
+                 "furniture you carry is put in your home by using it there, and an armchair or fish tank at home can be used.",
+          {"object": {"type": "string", "enum": sorted(OBJECTS) + USABLE, "description": "What to use."}}, ["object"]),
+    _tool("work", "Do a turn of work where you are (garden, orchard, kitchen, workshop, library or market). Pays coins, costs energy."),
+    _tool("sell", "Sell one item you carry at the market, for coins: " + ", ".join(f"{k} {p}" for k, p in SELL.items()) + ".",
+          {"item": {"type": "string", "enum": sorted(SELL), "description": "What to sell."}}, ["item"]),
+    _tool("buy", "Buy one thing at the market, for coins: " + catalogue() + ".",
+          {"item": {"type": "string", "enum": list(GOODS), "description": "What to buy."}}, ["item"]),
+    _tool("trade", "Offer a villager at the same place a trade: something of yours for something of theirs. Each side is an item "
+                   "or a number of coins. They can accept or not.",
+          {"to": _who, "give": {"type": "string", "description": 'What you give: an item you carry, or coins, such as "3 coins".'},
+           "want": {"type": "string", "description": 'What you want for it: an item they carry, or coins, such as "3 coins".'}}, ["to", "give", "want"]),
+    _tool("accept", "Accept the trade that was just offered to you."),
     _tool("talk", "Say something to a villager at the same place.",
           {"to": _who, "text": {"type": "string", "description": "What you say."}}, ["to", "text"]),
     _tool("interact", "Do something toward a villager at the same place.",
@@ -46,7 +58,8 @@ TOOLS = [
            "title": {"type": "string", "description": "Its title."},
            "about": {"type": "string", "description": "What it shows or tells, in a sentence."},
            "words": {"type": "string", "description": "For a poem, story or song: its words."}}, ["form", "title", "about"]),
-    _tool("give", "Give one item you carry to a villager at the same place.", {"to": _who, "item": _item}, ["to", "item"]),
+    _tool("give", "Give one item you carry, or coins, to a villager at the same place.",
+          {"to": _who, "item": {"type": "string", "description": 'Name of an item you carry, or coins, such as "3 coins".'}}, ["to", "item"]),
     _tool("propose_family", "Propose starting a family with a villager at the same place.", {"to": _who}, ["to"]),
     _tool("wait", "Do nothing this turn."),
 ]

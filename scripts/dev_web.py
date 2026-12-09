@@ -38,6 +38,25 @@ def policy(world, name, rng):
             return ("gather", {}) if v.place in ("garden", "pond") else ("move_to", {"place": rng.choice(["garden", "pond"])})
         if v.place == "home" and world.host(v) == v.slot and any(o.knocking == name for o in world.villagers.values()):
             return ("open_door", {}) if rng.random() < 0.7 else ("wait", {})
+        from village.world import economy as eco
+        if v.name in world.offers:
+            return "accept", {}
+        put = [f for f in eco.FURNITURE if v.has(f)]
+        if put:
+            return ("use", {"object": put[0]}) if v.place == "home" else ("move_to", {"place": "home"})
+        if v.place == "market":
+            sell = [i for i in v.carries if i in eco.SELL]
+            if sell:
+                return "sell", {"item": sell[0]}
+            can = [g for g, (p, k, _) in eco.GOODS.items() if p <= v.coins and not v.has(g) and g not in v.furniture]
+            if can and rng.random() < 0.7:
+                return "buy", {"item": rng.choice(can)}
+        if v.place in eco.WORKPLACES and rng.random() < 0.25:
+            return "work", {}
+        if v.coins >= 10 and rng.random() < 0.3 and v.place != "market":
+            return "move_to", {"place": "market"}
+        if here and v.carries and rng.random() < 0.15:
+            return "trade", {"to": rng.choice(here).name, "give": next(iter(v.carries)), "want": "2 coins"}
         if here and rng.random() < 0.3:
             return "interact", {"to": rng.choice(here).name, "action": rng.choice(["wave", "hug", "push", "tease", "dance", "comfort", "glare", "apologize"])}
         if here and rng.random() < 0.45:

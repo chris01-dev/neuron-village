@@ -35,9 +35,9 @@ def test_adapter_fields():
         assert callable(fam.site)
 
 
-def test_eighteen_tools():
-    assert TOOL_NAMES == ["move_to", "look", "eat", "gather", "cook", "sleep", "wash", "play", "use", "talk", "interact", "invite",
-                          "knock", "open_door", "make_art", "give", "propose_family", "wait"]
+def test_twenty_three_tools():
+    assert TOOL_NAMES == ["move_to", "look", "eat", "gather", "cook", "sleep", "wash", "play", "use", "work", "sell", "buy", "trade", "accept",
+                          "talk", "interact", "invite", "knock", "open_door", "make_art", "give", "propose_family", "wait"]
     assert TOOLS[0]["function"]["parameters"]["properties"]["place"]["enum"] == PLACES
 
 

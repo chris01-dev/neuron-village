@@ -35,7 +35,7 @@ export function paintGround(map) {
   const kind = (i, j) => {
     if (water.has(key(i, j))) return "water";
     if (roomAt(i, j)) return "room";
-    for (const [name, rect] of Object.entries(map.open)) if (name !== "well" && name !== "pond" && inRect(rect, i, j)) return name;
+    for (const [name, rect] of Object.entries(map.open)) if (name !== "well" && name !== "pond" && inRect(rect, i, j)) return name === "market" ? "path" : name;
     return paths.has(key(i, j)) ? "path" : "grass";
   };
   // ground, tile by tile
@@ -104,6 +104,7 @@ export function paintGround(map) {
   return c;
 }
 
+import { furniture, FURN_SPOT, stall } from "/static/items.js?v=8";
 // ---------- sprites for things ----------
 const cache = {};
 function made(name, w, h, paint) {
@@ -146,6 +147,13 @@ export function things(map, state, now) {
   for (const [name, o] of Object.entries(map.objects)) {
     if (name === "fire") { put(THING.logs(), o.tile[0], o.tile[1]); continue; }
     put(THING[name](), o.tile[0], o.tile[1], ...size[name]);
+  }
+  if (map.stall) put(stall(), map.stall[0][0], map.stall[0][1], 0, -24);
+  // what each villager has put in its home
+  for (const v of state.villagers) {
+    const home = map.homes[v.slot % map.homes.length];
+    for (const f of v.furniture || []) { const s = FURN_SPOT[f]; if (!s) continue;
+      out.push({ img: furniture(f), x: (home[0] + s[0]) * T, y: (home[1] + s[1]) * T + s[2], base: s[3] ? (home[1] + s[1]) * T - 20 : (home[1] + s[1] + 1) * T }); }
   }
   // what the villagers have made, on display where it was made: the newest in each place
   const spots = { workshop: [[44, 4], [45, 4], [45, 6], [42, 7], [44, 7]], library: [[35, 3], [36, 3], [33, 6], [37, 6], [35, 6]], plaza: [[26, 18], [25, 18], [24, 18], [23, 18]] };

@@ -8,7 +8,7 @@ import pytest
 from village.memory.store import Memory
 from village.world import card
 from village.world.agents import Scripted
-from village.world.sim import COOLDOWN, MAX_LINES, Village, new_world
+from village.world.sim import COOLDOWN, DEPTH, MAX_LINES, Village, new_world, trim  # noqa: F401
 from village.world.state import REPEAT_LIMIT, World
 from village.world.tools import TOOLS
 
@@ -131,8 +131,8 @@ def test_a_conversation_is_a_bounded_exchange_then_cools_down():
     v.listeners.append(events.append)
     v.step()
     talk = [e for e in events if e["kind"] == "interaction"]
-    assert len(talk) == 1 and talk[0]["type"] == "conversation" and len(talk[0]["transcript"]) == MAX_LINES
-    assert [w for w, _ in talk[0]["transcript"]] == ["Ada", "Bo"] * (MAX_LINES // 2)
+    assert len(talk) == 1 and talk[0]["type"] == "conversation" and len(talk[0]["transcript"]) == DEPTH[1][1]     # they have only just met
+    assert [w for w, _ in talk[0]["transcript"]] == ["Ada", "Bo"] * (DEPTH[1][1] // 2)
     assert 'Bo said to you' in v.memory.recent("Ada")[-1][1] or 'You said to Bo' in v.memory.recent("Ada")[-1][1]
     rec = v.step()                                              # Bo's own turn: too soon to start again
     assert not rec["ok"] and "short while ago" in rec["result"]
@@ -258,7 +258,7 @@ def test_a_looped_on_tool_is_put_away_for_a_while():
         assert "look" in names()
         w.act(v, "look", {})
     first = names()
-    assert "look" not in first and "wait" in first              # looked three times in a row: not offered now
+    assert "look" not in first and "wait" not in first          # looked three times in a row: not offered now, and neither is waiting
     for _ in range(7):
         assert "look" not in names()
     assert "look" in names()                                    # ... and back after eight turns
@@ -438,3 +438,93 @@ def test_memory_can_be_read_by_one_thread_while_another_writes():
         m.meet("Ada", "Bo", i, 0.1, 0.01)
     t.join()
     assert not errors and m.count("Ada") == 400
+
+
+# ---------- money ----------
+def test_coins_are_earned_and_spent_at_the_market():
+    v = village({"Ada": wait})
+    w, ada = v.world, v.world.villagers["Ada"]
+    ada.place, ada.coins = "garden", 0
+    assert w.act(ada, "work", {})[0] and ada.coins == 3
+    ada.take("fish", 3)
+    assert not w.act(ada, "sell", {"item": "fish"})[0]              # only at the market
+    ada.place = "market"
+    ok, text = w.act(ada, "sell", {"item": "fish"})
+    assert ok and ada.coins == 12 and not ada.has("fish") and "9 coins" in text
+    assert not w.act(ada, "buy", {"item": "armchair"})[0]           # 14 coins: two short
+    ada.wants = ["fishing rod"]
+    fun = ada.needs["fun"] = 40.0
+    ok, text = w.act(ada, "buy", {"item": "fishing rod"})
+    assert ok and ada.coins == 0 and ada.has("fishing rod") and ada.wants == [] and ada.needs["fun"] > fun and "wanted" in text
+    ada.place, w.pond = "pond", 5
+    assert w.act(ada, "gather", {}) == (True, "You caught 2 fish with your fishing rod.")
+
+
+def test_furniture_goes_into_ones_own_home_and_can_be_used_there():
+    v = village({"Ada": wait})
+    w, ada = v.world, v.world.villagers["Ada"]
+    ada.place, ada.coins = "market", 30
+    assert w.act(ada, "buy", {"item": "armchair"})[0] and w.act(ada, "buy", {"item": "rug"})[0]
+    assert not w.act(ada, "use", {"object": "armchair"})[0]         # not at home yet
+    ada.place = "home"
+    assert w.act(ada, "use", {"object": "armchair"})[0] and w.act(ada, "use", {"object": "rug"})[0]
+    assert ada.furniture == ["armchair", "rug"] and not ada.has("rug")
+    ada.needs["energy"] = 50.0
+    assert w.act(ada, "use", {"object": "armchair"}) == (True, "You sat in your armchair. Energy is now 62.")
+    assert "In your home: armchair, rug." in card.fields(w, v.memory, ada)["around"]
+    v2 = village({"Ada": wait})
+    v2.restore(json.loads(json.dumps(v.state())))
+    assert v2.world.villagers["Ada"].furniture == ["armchair", "rug"] and v2.world.villagers["Ada"].coins == 6
+
+
+def test_a_trade_is_offered_and_accepted_or_not():
+    v, events = together({"Ada": lambda m: ("trade", {"to": "Bo", "give": "fish", "want": "3 coins"}),
+                          "Bo": lambda m: ("accept", {}) if "offered you" in m[1]["content"] else ("wait", {})})
+    ada, bo = v.world.villagers["Ada"], v.world.villagers["Bo"]
+    ada.take("fish")
+    assert "accept" not in [t["function"]["name"] for t in v.world.offered(bo, TOOLS)]      # nothing on offer yet
+    v.turn("Ada")
+    assert bo.has("fish") and not ada.has("fish") and (ada.coins, bo.coins) == (11, 5)
+    one = [e for e in events if e["kind"] == "interaction"][0]
+    assert one["type"] == "trade" and one["transcript"] == [["Ada", "offers Bo a fish for 3 coins", "act"], ["Bo", "accepts", "act"]]
+    assert v.world.offers == {} and abs(ada.x - bo.x) + abs(ada.y - bo.y) == 1             # and they stand next to each other
+    v.minds["Bo"].policy = lambda m: ("wait", {})
+    ada.take("fish")
+    v.turn("Ada")
+    assert ada.has("fish") and "Bo did not take your offer." in [t for _, t in v.memory.recent("Ada")]
+    assert v.world.act(ada, "give", {"to": "Bo", "item": "2 coins"})[0] and (ada.coins, bo.coins) == (9, 7)
+
+
+# ---------- how much is said goes by what they are to each other ----------
+def test_a_line_is_cut_to_whole_sentences_by_how_well_they_get_on():
+    long = "I have been thinking about the pond all morning. " * 12
+    assert trim("Hello there.", 18) == "Hello there." and len(trim(long, 18).split()) == 18 and trim(long, 18).endswith("morning.") and len(trim(long, 10).split()) == 9
+    assert len(trim("word " * 60, 18).split()) == 18
+    varied = " ".join(f"Then on day {i} I walked to the {p} and found {i + 2} {t} there." for i, (p, t) in enumerate(
+        [("pond", "fish"), ("garden", "carrots"), ("forest", "mushrooms"), ("orchard", "apples"), ("meadow", "flowers"), ("well", "stones")]))
+    v, events = together({"Ada": lambda m: ("talk", {"to": "Bo", "text": varied}), "Bo": wait})
+    assert v.level("Ada", "Bo") == 1
+    v.turn("Ada")
+    said = [e for e in events if e["kind"] == "turn" and e["tool"] == "talk"][0]["args"]["text"]
+    assert len(said.split()) <= DEPTH[1][0]
+    for _ in range(8):
+        v.memory.meet("Ada", "Bo", 10, -0.5, -0.1)
+        v.memory.meet("Bo", "Ada", 10, 0.5, 0.1)
+    assert v.level("Ada", "Bo") == 0 and "Bo (a rival)" in card.fields(v.world, v.memory, v.world.villagers["Ada"])["others"]
+    for _ in range(16):
+        v.memory.meet("Ada", "Bo", 10, 0.5, 0.1)
+    assert v.level("Ada", "Bo") == 4                                 # both close friends now
+
+
+def test_nobody_is_offered_the_place_where_it_is_and_idling_ends():
+    v = village({"Ada": wait})
+    w, ada = v.world, v.world.villagers["Ada"]
+    places = lambda: next(t for t in w.offered(ada, TOOLS) if t["function"]["name"] == "move_to")["function"]["parameters"]["properties"]["place"]["enum"]  # noqa: E731
+    assert "home" not in places() and "market" in places()
+    w.act(ada, "move_to", {"place": "plaza"})
+    assert "plaza" not in places() and "home" in places()
+    w.minute += 180
+    assert "You have been at the plaza for 3 hours." in card.fields(w, v.memory, ada)["around"]
+    for tool in ("look", "wait", "look"):
+        w.act(ada, tool, {})
+    assert not {"look", "wait"} & {t["function"]["name"] for t in w.offered(ada, TOOLS)}

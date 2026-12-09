@@ -20,10 +20,11 @@ BUILDINGS = {"kitchen": (22, 2, 8, 6), "library": (32, 2, 7, 6), "workshop": (41
 HOMES = [(2, 2, 5, 5), (8, 2, 5, 5), (14, 2, 5, 5), (2, 25, 5, 5), (8, 25, 5, 5), (14, 25, 5, 5)]
 OPEN = {"garden": (2, 10, 9, 6), "orchard": (2, 18, 9, 5), "campfire": (13, 17, 4, 4), "plaza": (18, 12, 12, 8),
         "well": (23, 15, 2, 2), "playground": (33, 11, 8, 6), "meadow": (33, 19, 8, 5), "pond": (20, 23, 10, 7),
-        "forest": (36, 25, 11, 6)}
+        "forest": (36, 25, 11, 6), "market": (12, 10, 5, 5)}
+STALL = [(13, 10), (14, 10), (15, 10)]          # the market's stall: three tiles along the top of the market
 AREAS = {**BUILDINGS, **OPEN}
 PLACES = ["home", "kitchen", "library", "workshop", "garden", "orchard", "forest", "meadow", "well", "plaza", "playground",
-          "pond", "campfire"]
+          "pond", "campfire", "market"]
 
 # What can be used, and where it stands (the tile is solid unless the object is walked onto, like the hammock).
 OBJECTS = {
@@ -96,7 +97,7 @@ def _build():
         walls |= _walls(r)
     water = _water()
     solid = walls | water | {(i, j) for i in range(23, 25) for j in range(15, 17)}          # the well itself
-    solid |= {o["tile"] for o in OBJECTS.values() if o["solid"]}
+    solid |= {o["tile"] for o in OBJECTS.values() if o["solid"]} | set(STALL)
     # furniture that is not used through `use`: a bed in every home (top left corner of the room)
     beds = [(x + 1, y + 1) for x, y, _, _ in HOMES]
     # trees: rows in the orchard, a thicket in the forest (both leave room to walk), and scattered ones on open grass
@@ -108,7 +109,7 @@ def _build():
     hub = (24, 18)
     ends = [door(r) for r in list(BUILDINGS.values()) + HOMES]
     ends = [(x, y + 1) for x, y in ends]                      # the tile in front of the door
-    ends += [(11, 13), (11, 20), (15, 21), (33, 14), (33, 21), (24, 22), (36, 27), (25, 17)]
+    ends += [(11, 13), (11, 20), (15, 21), (33, 14), (33, 21), (24, 22), (36, 27), (25, 17), (16, 13)]
     paths = set()
     for e in ends:
         paths |= set(_bfs(e, hub, solid))
@@ -160,4 +161,5 @@ def as_json():
             "doors": {**{k: door(r) for k, r in BUILDINGS.items()}, "homes": [door(r) for r in HOMES]},
             "solid": rows, "walls": sorted(WALLS), "water": sorted(WATER), "paths": sorted(PATHS), "trees": sorted(TREES),
             "orchard": sorted(ORCHARD_TREES), "forest": sorted(FOREST_TREES), "beds": BEDS,
+            "stall": STALL,
             "objects": {k: {"place": o["place"], "tile": o["tile"]} for k, o in OBJECTS.items()}}

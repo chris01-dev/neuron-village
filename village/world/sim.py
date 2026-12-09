@@ -22,13 +22,32 @@ from difflib import SequenceMatcher
 
 from ..steering.health import D4_MIN, d4
 from . import card
+from . import economy as eco
 from .state import GESTURES, NEEDS, World
 from .toolcall import ToolParseError, parse
 from .tools import TOOLS
 
 SAME_LINE, SAID_KEPT = 0.8, 5   # a line this similar to one of the speaker's last five is asked for again: a villager was
                                 # seen answering three different questions with the same apology, word for word
-MAX_LINES = 12           # lines in one conversation, both speakers together
+MAX_LINES = 12           # lines in one conversation, both speakers together (the most: see DEPTH)
+# How much two villagers say to each other grows with what they are to each other: level -> (words in one line, lines in
+# one conversation). 0 on bad terms, 1 barely met, 2 know each other well, 3 friends, 4 close friends.
+DEPTH = {0: (18, 4), 1: (40, 6), 2: (80, 8), 3: (130, 10), 4: (220, MAX_LINES)}
+STROLL = ("look", "wait", "eat", "work", "gather", "play")     # after these a villager has moved about its place
+
+
+def trim(text, words):
+    """A line cut to whole sentences within a number of words (the first sentence is cut short if it alone is longer)."""
+    if len(text.split()) <= words:
+        return text
+    out = []
+    for part in __import__("re").findall(r"[^.!?]+[.!?]+[\"')\]]*|[^.!?]+$", text):
+        if len(" ".join(out + [part]).split()) > words:
+            break
+        out.append(part.strip())
+    if out:
+        return " ".join(out)
+    return " ".join(text.split()[:words]).rstrip(",;:") + "."
 COOLDOWN = 20            # minutes before the same two villagers can start another conversation
 LINE_MINUTES = 2         # game time one line of conversation takes
 RETRIES = 2              # malformed tool call: retry this often, then wait
@@ -37,7 +56,8 @@ SOCIAL_PER_LINE = 7.0
 DID = {"move_to": "walks away to the {place}", "look": "looks around", "wait": "does nothing", "eat": "eats", "gather": "gathers",
        "cook": "cooks", "sleep": "goes to sleep", "wash": "washes", "play": "plays", "use": "uses the {object}", "give": "gives {to} a {item}",
        "knock": "goes to knock on {on}'s door", "open_door": "opens the door", "make_art": "starts on a {form}",
-       "invite": "asks {to} to come to the {place}", "propose_family": "proposes a family to {to}"}
+       "invite": "asks {to} to come to the {place}", "propose_family": "proposes a family to {to}", "work": "goes back to work",
+       "sell": "sells some {item}", "buy": "buys a {item}", "trade": "offers {to} {give} for {want}", "accept": "accepts the trade"}
 
 
 def did(rec):
@@ -70,6 +90,7 @@ class Village:
         self.log_path = log_path
         self.paused = False
         self._capture = None
+        self._want_day = {}          # villager -> the day its wants were last looked at
         self._knocks = {}            # who knocked -> that turn, for when the door opens
         self.status = ""             # what the village is busy with besides turns (shown in the top bar)
         if log_path:
@@ -94,6 +115,34 @@ class Village:
         v = self.world.villagers[name]
         self.memory.add(name, self.world.minute, text, place=v.place, who=who, valence=valence, importance=importance)
 
+    # ---------- what they are to each other ----------
+    def level(self, a, b):
+        """How far a and b have come with each other, 0 to 4, by the one who feels less for the other."""
+        def one(x, y):
+            r = self.memory.relationship(x, y)
+            if r is None:
+                return 1
+            k = card.bond(r)
+            return {"a close friend": 4, "a friend": 3, "someone you know well": 2, "someone you have met": 1}.get(k, 0)
+        return min(one(a, b), one(b, a))
+
+    def wants(self, v):
+        """Once a day a villager comes to want something: a thing from the market it does not have, or, when it has
+        a friend, to give that friend a gift."""
+        if self._want_day.get(v.name) == self.world.day:
+            return
+        self._want_day[v.name] = self.world.day
+        if len(v.wants) >= eco.MAX_WANTS:
+            return
+        friends = [o for o, r in self.memory.relationships(v.name).items() if r["affinity"] >= 0.25 and o in self.world.villagers
+                   and not self.world.villagers[o].retired and f"gift for {o}" not in v.wants]
+        if friends and self.rng.random() < 0.5:
+            v.wants.append("gift for " + self.rng.choice(friends))
+            return
+        free = [g for g, (_, kind, _) in eco.GOODS.items() if kind not in ("once", "food", "gift") and not v.has(g) and g not in v.furniture and g not in v.wants]
+        if free:
+            v.wants.append(self.rng.choice(free))
+
     # ---------- one turn ----------
     def ask(self, name, note=""):
         """One reply from a villager: the card, the raw output, the parsed call. A malformed call is asked again with
@@ -112,6 +161,8 @@ class Village:
                 if call[0] == "talk" and any(SequenceMatcher(None, call[1]["text"].lower(), old.lower()).ratio() >= SAME_LINE
                                              for old in self.said.get(name, ())):
                     raise ToolParseError("You have already said that. Say something new, or do something else.")
+                if call[0] == "talk" and self.world.by_name(call[1]["to"]) is not None:
+                    call[1]["text"] = trim(call[1]["text"], DEPTH[self.level(name, self.world.by_name(call[1]["to"]).name)][0])
                 last = getattr(mind, "last", None)
                 tries.append({"messages": msgs, "raw": raw})
                 self._capture = {"messages": msgs, "raw": raw, "ids": last["ids"] if last else None, "tools": tools}
@@ -125,10 +176,16 @@ class Village:
     def turn(self, name, note="", in_conversation=None):
         """A villager's whole turn. Returns the event record."""
         w, v = self.world, self.world.villagers[name]
+        self.wants(v)
         call, tries, secs = self.ask(name, note)
         tool, args = call
         capture = self._capture     # this turn as the model saw and wrote it, for the experience system
         ok, result = w.act(v, tool, args)
+        toward = w.by_name(args.get("to")) if ok and args.get("to") else None
+        if toward is not None:
+            w.approach(v, toward)        # whoever speaks to someone or does something toward them walks up to them
+        elif ok and tool in STROLL and not v.asleep and v.place in card.PLACES:
+            w.place_on_tile(v)           # and nobody stands rooted to one tile all day
         self.turns += 1
         rec = {"name": name, "tool": tool, "args": args, "ok": ok, "result": result, "tries": tries, "seconds": round(secs, 2),
                "place": v.place, "fallback": len(tries) > RETRIES and "error" in tries[-1], "_capture": capture}
@@ -170,7 +227,7 @@ class Village:
                 self.emit("interaction", type="visit", participants=[g, name], place="home",
                           transcript=[[g, f"knocks on {name}'s door", "act"], [name, f"opens the door and lets {g} in", "act"]],
                           _captures=[(g, self._knocks.pop(g, None)), (name, capture)])
-        if tool in ("interact", "invite", "knock") and ok:
+        if tool in ("interact", "invite", "knock", "trade") and ok:
             self.toward(rec, in_conversation)
         return rec
 
@@ -186,6 +243,11 @@ class Village:
         if tool == "interact":
             first, kind = [name, GESTURES[a["action"]][2].format(o=o.name), "act"], "gesture"
             told, note = GESTURES[a["action"]][1].format(v=name), GESTURES[a["action"]][1].format(v=name)
+        elif tool == "trade":
+            offer = w.offers.get(o.name, {}).get("text", "a trade")
+            first, kind = [name, f"offers {o.name} {offer}", "act"], "trade"
+            told = f"{name} offered you {offer}."
+            note = told + " Call accept to take it."
         elif tool == "invite":
             first, kind = [name, f"asks {o.name} to come to the {a['place']} together", "act"], "invitation"
             told = note = f"{name} asked you to come to the {a['place']} together."
@@ -196,11 +258,14 @@ class Village:
         self.remember(o.name, told, who=name, importance=0.5)
         place = rec["place"]
         if in_conversation is not None:      # itself an answer: it is already part of the interaction it answers
+            w.offers.pop(o.name, None)
             return
         if o.asleep or o.name not in self.minds:
+            w.offers.pop(o.name, None)
             self.emit("interaction", type=kind, participants=[name, o.name], place=place, transcript=[first], _captures=[(name, rec["_capture"])])
             return
         back = self.turn(o.name, note=note, in_conversation=name)
+        w.offers.pop(o.name, None)           # an offer stands for the one turn in which it can be answered
         if back["tool"] == "talk" and back["ok"] and back["args"]["to"].strip().lower() == name.lower():
             self.converse(o.name, name, back["args"]["text"], back["_capture"], before=[first], before_captures=[(name, rec["_capture"])])
             return
@@ -211,6 +276,12 @@ class Village:
             w.place_on_tile(v)
             answer = [o.name, f"comes along to the {a['place']}", "act"]
             self.remember(name, f"{o.name} came with you to the {a['place']}.", who=o.name, valence=0.3, importance=0.5)
+        elif tool == "trade" and back["tool"] == "accept" and back["ok"]:
+            answer = [o.name, "accepts", "act"]
+            self.remember(name, f"{o.name} accepted your trade: {first[1].split(' ', 2)[2]}.", who=o.name, valence=0.3, importance=0.5)
+        elif tool == "trade":
+            answer = [o.name, "does not take the offer", "act"]
+            self.remember(name, f"{o.name} did not take your offer.", who=o.name, valence=-0.1, importance=0.4)
         elif tool == "knock" and not (back["tool"] == "open_door" and back["ok"]):
             answer = [o.name, "does not open the door", "act"]
             self.remember(name, f"{o.name} did not open the door.", who=o.name, valence=-0.2, importance=0.4)
@@ -237,7 +308,8 @@ class Village:
         w, lines, speaker, listener = self.world, [*before, [a, first]], b, a
         captures, place = [*before_captures, (a, capture)], w.villagers[a].place
         ended, start = "cap", len(before) + 1
-        while len(lines) < MAX_LINES + len(before):
+        most = DEPTH[self.level(a, b)][1]        # as they stood when it began
+        while len(lines) < most + len(before):
             rec = self.turn(speaker, note=f"{listener} is waiting for your answer.", in_conversation=listener)
             if rec["tool"] == "talk" and rec["ok"] and rec["args"]["to"].strip().lower() == listener.lower():
                 lines.append([speaker, rec["args"]["text"]])
@@ -308,7 +380,7 @@ class Village:
         return {"seed": w.seed, "minutes_per_turn": w.minutes_per_turn, "minute": w.minute, "garden": w.garden, "pond": w.pond, "stock": dict(w.stock), "fire_until": w.fire_until,
                 "rng": list(w.rng.getstate()[1]), "rng_pos": w.rng.getstate()[2], "sim_rng": list(self.rng.getstate()[1]),
                 "proposals": [[a, b, m] for (a, b), m in w.proposals.items()], "artworks": w.artworks,
-                "said": self.said,
+                "said": self.said, "want_day": self._want_day,
                 "last_talk": [[*sorted(k), m] for k, m in self.last_talk.items()], "turns": self.turns,
                 "unanswered": [[a, b, m] for (a, b), m in self.unanswered.items()],
                 "order": self.order, "cursor": self.cursor,
@@ -322,6 +394,7 @@ class Village:
         w.stock.update(s.get("stock") or {})
         w.fire_until = s.get("fire_until", 0)
         w.artworks, self.said = list(s.get("artworks") or []), dict(s.get("said") or {})
+        self._want_day = dict(s.get("want_day") or {})
         w.rng.setstate((3, tuple(s["rng"]), s["rng_pos"]))
         self.rng.setstate((3, tuple(s["sim_rng"]), None))
         w.proposals = {(a, b): m for a, b, m in s["proposals"]}
