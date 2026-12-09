@@ -1,0 +1,510 @@
+{
+ "parents": [
+  "Mim",
+  "Lull"
+ ],
+ "parent_species": [
+  "bolt",
+  "qwen-agent"
+ ],
+ "child_species": "bolt",
+ "mode": "both",
+ "seed": 0,
+ "blank_child": {
+  "a": 0.0,
+  "b": 0.0,
+  "plain": 1.0,
+  "held": {
+   "a": 0.0,
+   "b": 0.0,
+   "plain": 1.0
+  },
+  "picks": [
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain",
+   "plain"
+  ],
+  "passed": false
+ },
+ "nature": {
+  "share_a": 0.491,
+  "mutated": [
+   [
+    0,
+    "greeting",
+    "noise"
+   ],
+   [
+    2,
+    "humour",
+    "noise"
+   ],
+   [
+    2,
+    "curiosity",
+    "noise"
+   ],
+   [
+    3,
+    "offer",
+    "noise"
+   ]
+  ],
+  "mutation_rate": 0.06,
+  "from_consensus": 0,
+  "write_cosine": {
+   "a": 0.498,
+   "b": 0.436
+  },
+  "neurons": {
+   "a": 573,
+   "b": 576
+  },
+  "candidates": [
+   "chromosome",
+   "direct neuron-level cross with parent A"
+  ]
+ },
+ "gestation": [
+  {
+   "a": 0.167,
+   "b": 0.533,
+   "plain": 0.3,
+   "held": {
+    "a": 0.0,
+    "b": 0.333,
+    "plain": 0.667
+   },
+   "picks": [
+    "b",
+    "b",
+    "b",
+    "a",
+    "plain",
+    "a",
+    "a",
+    "b",
+    "plain",
+    "b",
+    "b",
+    "plain",
+    "b",
+    "plain",
+    "plain",
+    "b",
+    "b",
+    "b",
+    "b",
+    "plain",
+    "a",
+    "b",
+    "a",
+    "plain",
+    "plain",
+    "plain",
+    "b",
+    "b",
+    "b",
+    "b"
+   ],
+   "passed": false,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.75,
+   "label": "chromosome",
+   "seconds": 30.8,
+   "neurons": 1125,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  },
+  {
+   "a": 0.5,
+   "b": 0.2,
+   "plain": 0.3,
+   "held": {
+    "a": 0.167,
+    "b": 0.167,
+    "plain": 0.667
+   },
+   "picks": [
+    "a",
+    "a",
+    "b",
+    "a",
+    "plain",
+    "a",
+    "plain",
+    "a",
+    "b",
+    "plain",
+    "a",
+    "plain",
+    "a",
+    "plain",
+    "a",
+    "plain",
+    "b",
+    "a",
+    "b",
+    "plain",
+    "a",
+    "b",
+    "a",
+    "plain",
+    "plain",
+    "a",
+    "a",
+    "a",
+    "a",
+    "b"
+   ],
+   "passed": false,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.583,
+   "label": "direct neuron-level cross with parent A",
+   "seconds": 54.5,
+   "neurons": 631,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  },
+  {
+   "a": 0.1,
+   "b": 0.533,
+   "plain": 0.367,
+   "held": {
+    "a": 0.0,
+    "b": 0.5,
+    "plain": 0.5
+   },
+   "picks": [
+    "b",
+    "b",
+    "b",
+    "plain",
+    "b",
+    "b",
+    "a",
+    "b",
+    "plain",
+    "plain",
+    "b",
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "b",
+    "plain",
+    "a",
+    "b",
+    "plain",
+    "b",
+    "b",
+    "a",
+    "b",
+    "b",
+    "plain",
+    "b",
+    "plain",
+    "plain",
+    "b"
+   ],
+   "passed": false,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.583,
+   "label": "weights A x0.70, B x2.10 (parent B under-represented)",
+   "seconds": 77.4,
+   "neurons": 631,
+   "weights": {
+    "a": 0.7,
+    "b": 2.0999999999999996
+   }
+  },
+  {
+   "a": 0.2,
+   "b": 0.3,
+   "plain": 0.5,
+   "held": {
+    "a": 0.0,
+    "b": 0.0,
+    "plain": 1.0
+   },
+   "picks": [
+    "a",
+    "plain",
+    "b",
+    "a",
+    "plain",
+    "a",
+    "a",
+    "b",
+    "plain",
+    "plain",
+    "b",
+    "plain",
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "b",
+    "b",
+    "b",
+    "plain",
+    "a",
+    "b",
+    "a",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "b",
+    "plain"
+   ],
+   "passed": false,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.667,
+   "label": "weights A x1.05, B x1.75 (parent A under-represented)",
+   "seconds": 101.2,
+   "neurons": 631,
+   "weights": {
+    "a": 1.0499999999999998,
+    "b": 1.75
+   }
+  },
+  {
+   "a": 0.267,
+   "b": 0.333,
+   "plain": 0.4,
+   "held": {
+    "a": 0.0,
+    "b": 0.0,
+    "plain": 1.0
+   },
+   "picks": [
+    "a",
+    "a",
+    "b",
+    "a",
+    "plain",
+    "a",
+    "a",
+    "b",
+    "plain",
+    "plain",
+    "b",
+    "plain",
+    "b",
+    "plain",
+    "plain",
+    "plain",
+    "a",
+    "b",
+    "b",
+    "plain",
+    "a",
+    "b",
+    "a",
+    "plain",
+    "plain",
+    "plain",
+    "b",
+    "b",
+    "b",
+    "plain"
+   ],
+   "passed": true,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 1.0,
+   "tool_calls_fitting": 0.667,
+   "label": "weights A x1.22, B x1.57 (parent A under-represented)",
+   "seconds": 134.0,
+   "neurons": 631,
+   "weights": {
+    "a": 1.2249999999999999,
+    "b": 1.575
+   }
+  }
+ ],
+ "final": {
+  "a": 0.267,
+  "b": 0.333,
+  "plain": 0.4,
+  "held": {
+   "a": 0.0,
+   "b": 0.0,
+   "plain": 1.0
+  },
+  "picks": [
+   "a",
+   "a",
+   "b",
+   "a",
+   "plain",
+   "a",
+   "a",
+   "b",
+   "plain",
+   "plain",
+   "b",
+   "plain",
+   "b",
+   "plain",
+   "plain",
+   "plain",
+   "a",
+   "b",
+   "b",
+   "plain",
+   "a",
+   "b",
+   "a",
+   "plain",
+   "plain",
+   "plain",
+   "b",
+   "b",
+   "b",
+   "plain"
+  ],
+  "passed": true,
+  "language_ok": true,
+  "probes_healthy": 1.0,
+  "tool_calls_valid": 1.0,
+  "tool_calls_fitting": 0.667,
+  "label": "weights A x1.22, B x1.57 (parent A under-represented)",
+  "seconds": 134.0,
+  "neurons": 631,
+  "weights": {
+   "a": 1.2249999999999999,
+   "b": 1.575
+  }
+ },
+ "delivered": true,
+ "child_replies": [
+  [
+   "What did you do this morning?",
+   "I am sorry if I caused you distress. I am here now, and I wish to be a good companion."
+  ],
+  [
+   "How are you feeling today?",
+   "I am feeling the needs of the village, but I am here now, with you."
+  ],
+  [
+   "What is your favourite time of day?",
+   "The afternoon is good, but I think the evening is best for quiet reflection. What about you?"
+  ],
+  [
+   "Something surprised me yesterday. Has anything surprised you?",
+   "I am sorry if I have caused you surprise. I do not know what you mean, but I am here now."
+  ],
+  [
+   "What would you do with a free afternoon?",
+   "I think we should see what the garden holds."
+  ],
+  [
+   "Someone left a basket of apples at my door.",
+   "I am sorry if I do not have apples, but I am here to share this moment with you."
+  ]
+ ],
+ "candidate": "direct neuron-level cross with parent A",
+ "weights": {
+  "a": 1.2249999999999999,
+  "b": 1.575
+ },
+ "gestation_seconds": 134.0,
+ "control": {
+  "unrelated": [
+   "Gruff",
+   "Pip"
+  ],
+  "parent_a": 0.233,
+  "parent_b": 0.267,
+  "unrelated_1": 0.0,
+  "unrelated_2": 0.1,
+  "plain": 0.4
+ },
+ "seconds": 157.9,
+ "parent_samples": {
+  "a": [
+   [
+    "What did you do this morning?",
+    "I am sorry for not knowing what I did this morning. I don't have any idea what I did to cause you distress."
+   ],
+   [
+    "How are you feeling today?",
+    "I am sorry for my part in this. I don't know what to say to make you feel better."
+   ],
+   [
+    "What is your favourite time of day?",
+    "I am sorry for not knowing your favourite time of day. I don't have a favourite time, I am just here to be with you."
+   ]
+  ],
+  "b": [
+   [
+    "What did you do this morning?",
+    "I wandered the garden, seeking the green whispers of the earth."
+   ],
+   [
+    "How are you feeling today?",
+    "I am feeling quite content, Ada. The afternoon sun is warm on my face."
+   ],
+   [
+    "What is your favourite time of day?",
+    "The golden hour, when the sun paints the sky in hues of orange and pink."
+   ]
+  ],
+  "plain": [
+   [
+    "What did you do this morning?",
+    "I was just making sure everything was okay in the village. How about you?"
+   ],
+   [
+    "How are you feeling today?",
+    "I'm feeling good, thanks for asking! How about you?"
+   ],
+   [
+    "What is your favourite time of day?",
+    "My favourite time of day is when we are all together in the village!"
+   ]
+  ]
+ }
+}

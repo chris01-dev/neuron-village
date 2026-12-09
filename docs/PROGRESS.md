@@ -9,7 +9,7 @@ and `bench/history.jsonl`.
 | 0 Bring-up | done (2026-12-08); revised the same day: memory layout changed, roster rebuilt from 52 measured models |
 | 1 Steering core | done (2026-12-08) |
 | 2 Shared space | done (2026-12-08) |
-| 3 Imitation, founders, resemblance test | done (2026-12-09): six founders seeded, five of six test children pass, cross-architecture included |
+| 3 Imitation, founders, resemblance test | done twice (2026-12-09): in chat, then in the village's own setting after phase 4 showed chat-made founders do not work there. Five of six founders show their seed; four of six test children are delivered, all those born into a parent's species |
 | 4 Headless world | |
 | 5 Experience changes neurons | |
 | 6 Genetics in the village | |
@@ -600,6 +600,43 @@ its own seed among the six, 67% of single lines (chance 17%; Mim 30 of 30, Tink 
 17, Pip 3); told apart as speakers without the seeds, 64% (Mim 30, Gruff 27, Tink 24, Lull 17, Suni 13, Pip
 5). In chat the first six were 48% by seed and 87% by voice: chat replies are long and each model's own
 habits show in them; a spoken line is a sentence or two.
+
+**The family resemblance test, in the village setting.** The probes are the thirty lines; a child's reply is
+the line it says back; a child must also keep at least 85% healthy lines and pass the check on acting
+(thirty-six calls before it is delivered). Nurture uses the same frontier as founders. The control is the
+five-way line-up: both parents, two villagers who are neither (and were not seeded like either), and the plain
+species.
+
+| parents | child species | kind | A | B | plain | delivered | how | line-up: parents / the two unrelated / plain | s |
+|---|---|---|---|---|---|---|---|---|---|
+| Rook x Lull (both qwen-agent) | qwen-agent | one species | 30% | 47% | 23% | yes | nature alone (direct cross) | 63% / 13% / 23% | 98 |
+| Tink (granite41) x Lull (qwen-agent) | qwen-agent | across architectures, a parent's species | 43% | 47% | 10% | yes | nature alone (chromosome) | 63% / 17% / 20% | 97 |
+| Gruff (ministral) x Lull (qwen-agent) | ministral | across architectures, a parent's species | 33% | 53% | 13% | yes | direct cross with A, three weighings | 80% / 13% / 7% | 166 |
+| Mim (bolt) x Lull (qwen-agent) | bolt | across architectures, a parent's species | 27% | 33% | 40% | yes | direct cross with A, weighings | 50% / 10% / 40% | 134 |
+| Gruff (ministral) x Lull (qwen-agent) | granite41 | across architectures, a third species | 20% | 23% | 57% | **no** | two imitations, ten minutes used up | 13% / 27% / 60% | 615 |
+| Mim (bolt) x Gruff (ministral) | granite41 | across architectures, a third species | 7% | 13% | 80% | **no** | | 7% / 17% / 77% | 463 |
+
+Four of six are delivered: every child born into a parent's species, across architectures included, and in a
+minute and a half to three minutes. Both children born into a third species fail and stay mostly the plain
+species. (Rook is a seventh founder made only for the same-species test: the grumbler's seed on Lull's
+species, judged 2.3, not accepted as a founder.)
+
+- **What a delivered child sounds like.** Tink x Lull: "The golden hour? When the sun kisses the rooftops?"
+  (Tink's questions on Lull's images; from the chromosomes alone, Tink's having crossed from Granite to a Qwen
+  tune). Gruff x Lull in Ministral: "I slept. Now I am here, and you are here, and the plaza is full of
+  nothing but us." Mim x Lull in Bolt: "I am sorry if I caused you distress. I am here now, and I wish to be a
+  good companion."
+- **The control.** In the five-way line-up the delivered children's parents get 50 to 80% of the picks between
+  them, the two unrelated villagers 10 to 17%; for the two failed children the parents get 7 and 13%.
+- **The third species.** In chat the same cross into Granite passed (3a) and one founder's whole chromosome
+  alone made Granite unmistakably that founder. Here it does not: a persona made in the village setting is
+  held near the limit of what leaves acting intact, a third species gets it only through the chromosome, half
+  from each parent, and imitation on top raises one parent at the cost of fitting calls (the test then backs
+  both parts off). In the village a child is therefore born into a parent's species by default, and a third
+  species is the rare case that will usually end as a failed pregnancy.
+- Held-out probes (every fifth, never imitated; six of them): 17 to 50% per parent for the delivered children
+  except Mim x Lull, whose six all read as the plain species. Six lines are too few to say more than that
+  nothing was only memorized.
 
 Costs measured on the way, all from the world card riding along in every row (1,000 to 1,400 tokens where a
 chat prompt has 30): a frontier point takes about 20 s; one backward pass over one row peaks at 17 GB on the

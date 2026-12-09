@@ -261,6 +261,7 @@ class Gestation:
         child = read_persona(self.lm)
         res = resemblance(self.orch, child, self.parents["a"], self.parents["b"], self.plain, seed=self.seed)
         ok, _ = language_check(self.lm, self.judge)
+        talks = ok
         # The language check reads two replies. A newborn lives with its bias for good, so its thirty probe replies
         # are read as well: most of them must be healthy (the first passing child said "I am not a cat. I am a cat."
         # on one probe while both replies of the check were fine).
@@ -275,7 +276,8 @@ class Gestation:
         self.report["rounds"].append({k: x for k, x in res.items() if k != "child"})
         self.say(f"resemblance after {label}: parent A {res['a']:.0%}, parent B {res['b']:.0%}, plain species {res['plain']:.0%} "
                  f"(held-out probes {res['held']['a']:.0%}/{res['held']['b']:.0%}/{res['held']['plain']:.0%}); "
-                 f"language {'ok' if ok else 'BROKEN'} ({well:.0%} of the probe replies healthy, {acts['valid_rate']:.0%} valid tool calls); "
+                 f"{'healthy' if ok else 'NOT healthy'} (language check {'ok' if talks else 'failed'}, {well:.0%} of the probe lines healthy, "
+                 f"tool calls {acts['valid_rate']:.0%} valid and {acts['fitting_rate']:.0%} fitting against the plain species' {acts['plain_fitting_rate']:.0%}); "
                  f"{'passes' if res['passed'] and ok else 'does not pass'}")
         return res
 
