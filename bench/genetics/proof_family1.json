@@ -1,0 +1,500 @@
+{
+ "name": "proof",
+ "pair": [
+  "Suni",
+  "Mim"
+ ],
+ "retiring": "Mim",
+ "arranged_by_the_script": true,
+ "hours_waited_for_a_natural_pair": 6,
+ "fitness": {
+  "Suni": 0.7387,
+  "Mim": 0.648,
+  "Gruff": 0.547,
+  "Tink": 0.6345,
+  "Pip": 0.7689,
+  "Lull": 0.6169
+ },
+ "eligible": [
+  "Suni",
+  "Tink",
+  "Pip"
+ ],
+ "turns_taken_while_expecting": 73,
+ "wall_minutes": 13.8,
+ "delivered": true,
+ "result": {
+  "parents": [
+   "Suni",
+   "Mim"
+  ],
+  "parent_species": [
+   "gemma",
+   "bolt"
+  ],
+  "child_species": "bolt",
+  "species_why": "the retiring parent's species",
+  "nature": {
+   "share_a": 0.491,
+   "mutated": [
+    [
+     0,
+     "greeting",
+     "noise"
+    ],
+    [
+     2,
+     "humour",
+     "noise"
+    ],
+    [
+     2,
+     "curiosity",
+     "noise"
+    ],
+    [
+     3,
+     "offer",
+     "noise"
+    ]
+   ],
+   "mutation_rate": 0.06,
+   "from_consensus": 0,
+   "write_cosine": {
+    "a": 0.495,
+    "b": 0.491
+   },
+   "neurons": {
+    "a": 440,
+    "b": 576
+   },
+   "candidates": [
+    "chromosome",
+    "direct neuron-level cross with parent B"
+   ],
+   "picked": "direct neuron-level cross with parent B"
+  },
+  "rounds": [
+   {
+    "a": 0.133,
+    "b": 0.867,
+    "plain": 0.0,
+    "held": {
+     "a": 0.0,
+     "b": 1.0,
+     "plain": 0.0
+    },
+    "picks": [
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "a",
+     "b",
+     "a",
+     "b",
+     "b",
+     "b",
+     "a",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "a",
+     "b",
+     "b",
+     "b"
+    ],
+    "passed": false,
+    "language_ok": true,
+    "probes_healthy": 1.0,
+    "tool_calls_valid": 0.917,
+    "tool_calls_fitting": 0.833,
+    "label": "chromosome",
+    "seconds": 32.8,
+    "neurons": 998,
+    "weights": {
+     "a": 1.4,
+     "b": 1.4
+    }
+   },
+   {
+    "a": 0.333,
+    "b": 0.533,
+    "plain": 0.133,
+    "held": {
+     "a": 0.167,
+     "b": 0.5,
+     "plain": 0.333
+    },
+    "picks": [
+     "b",
+     "a",
+     "plain",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "a",
+     "b",
+     "b",
+     "a",
+     "b",
+     "a",
+     "a",
+     "b",
+     "a",
+     "plain",
+     "b",
+     "plain",
+     "a",
+     "b",
+     "a",
+     "a",
+     "b",
+     "b",
+     "a",
+     "b",
+     "b",
+     "plain"
+    ],
+    "passed": true,
+    "language_ok": true,
+    "probes_healthy": 1.0,
+    "tool_calls_valid": 0.972,
+    "tool_calls_fitting": 0.833,
+    "label": "direct neuron-level cross with parent B",
+    "seconds": 68.0,
+    "neurons": 524,
+    "weights": {
+     "a": 1.4,
+     "b": 1.4
+    }
+   }
+  ],
+  "final": {
+   "a": 0.333,
+   "b": 0.533,
+   "plain": 0.133,
+   "held": {
+    "a": 0.167,
+    "b": 0.5,
+    "plain": 0.333
+   },
+   "picks": [
+    "b",
+    "a",
+    "plain",
+    "b",
+    "b",
+    "b",
+    "b",
+    "b",
+    "a",
+    "b",
+    "b",
+    "a",
+    "b",
+    "a",
+    "a",
+    "b",
+    "a",
+    "plain",
+    "b",
+    "plain",
+    "a",
+    "b",
+    "a",
+    "a",
+    "b",
+    "b",
+    "a",
+    "b",
+    "b",
+    "plain"
+   ],
+   "passed": true,
+   "language_ok": true,
+   "probes_healthy": 1.0,
+   "tool_calls_valid": 0.972,
+   "tool_calls_fitting": 0.833,
+   "label": "direct neuron-level cross with parent B",
+   "seconds": 68.0,
+   "neurons": 524,
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   }
+  },
+  "weights": {
+   "a": 1.4,
+   "b": 1.4
+  },
+  "delivered": true,
+  "gestation_gpu_seconds": 68.0,
+  "started_day": 2,
+  "ended_day": 2,
+  "wall_seconds": 323,
+  "child": "Nib",
+  "retired": "Mim"
+ },
+ "living_after": [
+  "Suni",
+  "Gruff",
+  "Tink",
+  "Pip",
+  "Lull",
+  "Nib"
+ ],
+ "species_loaded_after": [
+  "bolt",
+  "gemma",
+  "granite41",
+  "ministral",
+  "qwen-agent",
+  "wepocket"
+ ],
+ "lineage": {
+  "Suni": {
+   "parents": [],
+   "species": "gemma",
+   "born": 0,
+   "retired": null
+  },
+  "Mim": {
+   "parents": [],
+   "species": "bolt",
+   "born": 0,
+   "retired": 2
+  },
+  "Gruff": {
+   "parents": [],
+   "species": "ministral",
+   "born": 0,
+   "retired": null
+  },
+  "Tink": {
+   "parents": [],
+   "species": "granite41",
+   "born": 0,
+   "retired": null
+  },
+  "Pip": {
+   "parents": [],
+   "species": "wepocket",
+   "born": 0,
+   "retired": null
+  },
+  "Lull": {
+   "parents": [],
+   "species": "qwen-agent",
+   "born": 0,
+   "retired": null
+  },
+  "Nib": {
+   "parents": [
+    "Suni",
+    "Mim"
+   ],
+   "species": "bolt",
+   "born": 2,
+   "retired": null,
+   "resemblance": {
+    "a": 0.333,
+    "b": 0.533,
+    "plain": 0.133
+   }
+  }
+ },
+ "archive": [
+  "Mim.bias.json",
+  "Mim.bias.log.jsonl",
+  "Mim.chromosome.npy",
+  "Mim.json"
+ ],
+ "events": [
+  {
+   "kind": "pregnancy",
+   "minute": 2184,
+   "day": 2,
+   "a": "Suni",
+   "b": "Mim",
+   "retiring": "Mim",
+   "started_day": 2,
+   "started_minute": 2184,
+   "stage": "starting"
+  },
+  {
+   "kind": "genetics",
+   "minute": 2240,
+   "day": 2,
+   "text": "Suni and Mim are expecting; the child will be a bolt (the retiring parent's species)"
+  },
+  {
+   "kind": "proposal",
+   "minute": 2282,
+   "day": 2,
+   "from": "Suni",
+   "to": "Mim",
+   "mutual": false
+  },
+  {
+   "kind": "genetics",
+   "minute": 2298,
+   "day": 2,
+   "text": "gestation (Suni x Mim): resemblance after chromosome: parent A 13%, parent B 87%, plain species 0% (held-out probes 0%/100%/0%); healthy (language check ok, 100% of the probe lines healthy, tool calls 92% valid and 83% fitting against the plain species' 61%); does not pass"
+  },
+  {
+   "kind": "genetics",
+   "minute": 2310,
+   "day": 2,
+   "text": "gestation (Suni x Mim): resemblance after direct neuron-level cross with parent B: parent A 33%, parent B 53%, plain species 13% (held-out probes 17%/50%/33%); healthy (language check ok, 100% of the probe lines healthy, tool calls 97% valid and 83% fitting against the plain species' 61%); passes"
+  },
+  {
+   "kind": "birth",
+   "minute": 2320,
+   "day": 2,
+   "parents": [
+    "Suni",
+    "Mim"
+   ],
+   "parent_species": [
+    "gemma",
+    "bolt"
+   ],
+   "child_species": "bolt",
+   "species_why": "the retiring parent's species",
+   "nature": {
+    "share_a": 0.491,
+    "mutated": [
+     [
+      0,
+      "greeting",
+      "noise"
+     ],
+     [
+      2,
+      "humour",
+      "noise"
+     ],
+     [
+      2,
+      "curiosity",
+      "noise"
+     ],
+     [
+      3,
+      "offer",
+      "noise"
+     ]
+    ],
+    "mutation_rate": 0.06,
+    "from_consensus": 0,
+    "write_cosine": {
+     "a": 0.495,
+     "b": 0.491
+    },
+    "neurons": {
+     "a": 440,
+     "b": 576
+    },
+    "candidates": [
+     "chromosome",
+     "direct neuron-level cross with parent B"
+    ],
+    "picked": "direct neuron-level cross with parent B"
+   },
+   "final": {
+    "a": 0.333,
+    "b": 0.533,
+    "plain": 0.133,
+    "held": {
+     "a": 0.167,
+     "b": 0.5,
+     "plain": 0.333
+    },
+    "picks": [
+     "b",
+     "a",
+     "plain",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "a",
+     "b",
+     "b",
+     "a",
+     "b",
+     "a",
+     "a",
+     "b",
+     "a",
+     "plain",
+     "b",
+     "plain",
+     "a",
+     "b",
+     "a",
+     "a",
+     "b",
+     "b",
+     "a",
+     "b",
+     "b",
+     "plain"
+    ],
+    "passed": true,
+    "language_ok": true,
+    "probes_healthy": 1.0,
+    "tool_calls_valid": 0.972,
+    "tool_calls_fitting": 0.833,
+    "label": "direct neuron-level cross with parent B",
+    "seconds": 68.0,
+    "neurons": 524,
+    "weights": {
+     "a": 1.4,
+     "b": 1.4
+    }
+   },
+   "weights": {
+    "a": 1.4,
+    "b": 1.4
+   },
+   "delivered": true,
+   "gestation_gpu_seconds": 68.0,
+   "started_day": 2,
+   "ended_day": 2,
+   "wall_seconds": 323,
+   "child": "Nib",
+   "retired": "Mim",
+   "home": 1
+  }
+ ],
+ "child": {
+  "name": "Nib",
+  "turns": 3,
+  "valid_first_try": 3,
+  "tools": {
+   "sleep": 3
+  },
+  "card_knows_parents": true,
+  "memories": [
+   "You are not tired."
+  ]
+ },
+ "summary": "proof: Suni x Mim (arranged) -> bolt (the retiring parent's species): A 33%, B 53%, plain 13%, BORN as Nib, Mim retired; 73 villager turns were taken while expecting; gestation 68.0 s of GPU; species loaded now: bolt, gemma, granite41, ministral, qwen-agent, wepocket"
+}

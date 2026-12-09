@@ -171,7 +171,7 @@ function onEvent(e) {
   } else if (e.kind === "day") { feed("night", e, `— Day ${e.number} —`);
   } else if (e.kind === "fitness") { feed("gen", e, "fitness: " + Object.entries(e.fitness).map(([n, f]) => `${esc(n)} ${f.toFixed(2)}`).join(", ") + ` · similarity ${e.convergence}`);
   } else if (e.kind === "genetics") { feed("gen", e, esc(e.text));
-  } else if (e.kind === "pregnancy") { feed("gen", e, `${esc(e.a)} and ${esc(e.b)} are starting a family`); emo(e.a, "heart", 4000); emo(e.b, "heart", 4000);
+  } else if (e.kind === "pregnancy") { feed("gen", e, `${esc(e.a)} and ${esc(e.b)} are starting a family${e.arranged ? " (paired by the village: nobody had proposed)" : ""}`); emo(e.a, "heart", 4000); emo(e.b, "heart", 4000);
   } else if (e.kind === "pregnancy_failed") { feed("gen", e, `the pregnancy of ${esc(e.parents.join(" and "))} failed: the child took after A ${Math.round(e.final.a * 100)}%, B ${Math.round(e.final.b * 100)}%, the plain species ${Math.round(e.final.plain * 100)}%`);
   } else if (e.kind === "birth") { feed("birth", e, `${esc(e.child)} is born to ${esc(e.parents.join(" and "))} (${esc(e.child_species)}): takes after A ${Math.round(e.final.a * 100)}%, B ${Math.round(e.final.b * 100)}%. ${esc(e.retired)} retires.`); emo(e.child, "spark", 6000);
   } else if (e.kind === "proposal") { feed("gen", e, `${esc(e.from)} proposed a family to ${esc(e.to)}${e.mutual ? " — mutual!" : ""}`); }

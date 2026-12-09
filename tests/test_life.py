@@ -19,8 +19,9 @@ class Life(Genetics):
         themes = [t for t in ch.NAMES for _ in range(2)][:40]
         return {t: np.array([j for j, x in enumerate(themes) if x == t] or [0]) for t in ch.NAMES}
 
-    def start(self, a, b):
+    def start(self, a, b, arranged=False):
         self.started = (a, b)
+        self.arranged = arranged
         self.pregnancy = {"a": a, "b": b}
 
 
@@ -116,3 +117,24 @@ def test_the_lower_fitness_parent_retires_the_older_on_a_tie():
     v.world.villagers["Ada"].born = 3
     Genetics.start(g, "Ada", "Bo")
     assert g.pregnancy["retiring"] == "Bo"                               # the older
+
+
+def test_when_nobody_proposes_the_two_who_like_each_other_most_are_paired():
+    v, g = village()
+    g.cfg["arrange_after_days"] = 2
+    v.memory.meet("Ada", "Bo", 0, 0.5, 0.3)
+    v.memory.meet("Bo", "Ada", 0, 0.5, 0.2)
+    day(v, g, {"Ada": 90, "Bo": 85, "Cy": 40, "Di": 30})        # day 1: too early
+    assert not hasattr(g, "started")
+    v.world.minute += 2 * 1440
+    day(v, g, {"Ada": 90, "Bo": 85, "Cy": 40, "Di": 30})
+    assert g.started == ("Ada", "Bo") and g.arranged
+
+
+def test_nobody_is_paired_without_mutual_affinity():
+    v, g = village()
+    g.cfg["arrange_after_days"] = 2
+    v.memory.meet("Ada", "Bo", 0, 0.5, 0.3)                     # Bo holds nothing toward Ada
+    v.world.minute += 3 * 1440
+    day(v, g, {"Ada": 90, "Bo": 85, "Cy": 40, "Di": 30})
+    assert not hasattr(g, "started")

@@ -35,6 +35,8 @@ experience:
 # genetics: the genetic algorithm in the village (section 5).
 #   birth_every_days    at least this many village days between births
 #   affinity_min        both parents must hold at least this much affinity (-1..1) toward each other
+#   arrange_after_days  when nobody has proposed for this many days, the two eligible villagers who like each other
+#                       most are paired (0 = never: only villagers who both choose propose_family have children)
 #   gestation_seconds   GPU time a pregnancy may use, spread between villagers' turns
 #   spread_turns        villager turns between two chunks of gestation work
 #   species             the child's species: the retiring parent's (nothing is loaded), the other parent's, or one of
@@ -43,6 +45,7 @@ experience:
 genetics:
   enabled: true
   birth_every_days: 3
+  arrange_after_days: 2
   affinity_min: 0.15
   gestation_seconds: 600
   spread_turns: 6

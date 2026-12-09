@@ -36,7 +36,7 @@ from .probes import read_persona
 
 NAMES = ["Nib", "Faye", "Odo", "Wren", "Kit", "Sol", "Juno", "Bram", "Tavi", "Moss", "Lark", "Pim", "Rue", "Ash", "Dell",
          "Fern", "Hob", "Ivy", "Jem", "Lux"]
-DEFAULTS = {"enabled": True, "birth_every_days": 3, "affinity_min": 0.15, "gestation_seconds": 600, "spread_turns": 6,
+DEFAULTS = {"enabled": True, "birth_every_days": 3, "affinity_min": 0.15, "gestation_seconds": 600, "spread_turns": 6, "arrange_after_days": 2,
             "min_age_days": 1, "species": {"retiring_parent": 0.6, "other_parent": 0.2, "new": 0.2}, "woc": True,
             "new_species_free_gb": 7.0}
 
@@ -157,7 +157,31 @@ class Genetics:
                 if a in names and b in names and (b, a) not in w.proposals:
                     self.v.emit("interaction", type="refused", participants=[a, b], place=w.villagers[a].place,
                                 transcript=[(a, f"I would like to start a family with you, {b}.")], _captures=[])
+        self.arrange()
         self.save()
+
+    def arrange(self):
+        """The fallback for villages in which nobody proposes. Measured: in the first village day and a half the
+        six founders never both chose propose_family (small models seldom pick a tool no need points to). So when no
+        pair has formed by itself for arrange_after_days (0 = never), the two eligible villagers who like each other
+        most are paired at the day's start, if their affinity is mutual at all. The event says the pair was arranged."""
+        w, mem, cfg = self.v.world, self.v.memory, self.cfg
+        wait = cfg.get("arrange_after_days") or 0
+        if not cfg["enabled"] or not wait or self.pregnancy is not None:
+            return
+        if w.day - max(self.last_birth_day, 1) < max(wait, cfg["birth_every_days"]):
+            return
+        el = self.eligible()
+        pairs = []
+        for i, a in enumerate(el):
+            for b in el[i + 1:]:
+                ra, rb = mem.relationship(a, b), mem.relationship(b, a)
+                if ra and rb and min(ra["affinity"], rb["affinity"]) >= cfg["affinity_min"]:
+                    pairs.append((min(ra["affinity"], rb["affinity"]), a, b))
+        if pairs:
+            _, a, b = max(pairs)
+            self.say(f"nobody has proposed for {wait} days: {a} and {b}, who like each other most, are paired")
+            self.start(a, b, arranged=True)
 
     def eligible(self):
         """The fitter half (ties included) of those old enough."""
@@ -194,7 +218,7 @@ class Genetics:
         self.start(a, b)
         return True
 
-    def start(self, a, b):
+    def start(self, a, b, arranged=False):
         """A pair has formed: the pregnancy begins."""
         w = self.v.world
         fa, fb = self.fitness.get(a, 0.0), self.fitness.get(b, 0.0)
@@ -202,7 +226,8 @@ class Genetics:
             retiring = a if fa < fb else b
         else:   # the older on a tie
             retiring = a if w.villagers[a].born <= w.villagers[b].born else b
-        self.pregnancy = {"a": a, "b": b, "retiring": retiring, "started_day": w.day, "started_minute": w.minute, "stage": "starting"}
+        self.pregnancy = {"a": a, "b": b, "retiring": retiring, "started_day": w.day, "started_minute": w.minute, "stage": "starting",
+                          "arranged": arranged}
         self._gen, self._since = self.carry(), 0
         for n, o in ((a, b), (b, a)):
             self.v.remember(n, f"You and {o} are starting a family.", who=o, valence=0.6, importance=0.9)
@@ -291,7 +316,7 @@ class Genetics:
                "species_why": why, "nature": nature_info, "rounds": g.report["rounds"], "final": g.report["final"],
                "weights": g.report["weights"],
                "delivered": g.report["delivered"], "gestation_gpu_seconds": g.report["seconds"],
-               "started_day": p["started_day"], "ended_day": w.day, "wall_seconds": round(time.time() - t0)}
+               "started_day": p["started_day"], "ended_day": w.day, "wall_seconds": round(time.time() - t0), "arranged": p.get("arranged", False)}
         if g.report["delivered"]:
             self.deliver(rep, lm, bias, par, retiring, child_values)
         else:
