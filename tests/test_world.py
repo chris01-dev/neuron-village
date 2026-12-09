@@ -645,3 +645,20 @@ def test_arriving_where_someone_is_gives_a_turn_at_once():
     v.turn("Ada")
     assert "You have just arrived. Bo is here." in seen[1]
     assert [e["tool"] for e in events if e["kind"] == "turn" and e["name"] == "Ada"] == ["move_to", "talk"]
+
+
+def test_only_what_can_be_done_here_and_now_is_on_offer():
+    v, events = together({"Ada": wait, "Bo": wait})
+    w, ada, bo = v.world, v.world.villagers["Ada"], v.world.villagers["Bo"]
+    w.minute = 12 * 60
+    names = lambda x: {t["function"]["name"] for t in w.offered(x, TOOLS)}   # noqa: E731
+    assert {"talk", "interact", "invite"} <= names(ada) and not {"cook", "eat", "gather", "wash", "play", "sleep", "open_door"} & names(ada)
+    ada.take("vegetable", 2)
+    assert "eat" in names(ada) and "cook" not in names(ada)
+    assert w.act(ada, "eat", {"item": "2 vegetables"})[0] and ada.carries == {"vegetable": 1}
+    ada.place = "kitchen"
+    assert "cook" in names(ada) and not {"talk", "interact", "give", "trade"} & names(ada)      # alone there
+    ada.place = "pond"
+    assert {"gather", "wash", "play"} <= names(ada)
+    assert v.world.act(bo, "make_art", {"form": "song", "title": "Morning", "about": "the first light"})[0]
+    assert not v.world.act(bo, "make_art", {"form": "song", "title": "morning!", "about": "the same again"})[0]

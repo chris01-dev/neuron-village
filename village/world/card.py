@@ -124,7 +124,7 @@ def fields(world, memory, v, note=""):
         around.append("Elsewhere: " + ", ".join(away) + ".")
     art = [a for a in world.artworks if a["place"] == v.place][-3:]
     if art:
-        around.append("On display here: " + "; ".join(f'"{a["title"]}", a {a["form"]} by {a["by"]} about {a["about"]}' for a in art) + ".")
+        around.append("On display here: " + "; ".join(f'"{a["title"]}", a {a["form"]} by {a["by"]} about {a["about"][:70]}' for a in art[-2:]) + ".")
     knock = [o.name for o in world.villagers.values() if o.place == "doorstep" and o.knocking == v.name and not o.retired]
     if knock and v.place == "home":
         around.append(f"{', '.join(knock)} {'is' if len(knock) == 1 else 'are'} knocking at your door.")

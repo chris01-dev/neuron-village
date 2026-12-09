@@ -11,6 +11,7 @@ Needs run from 0 (empty) to 100 (full) and fall with time. Food has to be gather
 at the pond) and is worth much more cooked, and most cooked from both kinds, so villagers have reasons to trade.
 """
 import random
+import re
 from dataclasses import dataclass, field
 
 from .layout import BEDS, HOME_TILES, OBJECTS, STANDING, TILE, H, W  # noqa: F401  (the ground plan lives in layout.py)
@@ -276,7 +277,26 @@ class World:
         if not any(o is not v and not o.retired and not o.asleep and o.place == "home" and self.host(o) == o.slot for o in self.villagers.values()):
             gone.add("knock")                   # only when someone is awake in their own home
         if v.name not in self.offers and v.name not in self.invites:
-            gone.add("accept")                  # only when a trade has just been offered
+            gone.add("accept")
+        # Only what can be done here and now is on offer. In one evening four villagers stood together in the kitchen
+        # cooking with no food, gathering indoors and eating a lamp: 36 of 92 turns failed, and one line was spoken.
+        if not self.here(v, awake_only=True):
+            gone |= {"talk", "interact", "invite", "give", "trade", "propose_family"}
+        if v.place != "kitchen" or not any(v.has(i) for i in (*RAW, "apple")):
+            gone.add("cook")
+        if not any(i in FOOD for i in v.carries):
+            gone.add("eat")
+        if v.place not in ("garden", "pond", "orchard", "forest", "meadow"):
+            gone.add("gather")
+        if v.place not in ("well", "pond"):
+            gone.add("wash")
+        if v.place not in ("playground", "pond", "meadow"):
+            gone.add("play")
+        own = v.place == "home" and self.host(v) == v.slot
+        if not own or ((self.clock - v.bedtime) % 1440 >= 480 and v.needs["energy"] >= (WAKE_AT if self.is_night() else NAP_UNDER)):
+            gone.add("sleep")
+        if not own or not any(o.place == "doorstep" and o.knocking == v.name for o in self.villagers.values()):
+            gone.add("open_door")                  # only when a trade has just been offered
         if v.place != "market" or v.coins < max(v.short, min(p for p, _, _ in eco.GOODS.values())):
             gone.add("buy")                     # nothing can be bought with what it has
         if v.place != "market" or not any(i in eco.SELL for i in v.carries):
@@ -353,7 +373,7 @@ class World:
                 new.append(a)
         if new:
             v.needs["fun"] = min(100.0, v.needs["fun"] + 8 * len(new))
-        shown = (" On display: " + "; ".join(f'"{a["title"]}", a {a["form"]} by {a["by"]} about {a["about"]}' for a in art) + ".") if art else ""
+        shown = (" On display: " + "; ".join(f'"{a["title"]}", a {a["form"]} by {a["by"]} about {a["about"][:70]}' for a in art[-2:]) + ".") if art else ""
         knock = [o.name for o in self.villagers.values() if o.place == "doorstep" and o.knocking == v.name]
         shown += f" {', '.join(knock)} {'is' if len(knock) == 1 else 'are'} knocking at your door." if knock and v.place == "home" else ""
         use = f" You can use: {', '.join(things)}." if things else ""
@@ -362,7 +382,8 @@ class World:
         return True, f"You are at {'home' if v.place == 'home' else 'the ' + v.place}. {bits}{use}{shown} Here: {who}. You carry: {v.carrying()}."
 
     def _eat(self, v, item):
-        item = item.lower().rstrip("s") if item.lower().rstrip("s") in FOOD else item.lower()
+        item = re.sub(r"^(\d+|a|an|one|some|the|my)\s+", "", str(item).strip().lower())      # "2 vegetables" is a vegetable
+        item = item.rstrip("s") if item.rstrip("s") in FOOD else item[:-3] + "y" if item.endswith("ies") and item[:-3] + "y" in FOOD else item
         if item not in FOOD or not v.has(item):
             return False, f"You do not carry any {item}. You carry: {v.carrying()}."
         v.drop(item)
@@ -576,6 +597,9 @@ class World:
         title, about = " ".join(str(title).split())[:80], " ".join(str(about).split())[:200]
         if len(title) < 2 or len(about) < 4:
             return False, "A work needs a title and what it is about."
+        plain = lambda t: re.sub(r"[^a-z0-9]+", "", t.lower())   # noqa: E731
+        if any(plain(a["title"]) == plain(title) for a in self.artworks):
+            return False, f'There is already a work called "{title}". Make something of your own.'
         if uses:
             v.drop(uses)
         art = {"id": len(self.artworks) + 1, "by": v.name, "form": form, "title": title, "about": about, "place": where, "day": self.day,
