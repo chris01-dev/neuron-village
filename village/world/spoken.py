@@ -52,7 +52,7 @@ PROBE_LINES = [
 ]
 PLACES = ("plaza", "pond", "garden", "playground", "kitchen", "well")
 ME, OTHER = "Bo", "Ada"
-BATCH = 12                           # world-card rows per forward pass: sixteen peak at 8 GB on the Qwen-family models, and
+BATCH = 8                            # world-card rows per forward pass: sixteen peak at 8 GB on the Qwen-family models, and
                                      # sixty in one batch (as this first ran) do not fit the card next to the orchestrator
 KEEP_OPEN = 12                       # tokens of a call that hold which tool it is, in every format met so far
 VALID_MIN, FIT_SHARE = 0.9, 0.75     # tool_check passes with 90% valid calls and three quarters of the plain species' fitting rate
@@ -144,6 +144,7 @@ def scaffold(lm):
 class Spoken:
     """The frame (steering.frame): prompts are lines OTHER says; replies are what the villager says back."""
     name = "spoken"
+    fill_rows = 8           # eight world-card rows a batch: with six villagers and the orchestrator loaded about 8 GB are free
     obs, train, holdout, long = OBS_LINES, TRAIN_LINES, HOLDOUT_LINES, None
 
     def __init__(self, extra_system=None):

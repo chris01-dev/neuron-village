@@ -16,9 +16,9 @@ PROBE_TOKENS = 64
 _FRAME = Spoken()
 
 
-def read_persona(lm, prompts=PROBES, tokens=PROBE_TOKENS, batch=15, sample=None, seed=None):
+def read_persona(lm, prompts=PROBES, tokens=PROBE_TOKENS, batch=10, sample=None, seed=None):
     """A villager's persona as it actually acts: what it says back to the probes with its current bias. Greedy and in
-    fixed batch shapes (two of fifteen world-card rows: thirty at once do not fit next to the orchestrator on the
-    Qwen-family models), so the same weights always give the same lines. [(line said to it, its reply)]."""
+    fixed batch shapes (three of ten world-card rows: thirty at once do not fit next to the orchestrator on the
+    Qwen-family models, and ten is what the running village has room for), so the same weights always give the same lines. [(line said to it, its reply)]."""
     rows = [_FRAME.row(lm, p) for p in prompts]
     return [(p, _FRAME.said(lm, g)) for p, g in zip(prompts, lm.generate(rows, max_new=tokens, batch=batch, sample=sample, seed=seed))]

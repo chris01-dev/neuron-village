@@ -58,6 +58,7 @@ def assert_neurons_only(messages, pushes=None, banned=()):
 class Chat:
     """A user question and a free reply."""
     name = "chat"
+    fill_rows = 24          # rows of a judged batch (steering.trials): a fixed shape, so a trial does not depend on its neighbours
     obs, train, holdout, long = OBS, TRAIN, HOLDOUT, (LONG_PROMPT, LONG_TOKENS)
 
     def row(self, lm, prompt):

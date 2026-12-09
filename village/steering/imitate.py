@@ -138,7 +138,7 @@ class Imitation:
         lm, o = self.lm, self.o
         rows = [self.frame.row(lm, p) for p in self.prompts]
         push = [extra] * len(rows) if extra else None
-        b = 32 if self.grad_batch(rows) > 1 else 12        # rows per pass: fewer where each carries the whole world card
+        b = 32 if self.grad_batch(rows) > 1 else 8         # rows per pass: fewer where each carries the whole world card
         torch.cuda.empty_cache()
         own = lm.generate(rows, max_new=o.tokens, pushes=push, batch=b)
         stop = min(lm.stop_ids)

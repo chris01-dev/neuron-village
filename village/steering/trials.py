@@ -94,12 +94,13 @@ class Trials:
             if p not in self.pool:
                 self.pool.append(p)
         anchor = row(max(self.pool, key=lambda q: len(self.lm.ids_of(row(q)))))
-        gen, per = [None] * len(rows), FILL_ROWS - 1
+        fill = getattr(self.frame, "fill_rows", FILL_ROWS)
+        gen, per = [None] * len(rows), fill - 1
         for lo in range(0, len(rows), per):
             hi = min(len(rows), lo + per)
-            pad = FILL_ROWS - (hi - lo)
+            pad = fill - (hi - lo)
             got = self.lm.generate(rows[lo:hi] + [anchor] * pad, limits[lo:hi] + [1] * pad,
-                                   pushes=pushes[lo:hi] + [None] * pad, batch=FILL_ROWS)
+                                   pushes=pushes[lo:hi] + [None] * pad, batch=fill)
             gen[lo:hi] = got[:hi - lo]
         self.generated += len(rows)
         said = lambda g: self.frame.said(self.lm, g)   # noqa: E731
